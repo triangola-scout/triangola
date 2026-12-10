@@ -1,6 +1,7 @@
 /* Triangola! – stile comune */
 :root{--carta:#f1ebdc;--scheda:#fffdf7;--inchiostro:#26241f;--tenue:#6b6458;--linea:#d8cfba;--accento:#c9581f;--verde:#2f7d4a;--blu:#2f6fb3;--rosso:#b3332f}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--carta);color:var(--inchiostro);font-size:16px;line-height:1.5}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 8px}
@@ -68,6 +69,15 @@ a.sez:hover,a.riga:hover{border-color:var(--accento)}
 .teoria-testo figcaption{font-size:.88rem;color:var(--tenue)}
 .teoria-testo .ricorda{background:#fff6ee;border-left:4px solid var(--accento);padding:8px 12px;margin:12px 0}
 .teoria-testo:fullscreen{overflow:auto;padding:4vh 8vw;font-size:1.4rem;background:var(--scheda)}
+
+/* finestra modale (installazione) */
+.modale{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modale-box{background:var(--scheda);border:2px solid var(--inchiostro);border-radius:14px;padding:20px 22px;max-width:420px;width:100%}
+.modale-box .row{margin-top:14px}
+.installa-passi{padding-left:20px}
+.installa-passi li{margin:4px 0}
+.installa-icona{display:inline-block;border:1px solid var(--linea);border-radius:4px;padding:0 4px;font-size:.9em}
+button.link{background:none;border:0;color:var(--tenue);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer}
 
 @media (max-width:560px){
   .sez,.riga{flex-wrap:wrap}
