@@ -1,6 +1,7 @@
 /* Triangola! – stile comune */
 :root{--carta:#f1ebdc;--scheda:#fffdf7;--inchiostro:#26241f;--tenue:#6b6458;--linea:#d8cfba;--accento:#c9581f;--verde:#2f7d4a;--blu:#2f6fb3;--rosso:#b3332f}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--carta);color:var(--inchiostro);font-size:16px;line-height:1.5}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 8px}

@@ -34,8 +34,9 @@ function chiudi(scelta){
   if (scelta === "mai") scrivi({mai: true});
 }
 
-function mostra(tipo){
-  if (mostrata || giaInstallata() || daNonMostrare()) return;
+function mostra(tipo, forza){
+  if (giaInstallata() || (!forza && (mostrata || daNonMostrare()))) return;
+  if (document.getElementById("installa-modale")) return;
   mostrata = true;
   const corpo = tipo === "ios"
     ? `<p>Aggiungi Triangola! alla schermata Home: avrai la sua icona e funzionerà anche senza rete.</p>
@@ -68,7 +69,7 @@ function mostra(tipo){
     if (a === "installa" && invito){
       invito.prompt();
       const r = await invito.userChoice.catch(() => null);
-      invito = null;
+      if (r && r.outcome === "accepted"){ invito = null; pulsante(false); }
       chiudi(r && r.outcome === "accepted" ? null : "dopo");
     } else if (a === "ok") chiudi("dopo");
     else chiudi(a);
@@ -82,9 +83,23 @@ export function avviaInstallazione(){
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     invito = e;
+    pulsante(true);
     setTimeout(() => mostra("prompt"), 1200);
   });
-  window.addEventListener("appinstalled", () => chiudi(null));
+  window.addEventListener("appinstalled", () => { chiudi(null); pulsante(false); });
   // iPhone / iPad: nessun evento, mostro le istruzioni
-  if (suIOS()) setTimeout(() => mostra("ios"), 1500);
+  if (suIOS()){ pulsante(true); setTimeout(() => mostra("ios"), 1500); }
+}
+
+// Pulsante fisso "📲 Installa" in alto: visibile solo quando l'installazione è possibile
+function pulsante(visibile){
+  const b = document.getElementById("installaBtn"); if (!b) return;
+  b.hidden = !visibile;
+  b.onclick = async () => {
+    if (invito){                       // Android / computer: conferma del browser, subito
+      invito.prompt();
+      const r = await invito.userChoice.catch(() => null);
+      if (r && r.outcome === "accepted"){ invito = null; pulsante(false); }
+    } else if (suIOS()) mostra("ios", true);   // iPhone: istruzioni, anche dopo "Non chiedere più"
+  };
 }
