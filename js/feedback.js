@@ -1,5 +1,5 @@
 // Modulo di feedback anonimo (Google Moduli). Il pulsante compila da solo il campo "Sezione e livello".
-export const VERSIONE = "0.1.2";
+export const VERSIONE = "0.1.3";
 // Mail del progetto in forma anti-spam, es. "triangola.scout [chiocciola] gmail [punto] com". Vuota = non mostrata.
 export const MAIL = "";
 const MODULO = "https://docs.google.com/forms/d/e/1FAIpQLSdLQXCS-11sfNhQ_O_6hmwig_rUGVjhGiHMsAXqNPLeu9LXXQ/viewform?usp=pp_url";
