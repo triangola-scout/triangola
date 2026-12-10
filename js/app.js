@@ -9,6 +9,7 @@ import * as PR from "./progressi.js";
 import {apriFeedback, VERSIONE, MAIL} from "./feedback.js";
 import {avviaInstallazione} from "./installa.js";
 import {paginaGioco} from "./gioco.js";
+import {pannelloSviluppo} from "./sviluppo.js";
 
 const $ = s => document.querySelector(s);
 const main = () => $("#pagina");
@@ -163,7 +164,13 @@ function paginaInfo(){
       <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu.</p></section>
     <section class="scheda"><h3>Licenze</h3>
       <p>Codice: licenza MIT. Teoria e testi: Creative Commons Attribuzione – Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Puoi riusarli e adattarli citando Triangola! e condividendo con la stessa licenza.</p>
-      <p class="hint">Versione del sito: ${VERSIONE}</p></section>`;
+      <p class="hint" id="versione">Versione del sito: ${VERSIONE}</p></section>
+    <div id="sviluppo"></div>`;
+  // 7 tocchi sulla versione aprono la modalità sviluppatore
+  let tocchi = 0;
+  const apriSv = () => pannelloSviluppo($("#sviluppo"));
+  try { if (sessionStorage.getItem("triangola.sviluppo") === "1") apriSv(); } catch(e){}
+  $("#versione").onclick = () => { if (++tocchi >= 7){ tocchi = 0; apriSv(); } };
   const msg = t => $("#infoMsg").innerHTML = `<div class="msg">${t}</div>`;
   $("#espBtn").onclick = async () => { const c = PR.esporta(); try { await navigator.clipboard.writeText(c); msg("Codice copiato."); } catch(e){ prompt("Copia questo codice:", c); } };
   $("#impBtn").onclick = () => { try { PR.importa($("#impIn").value); msg("Progressi importati."); } catch(e){ msg("Codice non valido."); } };
