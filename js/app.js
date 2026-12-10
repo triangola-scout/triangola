@@ -182,5 +182,22 @@ vai();
 
 avviaInstallazione();
 
-// PWA: funziona anche offline dopo la prima visita
-if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// PWA: funziona anche offline dopo la prima visita.
+// Quando arriva una versione nuova del sito, compare l'avviso "Aggiorna".
+if ("serviceWorker" in navigator && location.protocol !== "file:"){
+  const cera = !!navigator.serviceWorker.controller;     // alla prima visita non c'è niente da aggiornare
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    const controlla = () => reg.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") controlla(); });
+    setInterval(controlla, 30 * 60 * 1000);
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (cera) avvisoAggiornamento(); });
+}
+function avvisoAggiornamento(){
+  if (document.getElementById("aggiorna")) return;
+  const d = document.createElement("div");
+  d.id = "aggiorna"; d.className = "aggiorna"; d.setAttribute("role", "status");
+  d.innerHTML = `<span>✨ È disponibile una nuova versione di Triangola!</span><button class="btn primario piccolo">Aggiorna</button>`;
+  d.querySelector("button").onclick = () => location.reload();
+  document.body.appendChild(d);
+}
