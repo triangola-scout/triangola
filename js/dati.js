@@ -15,7 +15,8 @@
 //
 // Campi di un livello:
 //   id, titolo, tipo, durata (minuti), coppia (true = si gioca in due)
-//   link          pagina del gioco, se esiste già
+//   gioco         nome del modulo in js/livelli/ che gestisce il livello (registra da solo il risultato)
+//   link          pagina esterna del gioco (per ora il prototipo)
 //   richiede      solo nella sezione 12: id dei livelli o "sN" (sezione N completata)
 
 const P = "prototipo/index.html";   // il gioco del prototipo, finché le sezioni non hanno i loro giochi
@@ -30,10 +31,10 @@ export const SEZIONI = [
   {n: 1, titolo: "Nord, sud, est, ovest", breve: "Punti cardinali, rosa dei venti, il giro di 360°",
    eta: "lupetti", prima: [], teoria: "01.html",
    livelli: [
-     {id: "1.a1", tipo: "allenamento", titolo: "Dov'è il nord? Il sole e l'ora", durata: 5},
-     {id: "1.a2", tipo: "allenamento", titolo: "Da direzione a gradi", durata: 5},
-     {id: "1.m1", tipo: "missione", titolo: "La torre è a est: trovala", durata: 10, coppia: true},
-     {id: "1.p",  tipo: "prova", titolo: "Descrivi il paesaggio", durata: 10, coppia: true},
+     {id: "1.a1", tipo: "allenamento", titolo: "Dov'è il nord? Il sole e l'ombra", durata: 5, gioco: "1-nord"},
+     {id: "1.a2", tipo: "allenamento", titolo: "Da direzione a gradi", durata: 5, gioco: "1-gradi"},
+     {id: "1.m1", tipo: "missione", titolo: "Il castello è a est: trovalo", durata: 10, coppia: true, gioco: "1-trova"},
+     {id: "1.p",  tipo: "prova", titolo: "Descrivi il paesaggio", durata: 10, coppia: true, gioco: "1-descrivi"},
    ]},
   {n: 2, titolo: "La bussola", breve: "Leggere un azimut e dirlo con tre cifre",
    eta: "lupetti", prima: [1], teoria: null,

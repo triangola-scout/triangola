@@ -8,6 +8,7 @@ import {SEZIONI, ETA, TIPO, sezione} from "./dati.js";
 import * as PR from "./progressi.js";
 import {apriFeedback, VERSIONE, MAIL} from "./feedback.js";
 import {avviaInstallazione} from "./installa.js";
+import {paginaGioco} from "./gioco.js";
 
 const $ = s => document.querySelector(s);
 const main = () => $("#pagina");
@@ -87,14 +88,19 @@ function paginaSezione(n){
       const voci = manca.map(r => r.startsWith("s") ? `la prova finale della sezione ${linkSez(r.slice(1))}` : `il livello ${r}`);
       azioni = `<div class="lucchetto">🔒 Ti manca: ${elencoNaturale(voci)}</div>`;
     } else {
-      azioni = (l.link ? `<a class="btn primario" href="${l.link}">Gioca</a>` : `<span class="btn spento">In preparazione</span>`) +
-        `<label class="segna"><input type="checkbox" data-id="${l.id}" ${fatto ? "checked" : ""}> fatto</label>`;
+      if (l.gioco){
+        const st = PR.stelleLivello(l.id);
+        azioni = `<a class="btn primario" href="#/gioca/${l.id}">${fatto ? "Gioca ancora" : "Gioca"}</a>` + (fatto ? `<span class="stelle" aria-label="${st} stelle su 3">${"⭐".repeat(st)}<span class="stella-spenta">${"⭐".repeat(3 - st)}</span></span>` : "");
+      } else {
+        azioni = (l.link ? `<a class="btn primario" href="${l.link}">Gioca</a>` : `<span class="btn spento">In preparazione</span>`) +
+          `<label class="segna"><input type="checkbox" data-id="${l.id}" ${fatto ? "checked" : ""}> fatto</label>`;
+      }
     }
     h += `<div class="riga livello ${fatto ? "fatto" : ""} ${chiuso ? "chiuso" : ""}"><span class="ic">${chiuso ? "🔒" : t.icona}</span>
       <span class="txt"><b>${s.n === 12 ? l.id + " · " : ""}${l.titolo}</b><span>${info}</span>${s.n === 12 && !chiuso ? `<a href="#/teoria/12/${l.id}" class="piccolo">📖 Teoria del livello</a>` : ""}</span>
       <span class="azioni">${azioni}</span></div>`;
   }
-  h += `<p class="hint">Finché i giochi non registrano da soli i risultati, segna tu «fatto» quando completi un livello. I progressi restano solo su questo dispositivo.</p>`;
+  if (s.livelli.some(l => !l.gioco)) h += `<p class="hint">Dove c'è la casella «fatto», segnala tu quando completi il livello: quei giochi non registrano ancora i risultati da soli. I progressi restano solo su questo dispositivo.</p>`;
   main().innerHTML = h;
   main().querySelectorAll("input[data-id]").forEach(c => c.onchange = () => { PR.segnaLivello(c.dataset.id, c.checked); paginaSezione(n); });
 }
@@ -173,6 +179,7 @@ function vai(){
   if (parti[0] === "sezione") paginaSezione(parti[1]);
   else if (parti[0] === "teoria") paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === "info") paginaInfo();
+  else if (parti[0] === "gioca"){ dove = `livello ${parti[1]}`; paginaGioco(main(), parti[1], mio, () => giro); }
   else paginaHome();
   window.scrollTo(0, 0);
 }

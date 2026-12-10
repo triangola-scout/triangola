@@ -70,6 +70,44 @@ a.sez:hover,a.riga:hover{border-color:var(--accento)}
 .teoria-testo .ricorda{background:#fff6ee;border-left:4px solid var(--accento);padding:8px 12px;margin:12px 0}
 .teoria-testo:fullscreen{overflow:auto;padding:4vh 8vw;font-size:1.4rem;background:var(--scheda)}
 
+/* giochi */
+.gioco-titolo{margin-top:4px}
+.area-gioco{margin-top:8px}
+.quiz,.missione{background:var(--scheda);border:1px solid var(--linea);border-radius:14px;padding:16px}
+.quiz-testa{display:flex;justify-content:space-between;color:var(--tenue);font-size:.88rem;margin-bottom:6px;letter-spacing:.05em}
+.domanda{font-size:1.15rem;margin:6px 0 10px}
+.ora{font-size:1.3rem;font-weight:700;text-align:center;margin:4px 0}
+.nord-svg,.rosa-svg{display:block;width:100%;max-width:340px;margin:0 auto;height:auto;user-select:none}
+.freccia.attiva,.punto.attiva,.posto{cursor:pointer}
+.freccia.attiva:hover circle,.punto.attiva:hover{fill:#ffe9b8}
+.posto:hover{fill:#ffe9b8}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:10px auto}
+.btn.scelta{font-size:1.2rem;padding:14px 10px;font-weight:600}
+.btn.scelta.giusta{background:#7fd18f;border-color:var(--verde)}
+.btn.scelta.sbagliata{background:#f19a94;border-color:var(--rosso)}
+.msg.bene{background:#e6f3ea;border-color:#a9d3b5}
+.grande-btn{font-size:1.1rem;padding:10px 22px}
+.centro-row{justify-content:center}
+.fine{background:var(--scheda);border:2px solid var(--accento);border-radius:14px;padding:22px;text-align:center}
+.fine-stelle{font-size:2.6rem;letter-spacing:.1em}
+.stella-spenta{filter:grayscale(1);opacity:.3}
+.stelle{font-size:.95rem;white-space:nowrap}
+.pano{background:#1d2a24;border-radius:12px;padding:6px}
+.pano-svg{width:100%;height:auto;display:block;border-radius:8px;touch-action:none;cursor:grab;user-select:none}
+.pano-giro{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.pano-giro .btn{min-width:56px;font-size:1.1rem;background:#fffdf7}
+.ogg.sbagliato text{opacity:.5}
+.coppia .ruoli{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ruolo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border:2px solid var(--linea);border-radius:12px;background:#fff;font:inherit;cursor:pointer;text-align:center}
+.ruolo span:last-child{color:var(--tenue);font-size:.85rem}
+.ruolo .grande{font-size:2.2rem}
+.ruolo.scelto{border-color:var(--accento);background:#fff6ee}
+.codice-riga{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.codice{font-family:ui-monospace,Menlo,monospace;font-size:1.6rem;letter-spacing:.25em;text-align:center;max-width:140px;flex:none!important;min-width:0!important}
+.vassoio{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;min-height:52px}
+.pezzo{font-size:1.9rem;width:54px;height:54px;border-radius:12px;border:2px solid var(--linea);background:#fff;cursor:pointer}
+.pezzo.scelto{border-color:var(--accento);background:#ffe9b8;transform:scale(1.08)}
+
 /* avviso nuova versione */
 .aggiorna{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--inchiostro);color:#fff;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 4px 18px #0004;z-index:40;max-width:calc(100% - 24px)}
 

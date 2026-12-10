@@ -22,7 +22,11 @@ Il percorso è diviso in **12 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Stato
 
-Versione **0.1**: scheletro del sito. Pronti il percorso delle sezioni, la teoria della sezione 1, i progressi e gli avvisi. Le missioni delle sezioni 4–8 usano per ora il **prototipo** del gioco (cartella `prototipo/`). Gli altri livelli sono in preparazione.
+Versione **0.2.0**.
+
+- **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli.
+- Le missioni delle sezioni 4–8 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
+- Gli altri livelli sono in preparazione.
 
 ## Provarlo sul computer
 
@@ -40,6 +44,10 @@ js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
 js/dati.js              le 12 sezioni, i livelli e i prerequisiti: si modifica qui
 js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/importa
 js/feedback.js          collegamento al modulo di feedback anonimo
+js/installa.js          finestra e pulsante «Installa»
+js/gioco.js             pagina di gioco: ruolo, codice a 3 cifre, stelline
+js/motore/              pezzi comuni: numeri casuali ripetibili, direzioni, panorama, rosa dei venti
+js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
 teoria/NN.html          testo della teoria di ogni sezione
 prototipo/index.html    il gioco del prototipo (v0.9)
 manifest.webmanifest    e sw.js: funzionamento come app e offline
