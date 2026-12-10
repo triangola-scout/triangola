@@ -1,6 +1,6 @@
 // Service worker: salva i file del sito per farlo funzionare anche offline.
 // Ad ogni nuova versione pubblicata, cambia VERSIONE: così i dispositivi scaricano i file nuovi.
-const VERSIONE = "triangola-0.1.3";
+const VERSIONE = "triangola-0.1.4";
 const FILE = [
   "./", "index.html", "manifest.webmanifest", "css/stile.css",
   "js/app.js", "js/dati.js", "js/progressi.js", "js/feedback.js", "js/installa.js",

@@ -70,6 +70,9 @@ a.sez:hover,a.riga:hover{border-color:var(--accento)}
 .teoria-testo .ricorda{background:#fff6ee;border-left:4px solid var(--accento);padding:8px 12px;margin:12px 0}
 .teoria-testo:fullscreen{overflow:auto;padding:4vh 8vw;font-size:1.4rem;background:var(--scheda)}
 
+/* avviso nuova versione */
+.aggiorna{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--inchiostro);color:#fff;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 4px 18px #0004;z-index:40;max-width:calc(100% - 24px)}
+
 /* finestra modale (installazione) */
 .modale{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modale-box{background:var(--scheda);border:2px solid var(--inchiostro);border-radius:14px;padding:20px 22px;max-width:420px;width:100%}
