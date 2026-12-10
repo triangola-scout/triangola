@@ -1,0 +1,16 @@
+{
+  "name": "Triangola! – orientamento in coppia",
+  "short_name": "Triangola!",
+  "description": "Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per gli scout.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1ebdc",
+  "theme_color": "#c9581f",
+  "icons": [
+    {"src": "assets/icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icona-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
