@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangola! – orientamento cooperativo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1ebdc;--card:#fffdf7;--ink:#26241f;--muted:#6b6458;--line:#d8cfba;--accent:#c9581f;--green:#2f5d3a;--blue:#2f6fb3;--warn:#b3332f;--ok:#2f7d4a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:Bitter,Georgia,serif;margin:0}
+h3{font-size:1.02rem;margin-bottom:6px}
+.hidden{display:none!important}
+body:not(.lv-f) .only-f{display:none!important}
+body.lv-f .not-f{display:none!important}
+body:not(.lv-s) .only-s{display:none!important}
+body.lv-s .not-s{display:none!important}
+body:not(.lv-d) .only-d{display:none!important}
+body.lv-d .not-d{display:none!important}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:2px solid var(--ink);background:var(--card)}
+header h1{font-size:1.35rem}
+header .role{background:var(--ink);color:var(--card);padding:2px 10px;border-radius:99px;font-size:.85rem}
+header .code{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.12em;border:1.5px dashed var(--ink);padding:1px 8px;border-radius:6px}
+header .sp{flex:1}
+.clock{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:1.15rem;min-width:70px;text-align:right}
+button{font:inherit;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:#f3ead6}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:#b14b18}
+button.small{padding:3px 9px;font-size:.85rem}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+input.num{width:78px}
+select{font:inherit;border:1.5px solid var(--ink);border-radius:8px;padding:5px 8px;background:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;padding:16px;max-width:1320px;margin:0 auto}
+@media(max-width:920px){.layout{grid-template-columns:1fr;padding:10px}}
+.mapwrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;position:sticky;top:10px;align-self:start}
+@media(max-width:920px){.mapwrap{position:static}}
+.mapwrap svg{width:100%;height:auto;max-height:84vh;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.panel section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.panel section.callout{border:2px solid var(--accent);background:#fff6ee}
+.msg{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.92rem}
+.msg.ok{background:#e6f3ea;border:1px solid #a9d3b5}
+.msg.warn{background:#fbeceb;border:1px solid #e3b0ad}
+.msg.info{background:#eef3fa;border:1px solid #b7c9e3}
+ul.lms{list-style:none;padding:0;margin:0}
+ul.lms li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dotted var(--line)}
+ul.lms li:last-child{border:0}
+ul.lms .ic{font-size:1.25rem;width:28px;text-align:center}
+ul.lms .cl{margin-left:auto;font-size:.85rem;color:var(--muted)}
+ol.legs{padding-left:22px;margin:8px 0}
+ol.legs li{padding:3px 0}
+.az{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+ol.legs .az{font-size:1.05rem}
+.bad{color:var(--warn);font-size:.85rem}
+.lineRow{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.lineRow:last-child{border:0}
+.lineRow .sw{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.lineRow .del{margin-left:auto;flex:none}
+.stats{display:flex;gap:14px;font-size:.9rem;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.stats b{color:var(--ink)}
+.log{font-size:.9rem;max-height:200px;overflow:auto;margin-top:6px}
+.log div{padding:3px 0;border-bottom:1px dotted var(--line)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #0002}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 4px 0}
+.panoWrap{background:#1d2a24;border-radius:12px;padding:8px}
+#pano{width:100%;height:auto;display:block;border-radius:8px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pano:active{cursor:grabbing}
+.turn{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.turn button{background:#fffdf7;min-width:48px}
+.proto{display:inline-block;vertical-align:middle;font-family:system-ui,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.03em;color:#8a4a12;background:#fde9c8;border:1.5px dashed #c9581f;border-radius:99px;padding:2px 10px}
+/* home */
+.home{max-width:760px;margin:0 auto;padding:28px 16px}
+.home h2{font-size:2.2rem;margin-bottom:4px}
+.home .sub{color:var(--muted);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:600px){.roles{grid-template-columns:1fr}}
+.roleBtn{text-align:left;padding:14px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.roleBtn:hover{background:#fff6ee;border-color:var(--accent)}
+.roleBtn .t{font-family:Bitter,Georgia,serif;font-weight:700;font-size:1.15rem}
+.roleBtn .d{color:var(--muted);font-size:.9rem}
+.roleBtn.minor{grid-column:1/-1;border-style:dashed;border-width:1.5px}
+.codeIn{font-family:ui-monospace,Menlo,monospace;font-size:1.4rem;letter-spacing:.2em;width:150px;text-transform:uppercase;text-align:center}
+.opt{display:flex;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+.opt label{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}
+.opt label:has(input:checked){border-color:var(--accent);background:#fff6ee}
+.opt .d{color:var(--muted);font-size:.85rem}
+.optT{font-weight:600;margin-top:12px}
+details summary{cursor:pointer;font-weight:600}
+details ol{padding-left:20px}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:var(--card);border-radius:14px;padding:22px;max-width:440px;width:100%;border:2px solid var(--ink)}
+.modal h2{margin-bottom:8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;font-size:.9rem;z-index:60}
+.theory summary{font-size:1.05rem}
+.th{display:grid;grid-template-columns:1fr 170px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dotted var(--line)}
+.th:last-child{border:0}
+.th h4{font-family:Bitter,Georgia,serif;font-size:1.1rem;margin:0 0 6px}
+.th p{margin:0 0 6px}
+.th svg{width:100%;height:auto}
+.th svg text{font-family:system-ui,sans-serif}
+@media(max-width:600px){.th{grid-template-columns:1fr}.th svg{max-width:200px}}
+.theory:fullscreen{overflow:auto;padding:4vh 6vw;font-size:1.35rem;background:var(--card)}
+.theory:fullscreen .th{grid-template-columns:1fr 32vh}
+.theory:fullscreen .hint{font-size:1rem}
+
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="home">
+  <h2>🧭 Triangola! <span class="proto">Prototipo v0.9</span></h2>
+  <div class="sub"><b>Questa è una versione di prova</b>, per far conoscere l'idea: livelli, grafica e regole possono cambiare. I commenti sono benvenuti con il pulsante «Dicci la tua» in fondo alla pagina.<br><br>Gioco cooperativo di orientamento per due: il <b>Navigatore</b> ha la carta, l'<b>Esploratore</b> è sul terreno con la bussola.</div>
+
+  <div class="card">
+    <h3>Codice partita</h3>
+    <p class="hint">Uno dei due crea un codice e lo comunica all'altro (o usa il «link per il compagno»). Con lo stesso codice, livello e durata entrambi giocano sullo stesso terreno.</p>
+    <div class="row">
+      <input id="codeIn" class="codeIn" maxlength="6" placeholder="K7Q2" autocomplete="off">
+      <button id="genBtn">🎲 Nuovo codice</button>
+    </div>
+    <div class="optT">Livello</div>
+    <div class="opt">
+      <label><input type="radio" name="lv" value="s"> <b>Superfacile</b><div class="d">Come il facile, ma la carta ha il nord in alto: nessuna correzione da fare.</div></label>
+      <label><input type="radio" name="lv" value="f" checked> <b>Facile</b><div class="d">Esploratore con vista dall'alto. Il browser misura e suggerisce. Della 🚩 si vede anche la distanza.</div></label>
+      <label><input type="radio" name="lv" value="m"> <b>Intermedio</b><div class="d">Vista dall'alto, solo direzioni: gli angoli si leggono sulla rosa. Nessun aiuto.</div></label>
+      <label><input type="radio" name="lv" value="d"> <b>Difficile</b><div class="d">Esploratore in prima persona: solo direzioni. Carta in scala (diversa ogni partita): le distanze si ricavano dalla scala. Nessun aiuto.</div></label>
+    </div>
+    <div class="optT">Durata</div>
+    <div class="opt">
+      <label><input type="radio" name="sz" value="b" checked> <b>Breve</b><div class="d">Carta 10×10 (100 m), 4 punti di riferimento.</div></label>
+      <label><input type="radio" name="sz" value="l"> <b>Lunga</b><div class="d">Carta 14×14 (140 m), 6 punti di riferimento.</div></label>
+    </div>
+    <div class="roles">
+      <button class="roleBtn" data-role="nav"><div class="t">🗺️ Navigatore</div><div class="d">Hai la carta con ostacoli e punti di riferimento. Trovi il compagno, il traguardo e la strada.</div></button>
+      <button class="roleBtn" data-role="esp"><div class="t">🧭 Esploratore</div><div class="d">Niente carta: vedi solo quello che hai intorno, non gli ostacoli. Misuri, comunichi e cammini.</div></button>
+      <button class="roleBtn minor" data-role="arb"><div class="t">👁️ Arbitro</div><div class="d">Vede la soluzione. Con il link resoconto rivede il percorso e il tempo. Da non mostrare ai giocatori durante la partita!</div></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Come si gioca</summary>
+      <ol>
+        <li><b>Guardarsi intorno.</b> L'esploratore non ha la carta: vede solo in che direzione si trovano le cose, non quanto sono lontane. I punti alti (campanile, torre, montagna, antenna) si vedono da lontano, quelli bassi (quercia, fontana, rifugio, croce) solo da vicino. La 🚩 del traguardo si vede sempre. Gli ostacoli mai.</li>
+        <li><b>Dove sono?</b> L'esploratore comunica l'azimut dei punti di riferimento («campanile 047°»). Il navigatore calcola i reciproci e traccia le rette sulla sua carta — attenzione: la carta non ha il nord in alto! Dove le rette si incrociano c'è l'esploratore.</li>
+        <li><b>Dov'è il traguardo?</b> Il navigatore non lo sa.
+          <br>• <i>Facile:</i> della 🚩 l'esploratore vede anche la distanza e dice «la 🚩 è a 090° e 80 m da me».
+          <br>• <i>Intermedio e difficile:</i> vede solo la direzione. Dice «la 🚩 è a 090°: posso fare 60 m verso 000°?». Il navigatore controlla che non ci siano ostacoli, l'esploratore si sposta e dà un nuovo azimut. Dove le due rette si incrociano c'è il traguardo.</li>
+        <li><b>Marcia.</b> Il navigatore sceglie il percorso tra gli ostacoli e detta azimut e distanza di ogni tratto. Se l'esploratore sbatte, si rifanno i rilevamenti.</li>
+        <li><b>Superfacile e difficile.</b> Nel superfacile la carta ha il nord in alto, quindi nessuna correzione degli angoli. Nel difficile la carta è in scala (diversa a ogni partita) e il righello misura millimetri: i metri si ricavano dalla scala.</li>
+        <li><b>Arrivo.</b> Bisogna fermarsi entro 3 m dalla 🚩: passarci sopra non vale. Quando è a meno di 10 m, l'esploratore se ne accorge.</li>
+        <li><b>Fine.</b> Si confronta il percorso fatto con quello più breve, insieme a tempo, urti e metri. Con lo stesso codice più squadre possono sfidarsi.</li>
+      </ol>
+    </details>
+  </div>
+  <div class="card theory" id="theoryCard">
+    <details id="theoryDet">
+      <summary>📚 Un po' di teoria <span class="hint" style="font-weight:400">(da proiettare per presentare il gioco)</span></summary>
+      <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="small" id="fsBtn">⛶ Schermo intero</button></div>
+
+      <div class="th">
+        <div>
+          <h4>1 · L'azimut</h4>
+          <p>È l'angolo tra il <b>nord</b> e la direzione in cui guardi, misurato <b>in senso orario</b>, da 0° a 360°.</p>
+          <p>Nord = 0°, Est = 90°, Sud = 180°, Ovest = 270°. Si dice sempre con tre cifre: «zero-quattro-sette», cioè 047°.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><circle r="48" fill="#fffdf7" stroke="#26241f" stroke-width="1.2"/>
+          <g stroke="#26241f" stroke-width=".8"><line y1="-48" y2="-40"/><line x1="48" x2="40"/><line y1="48" y2="40"/><line x1="-48" x2="-40"/></g>
+          <text y="-51" font-size="9" text-anchor="middle" fill="#c62828" font-weight="700">N 0°</text><text x="53" y="3" font-size="8" font-weight="700">E</text><text y="58" font-size="8" text-anchor="middle" font-weight="700">S</text><text x="-58" y="3" font-size="8" font-weight="700">O</text>
+          <path d="M0 -30 A30 30 0 0 1 21.9 -20.5" fill="none" stroke="#c9581f" stroke-width="2"/>
+          <line x1="0" y1="0" x2="0" y2="-44" stroke="#26241f" stroke-dasharray="3 2"/><line x1="0" y1="0" x2="32" y2="-30" stroke="#c9581f" stroke-width="2"/>
+          <text x="10" y="-34" font-size="8" fill="#c9581f" font-weight="700">47°</text><text x="34" y="-32" font-size="11">⛪</text></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>2 · Il nord della carta</h4>
+          <p>Sulle carte vere ci sono tre nord: <b>geografico</b> (verso il polo), <b>della quadrettatura</b> (le righe della griglia) e <b>magnetico</b> (dove punta l'ago). La differenza tra magnetico e geografico si chiama <b>declinazione</b>: in Italia oggi è di pochi gradi e cambia negli anni. Qui la ignoriamo.</p>
+          <p>Nel gioco la griglia della carta è <b>ruotata</b> rispetto al nord: la freccia del nord te lo dice. Metti il goniometro sulla griglia (0° = lato alto) e leggi dove sta la freccia del nord: chiamiamo X quell'angolo. Poi:</p>
+          <p>• per <b>tracciare</b> sulla carta un azimut ricevuto: <b>angolo sulla griglia = azimut + X</b><br>• per <b>dettare</b> un tratto misurato sulla carta: <b>azimut = angolo sulla griglia − X</b><br>(se il risultato supera 360 togli 360, se è negativo aggiungi 360). Controllo: l'azimut 0°, cioè il nord, sulla griglia deve cadere proprio sulla freccia.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><rect x="-38" y="-38" width="76" height="76" fill="#fbf7ec" stroke="#26241f"/>
+          <g stroke="#cbbf9f" stroke-width=".6"><line x1="-19" y1="-38" x2="-19" y2="38"/><line x1="0" y1="-38" x2="0" y2="38"/><line x1="19" y1="-38" x2="19" y2="38"/><line y1="-19" x1="-38" y2="-19" x2="38"/><line y1="0" x1="-38" y2="0" x2="38"/><line y1="19" x1="-38" y2="19" x2="38"/></g>
+          <line x1="0" y1="0" x2="0" y2="-50" stroke="#26241f" stroke-dasharray="3 2"/><text x="3" y="-50" font-size="7">lato alto</text>
+          <g transform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="-46" stroke="#c62828" stroke-width="2"/><path d="M0 -50 L4 -42 L-4 -42Z" fill="#c62828"/><text x="0" y="-52" font-size="8" fill="#c62828" font-weight="700" text-anchor="middle">N</text></g>
+          <path d="M0 -24 A24 24 0 0 0 -15.4 -18.4" fill="none" stroke="#c9581f" stroke-width="2"/><text x="-10" y="-11" font-size="7" fill="#c9581f" font-weight="700">40°</text>
+          <text y="52" font-size="7" text-anchor="middle">freccia del nord: X = 320°</text></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>2b · La scala</h4>
+          <p>La scala dice quanto è rimpicciolito il terreno sulla carta. <b>1:1000</b> vuol dire che 1 mm sulla carta corrisponde a 1000 mm, cioè 1 m, sul terreno.</p>
+          <p><b>metri sul terreno = mm sulla carta × scala ÷ 1000</b>. Esempio: a scala 1:1250, 40 mm sulla carta sono 40 × 1250 ÷ 1000 = 50 m.</p>
+          <p>Al contrario, per sapere quanti mm misurare: <b>mm = metri × 1000 ÷ scala</b>. Nel livello difficile la scala cambia a ogni partita: guardala sempre!</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><rect x="-50" y="-20" width="100" height="40" fill="#fbf7ec" stroke="#26241f" stroke-width=".8"/>
+          <line x1="-40" y1="5" x2="40" y2="5" stroke="#26241f" stroke-width="1.2"/>
+          <g stroke="#26241f" stroke-width="1"><line x1="-40" y1="1" x2="-40" y2="9"/><line x1="0" y1="2" x2="0" y2="8"/><line x1="40" y1="1" x2="40" y2="9"/></g>
+          <text x="-40" y="-4" font-size="7" text-anchor="middle">0</text><text x="0" y="-4" font-size="7" text-anchor="middle">20 mm</text><text x="40" y="-4" font-size="7" text-anchor="middle">40 mm</text>
+          <text y="38" font-size="8" text-anchor="middle" font-weight="700">Scala 1:1250</text><text y="50" font-size="7" text-anchor="middle">40 mm → 50 m</text></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>3 · Il reciproco (controazimut)</h4>
+          <p>È la direzione opposta: <b>azimut ± 180°</b>. Se l'azimut è minore di 180 si aggiunge 180, altrimenti si toglie.</p>
+          <p>Esempi: 047° → 227°. 300° → 120°.</p>
+          <p>Serve perché tu misuri «da me verso il campanile», ma sulla carta parti dal campanile e torni verso di te.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#c9581f"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#2f6fb3"/></marker></defs>
+          <circle cx="-30" cy="30" r="3" fill="#2f6fb3"/><text x="-40" y="45" font-size="8" fill="#2f6fb3">io</text>
+          <text x="24" y="-26" font-size="14">⛪</text>
+          <line x1="-30" y1="30" x2="24" y2="-28" stroke="#c9581f" stroke-width="2" marker-end="url(#ah1)"/>
+          <text x="-22" y="-4" font-size="8" fill="#c9581f" font-weight="700">047°</text>
+          <line x1="32" y1="-18" x2="-20" y2="38" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#ah2)"/>
+          <text x="10" y="22" font-size="8" fill="#2f6fb3" font-weight="700">227°</text>
+          <line x1="-30" y1="30" x2="-30" y2="2" stroke="#26241f" stroke-dasharray="2 2"/><text x="-33" y="-1" font-size="7">N</text></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>4 · Triangolazione: dove sono io?</h4>
+          <p>Si chiama <b>intersezione inversa</b>. Dal punto in cui ti trovi misuri l'azimut di <b>tre</b> punti noti che vedi e che sono sulla carta.</p>
+          <p>Sulla carta, da ogni punto tracci una retta con il <b>reciproco</b>: dove le rette si incrociano, ci sei tu.</p>
+          <p>Le tre rette quasi mai si incontrano in un punto solo: formano il <b>triangolo d'errore</b>. Se è piccolo ti metti al centro; se è grande qualcosa è sbagliato (lettura, punto confuso, carta non orientata). Scegli punti ben distribuiti: tra due direzioni ci vogliono almeno 60°.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><text x="-50" y="-38" font-size="12">⛪</text><text x="36" y="-34" font-size="12">🏰</text><text x="-4" y="54" font-size="12">⛰️</text>
+          <g stroke-width="1.4"><line x1="-44" y1="-44" x2="22" y2="20" stroke="#c9581f"/><line x1="42" y1="-40" x2="-20" y2="22" stroke="#2f6fb3"/><line x1="2" y1="44" x2="4" y2="-30" stroke="#7b4bb3"/></g>
+          <polygon points="-1.5,1 3.6,-1.5 3,4.5" fill="#c62828" fill-opacity=".35" stroke="#c62828" stroke-width=".6"/>
+          <circle cx="1.8" cy="1.3" r="1.3" fill="#26241f"/><text x="10" y="12" font-size="6.5">triangolo</text><text x="10" y="19" font-size="6.5">d'errore</text></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>5 · Intersezione in avanti: dov'è quella cosa?</h4>
+          <p>Per trovare sulla carta un oggetto lontano (la 🚩) misuri il suo azimut da un punto noto A e tracci la retta (stavolta <b>senza</b> reciproco: parti da te e vai verso l'oggetto). Poi ti sposti in B e ripeti.</p>
+          <p>Dove le due rette si incrociano c'è l'oggetto. Lo spostamento A→B deve essere <b>di traverso</b> rispetto all'oggetto, altrimenti le rette sono quasi parallele e l'incrocio è impreciso.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><text x="2" y="-38" font-size="14">🚩</text>
+          <circle cx="-40" cy="40" r="3" fill="#2f6fb3"/><text x="-50" y="54" font-size="8">A</text>
+          <circle cx="30" cy="42" r="3" fill="#2f6fb3"/><text x="32" y="56" font-size="8">B</text>
+          <line x1="-40" y1="40" x2="30" y2="42" stroke="#26241f" stroke-dasharray="3 2"/>
+          <line x1="-40" y1="40" x2="12" y2="-46" stroke="#c62828" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <line x1="30" y1="42" x2="2" y2="-50" stroke="#c62828" stroke-width="1.4" stroke-dasharray="4 2"/></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>6 · Marciare all'azimut</h4>
+          <p>Punta la bussola sull'azimut, scegli un oggetto lontano su quella linea (un albero, un sasso), raggiungilo e ripeti. Così non devi guardare la bussola a ogni passo.</p>
+          <p>La distanza si misura con i <b>doppi passi</b>: conta un passo ogni volta che appoggi lo stesso piede. Un doppio passo è di solito tra 1,2 e 1,6 m, ma ognuno deve misurare il proprio contando i doppi passi su 100 m.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><circle cx="-40" cy="40" r="3" fill="#2f6fb3"/><text x="28" y="-28" font-size="14">🌳</text>
+          <line x1="-40" y1="40" x2="30" y2="-30" stroke="#c9581f" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <g fill="#26241f"><circle cx="-26" cy="26" r="1.6"/><circle cx="-12" cy="12" r="1.6"/><circle cx="2" cy="-2" r="1.6"/><circle cx="16" cy="-16" r="1.6"/></g>
+          <text x="-8" y="30" font-size="7">1 doppio passo</text><text x="-8" y="39" font-size="7">≈ 1,2–1,6 m</text></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>7 · Aggirare un ostacolo</h4>
+          <p>Se trovi un ostacolo sulla tua linea: gira di 90° e conta i passi finché lo superi di lato, prosegui sull'azimut originale oltre l'ostacolo, poi torna indietro di 90° per lo stesso numero di passi. Sei di nuovo sulla tua linea.</p>
+          <p>Nel gioco gli ostacoli li vede solo il navigatore: è lui che deve disegnare un percorso che li eviti.</p>
+        </div>
+        <svg viewBox="-60 -60 120 120"><rect x="-14" y="-12" width="28" height="24" fill="#3d6b3a"/>
+          <line x1="0" y1="50" x2="0" y2="22" stroke="#c9581f" stroke-width="1.6"/><line x1="0" y1="22" x2="28" y2="22" stroke="#c9581f" stroke-width="1.6"/><line x1="28" y1="22" x2="28" y2="-22" stroke="#c9581f" stroke-width="1.6"/><line x1="28" y1="-22" x2="0" y2="-22" stroke="#c9581f" stroke-width="1.6"/><line x1="0" y1="-22" x2="0" y2="-50" stroke="#c9581f" stroke-width="1.6"/>
+          <line x1="0" y1="22" x2="0" y2="-22" stroke="#26241f" stroke-dasharray="2 2"/></svg>
+      </div>
+
+      <div class="th">
+        <div>
+          <h4>8 · Errori tipici</h4>
+          <ul>
+            <li>Carta non orientata (o correzione del nord dimenticata): tutte le rette ruotano.</li>
+            <li>Azimut usato al posto del reciproco: la retta va dalla parte sbagliata.</li>
+            <li>Punto di riferimento confuso con un altro.</li>
+            <li>Bussola vicino a oggetti di ferro o al telefono.</li>
+            <li>Passi contati male, soprattutto in salita o su terreno difficile.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+
+
+<div id="homeFoot" class="home" style="padding-top:0">
+  <div class="card row" style="justify-content:space-between">
+    <span class="hint" style="margin:0">Hai un dubbio, hai trovato un errore o hai un'idea? Il modulo è anonimo.</span>
+    <button id="fbHomeBtn">💬 Dicci la tua</button>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="hdr" class="hidden">
+  <h1>🧭 Triangola!</h1><span class="proto">Prototipo v0.9</span>
+  <span id="hdrRole" class="role"></span>
+  <span>Codice <span id="hdrCode" class="code"></span></span>
+  <span id="hdrInfo" class="hint" style="margin:0"></span>
+  <span class="sp"></span>
+  <span class="clock" id="clock">00:00</span>
+  <button id="clockBtn" class="small">▶ Via</button>
+  <button id="fbBtn" class="small">💬 Dicci la tua</button>
+  <button id="linkBtn" class="small">🔗 Link per il compagno</button>
+  <button id="exitBtn" class="small">Esci</button>
+</header>
+
+<!-- ============ NAVIGATORE ============ -->
+<div id="navView" class="layout hidden">
+  <div class="mapwrap"><svg id="navSvg"></svg>
+    <div class="tools">
+      <button id="navToolBtn" class="small">📐 Goniometro e righello</button>
+      <span class="hint only-f not-s" style="margin:0">Goniometro allineato alla <b>griglia</b> (0° = lato alto), non al nord. Tocca un punto per centrarlo, poi la direzione.</span>
+      <span class="hint only-s" style="margin:0">Qui il nord coincide con il lato alto della griglia. Tocca un punto per centrare il goniometro, poi la direzione.</span>
+    </div>
+    <div class="legend">
+      <span><i style="background:#3d6b3a"></i>Rovi</span>
+      <span><i style="background:#7fb0d3"></i>Stagno</span>
+      <span><i style="background:#9a8b76"></i>Rocce</span>
+      <span><i style="background:var(--accent);border-radius:50%"></i>Esploratore e 🚩 traguardo (dove li segni tu)</span>
+    </div>
+  </div>
+  <div class="panel">
+    <section>
+      <h3>1 · Punti di riferimento</h3>
+      <p class="hint">Chiedi all'esploratore quali vede e fatti dire l'azimut di ciascuno.</p>
+      <ul id="lmList" class="lms"></ul>
+    </section>
+    <section>
+      <h3>2 · Dov'è l'esploratore?</h3>
+      <div class="only-f">
+        <p class="hint">Scrivi l'azimut che ti detta: la retta (sul reciproco) parte dal punto di riferimento.</p>
+        <div class="row">
+          <select id="lnLm"></select>
+          <input id="lnAz" type="number" class="num" min="0" max="359" placeholder="az">°
+          <button id="lnBtn">Traccia</button>
+        </div>
+      </div>
+      <div class="not-f">
+        <p class="hint">Centra il goniometro su un punto di riferimento, fissa la direzione e traccia la retta.</p>
+        <div class="row"><button id="lnToolBtn">✏️ Traccia la retta del goniometro</button></div>
+      </div>
+      <div id="lineList" style="margin-top:8px"></div>
+      <div id="triMsg"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="posPlaceBtn" class="small">📍 Segna l'esploratore sulla carta</button>
+        <button id="clearLinesBtn" class="small">Cancella rette</button>
+      </div>
+    </section>
+    <section>
+      <h3>3 · Dov'è il traguardo?</h3>
+      <p class="hint only-f">Lo vede solo l'esploratore: ti dirà azimut e distanza della 🚩 da lui.</p>
+      <p class="hint not-f">Lo vede solo l'esploratore, ma senza distanza: ogni azimut che ti dà è una retta che parte da lui. Quando ti propone uno spostamento, controlla sulla carta che sia sicuro.</p>
+      <div class="row only-f">
+        <input id="tgAz" type="number" class="num" min="0" max="359" placeholder="az">°
+        <input id="tgD" type="number" class="num" min="1" max="200" placeholder="dist"> m
+        <button id="tgBtn">Segna 🚩</button>
+      </div>
+      <div class="not-f">
+        <div class="row"><button id="tgToolBtn">✏️ Traccia la retta del goniometro</button></div>
+        <div id="tLineList" style="margin-top:8px"></div>
+      </div>
+      <div class="row not-f" style="margin-top:8px">
+        <button id="tgPlaceBtn" class="small">🚩 Segna il traguardo sulla carta</button>
+        <button id="clearTLinesBtn" class="small">Cancella rette</button>
+      </div>
+    </section>
+    <section>
+      <h3>4 · Percorso</h3>
+      <p class="hint">Tocca la carta per aggiungere tappe fino alla 🚩<span class="only-f">. Per ogni tratto il browser ti dà azimut e distanza da dettare</span>.</p>
+      <label class="row" style="font-size:.9rem"><input type="checkbox" id="snapChk" checked> aggancia al centro della casella</label>
+      <ol id="legList" class="legs"></ol>
+      <div class="row">
+        <button id="undoBtn" class="small">↶ Annulla ultimo</button>
+        <button id="clearBtn" class="small">Cancella</button>
+        <button id="restartBtn" class="small">Riparti dall'ultimo punto</button>
+      </div>
+      <div id="navMsg"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ ESPLORATORE ============ -->
+<div id="espView" class="layout hidden">
+  <div>
+    <div class="mapwrap not-d" id="radarBox"><svg id="radar"></svg>
+      <div class="tools">
+        <button id="radarToolBtn" class="hidden"></button>
+        <span class="hint only-f" style="margin:0">Tocca un oggetto per leggerne l'azimut.</span>
+        <span class="hint not-f" style="margin:0">Tocca un oggetto per tracciarne la direzione, poi leggi l'angolo sul bordo.</span>
+      </div>
+    </div>
+    <div class="panoWrap only-d" id="panoBox">
+      <svg id="pano" viewBox="0 0 400 170"></svg>
+      <div class="turn">
+        <button data-t="-10">⟲ 10°</button><button data-t="-1">◀ 1°</button>
+        <button data-t="1">1° ▶</button><button data-t="10">10° ⟳</button>
+      </div>
+    </div>
+    <div class="mapwrap hidden" id="debriefBox"><svg id="debriefSvg"></svg>
+      <div class="legend">
+        <span><i style="background:#c62828"></i>Il tuo percorso</span>
+        <span><i style="background:#2f8f5b"></i>Percorso più breve</span>
+        <span>🚩 Traguardo</span>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <section class="callout">
+      <h3>🎯 Il tuo obiettivo</h3>
+      <p style="margin:0">Raggiungi la 🚩. La vedi, ma non vedi cosa c'è in mezzo: gli ostacoli li conosce solo il navigatore, che però non sa dov'è la bandiera.</p>
+    </section>
+    <section>
+      <h3>Guardati intorno</h3>
+      <p class="hint not-d">Sei al centro, con il nord in alto. Vedi in che direzione sono i punti di riferimento e la 🚩, ma non quanto sono lontani. Gli ostacoli non li vedi.</p>
+      <p class="hint only-d">Girati trascinando il paesaggio o con le frecce. Metti un oggetto al centro del mirino e leggi la bussola sul nastro.</p>
+      <div id="notes" class="log only-f"></div>
+    </section>
+    <section>
+      <h3>Marcia</h3>
+      <div class="row">
+        Azimut <input id="azIn" type="number" class="num" min="0" max="359" placeholder="085">°
+        Distanza <input id="dIn" type="number" class="num" min="1" max="200" placeholder="40"> m
+        <button id="walkBtn" class="primary">🚶 Cammina</button>
+      </div>
+      <div id="walkMsg"></div>
+      <div class="stats">Tratti <b id="stTr">0</b> · Urti <b id="stUr">0</b> · Metri <b id="stM">0</b></div>
+      <div id="walkLog" class="log"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="revealBtn" class="small">🏳️ Mi arrendo (fine)</button>
+        <button id="reportBtn" class="small hidden">🔗 Copia link resoconto</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ ARBITRO ============ -->
+<div id="arbView" class="layout hidden">
+  <div class="mapwrap"><svg id="arbSvg"></svg>
+    <div class="legend">
+      <span><i style="background:#c62828;border-radius:50%"></i>Partenza vera</span>
+      <span>🚩 Traguardo</span>
+      <span><i style="background:#c62828"></i>Percorso reale</span>
+      <span><i style="background:#2f8f5b"></i>Percorso più breve</span>
+    </div>
+  </div>
+  <div class="panel">
+    <section class="callout">
+      <h3>Vista arbitro</h3>
+      <p class="hint" style="margin:0">Questa è la soluzione: non mostrarla ai giocatori durante la partita.</p>
+    </section>
+    <section>
+      <h3>Resoconto</h3>
+      <div id="arbReport" class="hint"></div>
+    </section>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ===================== costanti & utilità ===================== */
+const CELL = 10;
+let N = 10, SIZE = 100, COLS = "ABCDEFGHIJ", AX = 123, SZ = "b";
+function setSize(z){ SZ = z === "l" ? "l" : "b"; N = SZ === "l" ? 14 : 10; SIZE = N * CELL; COLS = "ABCDEFGHIJKLMN".slice(0, N); AX = SIZE + 23; }
+const TALL = [{name:"Campanile", icon:"⛪"}, {name:"Torre", icon:"🏰"}, {name:"Montagna", icon:"⛰️"}, {name:"Antenna", icon:"📡"}];
+const LOW  = [{name:"Quercia", icon:"🌳"}, {name:"Fontana", icon:"⛲"}, {name:"Rifugio", icon:"🛖"}, {name:"Croce", icon:"✝️"}];
+const LOW_RANGE = 45;
+const KINDS = ["rovi","stagno","roccia"];
+const HIT_TEXT = {rovi:"un roveto", stagno:"uno stagno", roccia:"delle rocce", lm:"un punto di riferimento", bordo:"il recinto del campo"};
+const LINE_COLORS = ["#c9581f","#2f6fb3","#7b4bb3","#2f8f5b","#b3332f","#a07a12"];
+const MARGIN = 2, TRI_OK = 15;
+const WIN_R = 3;      // bisogna fermarsi entro 3 m dalla bandiera
+const NEAR_R = 10;    // sotto i 10 m l'esploratore si accorge che è vicinissimo
+
+const $ = s => document.querySelector(s);
+const norm = a => ((a % 360) + 360) % 360;
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const pad3 = a => String(Math.round(norm(a)) % 360).padStart(3, "0");
+const dirVec = t => ({x: Math.sin(rad(t)), y: Math.cos(rad(t))});
+const gridAngle = (a, b) => norm(deg(Math.atan2(b.x - a.x, b.y - a.y)));
+const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+const cellName = c => COLS[c.cx] + (c.cy + 1);
+const center = c => ({x: c.cx * CELL + CELL / 2, y: c.cy * CELL + CELL / 2});
+const cellOf = p => ({cx: Math.min(N-1, Math.max(0, Math.floor(p.x / CELL))), cy: Math.min(N-1, Math.max(0, Math.floor(p.y / CELL)))});
+const Y = y => SIZE - y;
+const f1 = n => Math.round(n * 10) / 10;
+const inMap = p => p.x >= 0 && p.y >= 0 && p.x <= SIZE && p.y <= SIZE;
+const fromAzDist = (p, az, d, rot) => { const v = dirVec(az - rot); return {x: p.x + v.x * d, y: p.y + v.y * d}; };
+const fmtTime = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function toast(t){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+async function copyText(t){ try { await navigator.clipboard.writeText(t); toast("Copiato negli appunti"); } catch(e){ prompt("Copia questo testo:", t); } }
+
+/* ===================== generazione deterministica ===================== */
+function hashStr(s){ let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++){ h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; }
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, rng){ for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+function reachable(grid, a, b){
+  const seen = new Set([a.cx + "," + a.cy]), q = [a];
+  while (q.length){
+    const c = q.shift();
+    if (c.cx === b.cx && c.cy === b.cy) return true;
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const n = {cx: c.cx + dx, cy: c.cy + dy}, k = n.cx + "," + n.cy;
+      if (n.cx < 0 || n.cy < 0 || n.cx >= N || n.cy >= N || seen.has(k) || grid[n.cx][n.cy]) continue;
+      seen.add(k); q.push(n);
+    }
+  }
+  return false;
+}
+function generate(code){
+  const rng = mulberry32(hashStr(code.toUpperCase() + SZ));
+  const ri = n => Math.floor(rng() * n);
+  const delta = LEVEL === "s" ? (ri(69), 0) : 10 + 5 * ri(69);
+  const S = LEVEL === "d" ? (() => { let v; do v = 800 + 50 * ri(15); while (v === 1000); return v; })() : 1000;
+  const H = N - 1, K = SZ === "l" ? 4 : 3, E = N - K;
+  for (let attempt = 0; attempt < 300; attempt++){
+    const grid = [...Array(N)].map(() => Array(N).fill(null));
+    const tall = shuffle(TALL.slice(), rng).slice(0, 3).map(t => ({...t, tall: true}));
+    const low = shuffle(LOW.slice(), rng).slice(0, SZ === "l" ? 3 : 1).map(t => ({...t, tall: false}));
+    const corners = shuffle([[0,K-1,E,H],[E,H,E,H],[0,K-1,0,K-1],[E,H,0,K-1]], rng);
+    const slots = [[corners[0], tall[0]], [corners[1], tall[1]], [corners[2], tall[2]], [corners[3], low[0]]];
+    if (SZ === "l") slots.push(["edge", low[1]], ["edge", low[2]]);
+    const lms = []; let lastSide = -1;
+    slots.forEach(([r, t], i) => {
+      let cx, cy;
+      if (r !== "edge"){ cx = r[0] + ri(r[1] - r[0] + 1); cy = r[2] + ri(r[3] - r[2] + 1); }
+      else { let side; do side = ri(4); while (side === lastSide); lastSide = side;
+        const k = 5 + ri(N - 10); [cx, cy] = side === 0 ? [k, H] : side === 1 ? [k, 0] : side === 2 ? [0, k] : [H, k]; }
+      const lm = {...t, cx, cy, id: i};
+      grid[cx][cy] = {type: "lm", lm}; lms.push(lm);
+    });
+    let filled = 0, blob = 0, guard = 0;
+    const goal = Math.round(N * N * 0.32);
+    while (filled < goal && guard++ < 2000){
+      const sx = ri(N), sy = ri(N); if (grid[sx][sy]) continue;
+      const kind = KINDS[ri(3)], size = 1 + ri(SZ === "l" ? 5 : 4), cells = [[sx, sy]];
+      grid[sx][sy] = {type: "obst", kind, blob}; filled++;
+      for (let k = 1; k < size; k++){
+        const [bx, by] = cells[ri(cells.length)];
+        const [dx, dy] = [[1,0],[-1,0],[0,1],[0,-1]][ri(4)];
+        const nx = bx + dx, ny = by + dy;
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N || grid[nx][ny]) continue;
+        grid[nx][ny] = {type: "obst", kind, blob}; cells.push([nx, ny]); filled++;
+      }
+      blob++;
+    }
+    const free = [];
+    for (let cx = 0; cx < N; cx++) for (let cy = 0; cy < N; cy++) if (!grid[cx][cy]) free.push({cx, cy});
+    const start = free[ri(free.length)];
+    const cands = free.filter(c => Math.abs(c.cx - start.cx) + Math.abs(c.cy - start.cy) >= (SZ === "l" ? 13 : 9));
+    if (!cands.length) continue;
+    const target = cands[ri(cands.length)];
+    if (!reachable(grid, start, target)) continue;
+    // punto di partenza casuale dentro la casella (fino a 3 m dal centro)
+    const jit = v => f1(Math.min(SIZE - 4, Math.max(4, v + rng() * 6 - 3)));   // mai attaccati al recinto
+    const sc = center(start), startPos = {x: jit(sc.x), y: jit(sc.y)};
+    const tc = center(target), targetPos = {x: jit(tc.x), y: jit(tc.y)};
+    return {code: code.toUpperCase(), delta, S, grid, lms, start, startPos, target, targetPos};
+  }
+  throw new Error("generazione fallita");
+}
+
+/* ===================== fisica ===================== */
+function hitAt(g, p, M = MARGIN){
+  if (p.x < M || p.y < M || p.x > SIZE - M || p.y > SIZE - M) return "bordo";
+  const cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL);
+  const c = g.grid[cx] && g.grid[cx][cy]; if (!c) return null;
+  const lx = p.x - cx * CELL, ly = p.y - cy * CELL;
+  const same = (dx, dy) => { if (c.type !== "obst") return false; const n = g.grid[cx + dx] && g.grid[cx + dx][cy + dy]; return !!n && n.type === "obst" && n.blob === c.blob; };
+  const mL = same(-1, 0) ? 0 : M, mR = same(1, 0) ? 0 : M, mB = same(0, -1) ? 0 : M, mT = same(0, 1) ? 0 : M;
+  if (lx >= mL && lx <= CELL - mR && ly >= mB && ly <= CELL - mT) return c.type === "lm" ? "lm" : c.kind;
+  return null;
+}
+function walk(g, from, theta, d, M = MARGIN){
+  const v = dirVec(theta), step = 0.2, n = Math.max(1, Math.ceil(d / step));
+  let last = {...from};
+  for (let i = 1; i <= n; i++){
+    const t = Math.min(i * step, d), p = {x: from.x + v.x * t, y: from.y + v.y * t};
+    const h = hitAt(g, p, M);
+    if (h) return {pos: last, traveled: Math.max(0, t - step), hit: h};
+    last = p;
+  }
+  return {pos: last, traveled: d, hit: null};
+}
+function lineFree(g, a, b){
+  // libera se non tocca nessun ostacolo così come è disegnato (margine 1 m)
+  const d = dist(a, b); if (d < 1e-6) return true;
+  const n = Math.ceil(d / 0.5);
+  for (let i = 1; i < n; i++){ const t = i / n; if (hitAt(g, {x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t}, 1)) return false; }
+  return true;
+}
+function shortestPath(g, a, b){
+  // percorso più breve vero: linee dritte con qualsiasi angolo che girano attorno agli spigoli
+  // degli ostacoli (grafo di visibilità), senza mai toccare un ostacolo così come è disegnato
+  const off = 0.4, nodes = [a, b];
+  for (let cx = 0; cx < N; cx++) for (let cy = 0; cy < N; cy++){
+    const c = g.grid[cx][cy]; if (!c) continue;
+    const same = (dx, dy) => { if (c.type !== "obst") return false; const n = g.grid[cx + dx] && g.grid[cx + dx][cy + dy]; return !!n && n.type === "obst" && n.blob === c.blob; };
+    const x0 = cx * CELL + (same(-1, 0) ? 0 : 1) - off, x1 = cx * CELL + CELL - (same(1, 0) ? 0 : 1) + off;
+    const y0 = cy * CELL + (same(0, -1) ? 0 : 1) - off, y1 = cy * CELL + CELL - (same(0, 1) ? 0 : 1) + off;
+    for (const p of [{x: x0, y: y0}, {x: x1, y: y0}, {x: x0, y: y1}, {x: x1, y: y1}])
+      if (!hitAt(g, p, 1) && !nodes.some(q => dist(q, p) < .05)) nodes.push(p);
+  }
+  const n = nodes.length, D = Array(n).fill(Infinity), prev = Array(n).fill(-1), done = Array(n).fill(false);
+  D[0] = 0;
+  for (let it = 0; it < n; it++){
+    let u = -1; for (let i = 0; i < n; i++) if (!done[i] && D[i] < Infinity && (u < 0 || D[i] + dist(nodes[i], b) < D[u] + dist(nodes[u], b))) u = i;
+    if (u < 0) break;
+    done[u] = true; if (u === 1) break;
+    for (let v = 0; v < n; v++){
+      if (done[v]) continue;
+      const w = D[u] + dist(nodes[u], nodes[v]);
+      if (w < D[v] - 1e-9 && lineFree(g, nodes[u], nodes[v])){ D[v] = w; prev[v] = u; }
+    }
+  }
+  if (D[1] === Infinity) return null;
+  const path = []; for (let v = 1; v >= 0; v = prev[v]) path.unshift({...nodes[v]});
+  return {path, len: D[1]};
+}
+const trackLen = tr => tr.reduce((s, p, i) => i ? s + dist(tr[i-1], p) : 0, 0);
+
+/* ===================== disegno carta ===================== */
+const halo = `paint-order:stroke;stroke:#fffdf7;stroke-width:1.1px;stroke-linejoin:round`;
+function defsSvg(){
+  return `<defs>
+    <pattern id="p-rovi" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#3d6b3a"/><path d="M0 4 L2 1 M2 4 L4 1" stroke="#26472a" stroke-width=".5"/></pattern>
+    <pattern id="p-stagno" width="5" height="3" patternUnits="userSpaceOnUse"><rect width="5" height="3" fill="#7fb0d3"/><path d="M0 1.6 q1.25 -1 2.5 0 t2.5 0" fill="none" stroke="#4f86b0" stroke-width=".4"/></pattern>
+    <pattern id="p-roccia" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#9a8b76"/><circle cx="1" cy="1" r=".5" fill="#6f634f"/><circle cx="3" cy="3" r=".6" fill="#6f634f"/></pattern>
+    <clipPath id="clipMap"><rect x="0" y="0" width="${SIZE}" height="${SIZE}"/></clipPath>
+  </defs>`;
+}
+function gridSvg(){
+  let s = `<rect x="0" y="0" width="${SIZE}" height="${SIZE}" fill="#fbf7ec" stroke="#26241f" stroke-width=".6"/>`;
+  for (let i = 1; i < N; i++){
+    s += `<line x1="${i*CELL}" y1="0" x2="${i*CELL}" y2="${SIZE}" stroke="#cbbf9f" stroke-width=".25"/>`;
+    s += `<line x1="0" y1="${i*CELL}" x2="${SIZE}" y2="${i*CELL}" stroke="#cbbf9f" stroke-width=".25"/>`;
+  }
+  for (let i = 0; i < N; i++){
+    s += `<text x="${i*CELL+5}" y="${SIZE+4.6}" font-size="3.4" text-anchor="middle" fill="#6b6458" font-weight="700">${COLS[i]}</text>`;
+    s += `<text x="${i*CELL+5}" y="-1.8" font-size="3.4" text-anchor="middle" fill="#6b6458" font-weight="700">${COLS[i]}</text>`;
+    s += `<text x="-2" y="${Y(i*CELL+5)+1.2}" font-size="3.4" text-anchor="end" fill="#6b6458" font-weight="700">${i+1}</text>`;
+    s += `<text x="${SIZE+2}" y="${Y(i*CELL+5)+1.2}" font-size="3.4" text-anchor="start" fill="#6b6458" font-weight="700">${i+1}</text>`;
+  }
+  return s;
+}
+function contentSvg(g, opts = {}){
+  let s = "";
+  for (let cx = 0; cx < N; cx++) for (let cy = 0; cy < N; cy++){
+    const c = g.grid[cx][cy]; if (!c) continue;
+    const x = cx * CELL, y = Y((cy + 1) * CELL);
+    if (c.type === "obst"){
+      const same = (dx, dy) => { const n = g.grid[cx + dx] && g.grid[cx + dx][cy + dy]; return !!n && n.type === "obst" && n.blob === c.blob; };
+      const x0 = x + (same(-1, 0) ? 0 : 1), x1 = x + CELL - (same(1, 0) ? 0 : 1);
+      const y0 = y + (same(0, 1) ? 0 : 1), y1 = y + CELL - (same(0, -1) ? 0 : 1);
+      const iso = !same(-1,0) && !same(1,0) && !same(0,1) && !same(0,-1);
+      s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="${iso ? 1.6 : 0}" fill="url(#p-${c.kind})" shape-rendering="${iso ? "auto" : "crispEdges"}"/>`;
+    } else {
+      s += `<rect x="${x+.6}" y="${y+.6}" width="${CELL-1.2}" height="${CELL-1.2}" rx="1.5" fill="#fff3e3" stroke="#c9581f" stroke-width=".5"/>`;
+      s += `<text x="${x+5}" y="${y+6.6}" font-size="6" text-anchor="middle">${c.lm.icon}</text>`;
+    }
+  }
+  if (opts.target) s += flagSvg(g.targetPos, "#c62828");
+  return s;
+}
+function flagSvg(t, color){
+  return `<circle cx="${t.x}" cy="${Y(t.y)}" r="4.4" fill="none" stroke="${color}" stroke-width=".6" stroke-dasharray="1.2 .8"/>` +
+    `<text x="${t.x+.5}" y="${Y(t.y)+2.2}" font-size="6" text-anchor="middle">🚩</text>`;
+}
+function northArrow(cx, cy, rot){
+  return `<g transform="translate(${cx} ${cy}) rotate(${rot})">
+    <circle r="9.5" fill="#fffdf7" stroke="#26241f" stroke-width=".4"/>
+    <path d="M0 -8 L2.6 2 L0 0.6 L-2.6 2 Z" fill="#c62828"/>
+    <path d="M0 8 L2.6 -2 L0 -0.6 L-2.6 -2 Z" fill="#26241f" opacity=".75"/>
+    <text y="-10.8" font-size="4" text-anchor="middle" font-weight="700" fill="#c62828">N</text>
+  </g>`;
+}
+function scaleBar(){
+  const lbl = G.S === 1000 ? "20 m" : "2 cm";
+  let t = `<g transform="translate(${AX - 10} ${SIZE - 4})"><line x1="0" y1="0" x2="20" y2="0" stroke="#26241f" stroke-width=".6"/><line x1="0" y1="-1.2" x2="0" y2="1.2" stroke="#26241f" stroke-width=".5"/><line x1="10" y1="-1" x2="10" y2="1" stroke="#26241f" stroke-width=".4"/><line x1="20" y1="-1.2" x2="20" y2="1.2" stroke="#26241f" stroke-width=".5"/><text x="10" y="-2.2" font-size="2.8" text-anchor="middle" fill="#6b6458">${lbl}</text>`;
+  if (G.S !== 1000) t += `<text x="10" y="-7" font-size="3.2" text-anchor="middle" font-weight="700" fill="#26241f">Scala 1:${G.S}</text>`;
+  return t + `</g>`;
+}
+function pathSvg(pts, color, w, dash){ return pts.length > 1 ? `<polyline points="${pts.map(p => `${p.x},${Y(p.y)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""} stroke-linejoin="round"/>` : ""; }
+function svgPoint(svgEl, evt){
+  const pt = svgEl.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  const p = pt.matrixTransform(svgEl.getScreenCTM().inverse());
+  return {x: p.x, y: p.y};
+}
+/* goniometro + righello. a, b in coordinate SVG; k = scala (unità SVG per metro); labels: 0..330 o N/E/S/O */
+function toolSvg(a, b, k, north, R = 15){
+  const fs = 2.3 * R / 15;
+  let s = `<g transform="translate(${a.x} ${a.y})"><circle r="${R}" fill="#ffffff8c" stroke="#26241f" stroke-width="${.3 * R / 15}"/>`;
+  for (let t = 0; t < 360; t += 5){
+    const v = dirVec(t), r1 = (t % 30 === 0 ? 11.4 : t % 10 === 0 ? 12.8 : 13.8) * R / 15;
+    s += `<line x1="${v.x*r1}" y1="${-v.y*r1}" x2="${v.x*R}" y2="${-v.y*R}" stroke="#26241f" stroke-width="${(t % 30 === 0 ? .35 : .18) * R / 15}"/>`;
+  }
+  for (let t = 0; t < 360; t += 30){
+    const v = dirVec(t), lbl = north ? ({0:"N",90:"E",180:"S",270:"O"}[t] ?? t) : t;
+    s += `<text x="${v.x*9.4*R/15}" y="${-v.y*9.4*R/15+fs*.4}" font-size="${fs}" text-anchor="middle" font-weight="700" fill="${t === 0 ? "#c62828" : "#26241f"}">${lbl}</text>`;
+  }
+  s += `<circle r="${.5 * R / 15}" fill="#26241f"/></g>`;
+  if (b){
+    const d = Math.hypot(b.x - a.x, b.y - a.y);
+    if (d > .5){
+      const u = {x: (b.x - a.x) / d, y: (b.y - a.y) / d}, nrm = {x: -u.y, y: u.x}, m = d / k;
+      s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#c9581f" stroke-width="${.55 * R / 15}"/>`;
+      for (let j = 5; j <= m + .01; j += 5){
+        const p = {x: a.x + u.x * j * k, y: a.y + u.y * j * k}, L = (j % 10 === 0 ? 1.6 : .9) * R / 15;
+        s += `<line x1="${p.x - nrm.x*L}" y1="${p.y - nrm.y*L}" x2="${p.x + nrm.x*L}" y2="${p.y + nrm.y*L}" stroke="#c9581f" stroke-width="${.3 * R / 15}"/>`;
+        if (j % 10 === 0) s += `<text x="${p.x + nrm.x*3.2*R/15}" y="${p.y + nrm.y*3.2*R/15 + fs*.35}" font-size="${fs*.9}" text-anchor="middle" fill="#c9581f" font-weight="700" style="paint-order:stroke;stroke:#fffdf7;stroke-width:${fs*.4}px">${j}</text>`;
+      }
+      s += `<circle cx="${b.x}" cy="${b.y}" r="${.7 * R / 15}" fill="#c9581f"/>`;
+    }
+  }
+  return s;
+}
+function snapTo(p, pts, r){ let best = null; for (const q of pts){ const d = Math.hypot(p.x - q.x, p.y - q.y); if (d <= r && (!best || d < best.d)) best = {q, d}; } return best ? {...best.q} : {x: p.x, y: p.y}; }
+
+/* ===================== stato, livello, cronometro ===================== */
+let G = null, ROLE = null, LEVEL = "f";
+const AID = () => LEVEL === "s" || LEVEL === "f";   // livelli con aiuti
+const K = () => G ? G.S / 1000 : 1;                     // metri per unità di carta (1 unità = 1 mm sulla carta)
+const TOOL = {on: false, a: null, b: null, fixed: false, placing: null};
+function resetTool(){ Object.assign(TOOL, {on: false, a: null, b: null, fixed: false, placing: null}); syncToolBtns(); }
+function syncToolBtns(){
+  $("#navToolBtn").classList.toggle("on", TOOL.on && ROLE === "nav");
+  $("#radarToolBtn").classList.toggle("on", TOOL.on && ROLE === "esp");
+  $("#posPlaceBtn").classList.toggle("on", TOOL.placing === "start");
+  $("#tgPlaceBtn").classList.toggle("on", TOOL.placing === "target");
+}
+const LV_NAME = {s: "Superfacile", f: "Facile", m: "Intermedio", d: "Difficile"};
+function setLevel(l){
+  LEVEL = ["s", "f", "m", "d"].includes(l) ? l : "f";
+  document.body.classList.remove("lv-s", "lv-f", "lv-m", "lv-d");
+  document.body.classList.add("lv-" + (LEVEL === "s" ? "f" : LEVEL));   // il superfacile usa l'interfaccia del facile
+  if (LEVEL === "s") document.body.classList.add("lv-s");
+}
+const CLK = {acc: 0, t0: null, timer: null};
+const clockSec = () => CLK.acc + (CLK.t0 ? (Date.now() - CLK.t0) / 1000 : 0);
+function clockStart(){ if (CLK.t0) return; CLK.t0 = Date.now(); CLK.timer = setInterval(clockShow, 500); clockShow(); }
+function clockStop(){ if (!CLK.t0) return; CLK.acc = clockSec(); CLK.t0 = null; clearInterval(CLK.timer); clockShow(); }
+function clockShow(){ $("#clock").textContent = fmtTime(clockSec()); $("#clockBtn").textContent = CLK.t0 ? "⏸ Pausa" : (CLK.acc ? "▶ Riprendi" : "▶ Via"); }
+
+function showRole(role, code){
+  G = generate(code); ROLE = role;
+  $("#home").classList.add("hidden"); $("#homeFoot").classList.add("hidden");
+  $("#hdr").classList.remove("hidden");
+  $("#hdrCode").textContent = G.code;
+  $("#hdrRole").textContent = {nav: "Navigatore", esp: "Esploratore", arb: "Arbitro"}[role];
+  $("#hdrInfo").textContent = `${LV_NAME[LEVEL]} · ${SZ === "l" ? "lunga" : "breve"}`;
+  for (const id of ["#linkBtn", "#clock", "#clockBtn"]) $(id).classList.toggle("hidden", role === "arb");
+  for (const v of ["nav", "esp", "arb"]) $("#" + v + "View").classList.toggle("hidden", v !== role);
+  const vb = `-9 -9 ${SIZE + 50} ${SIZE + 20}`;
+  $("#navSvg").setAttribute("viewBox", vb); $("#arbSvg").setAttribute("viewBox", vb);
+  $("#debriefSvg").setAttribute("viewBox", `-9 -9 ${SIZE + 18} ${SIZE + 18}`);
+  const u = new URL(location.href);
+  u.searchParams.set("c", G.code); u.searchParams.set("r", role); u.searchParams.set("l", LEVEL); u.searchParams.set("z", SZ);
+  if (role !== "arb") u.hash = "";
+  history.replaceState(null, "", u);
+  resetTool(); clockShow();
+  if (role === "nav") initNav();
+  if (role === "esp") initEsp();
+  if (role === "arb") initArb();
+}
+
+/* ===================== NAVIGATORE ===================== */
+const NAV = {start: null, target: null, pts: [], preview: null, lines: [], tlines: []};
+const MS = p => ({x: p.x, y: Y(p.y)});        // carta → SVG
+const SM = p => ({x: p.x, y: SIZE - p.y});    // SVG → carta
+function initNav(){
+  Object.assign(NAV, {start: null, target: null, pts: [], preview: null, lines: [], tlines: []});
+  $("#lnLm").innerHTML = G.lms.map(l => `<option value="${l.id}">${l.icon} ${l.name}</option>`).join("");
+  ["lnAz", "tgAz", "tgD"].forEach(id => $("#" + id).value = "");
+  $("#lmList").innerHTML = G.lms.map(l => `<li><span class="ic">${l.icon}</span>${l.name}<span class="cl only-f">${l.tall ? "alto: si vede da lontano" : "basso: si vede solo da vicino"}</span></li>`).join("");
+  renderLines(); renderTLines(); renderNav();
+}
+function navSnapPts(){ const c = {x: AX, y: SIZE - 12}, v = dirVec(-G.delta); return [c, {x: c.x + v.x * 8, y: c.y + v.y * 8}, ...G.lms.map(center), ...(NAV.start ? [NAV.start] : []), ...(NAV.target ? [NAV.target] : []), ...NAV.pts]; }
+function navSnap(p){ return $("#snapChk").checked ? center(cellOf(p)) : {x: f1(p.x), y: f1(p.y)}; }
+function navLegs(){
+  if (!NAV.start) return [];
+  const legs = []; let a = NAV.start;
+  for (const b of NAV.pts){
+    const th = gridAngle(a, b), d = dist(a, b);
+    const r = walk(G, a, th, d), close = r.hit ? null : walk(G, a, th, d, 0).hit;
+    legs.push({a, b, az: norm(th + G.delta), d, hit: r.hit, hitAfter: r.traveled, close});
+    a = b;
+  }
+  return legs;
+}
+function lineIntersections(lines){
+  const points = []; let wrongSide = false, parallel = false;
+  for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++){
+    const a = lines[i], b = lines[j], d1 = dirVec(a.phi), d2 = dirVec(b.phi);
+    const cross = d1.x * d2.y - d1.y * d2.x;
+    if (Math.abs(cross) < Math.sin(rad(12))){ parallel = true; continue; }
+    const dx = b.p.x - a.p.x, dy = b.p.y - a.p.y;
+    const t = (dx * d2.y - dy * d2.x) / cross, s = (dx * d1.y - dy * d1.x) / cross;
+    if (t < -2 || s < -2) wrongSide = true;
+    points.push({x: a.p.x + t * d1.x, y: a.p.y + t * d1.y});
+  }
+  let size = 0;
+  for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) size = Math.max(size, dist(points[i], points[j]));
+  const c = points.length ? {x: points.reduce((s, p) => s + p.x, 0) / points.length, y: points.reduce((s, p) => s + p.y, 0) / points.length} : null;
+  return {points, size, c, wrongSide, parallel};
+}
+function lineRows(list, color, onDel){
+  return list.length ? list.map((L, i) => `<div class="lineRow" style="--c:${color || L.color}"><span class="sw"></span><span style="flex:1">${L.label}</span><button class="small del" data-i="${i}">✕</button></div>`).join("") : `<div class="hint">Nessuna retta.</div>`;
+}
+function renderLines(){
+  $("#lineList").innerHTML = lineRows(NAV.lines);
+  $("#lineList").querySelectorAll(".del").forEach(b => b.onclick = () => { NAV.lines.splice(+b.dataset.i, 1); renderLines(); renderNav(); });
+  const box = $("#triMsg");
+  if (!AID() || NAV.lines.length < 2){ box.innerHTML = ""; return; }
+  const r = lineIntersections(NAV.lines);
+  if (!r.points.length){ box.innerHTML = `<div class="msg warn">Le rette sono quasi parallele: fatti dare un punto in un'altra direzione.</div>`; return; }
+  const hints = [];
+  if (NAV.lines.length < 3 && G.lms.length > 2) hints.push("Con due rette non vedi l'errore: se puoi, fatti dare un terzo rilevamento.");
+  if (r.wrongSide) hints.push("Una retta incrocia le altre «alle spalle» del punto di riferimento: hai usato l'azimut invece del reciproco?");
+  if (r.size > TRI_OK) hints.push(`Triangolo d'errore largo ${Math.round(r.size)} m: ricontrolla gli azimut con l'esploratore.`);
+  if (r.parallel) hints.push("Due rette sono quasi parallele: quel rilevamento serve a poco.");
+  if (!inMap(r.c)) hints.push("L'incrocio cade fuori dalla carta.");
+  const ok = !hints.length;
+  box.innerHTML = `<div class="msg ${ok ? "ok" : "warn"}">${ok ? `Buon incrocio${NAV.lines.length > 2 ? `: triangolo d'errore di ${Math.round(r.size)} m` : ""}.` : hints.map(h => "• " + h).join("<br>")}${inMap(r.c) ? `<div class="row" style="margin-top:6px"><button class="small ${ok ? "primary" : ""}" id="useTriBtn">📍 Segna l'esploratore all'incrocio</button></div>` : ""}</div>`;
+  const ub = $("#useTriBtn"); if (ub) ub.onclick = () => { NAV.start = {x: f1(r.c.x), y: f1(r.c.y)}; NAV.pts = []; renderNav(); };
+}
+function renderTLines(){
+  $("#tLineList").innerHTML = lineRows(NAV.tlines, "#c62828");
+  $("#tLineList").querySelectorAll(".del").forEach(b => b.onclick = () => { NAV.tlines.splice(+b.dataset.i, 1); renderTLines(); renderNav(); });
+}
+function renderNav(){
+  const legs = navLegs();
+  let s = defsSvg() + gridSvg() + contentSvg(G);
+  s += `<g clip-path="url(#clipMap)">`;
+  for (const L of NAV.tlines){ const v = dirVec(L.phi); s += `<line x1="${L.p.x}" y1="${Y(L.p.y)}" x2="${L.p.x + v.x*220}" y2="${Y(L.p.y + v.y*220)}" stroke="#c62828" stroke-width=".55" stroke-dasharray="2.5 1.2"/>`; }
+  for (const L of NAV.lines){ const v = dirVec(L.phi); s += `<line x1="${L.p.x - v.x*4}" y1="${Y(L.p.y - v.y*4)}" x2="${L.p.x + v.x*220}" y2="${Y(L.p.y + v.y*220)}" stroke="${L.color}" stroke-width=".55"/>`; }
+  if (AID() && NAV.lines.length >= 3){
+    const r = lineIntersections(NAV.lines);
+    if (r.points.length >= 3) s += `<polygon points="${r.points.map(p => `${p.x},${Y(p.y)}`).join(" ")}" fill="#c9581f" fill-opacity=".18" stroke="#c9581f" stroke-width=".3"/>`;
+  }
+  s += `</g>`;
+  if (NAV.target){
+    s += flagSvg(NAV.target, "#c9581f");
+    if (NAV.start) s += `<line x1="${NAV.start.x}" y1="${Y(NAV.start.y)}" x2="${NAV.target.x}" y2="${Y(NAV.target.y)}" stroke="#c9581f" stroke-width=".35" stroke-dasharray=".6 1.2" opacity=".8"/>`;
+  }
+  for (const L of legs){
+    const red = L.hit && AID();
+    s += `<line x1="${L.a.x}" y1="${Y(L.a.y)}" x2="${L.b.x}" y2="${Y(L.b.y)}" stroke="${red ? "#b3332f" : "#26241f"}" stroke-width=".8" ${red ? 'stroke-dasharray="2 1.2"' : ""}/>`;
+  }
+  legs.forEach((L, i) => {
+    s += `<circle cx="${L.b.x}" cy="${Y(L.b.y)}" r="1.3" fill="#26241f"/>`;
+    const txt = AID() ? `${i+1}: ${pad3(L.az)}° ${Math.round(L.d * K())}m` : `${i+1}`;
+    s += `<text x="${(L.a.x + L.b.x) / 2}" y="${Y((L.a.y + L.b.y) / 2) - 1.2}" font-size="2.9" text-anchor="middle" font-weight="700" fill="${L.hit && AID() ? "#b3332f" : "#26241f"}" style="${halo}">${txt}</text>`;
+  });
+  const busy = TOOL.on || TOOL.placing;
+  if (NAV.start && NAV.preview && !busy){
+    const a = NAV.pts.length ? NAV.pts[NAV.pts.length - 1] : NAV.start, b = NAV.preview;
+    if (!AID()) s += toolSvg(MS(a), MS(b), 1, false);
+    else if (dist(a, b) > 0.5){
+      s += `<line x1="${a.x}" y1="${Y(a.y)}" x2="${b.x}" y2="${Y(b.y)}" stroke="#c9581f" stroke-width=".6" stroke-dasharray="1.5 1"/>`;
+      s += `<text x="${b.x}" y="${Y(b.y) - 3}" font-size="3" text-anchor="middle" font-weight="700" fill="#c9581f" style="${halo}">${pad3(gridAngle(a, b) + G.delta)}° · ${Math.round(dist(a, b) * K())} m</text>`;
+    }
+  }
+  if (NAV.start){
+    s += `<circle cx="${NAV.start.x}" cy="${Y(NAV.start.y)}" r="2.6" fill="#c9581f" stroke="#fff" stroke-width=".7"/>`;
+    s += `<text x="${NAV.start.x}" y="${Y(NAV.start.y)+1.1}" font-size="2.8" text-anchor="middle" fill="#fff" font-weight="700">E</text>`;
+  }
+  s += northArrow(AX, 12, -G.delta);
+  if (AID()){
+    s += `<text x="${AX}" y="31" font-size="3" text-anchor="middle" fill="#6b6458">freccia a ${pad3(-G.delta)}°</text>`;
+    s += `<text x="${AX}" y="35" font-size="2.6" text-anchor="middle" fill="#6b6458">sul goniometro</text>`;
+    s += `<text x="${AX}" y="40" font-size="2.6" text-anchor="middle" fill="#6b6458">della griglia</text>`;
+  }
+  s += scaleBar();
+  if (TOOL.on && TOOL.a) s += toolSvg(MS(TOOL.a), TOOL.b ? MS(TOOL.b) : null, 1, false);
+  $("#navSvg").innerHTML = s;
+
+  const list = $("#legList"), li = t => `<li class="hint" style="list-style:none;margin-left:-22px">${t}</li>`;
+  if (!NAV.start) list.innerHTML = li("Prima segna dove si trova l'esploratore.");
+  else if (!legs.length) list.innerHTML = li("Tocca la carta per la prima tappa.");
+  else if (!AID()) list.innerHTML = legs.map((L, i) => `<li>Tratto fino alla tappa ${i + 1}</li>`).join("");
+  else list.innerHTML = legs.map(L => `<li>azimut <span class="az">${pad3(L.az)}°</span> · <span class="az">${Math.round(L.d * K())} m</span>${L.hit ? `<div class="bad">⚠ attraversa ${HIT_TEXT[L.hit]} dopo ~${Math.round(L.hitAfter)} m</div>` : L.close ? `<div class="bad" style="color:#a07a12">⚠ passa rasente un ostacolo: stai più largo</div>` : ""}</li>`).join("");
+  const last = NAV.pts.length ? NAV.pts[NAV.pts.length - 1] : null;
+  let m = legs.length && AID() ? `<div class="hint" style="margin-top:6px">Lunghezza totale: <b>${Math.round(legs.reduce((s, L) => s + L.d, 0) * K())} m</b> in ${legs.length} tratti.</div>` : "";
+  if (AID() && last && NAV.target && dist(last, NAV.target) < 5) m += `<div class="msg ok">Il percorso arriva alla 🚩. Detta i tratti uno alla volta.</div>`;
+  $("#navMsg").innerHTML = m;
+}
+function addToolLine(list, extra){
+  if (!TOOL.on || !TOOL.a || !TOOL.b || !TOOL.fixed || dist(TOOL.a, TOOL.b) < 1){ toast("Prima centra il goniometro e fissa una direzione"); return false; }
+  list.push({p: {...TOOL.a}, phi: gridAngle(TOOL.a, TOOL.b), ...extra(list.length)});
+  TOOL.a = TOOL.b = null; TOOL.fixed = false; return true;
+}
+function navEvents(){
+  const svg = $("#navSvg");
+  svg.addEventListener("click", e => {
+    if (ROLE !== "nav") return;
+    const p = SM(svgPoint(svg, e));
+    if (TOOL.on){
+      const q = snapTo(p, navSnapPts(), 4);
+      if (!TOOL.a || TOOL.fixed){ TOOL.a = q; TOOL.b = null; TOOL.fixed = false; } else { TOOL.b = q; TOOL.fixed = true; }
+      renderNav(); return;
+    }
+    if (!inMap(p)) return;
+    if (TOOL.placing){
+      const q = {x: f1(p.x), y: f1(p.y)};
+      if (TOOL.placing === "start"){ NAV.start = q; NAV.pts = []; } else NAV.target = q;
+      TOOL.placing = null; syncToolBtns(); renderNav(); return;
+    }
+    if (!NAV.start){ toast("Prima segna la posizione dell'esploratore"); return; }
+    let q = navSnap(p);
+    if (NAV.target && dist(p, NAV.target) < 5) q = {...NAV.target};
+    NAV.pts.push(q); renderNav();
+  });
+  svg.addEventListener("pointermove", e => {
+    if (ROLE !== "nav" || e.pointerType === "touch") return;
+    const p = SM(svgPoint(svg, e));
+    if (TOOL.on){ if (TOOL.a && !TOOL.fixed){ TOOL.b = snapTo(p, navSnapPts(), 4); renderNav(); } return; }
+    let q = inMap(p) ? navSnap(p) : null;
+    if (q && NAV.target && dist(p, NAV.target) < 5) q = {...NAV.target};
+    NAV.preview = q; renderNav();
+  });
+  svg.addEventListener("pointerleave", () => { NAV.preview = null; if (ROLE === "nav") renderNav(); });
+  $("#navToolBtn").onclick = () => { TOOL.on = !TOOL.on; TOOL.a = TOOL.b = null; TOOL.fixed = false; TOOL.placing = null; syncToolBtns(); renderNav(); };
+  $("#lnBtn").onclick = () => {
+    const lm = G.lms.find(l => l.id === +$("#lnLm").value), az = parseFloat($("#lnAz").value);
+    if (isNaN(az)){ toast("Scrivi l'azimut"); return; }
+    const recip = norm(az + 180);
+    NAV.lines = NAV.lines.filter(L => L.lmId !== lm.id);
+    NAV.lines.push({p: center(lm), phi: norm(recip - G.delta), lmId: lm.id, color: LINE_COLORS[NAV.lines.length % LINE_COLORS.length], label: `${lm.icon} ${lm.name}: azimut <span class="az">${pad3(az)}°</span> → reciproco <span class="az">${pad3(recip)}°</span>`});
+    $("#lnAz").value = ""; renderLines(); renderNav();
+  };
+  $("#lnAz").addEventListener("keydown", e => { if (e.key === "Enter") $("#lnBtn").click(); });
+  $("#lnToolBtn").onclick = () => { if (addToolLine(NAV.lines, n => ({color: LINE_COLORS[n % LINE_COLORS.length], label: `Retta ${n + 1}`}))){ renderLines(); renderNav(); } };
+  $("#tgToolBtn").onclick = () => { if (addToolLine(NAV.tlines, n => ({label: `Retta verso la 🚩 ${n + 1}`}))){ renderTLines(); renderNav(); } };
+  $("#clearLinesBtn").onclick = () => { NAV.lines = []; renderLines(); renderNav(); };
+  $("#clearTLinesBtn").onclick = () => { NAV.tlines = []; renderTLines(); renderNav(); };
+  $("#posPlaceBtn").onclick = () => { TOOL.placing = TOOL.placing === "start" ? null : "start"; TOOL.on = false; syncToolBtns(); if (TOOL.placing) toast("Tocca la carta dove si trova l'esploratore"); renderNav(); };
+  $("#tgPlaceBtn").onclick = () => { TOOL.placing = TOOL.placing === "target" ? null : "target"; TOOL.on = false; syncToolBtns(); if (TOOL.placing) toast("Tocca la carta dove si trova il traguardo"); renderNav(); };
+  $("#tgBtn").onclick = () => {
+    if (!NAV.start){ toast("Prima segna dove si trova l'esploratore"); return; }
+    const az = parseFloat($("#tgAz").value), d = parseFloat($("#tgD").value);
+    if (isNaN(az) || isNaN(d) || d <= 0){ toast("Scrivi azimut e distanza"); return; }
+    const p = fromAzDist(NAV.start, az, d / K(), G.delta);
+    if (!inMap(p)) toast("Attenzione: così cade fuori dalla carta!");
+    NAV.target = {x: f1(p.x), y: f1(p.y)}; renderNav();
+  };
+  $("#undoBtn").onclick = () => { NAV.pts.pop(); renderNav(); };
+  $("#clearBtn").onclick = () => { NAV.pts = []; renderNav(); };
+  $("#restartBtn").onclick = () => { if (!NAV.pts.length) return; NAV.start = NAV.pts[NAV.pts.length - 1]; NAV.pts = []; renderNav(); };
+  $("#snapChk").onchange = renderNav;
+}
+
+/* ===================== ESPLORATORE ===================== */
+const E = {};
+const FOV = 100;
+let hills = null;
+function initEsp(){
+  Object.assign(E, {real: G.startPos, track: [G.startPos], heading: 0, stats: {tr: 0, ur: 0}, done: false, notes: [], log: [], best: null, sel: null});
+  const rng = mulberry32(hashStr(G.code + "hills"));
+  const comps = [...Array(5)].map((_, i) => ({a: 2 + rng() * 6 / (i + 1), f: 1 + i * 2 + Math.floor(rng() * 3), ph: rng() * Math.PI * 2}));
+  hills = [...Array(360)].map((_, b) => comps.reduce((s, c) => s + c.a * Math.sin(rad(b) * c.f + c.ph), 0));
+  $("#azIn").value = ""; $("#dIn").value = ""; $("#walkMsg").innerHTML = ""; $("#walkLog").innerHTML = "";
+  $("#debriefBox").classList.add("hidden");
+  $("#radarBox").classList.remove("hidden"); $("#panoBox").classList.remove("hidden");
+  $("#reportBtn").classList.add("hidden"); $("#revealBtn").disabled = false;
+  renderNotes(); renderStats(); renderView();
+}
+function renderView(){ if (LEVEL === "d") renderPano(); else renderRadar(); }
+function visibleThings(){
+  const out = [];
+  for (const l of G.lms){
+    const p = center(l), d = dist(E.real, p);   // in unità; v.d sotto è in metri
+    if (l.tall || d * K() <= LOW_RANGE) out.push({key: "lm" + l.id, icon: l.icon, name: l.name, d: d * K(), b: norm(gridAngle(E.real, p) + G.delta), tall: l.tall});
+  }
+  const t = G.targetPos;
+  out.push({key: "flag", icon: "🚩", name: "Traguardo", d: dist(E.real, t) * K(), b: norm(gridAngle(E.real, t) + G.delta), tall: true});
+  return out;
+}
+/* --- vista dall'alto: rosa della bussola, solo direzioni --- */
+function radarItems(){
+  const vis = visibleThings().sort((a, b) => a.b - b.b);
+  // oggetti con direzioni vicine: sfalsati verso l'interno per non sovrapporsi
+  let prev = null, lvl = 0;
+  for (const v of vis){ lvl = prev !== null && Math.abs(v.b - prev) < 12 ? lvl + 1 : 0; v.rr = 44 - lvl * 11; prev = v.b; }
+  return vis;
+}
+const radarPos = v => ({x: v.rr * Math.sin(rad(v.b)), y: -v.rr * Math.cos(rad(v.b))});
+function renderRadar(){
+  const R = 60, svg = $("#radar");
+  E.R = R;
+  svg.setAttribute("viewBox", "-74 -74 148 148");
+  let s = `<circle r="${R}" fill="#f3f0e2" stroke="#26241f" stroke-width=".5"/>`;
+  for (let t = 0; t < 360; t += 1){
+    const v = dirVec(t), L = t % 30 === 0 ? 5 : t % 10 === 0 ? 3.4 : t % 5 === 0 ? 2.2 : 1.1;
+    s += `<line x1="${v.x * R}" y1="${-v.y * R}" x2="${v.x * (R - L)}" y2="${-v.y * (R - L)}" stroke="#26241f" stroke-width="${t % 30 === 0 ? .5 : t % 5 === 0 ? .3 : .15}"/>`;
+  }
+  for (let t = 0; t < 360; t += 30){
+    const v = dirVec(t), lbl = {0: "N", 90: "E", 180: "S", 270: "O"}[t] ?? t;
+    s += `<text x="${v.x * (R + 6)}" y="${-v.y * (R + 6) + 1.6}" font-size="${typeof lbl === "string" ? 5 : 3.8}" text-anchor="middle" font-weight="700" fill="${t === 0 ? "#c62828" : "#26241f"}">${lbl}</text>`;
+  }
+  const items = radarItems();
+  const sel = items.find(v => v.key === E.sel);
+  if (sel){ const u = dirVec(sel.b); s += `<line x1="0" y1="0" x2="${u.x * R}" y2="${-u.y * R}" stroke="#c9581f" stroke-width=".6"/>`; }
+  for (const v of items){
+    const p = radarPos(v);
+    s += `<text x="${p.x}" y="${p.y + 3}" font-size="8.5" text-anchor="middle" style="cursor:pointer">${v.icon}</text>`;
+    if (AID()) s += `<text x="${p.x}" y="${p.y + 7.5}" font-size="3.2" text-anchor="middle" fill="#26241f" style="paint-order:stroke;stroke:#f3f0e2;stroke-width:1.2px">${v.name}</text>`;
+  }
+  s += `<circle r="2.4" fill="#2f6fb3" stroke="#fff" stroke-width=".8"/>`;
+  svg.innerHTML = s;
+}
+/* --- prima persona --- */
+const relAng = b => ((b - E.heading + 540) % 360) - 180;
+const px = rel => 200 + rel / FOV * 400;
+function renderPano(){
+  const H0 = 112;
+  let s = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3e8"/><stop offset="1" stop-color="#dcefff"/></linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa865"/><stop offset="1" stop-color="#5d7f43"/></linearGradient></defs>`;
+  s += `<rect x="0" y="0" width="400" height="${H0}" fill="url(#sky)"/>`;
+  let hp = `M0 ${H0}`;
+  for (let x = 0; x <= 400; x += 4){ const b = Math.round(norm(E.heading + (x - 200) / 400 * FOV)) % 360; hp += ` L${x} ${H0 - 14 - hills[b]}`; }
+  s += `<path d="${hp} L400 ${H0} Z" fill="#9fb3a0"/>`;
+  s += `<rect x="0" y="${H0}" width="400" height="${170 - H0}" fill="url(#gnd)"/>`;
+  for (const v of visibleThings().sort((a, b) => b.d - a.d)){
+    const r = relAng(v.b); if (Math.abs(r) > FOV / 2 + 10) continue;
+    const size = Math.max(14, Math.min(48, (v.tall ? 900 : 650) / Math.max(v.d, 8)));
+    const base = H0 + Math.min(40, 260 / Math.max(v.d, 6));
+    s += `<text x="${px(r)}" y="${base}" font-size="${size}" text-anchor="middle">${v.icon}</text>`;
+  }
+  s += `<rect x="0" y="0" width="400" height="26" fill="#1d2a24" opacity=".85"/>`;
+  for (let d = Math.floor(E.heading - FOV / 2) - 1; d <= E.heading + FOV / 2 + 1; d++){
+    const b = norm(d), x = px(d - E.heading), L = b % 10 === 0 ? 9 : b % 5 === 0 ? 6 : 3;
+    s += `<line x1="${x}" y1="26" x2="${x}" y2="${26 - L}" stroke="#fff" stroke-width="${b % 10 === 0 ? 1 : .6}"/>`;
+    if (b % 10 === 0){ const lbl = {0: "N", 90: "E", 180: "S", 270: "O"}[b] ?? b; s += `<text x="${x}" y="11" font-size="9" text-anchor="middle" fill="${b === 0 ? "#ff7b6b" : "#fff"}" font-weight="700">${lbl}</text>`; }
+  }
+  s += `<line x1="200" y1="0" x2="200" y2="170" stroke="#ff5a36" stroke-width="1"/><path d="M194 26 L200 32 L206 26 Z" fill="#ff5a36"/>`;
+  $("#pano").innerHTML = s;
+}
+function turn(d){ E.heading = norm(E.heading + d); renderPano(); }
+function renderNotes(){ $("#notes").innerHTML = E.notes.length ? E.notes.map(n => `<div>${n}</div>`).join("") : `<div class="hint">Le misure che prendi compariranno qui.</div>`; }
+function renderStats(){ $("#stTr").textContent = E.stats.tr; $("#stUr").textContent = E.stats.ur; $("#stM").textContent = Math.round(trackLen(E.track) * K()); }
+function doWalk(){
+  if (E.done) return;
+  const az = parseFloat($("#azIn").value), d = parseFloat($("#dIn").value);
+  if (isNaN(az) || az < 0 || az >= 360){ $("#walkMsg").innerHTML = `<div class="msg warn">Azimut tra 0 e 359.</div>`; return; }
+  if (isNaN(d) || d <= 0 || d > 200){ $("#walkMsg").innerHTML = `<div class="msg warn">Distanza tra 1 e 200 m.</div>`; return; }
+  clockStart();
+  const r = walk(G, E.real, norm(az - G.delta), d / K());   // l'esploratore cammina in metri
+  E.real = r.pos; E.track.push({...r.pos}); E.stats.tr++;
+  let line = `${pad3(az)}° · ${Math.round(d)} m`;
+  if (r.hit){
+    E.stats.ur++;
+    $("#walkMsg").innerHTML = `<div class="msg warn">💥 <b>Bonk!</b> Dopo ${Math.round(r.traveled * K())} m sei finito contro ${HIT_TEXT[r.hit]}. Ti fermi lì.</div>`;
+    line += ` → bonk dopo ${Math.round(r.traveled * K())} m`;
+  } else $("#walkMsg").innerHTML = `<div class="msg ok">Hai percorso ${Math.round(d)} m verso ${pad3(az)}°.</div>`;
+  E.heading = norm(az); E.sel = null;
+  E.log.push(line);
+  $("#walkLog").innerHTML = E.log.map((l, i) => `<div>${i+1}. ${l}</div>`).reverse().join("");
+  if (TOOL.on){ TOOL.a = TOOL.b = null; TOOL.fixed = false; }
+  renderStats(); renderView();
+  const rc = cellOf(E.real);
+  const dT = dist(E.real, G.targetPos) * K();
+  if (dT <= WIN_R) finish(true);
+  else if (dT <= NEAR_R) $("#walkMsg").innerHTML += `<div class="msg info">👀 La 🚩 è a pochi passi da te! Fermati più vicino (entro ${WIN_R} m) per arrivare.</div>`;
+}
+function finish(won){
+  E.done = true; clockStop();
+  E.best = shortestPath(G, E.track[0], G.targetPos);
+  const walked = trackLen(E.track) * K();
+  let s = defsSvg() + gridSvg() + contentSvg(G, {target: true});
+  if (E.best) s += pathSvg(E.best.path, "#2f8f5b", 1.1, "");
+  s += pathSvg(E.track, "#c62828", 1, "");
+  s += `<circle cx="${E.track[0].x}" cy="${Y(E.track[0].y)}" r="2" fill="#c62828" stroke="#fff" stroke-width=".6"/>`;
+  s += `<circle cx="${E.real.x}" cy="${Y(E.real.y)}" r="1.8" fill="none" stroke="#c62828" stroke-width=".8"/>`;
+  $("#debriefSvg").innerHTML = s;
+  $("#panoBox").classList.add("hidden"); $("#radarBox").classList.add("hidden"); $("#debriefBox").classList.remove("hidden");
+  $("#revealBtn").disabled = true; $("#reportBtn").classList.remove("hidden");
+  const cmp = E.best ? `<p>Hai camminato <b>${Math.round(walked)} m</b>. Il percorso più breve era <b>${Math.round(E.best.len * K())} m</b>${won ? ` (efficienza ${Math.round(100 * E.best.len * K() / Math.max(walked, E.best.len * K()))}%)` : ""}.</p>` : "";
+  $("#modalBox").innerHTML = (won
+    ? `<h2>🚩 Traguardo raggiunto!</h2><p>Tempo <b>${fmtTime(clockSec())}</b> · <b>${E.stats.tr}</b> tratti · <b>${E.stats.ur}</b> urti.</p>`
+    : `<h2>🏳️ Partita finita</h2><p>Tempo <b>${fmtTime(clockSec())}</b>. Eri in <b>${cellName(cellOf(E.real))}</b>.</p>`) + cmp +
+    `<p class="hint">Ora vedi la carta: in rosso il tuo percorso, in verde il più breve.</p><div class="row"><button class="primary" id="mClose">Guarda la carta</button><button id="mReport">🔗 Copia link resoconto</button><button id="mShare">💬 Condividi com'è andata</button></div><p class="hint" style="margin:8px 0 0">«Condividi» apre il modulo anonimo con i numeri della partita già inseriti: aggiungi un commento se vuoi.</p>`;
+  $("#modal").classList.remove("hidden");
+  $("#mClose").onclick = () => $("#modal").classList.add("hidden");
+  $("#mReport").onclick = copyReport;
+  $("#mShare").onclick = () => openFeedback(gameResult(won));
+}
+const encodePts = arr => arr.map(p => Math.round(p.x * 10) + "." + Math.round(p.y * 10)).join("_");
+const decodePts = s => s ? s.split("_").map(t => { const [x, y] = t.split("."); return {x: +x / 10, y: +y / 10}; }).filter(p => !isNaN(p.x) && !isNaN(p.y)) : [];
+function copyReport(){
+  const u = new URL(location.href);
+  u.searchParams.set("c", G.code); u.searchParams.set("r", "arb"); u.searchParams.set("l", LEVEL); u.searchParams.set("z", SZ);
+  const h = new URLSearchParams();
+  h.set("real", encodePts(E.track));
+  h.set("st", [E.stats.tr, E.stats.ur, dist(E.real, G.targetPos) * K() <= WIN_R ? 1 : 0, Math.round(clockSec())].join("."));
+  u.hash = h.toString();
+  copyText(u.toString());
+}
+function espEvents(){
+  document.querySelectorAll(".turn button[data-t]").forEach(b => b.onclick = () => turn(+b.dataset.t));
+  $("#walkBtn").onclick = doWalk;
+  $("#dIn").addEventListener("keydown", e => { if (e.key === "Enter") doWalk(); });
+  $("#reportBtn").onclick = copyReport;
+  let armed = false;
+  $("#revealBtn").onclick = () => {
+    if (E.done) return;
+    if (!armed){ armed = true; $("#revealBtn").textContent = "Sicuro? Tocca di nuovo"; setTimeout(() => { armed = false; $("#revealBtn").textContent = "🏳️ Mi arrendo (fine)"; }, 3000); return; }
+    finish(false);
+  };
+  // rosa
+  const radar = $("#radar");
+  radar.addEventListener("click", e => {
+    if (ROLE !== "esp" || E.done) return;
+    const p = svgPoint(radar, e);
+    let best = null;
+    for (const v of radarItems()){ const q = radarPos(v), d = Math.hypot(q.x - p.x, q.y - p.y); if (d < 8 && (!best || d < best.d)) best = {v, d}; }
+    if (!best){ E.sel = null; renderRadar(); return; }
+    E.sel = best.v.key;
+    if (AID()){
+      const v = best.v;
+      E.notes.unshift(`${v.icon} ${v.name}: <span class="az">${pad3(v.b)}°</span>${v.key === "flag" ? ` · <span class="az">${Math.round(v.d)} m</span>` : ""}`);
+      renderNotes();
+    }
+    renderRadar();
+  });
+  // panorama
+  const pano = $("#pano"); let drag = null;
+  pano.addEventListener("pointerdown", e => { drag = {x: e.clientX, h: E.heading}; pano.setPointerCapture(e.pointerId); });
+  pano.addEventListener("pointermove", e => { if (!drag) return; const w = pano.getBoundingClientRect().width; E.heading = norm(drag.h - (e.clientX - drag.x) / w * FOV); renderPano(); });
+  const end = () => { if (drag){ E.heading = Math.round(E.heading * 2) / 2; drag = null; renderPano(); } };
+  pano.addEventListener("pointerup", end); pano.addEventListener("pointercancel", end);
+  document.addEventListener("keydown", e => {
+    if (ROLE !== "esp" || LEVEL !== "d" || E.done || e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowLeft") turn(e.shiftKey ? -10 : -1);
+    if (e.key === "ArrowRight") turn(e.shiftKey ? 10 : 1);
+  });
+}
+
+/* ===================== ARBITRO ===================== */
+function initArb(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  const real = decodePts(h.get("real"));
+  const st = (h.get("st") || "").split(".").map(Number);
+  const best = shortestPath(G, G.startPos, G.targetPos);
+  let s = defsSvg() + gridSvg() + contentSvg(G, {target: true});
+  if (best) s += pathSvg(best.path, "#2f8f5b", 1.1, "");
+  s += pathSvg(real, "#c62828", 1, "");
+  const st0 = G.startPos;
+  s += `<circle cx="${st0.x}" cy="${Y(st0.y)}" r="2.6" fill="#c62828" stroke="#fff" stroke-width=".7"/>`;
+  if (real.length > 1){ const e = real[real.length - 1]; s += `<circle cx="${e.x}" cy="${Y(e.y)}" r="1.8" fill="none" stroke="#c62828" stroke-width=".8"/>`; }
+  s += northArrow(AX, 12, -G.delta);
+  s += `<text x="${AX}" y="31" font-size="3" text-anchor="middle" fill="#6b6458">freccia a ${pad3(-G.delta)}°</text>`;
+  s += scaleBar();
+  $("#arbSvg").innerHTML = s;
+  let info = `<p style="margin:0 0 6px">Partenza vera: <b>${cellName(G.start)}</b> · Traguardo: <b>${cellName(G.target)}</b> · Freccia del nord a <b>${pad3(-G.delta)}°</b> sul goniometro della griglia (traccia: azimut + ${Math.round(norm(-G.delta))}, detta: griglia − ${Math.round(norm(-G.delta))})</p>`;
+  if (best) info += `<p style="margin:0 0 6px">Percorso più breve: <b>${Math.round(best.len * K())} m</b>${real.length > 1 ? ` · l'esploratore ha camminato <b>${Math.round(trackLen(real) * K())} m</b>` : ""}${G.S !== 1000 ? ` · scala 1:${G.S} (1 casella = ${f1(CELL * K())} m)` : ""}</p>`;
+  info += real.length ? `<div class="msg ${st[2] ? "ok" : "info"}">${st[2] ? "🚩 Traguardo raggiunto." : "Partita conclusa senza arrivare."} Tempo <b>${isNaN(st[3]) ? "?" : fmtTime(st[3])}</b> · tratti ${st[0] ?? "?"} · urti ${st[1] ?? "?"}.</div>`
+    : `<div class="hint">Nessun resoconto caricato. A fine partita l'esploratore può copiare un «link resoconto»: aprilo qui per rivedere percorso e tempo.</div>`;
+  $("#arbReport").innerHTML = info;
+}
+
+/* ===================== feedback (modulo Google anonimo) ===================== */
+const VERSION = "0.9";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdLQXCS-11sfNhQ_O_6hmwig_rUGVjhGiHMsAXqNPLeu9LXXQ/viewform?usp=pp_url";
+const F_SEZ = "entry.908656893", F_RIS = "entry.794702187";
+function feedbackContext(){
+  if (!G) return `v${VERSION} · pagina iniziale`;
+  const role = {nav: "navigatore", esp: "esploratore", arb: "arbitro"}[ROLE] || "";
+  return `v${VERSION} · livello ${LV_NAME[LEVEL]} · partita ${SZ === "l" ? "lunga" : "breve"} · codice ${G.code} · ${role}`;
+}
+function openFeedback(result){
+  let u = FORM_URL + "&" + F_SEZ + "=" + encodeURIComponent(feedbackContext());
+  if (result) u += "&" + F_RIS + "=" + encodeURIComponent(result);
+  window.open(u, "_blank", "noopener");
+}
+function gameResult(won){
+  const walked = trackLen(E.track) * K(), best = E.best ? E.best.len * K() : null;
+  return [won ? "arrivato" : "non arrivato", `tempo ${fmtTime(clockSec())}`, `tratti ${E.stats.tr}`, `urti ${E.stats.ur}`, `metri ${Math.round(walked)}`,
+    best ? `percorso più breve ${Math.round(best)} m` : "", best && won ? `efficienza ${Math.round(100 * best / Math.max(walked, best))}%` : ""].filter(Boolean).join(" · ");
+}
+$("#fbBtn").onclick = () => openFeedback(ROLE === "esp" && E.done ? gameResult(dist(E.real, G.targetPos) * K() <= WIN_R) : "");
+$("#fbHomeBtn").onclick = () => openFeedback("");
+
+/* ===================== avvio ===================== */
+function genCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+$("#genBtn").onclick = () => { $("#codeIn").value = genCode(); };
+document.querySelectorAll(".roleBtn").forEach(b => b.onclick = () => {
+  let code = $("#codeIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!code){ code = genCode(); $("#codeIn").value = code; }
+  setLevel(document.querySelector('input[name="lv"]:checked').value);
+  setSize(document.querySelector('input[name="sz"]:checked').value);
+  showRole(b.dataset.role, code);
+});
+$("#exitBtn").onclick = () => { location.href = location.pathname; };
+$("#clockBtn").onclick = () => { CLK.t0 ? clockStop() : clockStart(); };
+$("#linkBtn").onclick = () => {
+  const u = new URL(location.pathname, location.href);
+  u.searchParams.set("c", G.code); u.searchParams.set("r", ROLE === "nav" ? "esp" : "nav"); u.searchParams.set("l", LEVEL); u.searchParams.set("z", SZ);
+  copyText(u.toString());
+};
+$("#fsBtn").onclick = () => { const c = $("#theoryCard"); $("#theoryDet").open = true; if (document.fullscreenElement) document.exitFullscreen(); else if (c.requestFullscreen) c.requestFullscreen(); };
+navEvents(); espEvents();
+(function(){
+  const p = new URLSearchParams(location.search);
+  const c = (p.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), r = p.get("r");
+  if (c) $("#codeIn").value = c;
+  setLevel(p.get("l") || "f"); setSize(p.get("z") || "b");
+  const rb = document.querySelector(`input[name="lv"][value="${LEVEL}"]`); if (rb) rb.checked = true;
+  const zb = document.querySelector(`input[name="sz"][value="${SZ}"]`); if (zb) zb.checked = true;
+  if (c && ["nav", "esp", "arb"].includes(r)) showRole(r, c);
+})();
+</script>
+</body>
+</html>
