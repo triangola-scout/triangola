@@ -200,7 +200,7 @@ avviaInstallazione();
 // Quando arriva una versione nuova del sito, compare l'avviso "Aggiorna".
 if ("serviceWorker" in navigator && location.protocol !== "file:"){
   const cera = !!navigator.serviceWorker.controller;     // alla prima visita non c'è niente da aggiornare
-  navigator.serviceWorker.register("sw.js").then(reg => {
+  navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(reg => {
     const controlla = () => reg.update().catch(() => {});
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") controlla(); });
     setInterval(controlla, 30 * 60 * 1000);

@@ -22,7 +22,7 @@ Il percorso è diviso in **12 sezioni a difficoltà crescente**. Ognuna si apre 
 
 ## Stato
 
-Versione **0.2.0**.
+Versione **0.2.2**. Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli.
 - Le missioni delle sezioni 4–8 usano per ora il **prototipo** del gioco (cartella `prototipo/`).
@@ -39,6 +39,8 @@ Il sito usa moduli JavaScript, che i browser non caricano aprendo `index.html` c
 
 ```
 index.html              pagina unica del sito
+versione.js             numero di versione (si cambia solo qui)
+CHANGELOG.md            cosa è cambiato in ogni versione
 css/stile.css           stile comune
 js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
 js/dati.js              le 12 sezioni, i livelli e i prerequisiti: si modifica qui
@@ -56,9 +58,22 @@ assets/                 icone
 
 Per aggiungere la teoria di una sezione: crea `teoria/NN.html` e scrivi il nome del file nel campo `teoria` della sezione in `js/dati.js`. Ricordati di aggiungerlo anche all'elenco `FILE` in `sw.js`, così funziona offline.
 
-## Pubblicazione
+## Versioni e pubblicazione
 
-Il sito è pubblicato con GitHub Pages dal ramo `main`. Ad ogni nuova versione aggiorna il numero in `js/feedback.js` e la costante `VERSIONE` in `sw.js`.
+Il sito usa il versionamento semantico **MAGGIORE.MINORE.CORREZIONE**:
+
+- **correzione** (0.2.1 → 0.2.2): errori corretti, piccoli ritocchi;
+- **minore** (0.2 → 0.3): qualcosa di nuovo, come una sezione o un livello;
+- **maggiore** (0.x → 1.0): prima versione ufficiale o cambiamenti importanti. Finché è 0, il sito è in costruzione.
+
+Per pubblicare una nuova versione:
+
+1. cambia il numero in **`versione.js`** (è l'unico punto);
+2. aggiungi in cima a **`CHANGELOG.md`** cosa è cambiato;
+3. su `develop`: commit e push; poi pull request da `develop` a `main` e merge;
+4. su GitHub: **Releases → Draft a new release**, tag `vX.Y.Z` su `main`, descrizione presa dal CHANGELOG, **Publish release**.
+
+GitHub Pages pubblica da `main`. Chi ha già il sito vedrà l'avviso «È disponibile una nuova versione».
 
 ## Commenti e idee
 
