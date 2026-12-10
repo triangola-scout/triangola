@@ -12,6 +12,7 @@ import {avviaInstallazione} from "./installa.js";
 const $ = s => document.querySelector(s);
 const main = () => $("#pagina");
 let dove = "pagina iniziale";
+let giro = 0;   // cresce a ogni cambio di pagina: una risposta arrivata tardi per una pagina già lasciata viene ignorata
 
 /* ---------- piccoli pezzi riutilizzati ---------- */
 const badgeEta = s => `<span class="badge eta-${s.eta}" title="${ETA[s.eta].nome}">${ETA[s.eta].breve}</span>`;
@@ -99,7 +100,7 @@ function paginaSezione(n){
 }
 
 /* ---------- teoria ---------- */
-async function paginaTeoria(n, livello){
+async function paginaTeoria(n, livello, mio){
   const s = sezione(n); if (!s) return paginaHome();
   dove = `teoria sezione ${s.n}${livello ? " livello " + livello : ""}`;
   let h = `<p><a href="#/sezione/${s.n}" class="indietro">← ${nomeSez(s.n)}</a></p>`;
@@ -119,11 +120,13 @@ async function paginaTeoria(n, livello){
   try {
     const r = await fetch(`teoria/${file}`); if (!r.ok) throw new Error(r.status);
     const testo = await r.text();
+    if (mio !== giro) return;            // nel frattempo si è cambiata pagina
     main().innerHTML = h + `<div class="row fine"><button id="fsBtn" class="btn">⛶ Schermo intero</button></div><article class="teoria-testo" id="teoria">${testo}</article>
       <p class="centro"><a class="btn primario" href="#/sezione/${s.n}">Ho letto: andiamo a giocare →</a></p>`;
     PR.segnaTeoria(s.n);
     $("#fsBtn").onclick = () => { const t = $("#teoria"); if (document.fullscreenElement) document.exitFullscreen(); else if (t.requestFullscreen) t.requestFullscreen(); };
   } catch(e){
+    if (mio !== giro) return;
     main().innerHTML = h + `<div class="msg avviso">Non riesco a caricare la teoria. Se stai aprendo il sito come file dal computer, usa un server locale (vedi README).</div>`;
   }
 }
@@ -165,9 +168,10 @@ function paginaInfo(){
 
 /* ---------- navigazione ---------- */
 function vai(){
+  const mio = ++giro;
   const parti = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parti[0] === "sezione") paginaSezione(parti[1]);
-  else if (parti[0] === "teoria") paginaTeoria(parti[1], parti[2]);
+  else if (parti[0] === "teoria") paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === "info") paginaInfo();
   else paginaHome();
   window.scrollTo(0, 0);
