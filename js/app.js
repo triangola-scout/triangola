@@ -132,6 +132,14 @@ function paginaInfo(){
   dove = "info";
   main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p>
     <h2>Informazioni</h2>
+    <section class="scheda"><h3>Installa Triangola! sul telefono</h3>
+      <p>Così ha la sua icona, si apre a schermo intero e funziona anche senza rete.</p>
+      <ul>
+        <li><b>Android</b> (Chrome, Firefox, Edge, Samsung Internet): menu ⋮ → <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</li>
+        <li><b>iPhone e iPad</b>: tocca <b>Condividi</b> (il quadrato con la freccia) → <b>Aggiungi alla schermata Home</b>. Su iOS meno recenti funziona solo da Safari.</li>
+        <li><b>Computer</b>: con Chrome o Edge, l'icona di installazione nella barra degli indirizzi; con Safari su Mac, <b>File → Aggiungi al Dock</b>.</li>
+      </ul>
+      <p class="hint">Se il tuo browser non lo permette, nessun problema: il gioco funziona lo stesso nel browser.</p></section>
     <section class="scheda"><h3>I tuoi progressi</h3>
       <p>Sono salvati solo su questo dispositivo, nel browser: nessuno li vede, nemmeno i capi. Per spostarli su un altro dispositivo copia il codice e incollalo là.</p>
       <div class="row"><button class="btn" id="espBtn">📋 Copia codice progressi</button></div>
