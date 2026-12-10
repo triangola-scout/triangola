@@ -7,6 +7,7 @@
 import {SEZIONI, ETA, TIPO, sezione} from "./dati.js";
 import * as PR from "./progressi.js";
 import {apriFeedback, VERSIONE, MAIL} from "./feedback.js";
+import {avviaInstallazione} from "./installa.js";
 
 const $ = s => document.querySelector(s);
 const main = () => $("#pagina");
@@ -174,6 +175,8 @@ function vai(){
 window.addEventListener("hashchange", vai);
 $("#fbBtn").onclick = () => apriFeedback(dove);
 vai();
+
+avviaInstallazione();
 
 // PWA: funziona anche offline dopo la prima visita
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
