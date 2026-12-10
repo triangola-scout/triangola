@@ -4,6 +4,8 @@
 // - iPhone e iPad: nessun invito automatico → istruzioni "Condividi → Aggiungi alla schermata Home".
 // - Già installata, o browser che non la permette: nessuna finestra.
 // "Non ora" la nasconde per 14 giorni, "Non chiedere più" per sempre (su questo dispositivo).
+// Pulsante fisso "📲 Installa" in alto solo dove il browser permette l'installazione diretta;
+// sparisce quando il sito sa (o ricorda) di essere già installato.
 
 const CHIAVE = "triangola.installa";
 const GIORNI_PAUSA = 14;
@@ -11,8 +13,11 @@ const GIORNI_PAUSA = 14;
 let invito = null;           // evento salvato dal browser
 let mostrata = false;
 
-const giaInstallata = () =>
+const inApp = () =>
   matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
+// Installata = aperta ora come app, oppure ricordato da una volta precedente su questo dispositivo
+const giaInstallata = () => inApp() || leggi().installata === true;
+function ricordaInstallata(){ const s = leggi(); s.installata = true; scrivi(s); }
 
 const suIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // iPad che si presenta come Mac
@@ -30,8 +35,9 @@ function daNonMostrare(){
 function chiudi(scelta){
   const m = document.getElementById("installa-modale");
   if (m) m.remove();
-  if (scelta === "dopo") scrivi({finoA: Date.now() + GIORNI_PAUSA * 864e5});
-  if (scelta === "mai") scrivi({mai: true});
+  const s = leggi();
+  if (scelta === "dopo") scrivi({...s, finoA: Date.now() + GIORNI_PAUSA * 864e5});
+  if (scelta === "mai") scrivi({...s, mai: true});
 }
 
 function mostra(tipo, forza){
@@ -69,16 +75,21 @@ function mostra(tipo, forza){
     if (a === "installa" && invito){
       invito.prompt();
       const r = await invito.userChoice.catch(() => null);
-      if (r && r.outcome === "accepted"){ invito = null; pulsante(false); }
+      if (r && r.outcome === "accepted"){ invito = null; ricordaInstallata(); pulsante(false); }
       chiudi(r && r.outcome === "accepted" ? null : "dopo");
-    } else if (a === "ok") chiudi("dopo");
+    } else if (a === "ok") chiudi("mai");          // iPhone: sa come fare, non lo richiediamo
     else chiudi(a);
   });
   m.querySelector("[data-a]").focus();
 }
 
-export function avviaInstallazione(){
+export async function avviaInstallazione(){
+  if (inApp()){ ricordaInstallata(); return; }
   if (giaInstallata()) return;
+  // Chrome per Android: chiede al sistema se la nostra app è già installata
+  if (navigator.getInstalledRelatedApps){
+    try { if ((await navigator.getInstalledRelatedApps()).length){ ricordaInstallata(); return; } } catch(e){}
+  }
   // Browser che offrono l'installazione: salvo l'invito e mostro la nostra finestra
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
@@ -86,20 +97,20 @@ export function avviaInstallazione(){
     pulsante(true);
     setTimeout(() => mostra("prompt"), 1200);
   });
-  window.addEventListener("appinstalled", () => { chiudi(null); pulsante(false); });
-  // iPhone / iPad: nessun evento, mostro le istruzioni
-  if (suIOS()){ pulsante(true); setTimeout(() => mostra("ios"), 1500); }
+  window.addEventListener("appinstalled", () => { ricordaInstallata(); chiudi(null); pulsante(false); });
+  // iPhone / iPad: nessun evento e nessun modo di sapere se è già installata:
+  // solo la finestra con le istruzioni (una volta), niente pulsante fisso
+  if (suIOS()) setTimeout(() => mostra("ios"), 1500);
 }
 
 // Pulsante fisso "📲 Installa" in alto: visibile solo quando l'installazione è possibile
 function pulsante(visibile){
   const b = document.getElementById("installaBtn"); if (!b) return;
-  b.hidden = !visibile;
+  b.hidden = !visibile || giaInstallata();
   b.onclick = async () => {
-    if (invito){                       // Android / computer: conferma del browser, subito
-      invito.prompt();
-      const r = await invito.userChoice.catch(() => null);
-      if (r && r.outcome === "accepted"){ invito = null; pulsante(false); }
-    } else if (suIOS()) mostra("ios", true);   // iPhone: istruzioni, anche dopo "Non chiedere più"
+    if (!invito) return;               // Android / computer: conferma del browser, subito
+    invito.prompt();
+    const r = await invito.userChoice.catch(() => null);
+    if (r && r.outcome === "accepted"){ invito = null; ricordaInstallata(); pulsante(false); }
   };
 }
