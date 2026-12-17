@@ -38,10 +38,18 @@ import { creaCampo, campoSvg, cammina, visibili, dist, azimutTra } from '../js/m
 // cartaNavigatore(el, campo, {...}): la carta del navigatore, con il goniometro e il segno 🧒.
 // marciaEsploratore(el, campo, {...}): il paesaggio dell'esploratore con la bussola, la tastiera
 //   dei metri, gli urti, il diario dei tratti e l'arrivo alla bandiera.
-import { cartaNavigatore, marciaEsploratore } from '../js/motore/missione.js';
 
-// Il contenitore della pagina: <main id="speciale"> in speciale/index.html.
+
+
+
+import { cartaNavigatore, marciaEsploratore } from '../js/motore/missione.js';
+const PREDATORS = [{name:"wolf",icon:"🐺"},{name:"bear",icon:"🐻"},{name:"viper",icon:"🐍"}];
+
 const el = document.querySelector('#speciale');
+
+
+
+
 
 // -------------------------------------------------------------------------------------
 // 1. SCHERMATA INIZIALE: ruolo e codice partita
@@ -66,10 +74,22 @@ function avvia(ruolo, codice) {
   // Il generatore della partita: il seme contiene il codice, quindi i due telefoni
   // ottengono gli stessi numeri e quindi lo stesso campo.
   const r = generatore(`speciale-${codice}`);
-
   // Il campo: nord in alto (ruotata: false) e circa il 15% di ostacoli (densita: .15).
   // Altre opzioni possibili: declinazione: true, rilievo: true (colline e curve di livello).
   const campo = creaCampo(r, { ruotata: false, densita: 0.15 });
+  let posizionewolf ={x:r.intero(1000),y:r.intero(1000)};
+  let posizionebear ={x:r.intero(1000),y:r.intero(1000)};
+  let posizioneviper ={x:r.intero(1000),y:r.intero(1000)};
+  let azimutwolf = r.intero(360);
+  let azimutbear = r.intero(360);
+  let azimutviper = r.intero(360);
+  let meterswolf = r.intero(10);
+  let metersbear = r.intero(10);
+  let metersviper = r.intero(10);
+  let statewolf = 'follow';
+  let statebear = 'follow';
+  let stateviper = 'follow';
+  const ACTIVE = [{identità:"wolf",icon:"🐺",posizione:posizionewolf, azimut:azimutwolf, metri:meterswolf,state:statewolf},{icon:"🐻",posizione:posizionebear,azimut:azimutbear,metri:metersbear,state:statebear},{icon:"🐍",posizione:posizioneviper, azimut:azimutviper, metri:metersviper,state:stateviper}];
 
   // TODO — I NEMICI E IL TRAGUARDO CHE CAMBIA.
   // Regola d'oro: i telefoni NON si parlano. Dove sono i nemici al turno n deve potersi
@@ -110,4 +130,14 @@ function avvia(ruolo, codice) {
       },
     });
   }
+}
+
+function MoveAnimals(campo,ACTIVE)
+{
+for(let predator of ACTIVE)
+{
+let newposition=cammina(campo,predator.posizione,predator.azimut,predator.metri);
+predator.posizione=newposition;
+}
+
 }
