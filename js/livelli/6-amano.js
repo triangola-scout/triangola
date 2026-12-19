@@ -1,9 +1,8 @@
-// Sezione 6 · Missione «La carta in mano: cosa ho a destra?» (in coppia)
+// Sezione 6 · Missione «Cosa ho a destra?» (in coppia)
 // L'esploratore è fermo al centro di una carta con otto punti di riferimento tutto intorno. A ogni giro si gira verso un punto di riferimento,
-// legge l'azimut con la bussola e lo dice al navigatore: «guardo il campanile, a 230°». Il navigatore gira la sua
-// carta finché quella direzione è in alto (avanti), come se la tenesse in mano guardando dove guarda l'esploratore.
-// Poi l'esploratore chiede «cosa ho alla mia destra?» (o a sinistra, o alle spalle): il navigatore risponde guardando
-// la carta orientata. L'esploratore tocca la risposta: il suo telefono sa se è giusta. Cinque giri.
+// legge l'azimut con la bussola e lo dice al navigatore: «guardo il campanile, a 230°». Poi chiede «cosa ho alla mia
+// destra?» (o a sinistra, o alle spalle). Il navigatore, con la carta a nord in alto, fa il conto (+90°, −90°,
+// ±180°) e cerca sulla carta, con il goniometro attorno all'esploratore, cosa c'è in quella direzione. L'esploratore tocca la risposta: il suo telefono sa se è giusta. Cinque giri.
 import { generatore } from '../motore/caso.js';
 import { scenaConBussola } from '../motore/bussola.js';
 
@@ -50,28 +49,42 @@ export function avvia(el, api) {
   return esploratore(el, api, R);
 }
 
-// ------------------------------------------------------------------ navigatore: la carta da girare
+// ------------------------------------------------------------------ navigatore: la carta con il nord in alto
+// La carta non si gira: il navigatore fa il conto. Destra = azimut + 90°, sinistra = azimut − 90°,
+// alle spalle = il reciproco (± 180°). Attorno all'esploratore c'è un goniometro; toccando un punto di riferimento
+// si vede il suo azimut dal centro.
+function goniometro() {
+  let s = '<circle cx="500" cy="500" r="470" fill="none" stroke="#1f6fb3" stroke-opacity=".5" stroke-width="4"/>';
+  for (let g = 0; g < 360; g += 10) {
+    const a = (g * Math.PI) / 180, lungo = g % 30 ? 16 : 34, x = Math.sin(a), y = -Math.cos(a);
+    s += `<line x1="${500 + x * 470}" y1="${500 + y * 470}" x2="${500 + x * (470 - lungo)}" y2="${500 + y * (470 - lungo)}" stroke="#1f6fb3" stroke-width="${g % 30 ? 3 : 5}"/>`;
+    if (!(g % 30)) s += `<text x="${(500 + x * 405).toFixed(0)}" y="${(500 + y * 405 + 12).toFixed(0)}" font-size="34" font-weight="700" text-anchor="middle" fill="#1f6fb3">${tre(g)}</text>`;
+  }
+  return s;
+}
+
 function navigatore(el, api, R) {
-  let rot = 0;
-  const carta = cartaSvg(R);
   el.innerHTML = `<div class="missione">
-      <div class="quiz-testa"><span>La carta in mano</span><span>codice ${api.codice}</span></div>
-      <p class="domanda">L'esploratore è fermo al centro della carta 🔵. Ti dirà verso cosa guarda e il suo azimut: <b>gira la carta</b> finché quella direzione è <b>in alto</b>, come se tu fossi lì e guardassi dove guarda lui. Poi ti chiederà cosa ha a destra, a sinistra o alle spalle: rispondi guardando la carta girata.</p>
-      <div class="cm-carta-box"><svg class="cm-carta" viewBox="-720 -720 1440 1440" role="img" aria-label="La carta del campo, da girare"><g class="am-giro">${carta}</g></svg></div>
-      <p class="centro cm-tasti"><button class="btn piccolo" data-g="-15" aria-label="Gira la carta a sinistra di 15 gradi">↺ 15°</button><button class="btn piccolo" data-g="-5" aria-label="Gira la carta a sinistra di 5 gradi">↺ 5°</button>
-        <button class="btn piccolo" data-g="5" aria-label="Gira la carta a destra di 5 gradi">↻ 5°</button><button class="btn piccolo" data-g="15" aria-label="Gira la carta a destra di 15 gradi">↻ 15°</button></p>
-      <p class="hint centro am-giro-testo">Carta con il nord in alto.</p>
-      <p class="hint">Trucco: se l'esploratore guarda a 230°, gira la carta di 230° in senso antiorario (↺): così i 230° finiscono in alto. Il nord della carta (la freccia) allora punta 230° a sinistra di «avanti».</p>
+      <div class="quiz-testa"><span>Cosa ho a destra?</span><span>codice ${api.codice}</span></div>
+      <p class="domanda">L'esploratore è fermo al centro 🔵. Ti dirà verso cosa guarda e il suo azimut, poi ti chiederà cosa ha <b>a destra, a sinistra o alle spalle</b>. Fai il conto e cerca sulla carta cosa c'è in quella direzione.</p>
+      <ul class="hint"><li><b>A destra</b>: azimut + 90° (se passi 360, togli 360).</li><li><b>A sinistra</b>: azimut − 90° (se va sotto 0, aggiungi 360).</li><li><b>Alle spalle</b>: il reciproco, azimut ± 180°.</li></ul>
+      <p class="hint">Per esempio: guarda a 230° → a destra 320°, a sinistra 140°, alle spalle 050°. Tocca un punto di riferimento per vedere il suo azimut dal centro.</p>
+      <div class="cm-carta-box"><svg class="cm-carta am-carta" viewBox="0 0 1000 1000" role="img" aria-label="La carta con l'esploratore al centro e il goniometro">${cartaSvg(R)}${goniometro()}<g class="am-linea"></g></svg></div>
+      <p class="centro am-lettura" aria-live="polite"></p>
       <div id="risultato"></div>
     </div>`;
-  const g = el.querySelector('.am-giro');
-  const disegna = () => {
-    g.setAttribute('transform', `rotate(${rot}) translate(-500 -500)`);
-    const avanti = ((-rot % 360) + 360) % 360;
-    el.querySelector('.am-giro-testo').textContent = avanti ? `In alto (avanti) adesso c'è la direzione ${tre(avanti)}°.` : 'Carta con il nord in alto.';
-  };
-  el.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { rot = (rot + Number(b.dataset.g)) % 360; disegna(); }));
-  disegna();
+  const svg = el.querySelector('.am-carta');
+  svg.addEventListener('click', (e) => {
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    // il punto di riferimento più vicino al tocco
+    const o = R.map((q) => ({ q, d: Math.hypot(q.x - p.x, 1000 - q.y - p.y) })).sort((a, b) => a.d - b.d)[0];
+    if (!o || o.d > 110) return;
+    el.querySelector('.am-linea').innerHTML = `<line x1="500" y1="500" x2="${o.q.x}" y2="${1000 - o.q.y}" stroke="#c62828" stroke-width="6" stroke-dasharray="18 10"/>`;
+    el.querySelector('.am-lettura').innerHTML = `${o.q.icona} ${o.q.nome}: azimut <b>${tre(o.q.gradi)}°</b> dall'esploratore`;
+  });
   api.chiediRisultato(el.querySelector('#risultato'), `Dopo il giro ${GIRI}, sul telefono dell'esploratore compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.`);
 }
 

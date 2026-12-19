@@ -154,7 +154,7 @@ export const SEZIONI = [
       { id: '6.a2', tipo: 'allenamento', titolo: 'Orienta la carta con la bussola', durata: 5, gioco: '6-orienta' },
       { id: '6.m1', tipo: 'missione', titolo: 'Il nord in alto', durata: 15, coppia: true, gioco: '6-nordalto' },
       { id: '6.m2', tipo: 'missione', titolo: 'La freccia ruotata', durata: 15, coppia: true, gioco: '6-ruotata' },
-      { id: '6.m3', tipo: 'missione', titolo: 'La carta in mano: cosa ho a destra?', durata: 15, coppia: true, gioco: '6-amano' },
+      { id: '6.m3', tipo: 'missione', titolo: 'Cosa ho a destra?', durata: 15, coppia: true, gioco: '6-amano' },
       {
         id: '6.p',
         tipo: 'prova',

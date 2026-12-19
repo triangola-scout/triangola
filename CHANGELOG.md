@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.9 — in preparazione
+
+- **Sezione 6**, la missione 6.m3 cambia e si chiama **«Cosa ho a destra?»**: il navigatore non gira più la carta. Tiene la carta con il nord in alto e fa il conto: a destra = azimut + 90°, a sinistra = azimut − 90°, alle spalle = il reciproco (± 180°). Intorno all'esploratore c'è un goniometro, e toccando un punto di riferimento si vede il suo azimut. Teoria della sezione 6 aggiornata.
+
 ## 0.12.8 — in preparazione
 
 - **Sezione 6**, nuova missione in coppia **«La carta in mano: cosa ho a destra?»** (6.m3): l'esploratore, fermo alla partenza, si gira verso un punto di riferimento, legge l'azimut e lo dice; il navigatore gira la carta (↺ ↻) finché quella direzione è in alto e risponde a «cosa ho a destra / a sinistra / alle spalle?». L'esploratore tocca la risposta e il suo telefono la controlla: 5 giri, ne servono 3. Paragrafo nuovo nella teoria della sezione 6.
