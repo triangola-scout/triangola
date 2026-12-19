@@ -3,6 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.8 — in preparazione
+
+- **Sezione 6**, nuova missione in coppia **«La carta in mano: cosa ho a destra?»** (6.m3): l'esploratore, fermo alla partenza, si gira verso un punto di riferimento, legge l'azimut e lo dice; il navigatore gira la carta (↺ ↻) finché quella direzione è in alto e risponde a «cosa ho a destra / a sinistra / alle spalle?». L'esploratore tocca la risposta e il suo telefono la controlla: 5 giri, ne servono 3. Paragrafo nuovo nella teoria della sezione 6.
+- **Sezione 12**, nuova missione da soli **«Cammina con la carta in mano»** (12.m3), una simulazione: si cammina su una rete di sentieri verso una meta, sopra si vede il sentiero davanti e sotto c'è la carta tenuta in mano, che gira con chi cammina. Bisogna riorientarla (↺ ↻) finché il sentiero punta in avanti, tenere il pollice 👍 dove si è (si trascina sulla carta) e ai bivi scegliere il sentiero toccandolo nella vista. A ogni cosa passata e a ogni bivio si controllano di nascosto pollice (entro 70 m) e carta (entro 30°); alla fine la carta con ✅ e ❌ e l'elenco dei controlli. Si supera con il 60%.
+- **Sezione 12, cose più vere lungo i sentieri**: al posto di masso, quercia, catasta e panchina (che sulle carte non ci sono) ora ci sono sorgente, guado, stazzo, uscita dal bosco e linea elettrica, disegnati anche sulla carta (torrente sotto ponte e guado, bosco prima dell'uscita, linea elettrica con i tralicci). Il racconto usa frasi vere («Attraversi il torrente al guado», «Esci dal bosco»). In «Spuntare i punti di controllo» c'è la domanda sul **tempo**: il punto doveva arrivare dopo 15 minuti, ne sono passati 30: cosa fai?
+
 ## 0.12.7 — in preparazione
 
 - **Modalità sviluppatore** (pagina Info, con il PIN): nuova parte «🗺️ Carte: punti e disegni», con l'elenco delle carte di `js/carte.js` e per ognuna i pulsanti 📍 Punti e ✏️ Disegno. Così alle pagine Calibra si arriva senza scrivere l'indirizzo; ai ragazzi restano nascoste.
