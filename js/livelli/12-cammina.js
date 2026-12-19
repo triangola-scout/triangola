@@ -124,7 +124,7 @@ export function avvia(el, api) {
     // le cose lungo il tratto
     tr.cose.forEach((c, i) => {
       const id = k * 10 + i;
-      if (s >= c.t * L && ultimaCosa < id) { ultimaCosa = id; controlla(c.nome); msg(`Passi ${c.nome} ${c.icona}.`); attesa = 8; }
+      if (s >= c.t * L && ultimaCosa < id) { ultimaCosa = id; controlla(c.nome); msg(`${c.frase} ${c.icona}.`); attesa = 8; }
     });
     disegnaVista();
     if (s >= L) {

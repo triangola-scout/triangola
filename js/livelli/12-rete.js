@@ -11,11 +11,26 @@
 
 import { numeroSentiero } from './12-segni.js';
 
+// le cose lungo i sentieri: solo cose che sulle carte vere ci sono (simbolo, nome o forma) e che sul terreno
+// si riconoscono. frase: come si dice quando la passi
 const COSE = [
-  { icona: '🌉', nome: 'il ponte' }, { icona: '⛲', nome: 'la fontana' }, { icona: '✝️', nome: 'la croce' },
-  { icona: '🪨', nome: 'il grande masso' }, { icona: '🌳', nome: 'la grande quercia' }, { icona: '🪵', nome: 'la catasta di legna' },
-  { icona: '🏚️', nome: 'il rudere' }, { icona: '🪑', nome: 'la panchina' },
+  { icona: '🌉', nome: 'il ponte', frase: 'Attraversi il ponte' },
+  { icona: '🌊', nome: 'il guado', frase: 'Attraversi il torrente al guado' },
+  { icona: '⛲', nome: 'la fontana', frase: 'Passi accanto alla fontana' },
+  { icona: '💧', nome: 'la sorgente', frase: 'Passi accanto alla sorgente' },
+  { icona: '✝️', nome: 'la croce', frase: 'Passi accanto alla croce' },
+  { icona: '🏚️', nome: 'il rudere', frase: 'Passi accanto al rudere' },
+  { icona: '🐑', nome: 'lo stazzo', frase: 'Passi accanto allo stazzo' },
+  { icona: '🌲', nome: "l'uscita dal bosco", frase: 'Esci dal bosco' },
+  { icona: '⚡', nome: 'la linea elettrica', frase: 'Passi sotto la linea elettrica' },
 ];
+// le preposizioni con l'articolo: prep('a', 'il ponte') → «al ponte», prep('di', "l'uscita…") → «dell'uscita…»
+const ART = { il: { a: 'al', di: 'del', da: 'dal' }, lo: { a: 'allo', di: 'dello', da: 'dallo' }, la: { a: 'alla', di: 'della', da: 'dalla' } };
+export function prep(p, nome) {
+  if (nome.startsWith("l'")) return `${{ a: 'all', di: 'dell', da: 'dall' }[p]}'${nome.slice(2)}`;
+  const [art, ...resto] = nome.split(' ');
+  return ART[art] ? `${ART[art][p]} ${resto.join(' ')}` : `${p} ${nome}`;
+}
 const METE = [{ icona: '🏠', nome: 'il rifugio' }, { icona: '🛖', nome: 'la malga' }, { icona: '⛪', nome: 'la chiesetta' }, { icona: '🏞️', nome: 'il laghetto' }];
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -92,8 +107,19 @@ export function reteSvg(rete, { segni = [] } = {}) {
   const path = (pts) => 'M' + pts.map((p) => `${X(p.x)},${Y(p.y)}`).join(' L');
   let s = `<svg viewBox="-2 -2 104 112" class="carta-svg rete-svg" role="img" aria-label="Carta dei sentieri" font-family="Arial, sans-serif">
     <rect x="-2" y="-2" width="104" height="112" fill="#fbf8ef"/>`;
-  // il torrente sotto il ponte
-  for (const tr of rete.tratti) for (const c of tr.cose) if (c.icona === '🌉') {
+  // il bosco: il sentiero ci passa dentro fino all'uscita
+  for (const tr of rete.tratti) for (const c of tr.cose) if (c.icona === '🌲') {
+    for (let f = Math.max(0, c.t - 0.35); f < c.t; f += 0.03) { const q = lungo(tr, f); s += `<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="7" fill="#cfe8c2"/>`; }
+  }
+  // la linea elettrica: dritta, di traverso al sentiero, con i tralicci
+  for (const tr of rete.tratti) for (const c of tr.cose) if (c.icona === '⚡') {
+    const a = lungo(tr, Math.max(0, c.t - 0.05)), b = lungo(tr, Math.min(1, c.t + 0.05)), L = dist(a, b) || 1;
+    const nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
+    s += `<line x1="${X(c.x - nx * 400)}" y1="${Y(c.y - ny * 400)}" x2="${X(c.x + nx * 400)}" y2="${Y(c.y + ny * 400)}" stroke="#26241f" stroke-width=".35"/>`;
+    for (const k of [-300, -150, 150, 300]) s += `<circle cx="${X(c.x + nx * k)}" cy="${Y(c.y + ny * k)}" r=".8" fill="#26241f"/>`;
+  }
+  // il torrente sotto il ponte e al guado
+  for (const tr of rete.tratti) for (const c of tr.cose) if (c.icona === '🌉' || c.icona === '🌊') {
     const a = lungo(tr, Math.max(0, c.t - 0.05)), b = lungo(tr, Math.min(1, c.t + 0.05)), L = dist(a, b) || 1;
     const nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
     s += `<path d="M${X(c.x - nx * 220)},${Y(c.y - ny * 220)} Q${X(c.x + 60)},${Y(c.y + 40)} ${X(c.x + nx * 220)},${Y(c.y + ny * 220)}" fill="none" stroke="#3d8fd1" stroke-width=".9"/>`;
