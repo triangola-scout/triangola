@@ -312,13 +312,17 @@ export const SEZIONI = [
   {
     n: 12,
     titolo: 'Tecniche con bussola e carta',
-    breve: "Al bivio: l'azimut del sentiero oppure la bussola lungo il sentiero; che sentiero sto facendo?",
+    breve: "Al bivio: l'azimut del sentiero o la bussola lungo il sentiero; segnavia e cartelli, il pollice sulla carta, i punti di controllo, il punto di arresto; che sentiero sto facendo?",
     eta: 'reparto',
     prima: [6, 11],
     teoria: '12.html',
     livelli: [
       { id: '12.a1', tipo: 'allenamento', titolo: "L'azimut del sentiero", durata: 10, gioco: '12-azimut' },
       { id: '12.a2', tipo: 'allenamento', titolo: 'La bussola lungo il sentiero', durata: 10, gioco: '12-lungo' },
+      { id: '12.a3', tipo: 'allenamento', titolo: 'Segnavia e cartelli', durata: 10, gioco: '12-segnavia' },
+      { id: '12.a4', tipo: 'allenamento', titolo: 'Il pollice sulla carta', durata: 10, gioco: '12-pollice' },
+      { id: '12.a5', tipo: 'allenamento', titolo: 'Spuntare i punti di controllo', durata: 10, gioco: '12-controllo' },
+      { id: '12.a6', tipo: 'allenamento', titolo: 'Il punto di arresto', durata: 10, gioco: '12-arresto' },
       { id: '12.m1', tipo: 'missione', titolo: 'Al bivio', durata: 15, coppia: true, gioco: '12-bivio' },
       {
         id: '12.m2',

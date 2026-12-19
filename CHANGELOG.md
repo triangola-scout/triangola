@@ -12,6 +12,11 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - il navigatore non li vede: li segna sulla carta con **🐺 Segna lupo** (azimut e distanza dall'esploratore); i segni dei turni passati diventano 🐾;
   - tratti al massimo di 100 m; dopo 10 turni arriva il **📻 messaggio radio** con l'indovinello del rifugio (per ora: distanza e rilevamento da un punto di riferimento); al rifugio, missione compiuta;
   - stessa intestazione e stile dei livelli. Il codice è diviso in `speciale.js`, `lupi.js`, `messaggio.js` e `briefing.js`, con i TODO per chi continua (altri indovinelli, difficoltà, altre strategie dei lupi).
+- **Sezione 12**, quattro allenamenti nuovi sui sentieri (con un paragrafo ciascuno nella teoria):
+  - **«Segnavia e cartelli»** (12.a3): riconoscere segnavia, bandierina con il numero, tabella segnavia e tabella località; leggere un palo con le frecce (quale sentiero, quanto tempo, destra o sinistra, la meta più vicina; un tempo non è una distanza); sei sul sentiero giusto se il numero non torna?; cosa fai se non vedi segni da 20 minuti, se il cartello è girato, se al bivio non c'è il cartello;
+  - **«Il pollice sulla carta»** (12.a4): su una piccola rete di sentieri, un racconto di cammino («parti dal parcheggio sul 204, passi il ponte, al bivio giri a destra sul 211…») e la domanda «dove metti il pollice?» tra quattro punti; «sei accanto alla croce: su che sentiero sei?»;
+  - **«Spuntare i punti di controllo»** (12.a5): in che ordine incontri le cose verso la meta, «hai passato il ponte e trovi la croce: sei sul sentiero giusto?», quale cosa dopo il bivio ti conferma la strada;
+  - **«Il punto di arresto»** (12.a6): su una carta con quattro cose numerate, scegliere quella che ti ferma se passi la meta (grande, poco dopo, di traverso), e le domande sul perché.
 - Motore delle missioni: tratto massimo (`maxMetri`), altre cose da vedere nel paesaggio (`oggettiExtra`), segni della carta del navigatore aggiornabili (`fissi(lista)`).
 
 ## 0.12.6 — 19 dicembre 2026

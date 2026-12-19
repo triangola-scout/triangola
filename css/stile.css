@@ -2020,3 +2020,12 @@ pre.codice {
   padding: 12px;
   background: #26241fcc;
 }
+
+/* Sezione 12: segnavia, cartelli e piccole carte dei sentieri */
+.segno-svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  max-height: 260px;
+  margin: 0 auto;
+}
