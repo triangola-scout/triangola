@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.9 — in preparazione
+
+- **Sezione 6**, la missione 6.m3 cambia e diventa **«Orienta la carta con quello che vedi»**: niente bussola e niente freccia del nord. L'esploratore racconta cosa vede davanti, a destra, a sinistra e dietro; il navigatore gira la carta finché quello che lui ha davanti è in alto (la carta è orientata con il terreno) e gli dice da che parte è una cosa nascosta nel bosco, solo con davanti / destra / sinistra / dietro. L'esploratore si gira e preme «È di qua»: il suo telefono controlla (entro 30°). 4 giri, ne servono 3. Teoria della sezione 6: «Orientare la carta senza bussola».
+
 ## 0.12.8 — in preparazione
 
 - **Sezione 6**, nuova missione in coppia **«La carta in mano: cosa ho a destra?»** (6.m3): l'esploratore, fermo alla partenza, si gira verso un punto di riferimento, legge l'azimut e lo dice; il navigatore gira la carta (↺ ↻) finché quella direzione è in alto e risponde a «cosa ho a destra / a sinistra / alle spalle?». L'esploratore tocca la risposta e il suo telefono la controlla: 5 giri, ne servono 3. Paragrafo nuovo nella teoria della sezione 6.
