@@ -24,7 +24,10 @@ function pollice(r) {
   // il racconto
   const frasi = [`Parti dal parcheggio 🅿️ sul sentiero <b>${T[0].numero}</b>.`];
   via.forEach((tr, i) => {
-    if (i) frasi.push(`Al bivio giri <b>${svolta(via[i - 1], tr)}</b>${tr.numero !== via[i - 1].numero ? ` sul <b>${tr.numero}</b>` : `, restando sul ${tr.numero}`}.`);
+    if (i) {
+      const altro = T.find((x) => x.da === tr.da && x !== tr);
+      frasi.push(`Al bivio prendi il sentiero <b>${svolta(via[i - 1], tr, altro)}</b>${tr.numero !== via[i - 1].numero ? `, il <b>${tr.numero}</b>` : `, restando sul ${tr.numero}`}.`);
+    }
     const passate = tr === ultimo ? tr.cose.slice(0, k) : tr.cose;
     for (const c of passate) frasi.push(`Passi ${c.nome} ${c.icona}.`);
   });

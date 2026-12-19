@@ -7,7 +7,7 @@
 //                   nodi: {P, B1, B2, F, E1, E2}, mete: {F, E1, E2}}
 //   lungo(tratto, t)        il punto a una frazione t (0…1) della lunghezza del tratto
 //   reteSvg(rete, {segni})  la carta; segni: [{x, y, lettera}] cerchietti con una lettera
-//   svolta(tratto1, tratto2) 'a destra' | 'a sinistra' | 'dritto' (al bivio tra i due)
+//   svolta(arrivo, preso, altro)  'di destra' | 'di sinistra': il sentiero preso, rispetto all'altro del bivio
 
 import { numeroSentiero } from './12-segni.js';
 
@@ -75,12 +75,15 @@ export function creaRete(r) {
   return { tratti, nodi: { P, B1, B2, F, E1, E2 }, mete: { F: mete[0], E1: mete[1], E2: mete[2] } };
 }
 
-// direzione del cammino: all'arrivo di un tratto e alla partenza del successivo
+// Al bivio: il sentiero preso (t2) è quello di destra o di sinistra, rispetto all'altro (altro)?
+// Le direzioni si misurano su pezzi lunghi (l'ultimo 40% del tratto d'arrivo, il primo 35% di quelli in uscita),
+// così le curvette del disegno non contano.
 const verso = (a, b) => Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI;
-export function svolta(t1, t2) {
-  const p = t1.punti, q = t2.punti;
-  const d = ((verso(p[p.length - 2], p[p.length - 1]) - verso(q[0], q[1]) + 540) % 360) - 180;
-  return Math.abs(d) < 25 ? 'dritto' : d < 0 ? 'a destra' : 'a sinistra';
+const rel = (g) => ((g + 540) % 360) - 180;
+export function svolta(t1, t2, altro) {
+  const arrivo = verso(lungo(t1, 0.6), lungo(t1, 1));
+  const uscita = (t) => rel(verso(lungo(t, 0), lungo(t, 0.35)) - arrivo);
+  return uscita(t2) > uscita(altro) ? 'di destra' : 'di sinistra';
 }
 
 // la carta: 1000 m in 100 unità
