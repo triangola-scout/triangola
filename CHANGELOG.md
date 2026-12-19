@@ -5,7 +5,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.12.9 — in preparazione
 
-- **Sezione 6**, la missione 6.m3 cambia e si chiama **«Cosa ho a destra?»**: il navigatore non gira più la carta. Tiene la carta con il nord in alto e fa il conto: a destra = azimut + 90°, a sinistra = azimut − 90°, alle spalle = il reciproco (± 180°). Intorno all'esploratore c'è un goniometro, e toccando un punto di riferimento si vede il suo azimut. Teoria della sezione 6 aggiornata.
+- **Sezione 6**, la missione 6.m3 cambia e diventa **«Orienta la carta: cosa ho davanti?»**: navigatore ed esploratore guardano nella stessa direzione; a ogni giro si girano verso una parte diversa e la carta sul tavolo non è più orientata. Il navigatore la **orienta con la bussola** (ghiera sui meridiani, poi la carta finché l'ago rosso è nella casa, come in 6.a2) e dice all'esploratore cosa ha davanti, leggendolo sulla carta lungo la linea «davanti a voi». Il telefono dell'esploratore controlla: 5 giri, ne servono 3. Teoria della sezione 6 aggiornata.
 
 ## 0.12.8 — in preparazione
 

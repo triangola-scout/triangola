@@ -1,46 +1,43 @@
-// Sezione 6 · Missione «Cosa ho a destra?» (in coppia)
-// L'esploratore è fermo al centro di una carta con otto punti di riferimento tutto intorno. A ogni giro si gira verso un punto di riferimento,
-// legge l'azimut con la bussola e lo dice al navigatore: «guardo il campanile, a 230°». Poi chiede «cosa ho alla mia
-// destra?» (o a sinistra, o alle spalle). Il navigatore, con la carta a nord in alto, fa il conto (+90°, −90°,
-// ±180°) e cerca sulla carta, con il goniometro attorno all'esploratore, cosa c'è in quella direzione. L'esploratore tocca la risposta: il suo telefono sa se è giusta. Cinque giri.
+// Sezione 6 · Missione «Orienta la carta: cosa ho davanti?» (in coppia)
+// Esploratore e navigatore sono uno accanto all'altro e guardano nella stessa direzione. A ogni giro si girano verso
+// una parte diversa: la carta del navigatore, appoggiata sul tavolo, non è più orientata. Il navigatore la ORIENTA
+// CON LA BUSSOLA (come nell'allenamento 6.a2: ghiera sui meridiani, poi gira la carta finché l'ago è nella casa);
+// a carta orientata, quello che sulla carta è «in alto» è davanti a loro. L'esploratore chiede «cosa ho davanti?»,
+// il navigatore lo legge sulla carta. L'esploratore tocca la risposta: il suo telefono sa se è giusta. Cinque giri.
+//
+// Angoli sullo schermo del navigatore, in senso orario da «in alto» (come in 6-orienta.js):
+//   R  dove guarda il lato alto della carta (la carta ha il nord in alto)
+//   b  come è appoggiata la bussola sulla carta;  g  la lettura della ghiera
+//   nord  dove punta l'ago: lo schermo «in alto» è la direzione F in cui guardano, quindi il nord è a −F
 import { generatore } from '../motore/caso.js';
-import { scenaConBussola } from '../motore/bussola.js';
+import { norm } from '../motore/direzioni.js';
+import { bussolaSvg, scarto, scenaConBussola } from '../motore/bussola.js';
 
-const GIRI = 5, MINIMO = 3;
-const LATI = [{ nome: 'alla tua destra', chiedi: 'alla mia destra', a: 90 }, { nome: 'alla tua sinistra', chiedi: 'alla mia sinistra', a: -90 }, { nome: 'alle tue spalle', chiedi: 'alle mie spalle', a: 180 }];
+const GIRI = 5, MINIMO = 3, BLU = '#1f78c8';
 const COSE = [
   { icona: '⛪', nome: 'il campanile' }, { icona: '🗼', nome: 'la torre' }, { icona: '📡', nome: "l'antenna" }, { icona: '🏰', nome: 'il castello' },
   { icona: '🏭', nome: 'la ciminiera' }, { icona: '⛲', nome: 'la fontana' }, { icona: '🛖', nome: 'la capanna' }, { icona: '🌳', nome: 'la grande quercia' },
 ];
-const rel = (g) => ((((g + 540) % 360) + 360) % 360) - 180;
-const tre = (g) => String(Math.round(((g % 360) + 360) % 360)).padStart(3, '0');
+const tre = (g) => String(Math.round(norm(g))).padStart(3, '0');
+const f = (v) => Math.round(v * 10) / 10;
 
-// la scena: l'esploratore al centro, otto punti di riferimento tutto intorno (uno ogni 45° circa), a 200–420 m.
-// È uguale sui due telefoni perché nasce dal codice.
+// la scena: otto punti di riferimento tutto intorno (uno ogni 45° circa), a 200–420 m. Uguale sui due telefoni.
 function scena(codice) {
   const r = generatore(`6.m3-${codice}`), inizio = r.intero(45);
   return r.mescola(COSE).map((c, i) => {
-    const gradi = (inizio + i * 45 + r.intero(15) - 7 + 360) % 360, m = 200 + 10 * r.intero(23);
-    return { id: `p${i}`, ...c, gradi, m, x: 500 + m * Math.sin((gradi * Math.PI) / 180), y: 500 + m * Math.cos((gradi * Math.PI) / 180), distanza: 40 + m * 0.05 };
+    const gradi = norm(inizio + i * 45 + r.intero(15) - 7), m = 200 + 10 * r.intero(23);
+    return { id: `p${i}`, ...c, gradi, m, x: m * Math.sin((gradi * Math.PI) / 180), y: m * Math.cos((gradi * Math.PI) / 180), distanza: 40 + m * 0.05 };
   });
 }
 
-// un giro: verso cosa guardare e quale lato chiedere; il punto giusto è quello più vicino a quella direzione
+// un giro: verso quale punto guardano (il suo azimut) e com'è messa la carta sul tavolo
 function giro(R, codice, k) {
-  const r = generatore(`6.m3-${codice}-giro-${k}`), fronte = r.scegli(R), lato = r.scegli(LATI), verso = fronte.gradi + lato.a;
-  const giusto = R.filter((o) => o !== fronte).sort((a, b) => Math.abs(rel(a.gradi - verso)) - Math.abs(rel(b.gradi - verso)))[0];
-  return { fronte, lato, giusto };
-}
-
-// la carta: 1 km × 1 km, nord in alto, l'esploratore 🔵 al centro
-function cartaSvg(R) {
-  let s = `<rect width="1000" height="1000" fill="#fbf8ef" stroke="#26241f" stroke-width="6"/>`;
-  for (let k = 100; k < 1000; k += 100) s += `<line x1="${k}" y1="0" x2="${k}" y2="1000" stroke="#26241f" stroke-opacity=".1" stroke-width="3"/><line x1="0" y1="${k}" x2="1000" y2="${k}" stroke="#26241f" stroke-opacity=".1" stroke-width="3"/>`;
-  for (const o of R) s += `<text x="${o.x.toFixed(0)}" y="${(1000 - o.y + 32).toFixed(0)}" font-size="95" text-anchor="middle">${o.icona}</text>`;
-  s += `<circle cx="500" cy="500" r="22" fill="#1f6fb3" stroke="#fff" stroke-width="6"/>
-    <g transform="translate(920 90)"><path d="M0,-50 L22,25 L0,12 L-22,25 Z" fill="#c62828"/><text y="75" font-size="48" font-weight="700" text-anchor="middle">N</text></g>
-    <g transform="translate(40 950)"><rect width="200" height="14" fill="#26241f"/><text x="100" y="-12" font-size="36" text-anchor="middle">200 m</text></g>`;
-  return s;
+  const r = generatore(`6.m3-${codice}-giro-${k}`), davanti = r.scegli(R);
+  const stato = { R: 5 * r.intero(72), b: [-1, 1][r.intero(2)] * (15 + 5 * r.intero(10)), g: 5 * r.intero(72), nord: norm(-davanti.gradi) };
+  // non partire già orientati
+  if (scarto(stato.b - stato.g, 0) < 20) stato.g = norm(stato.g + 90);
+  if (scarto(stato.R, stato.nord) < 20) stato.R = norm(stato.R + 120);
+  return { davanti, stato };
 }
 
 export function avvia(el, api) {
@@ -49,74 +46,85 @@ export function avvia(el, api) {
   return esploratore(el, api, R);
 }
 
-// ------------------------------------------------------------------ navigatore: la carta con il nord in alto
-// La carta non si gira: il navigatore fa il conto. Destra = azimut + 90°, sinistra = azimut − 90°,
-// alle spalle = il reciproco (± 180°). Attorno all'esploratore c'è un goniometro; toccando un punto di riferimento
-// si vede il suo azimut dal centro.
-function goniometro() {
-  let s = '<circle cx="500" cy="500" r="470" fill="none" stroke="#1f6fb3" stroke-opacity=".5" stroke-width="4"/>';
-  for (let g = 0; g < 360; g += 10) {
-    const a = (g * Math.PI) / 180, lungo = g % 30 ? 16 : 34, x = Math.sin(a), y = -Math.cos(a);
-    s += `<line x1="${500 + x * 470}" y1="${500 + y * 470}" x2="${500 + x * (470 - lungo)}" y2="${500 + y * (470 - lungo)}" stroke="#1f6fb3" stroke-width="${g % 30 ? 3 : 5}"/>`;
-    if (!(g % 30)) s += `<text x="${(500 + x * 405).toFixed(0)}" y="${(500 + y * 405 + 12).toFixed(0)}" font-size="34" font-weight="700" text-anchor="middle" fill="#1f6fb3">${tre(g)}</text>`;
-  }
+// ------------------------------------------------------------------ navigatore: orientare la carta, più volte
+// la carta (260 × 260, nord in alto) con i meridiani blu, i punti di riferimento e voi due al centro
+function cartaSvg(R) {
+  const L = 260, h = L / 2, k = h / 470;
+  let s = `<rect x="${-h}" y="${-h}" width="${L}" height="${L}" fill="#f6f1e3" stroke="#26241f" stroke-width="2"/>`;
+  for (let x = -h + 26; x < h; x += 52) s += `<line x1="${x}" y1="${-h}" x2="${x}" y2="${h}" stroke="${BLU}" stroke-opacity=".55"/>`;
+  for (const o of R) s += `<text x="${f(o.x * k)}" y="${f(-o.y * k + 8)}" font-size="22" text-anchor="middle">${o.icona}</text>`;
+  s += `<circle r="6" fill="#26241f"/><g transform="translate(${h - 18} ${-h + 26})"><path d="M0,-16 L7,8 L0,4 L-7,8 Z" fill="#c62828"/><text y="22" font-size="13" font-weight="700" text-anchor="middle">N</text></g>`;
   return s;
 }
 
-function navigatore(el, api, R) {
-  el.innerHTML = `<div class="missione">
-      <div class="quiz-testa"><span>Cosa ho a destra?</span><span>codice ${api.codice}</span></div>
-      <p class="domanda">L'esploratore è fermo al centro 🔵. Ti dirà verso cosa guarda e il suo azimut, poi ti chiederà cosa ha <b>a destra, a sinistra o alle spalle</b>. Fai il conto e cerca sulla carta cosa c'è in quella direzione.</p>
-      <ul class="hint"><li><b>A destra</b>: azimut + 90° (se passi 360, togli 360).</li><li><b>A sinistra</b>: azimut − 90° (se va sotto 0, aggiungi 360).</li><li><b>Alle spalle</b>: il reciproco, azimut ± 180°.</li></ul>
-      <p class="hint">Per esempio: guarda a 230° → a destra 320°, a sinistra 140°, alle spalle 050°. Tocca un punto di riferimento per vedere il suo azimut dal centro.</p>
-      <div class="cm-carta-box"><svg class="cm-carta am-carta" viewBox="0 0 1000 1000" role="img" aria-label="La carta con l'esploratore al centro e il goniometro">${cartaSvg(R)}${goniometro()}<g class="am-linea"></g></svg></div>
-      <p class="centro am-lettura" aria-live="polite"></p>
-      <div id="risultato"></div>
-    </div>`;
-  const svg = el.querySelector('.am-carta');
-  svg.addEventListener('click', (e) => {
-    const pt = svg.createSVGPoint();
-    pt.x = e.clientX;
-    pt.y = e.clientY;
-    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    // il punto di riferimento più vicino al tocco
-    const o = R.map((q) => ({ q, d: Math.hypot(q.x - p.x, 1000 - q.y - p.y) })).sort((a, b) => a.d - b.d)[0];
-    if (!o || o.d > 110) return;
-    el.querySelector('.am-linea').innerHTML = `<line x1="500" y1="500" x2="${o.q.x}" y2="${1000 - o.q.y}" stroke="#c62828" stroke-width="6" stroke-dasharray="18 10"/>`;
-    el.querySelector('.am-lettura').innerHTML = `${o.q.icona} ${o.q.nome}: azimut <b>${tre(o.q.gradi)}°</b> dall'esploratore`;
-  });
-  api.chiediRisultato(el.querySelector('#risultato'), `Dopo il giro ${GIRI}, sul telefono dell'esploratore compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.`);
+function tavolo(R, st) {
+  const B = st.R + st.b, kb = 0.62;
+  let s = `<svg viewBox="-200 -200 400 400" class="orienta-svg" role="img" aria-label="La carta sul tavolo con la bussola appoggiata sopra">
+    <rect x="-200" y="-200" width="400" height="400" fill="#c8a679"/>
+    <g transform="rotate(${f(st.R)})">${cartaSvg(R)}</g>`;
+  // la bussola, appoggiata un po' di lato per non coprire il centro (gira con la carta); un po' trasparente,
+  // così si vede cosa c'è sotto
+  s += `<g opacity=".82" transform="rotate(${f(st.R)}) translate(70 70) rotate(${f(st.b)}) translate(0 ${f(-25 * kb)})"><svg x="${f(-72 * kb)}" y="${f(-114 * kb)}" width="${f(144 * kb)}" height="${f(222 * kb)}" viewBox="-72 -114 144 222" overflow="visible">`;
+  s += bussolaSvg({ ago: norm(st.nord - B), ghiera: st.g, gradi: true, colori: { meridiane: BLU } }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  s += `</svg></g>`;
+  // «davanti a voi»: sempre verso l'alto dello schermo
+  s += `<line x1="0" y1="0" x2="0" y2="-188" stroke="#7b1fa2" stroke-width="3" stroke-dasharray="10 7"/><text x="8" y="-178" font-size="16" fill="#7b1fa2" font-weight="700">davanti a voi</text>`;
+  return s + '</svg>';
 }
 
-// ------------------------------------------------------------------ esploratore: il paesaggio e le domande
+function navigatore(el, api, R) {
+  let k = 0;
+  const mostra = () => {
+    const { stato: st } = giro(R, api.codice, k);
+    el.innerHTML = `<div class="missione">
+        <div class="quiz-testa"><span>Giro ${k + 1} di ${GIRI}</span><span>codice ${api.codice}</span></div>
+        <p class="domanda">Tu e l'esploratore guardate nella stessa direzione (la linea viola, «davanti a voi»). La carta sul tavolo non è orientata: <b>orientala con la bussola</b>. 1. Gira la ghiera finché le sue linee meridiane sono parallele ai meridiani blu, con la N verso il nord della carta. 2. Gira la carta finché l'ago rosso entra nella casa. Poi l'esploratore ti chiederà <b>«cosa ho davanti?»</b>: guarda cosa c'è sulla carta lungo la linea viola.</p>
+        <div class="orienta-box"></div>
+        <div class="orienta-comandi">
+          <div><span>1 · Ghiera</span>${[-10, -1, 1, 10].map((p) => `<button class="btn piccolo" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? 'a sinistra' : 'a destra'} di ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
+          <div><span>2 · Carta</span>${[-45, -10, -1, 1, 10, 45].map((p) => `<button class="btn piccolo" data-carta="${p}" aria-label="Gira la carta ${p < 0 ? 'a sinistra' : 'a destra'} di ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
+        </div>
+        <p class="centro">${k + 1 < GIRI ? '<button class="btn primario" id="prossimo">Giro successivo ▶</button>' : ''}</p>
+        <p class="hint centro">Passate al giro successivo insieme all'esploratore.</p>
+        <div id="risultato"></div></div>`;
+    const box = el.querySelector('.orienta-box'), disegna = () => { box.innerHTML = tavolo(R, st); };
+    el.querySelectorAll('[data-ghiera]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.ghiera)); disegna(); }));
+    el.querySelectorAll('[data-carta]').forEach((b) => (b.onclick = () => { st.R = norm(st.R + Number(b.dataset.carta)); disegna(); }));
+    disegna();
+    if (k + 1 < GIRI) el.querySelector('#prossimo').onclick = () => { k++; mostra(); };
+    else api.chiediRisultato(el.querySelector('#risultato'), `Dopo il giro ${GIRI}, sul telefono dell'esploratore compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui.`);
+  };
+  mostra();
+}
+
+// ------------------------------------------------------------------ esploratore: cosa ho davanti?
 function esploratore(el, api, R) {
   let k = 0, giuste = 0;
   const mostra = () => {
-    const G = giro(R, api.codice, k);
+    const { davanti } = giro(R, api.codice, k);
     el.innerHTML = `<div class="missione">
         <div class="quiz-testa"><span>Giro ${k + 1} di ${GIRI}</span><span>giuste: ${giuste}</span></div>
-        <ol class="domanda am-passi">
-          <li>Girati verso <b>${G.fronte.icona} ${G.fronte.nome}</b> e leggi il suo <b>azimut</b> con la bussola.</li>
-          <li>Di' al navigatore: «Guardo verso ${G.fronte.nome}, a … gradi».</li>
-          <li>Chiedigli: «<b>Cosa c'è ${G.lato.chiedi}?</b>»</li>
+        <ol class="domanda">
+          <li>Guarda davanti a te: il navigatore guarda nella stessa direzione e sta orientando la carta.</li>
+          <li>Quando è pronto, chiedigli: «<b>Cosa ho davanti?</b>» Non dirgli tu cosa vedi!</li>
           <li>Tocca qui sotto quello che ti risponde.</li></ol>
         <div class="am-scena"></div>
-        <div class="scelte colonna am-scelte">${R.map((o, i) => `<button class="btn scelta" data-i="${i}">${o.icona} ${o.nome}</button>`).join('')}</div>
+        <div class="scelte colonna">${R.map((o, i) => `<button class="btn scelta" data-i="${i}">${o.icona} ${o.nome}</button>`).join('')}</div>
         <div class="am-esito" aria-live="polite"></div></div>`;
-    scenaConBussola(el.querySelector('.am-scena'), generatore(`6.m3-${api.codice}-scena-${k}`), { oggetti: R, gradi: true, seme: `6.m3-${api.codice}` });
+    scenaConBussola(el.querySelector('.am-scena'), generatore(`6.m3-${api.codice}-scena-${k}`), { oggetti: R, gradi: true, inizio: davanti.gradi, seme: `6.m3-${api.codice}` });
     el.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => {
-      const scelto = R[Number(b.dataset.i)], ok = scelto === G.giusto;
+      const scelto = R[Number(b.dataset.i)], ok = scelto === davanti;
       if (ok) giuste++;
-      el.querySelectorAll('[data-i]').forEach((x) => { x.disabled = true; x.classList.toggle('giusta', R[Number(x.dataset.i)] === G.giusto); });
+      el.querySelectorAll('[data-i]').forEach((x) => { x.disabled = true; x.classList.toggle('giusta', R[Number(x.dataset.i)] === davanti); });
       b.classList.add(ok ? 'giusta' : 'sbagliata');
-      el.querySelector('.am-esito').innerHTML = `<div class="msg ${ok ? 'bene' : 'avviso'}">${ok ? '✅ Giusto!' : '❌ No.'} Guardando ${G.fronte.nome} (azimut ${tre(G.fronte.gradi)}°), ${G.lato.nome} c'è <b>${G.giusto.icona} ${G.giusto.nome}</b> (azimut ${tre(G.giusto.gradi)}°): giratici e guarda.</div>
+      el.querySelector('.am-esito').innerHTML = `<div class="msg ${ok ? 'bene' : 'avviso'}">${ok ? '✅ Giusto: la carta era orientata bene!' : '❌ No: forse la carta non era orientata.'} Davanti a voi c'è <b>${davanti.icona} ${davanti.nome}</b> (azimut ${tre(davanti.gradi)}°).</div>
         <p class="centro"><button class="btn primario grande-btn" id="avanti">${k + 1 < GIRI ? 'Giro successivo →' : 'Risultato'}</button></p>`;
       el.querySelector('#avanti').onclick = () => { k++; k < GIRI ? mostra() : fine(); };
     }));
   };
   const fine = () => {
     const stelle = giuste === GIRI ? 3 : giuste >= MINIMO + 1 ? 2 : giuste >= MINIMO ? 1 : 0;
-    api.fine({ stelle, superato: giuste >= MINIMO, messaggio: `Risposte giuste del navigatore: ${giuste} su ${GIRI}.` });
+    api.fine({ stelle, superato: giuste >= MINIMO, messaggio: `Carta orientata bene ${giuste} ${giuste === 1 ? 'volta' : 'volte'} su ${GIRI}.` });
   };
   mostra();
 }
