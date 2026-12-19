@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.10 — in preparazione
+
+- **Sezione 6**, la missione 6.m3 cambia ancora e diventa **«Orienta la carta con un azimut»**: l'esploratore è nel bosco e vede un solo punto di riferimento; con la bussola ne legge l'azimut e lo dice. Il navigatore ha una carta senza freccia del nord, girata a caso, dentro un goniometro fermo con il nord in alto: finché non la orienta non sa nessun azimut. La gira finché il punto di riferimento sta sui gradi detti dall'esploratore, poi legge l'azimut della cosa nascosta (la tenda, la fonte…) e glielo dice. L'esploratore si gira a quell'azimut con la bussola e preme «È di qua»: il suo telefono controlla (entro 15°). 4 giri, ne servono 3. Teoria della sezione 6: «Orientare la carta con un azimut».
+
 ## 0.12.9 — in preparazione
 
 - **Sezione 6**, la missione 6.m3 cambia e diventa **«Orienta la carta con quello che vedi»**: niente bussola e niente freccia del nord. L'esploratore racconta cosa vede davanti, a destra, a sinistra e dietro; il navigatore gira la carta finché quello che lui ha davanti è in alto (la carta è orientata con il terreno) e gli dice da che parte è una cosa nascosta nel bosco, solo con davanti / destra / sinistra / dietro. L'esploratore si gira e preme «È di qua»: il suo telefono controlla (entro 30°). 4 giri, ne servono 3. Teoria della sezione 6: «Orientare la carta senza bussola».
