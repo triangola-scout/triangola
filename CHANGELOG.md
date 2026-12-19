@@ -3,6 +3,22 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.7 — in preparazione
+
+- **Modalità sviluppatore** (pagina Info, con il PIN): nuova parte «🗺️ Carte: punti e disegni», con l'elenco delle carte di `js/carte.js` e per ognuna i pulsanti 📍 Punti e ✏️ Disegno. Così alle pagine Calibra si arriva senza scrivere l'indirizzo; ai ragazzi restano nascoste.
+- **Missione speciale «Sopravvivi!»** (`speciale/`), rifatta da capo sulle regole nuove:
+  - **fascicolo** iniziale «da missione militare» (situazione, obiettivo, ruoli, regole), scritto a macchina, da rileggere durante la partita con 📁;
+  - un **branco di lupi** che esiste solo sul telefono dell'esploratore: li vede entro 100 m (nel paesaggio e in «👀 Intorno a me», con la distanza a occhio) e li sente ululare fino a 250 m (solo la direzione). I lupi fiutano entro 300 m e inseguono: uno punta dritto, gli altri tagliano la strada; non attraversano gli ostacoli. Un lupo a meno di 20 m: missione fallita;
+  - il navigatore non li vede: li segna sulla carta con **🐺 Segna lupo** (azimut e distanza dall'esploratore); i segni dei turni passati diventano 🐾;
+  - tratti al massimo di 100 m; dopo 10 turni arriva il **📻 messaggio radio** con l'indovinello del rifugio (per ora: distanza e rilevamento da un punto di riferimento); al rifugio, missione compiuta;
+  - stessa intestazione e stile dei livelli. Il codice è diviso in `speciale.js`, `lupi.js`, `messaggio.js` e `briefing.js`, con i TODO per chi continua (altri indovinelli, difficoltà, altre strategie dei lupi).
+- **Sezione 12**, quattro allenamenti nuovi sui sentieri (con un paragrafo ciascuno nella teoria):
+  - **«Segnavia e cartelli»** (12.a3): riconoscere segnavia, bandierina con il numero, tabella segnavia e tabella località; leggere un palo con le frecce (quale sentiero, quanto tempo, destra o sinistra, la meta più vicina; un tempo non è una distanza); sei sul sentiero giusto se il numero non torna?; cosa fai se non vedi segni da 20 minuti, se il cartello è girato, se al bivio non c'è il cartello;
+  - **«Il pollice sulla carta»** (12.a4): su una piccola rete di sentieri, un racconto di cammino («parti dal parcheggio sul 204, passi il ponte, al bivio giri a destra sul 211…») e la domanda «dove metti il pollice?» tra quattro punti; «sei accanto alla croce: su che sentiero sei?»;
+  - **«Spuntare i punti di controllo»** (12.a5): in che ordine incontri le cose verso la meta, «hai passato il ponte e trovi la croce: sei sul sentiero giusto?», quale cosa dopo il bivio ti conferma la strada;
+  - **«Il punto di arresto»** (12.a6): su una carta con quattro cose numerate, scegliere quella che ti ferma se passi la meta (grande, poco dopo, di traverso), e le domande sul perché.
+- Motore delle missioni: tratto massimo (`maxMetri`), altre cose da vedere nel paesaggio (`oggettiExtra`), segni della carta del navigatore aggiornabili (`fissi(lista)`).
+
 ## 0.12.6 — 19 dicembre 2026
 
 - **Sezione 20**, nuovo allenamento **«Dalla carta al disegno»**: trasformare la carta vera in un disegno semplice, come quelli del gioco. Sulla carta c'è un reticolo (di solito 10 × 10) e si dipingono i quadretti con i pennelli (bosco, lago, fiume, strada, sentiero, rocce, case, gomma), con i modi 👁️ Guarda e ✏️ Dipingi e lo zoom con le dita. Contano i quadretti coperti tutti da una cosa (vanno dipinti) e quelli vuoti; quelli coperti in parte possono restare vuoti; le linee vincono sulle aree. Alla fine ✓ e ❌ sulla carta, con i consigli; si supera con l'80%.

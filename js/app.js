@@ -79,7 +79,7 @@ function paginaHome() {
   h += `</div></section>`;
   h += `<section class="fascia gioco-libero"><h3 class="fascia-titolo">Gioco libero <span class="hint">il primo prototipo di Triangola!</span></h3>
       <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, con carta e bussola: per allenarsi quando si vuole, fuori dal percorso.</span></span><span class="stato">↗</span></a>
-      <a class="sez" href="${SPECIALE}"><span class="num">🐺</span><span class="txt"><b>Missione speciale</b><span>Sopravvivi! Animali che si muovono e un traguardo che cambia: usa tutte le tecniche che conosci. (In costruzione)</span></span><span class="stato">↗</span></a></section>`;
+      <a class="sez"><span class="num">🐺</span><span class="txt"><b>Missione speciale</b><span>Sopravvivi! Animali che si muovono e un traguardo che cambia: usa tutte le tecniche che conosci. (Presto in arrivo)</span></span><span class="stato">🔒</span></a></section>`;
 
   const d = PR.distintivi();
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
@@ -369,13 +369,23 @@ function vai() {
   if (parti[0] === 'sezione') paginaSezione(parti[1]);
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
-  else if (parti[0] === 'calibra' && parti[2] === 'disegno' && carta(parti[1])) { dove = 'disegno carta'; paginaDisegnoAutore(main(), carta(parti[1])); }
-  else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
-  else if (parti[0] === 'strumenti' && ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro'].includes(parti[1])) {
+  else if (parti[0] === 'calibra' && parti[2] === 'disegno' && carta(parti[1])) {
+    dove = 'disegno carta';
+    paginaDisegnoAutore(main(), carta(parti[1]));
+  } else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
+  else if (
+    parti[0] === 'strumenti' &&
+    ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro'].includes(parti[1])
+  ) {
     dove = `strumento ${parti[1]}`;
-    ({ tabella: paginaTabella, profilo: paginaProfilo, gps: paginaGps, declinazione: paginaDeclinazione, diario: paginaDiario, altimetro: paginaAltimetro })[parti[1]](
-      main(),
-    );
+    ({
+      tabella: paginaTabella,
+      profilo: paginaProfilo,
+      gps: paginaGps,
+      declinazione: paginaDeclinazione,
+      diario: paginaDiario,
+      altimetro: paginaAltimetro,
+    })[parti[1]](main());
   } else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
     dove = 'bussola da carta';
     if (parti[2] === 'guida') paginaGuidaBussola(main());
