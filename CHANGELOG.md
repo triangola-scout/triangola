@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.8 — in preparazione
+
+- **Sezione 12**, nuova missione da soli **«Cammina con la carta in mano»** (12.m3), una simulazione: si cammina su una rete di sentieri verso una meta, sopra si vede il sentiero davanti e sotto c'è la carta tenuta in mano, che gira con chi cammina. Bisogna riorientarla (↺ ↻) finché il sentiero punta in avanti, tenere il pollice 👍 dove si è (si trascina sulla carta) e ai bivi scegliere il sentiero toccandolo nella vista. A ogni cosa passata e a ogni bivio si controllano di nascosto pollice (entro 70 m) e carta (entro 30°); alla fine la carta con ✅ e ❌ e l'elenco dei controlli. Si supera con il 60%.
+
 ## 0.12.7 — in preparazione
 
 - **Modalità sviluppatore** (pagina Info, con il PIN): nuova parte «🗺️ Carte: punti e disegni», con l'elenco delle carte di `js/carte.js` e per ognuna i pulsanti 📍 Punti e ✏️ Disegno. Così alle pagine Calibra si arriva senza scrivere l'indirizzo; ai ragazzi restano nascoste.

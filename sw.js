@@ -120,6 +120,7 @@ const FILE = [
   'js/livelli/12-rete.js',
   'js/livelli/12-segnavia.js',
   'js/livelli/12-pollice.js',
+  'js/livelli/12-cammina.js',
   'js/livelli/12-controllo.js',
   'js/livelli/12-arresto.js',
   'teoria/09.html',

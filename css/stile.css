@@ -2029,3 +2029,29 @@ pre.codice {
   max-height: 260px;
   margin: 0 auto;
 }
+
+/* 12.m3 Cammina con la carta in mano */
+.cm-vista-svg {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  border-radius: 8px;
+}
+.cm-ramo:hover path,
+.cm-ramo:focus path {
+  stroke-opacity: 0.8;
+}
+.cm-carta-box {
+  max-width: 420px;
+  margin: 0 auto;
+}
+.cm-carta {
+  display: block;
+  width: 100%;
+  background: #e9e2cf;
+  border-radius: 8px;
+  touch-action: none;
+}
+.cm-tasti .btn {
+  min-width: 56px;
+}
