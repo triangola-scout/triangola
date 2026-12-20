@@ -2152,3 +2152,14 @@ pre.codice {
   border-radius: 6px;
   padding: 0 5px;
 }
+.lente-vuota {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 14%;
+  text-align: center;
+  font-size: 0.8rem;
+  background: #f6f1e3;
+}

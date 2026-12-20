@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.6 — in preparazione
+
+- **Sezione 12**, «La bussola lungo il sentiero» (12.a2): prima la bussola era già appoggiata e copriva la meta. Ora:
+  - all'inizio la bussola **non è sulla carta**: si vedono bene i sentieri e le mete;
+  - **si tocca sulla carta il sentiero che porta alla meta** e la bussola ci si appoggia **con il bordo lungo il sentiero**, di fianco, così il sentiero e la meta restano visibili (le mete sono disegnate sopra la bussola). Se si sbaglia, si tocca un altro sentiero della carta oppure **↩︎ Togli la bussola**; se si va avanti con la bussola sul sentiero sbagliato, la risposta lo dice;
+  - il **bordo della bussola continua sull'erba** come una riga tratteggiata arancione: con la carta orientata cade proprio sul sentiero vero, così si sceglie con precisione anche sul telefono, dove i sentieri sono piccoli.
+
 ## 0.13.5 — in preparazione
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): la 🔍 lente stava sopra la scena, in alto a sinistra, e a volte copriva la freccia del nord della carta (che gira con la carta). Ora sta **sotto la scena, accanto ai tasti** della ghiera e della carta: non copre più niente.

@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.6',
+    data: '',
+    testo: 'Nella bussola lungo il sentiero si sceglie tu su quale sentiero della carta appoggiare la bussola, e il suo bordo continua sull\'erba fino al sentiero vero.',
+    rifatti: ['12.a2'],
+  },
+  {
     versione: '0.13.5',
     data: '',
     rifatti: ['12.a2'],
