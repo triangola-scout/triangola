@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.7',
+    data: '',
+    testo: 'In «Cammina con la carta in mano», girando il telefono vero ora il telefono è la carta: la vista del sentiero resta ferma come il sentiero vero.',
+    rifatti: ['12.m3'],
+  },
+  {
     versione: '0.13.6',
     data: '21 dicembre 2026',
     testo:

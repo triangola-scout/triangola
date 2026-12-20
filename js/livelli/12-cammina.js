@@ -5,7 +5,10 @@
 // Lo schermo è come la carta in mano: in alto c'è «davanti a te», come nella vista. Mentre cammini la carta resta
 // ferma; quando a un punto o a un bivio prendi la nuova direzione, giri tu e la carta con te, e l'ago della bussola
 // da pollice (che punta sempre al nord) non è più parallelo ai meridiani: come nell'animazione della teoria.
-//   - Si orienta girando la carta sullo schermo: tasti ↺ ↻, oppure girando il telefono (sensore di rotazione).
+//   - Si orienta girando la carta: con i tasti ↺ ↻ la carta gira sullo schermo. Con il telefono vero (sensore di
+//     rotazione) il telefono È la carta: la carta resta ferma sullo schermo e gira con la mano; la vista del
+//     sentiero (in un oblò rotondo) e l'ago girano al contrario, così restano fermi rispetto alla stanza come il
+//     sentiero vero davanti a te. fisico = di quanto è girato il telefono da quando si usa il sensore.
 //     Quando è orientata, il sentiero che stai facendo va in alto e la carta è girata come la vista: al bivio
 //     quello che è a destra sulla carta è a destra anche davanti a te.
 //   - Ai punti di riferimento: riorienti la carta e tocchi dove sei (il pollice). Risposta subito.
@@ -116,6 +119,7 @@ export function avvia(el, api) {
   // alla partenza guardi dalla macchina, non verso il sentiero: appena parti giri, e la carta con te
   const hInizio = (via[0].gambe[0].h + (r() < 0.5 ? -1 : 1) * (55 + r.intero(66)) + 360) % 360;
   let psi = 0, sensore = false, zero = null, psiZero = 0, ultimoAlpha = null;
+  let ramiOra = null, sceltaRamo = null; // al bivio: i sentieri nella vista e cosa fare quando se ne tocca uno
   let vis = hInizio; // la direzione disegnata per l'ago: va verso hCorpo un po' alla volta, così si vede girare
   const errore = () => rel(hCorpo() - hInizio + psi); // quanto è storta la carta
 
@@ -128,6 +132,7 @@ export function avvia(el, api) {
       <p class="centro cm-tasti"><button class="btn piccolo" data-g="-15" aria-label="Gira la carta a sinistra di 15 gradi">↺ 15°</button><button class="btn piccolo" data-g="-5" aria-label="Gira la carta a sinistra di 5 gradi">↺ 5°</button>
         <button class="btn piccolo" data-g="5" aria-label="Gira la carta a destra di 5 gradi">↻ 5°</button><button class="btn piccolo" data-g="15" aria-label="Gira la carta a destra di 15 gradi">↻ 15°</button></p>
       <p class="centro"><button class="btn piccolo" id="cmSensore">📱 Gira il telefono vero</button></p>
+      <p class="msg avviso cm-piano" hidden>📱 Tieni il telefono in piano, schermo verso il cielo: inclinato il sensore sbaglia.</p>
       <p class="hint cm-aiuto">Mentre cammini la carta resta ferma in mano. Quando a un punto di riferimento o a un bivio prendi la nuova direzione, giri tu e la carta con te: l'ago della bussola da pollice non è più parallelo alle righe blu (i meridiani). Al punto successivo riorientala: girala (↺ ↻) finché l'ago è parallelo ai meridiani, con il rosso verso la N. Così il sentiero che fai va in alto e la carta è girata come quello che vedi.</p>
     </div>`;
   const $ = (q) => el.querySelector(q), svg = $('.cm-carta'), gGiro = $('.cm-giro');
@@ -136,8 +141,9 @@ export function avvia(el, api) {
 
   // ---------------------------------------------------------------- la carta in mano
   let segno = ''; // dov'eri davvero, dopo una risposta
+  const fisico = () => (sensore ? psi - psiZero : 0); // il giro fatto girando davvero il telefono
   const disegnaCarta = () => {
-    const ruota = -hInizio + psi, ago = hInizio - vis - psi; // l'ago, sulla carta: sullo schermo punta a −vis
+    const ruota = -hInizio + psi - fisico(), ago = hInizio - vis - psi; // l'ago, sulla carta: sullo schermo punta a −vis
     const px = pollice.x / 10, py = 100 - pollice.y / 10;
     gGiro.setAttribute('transform', `rotate(${ruota.toFixed(1)} 50 52)`);
     gGiro.innerHTML = `${fogliaRete}${meridiani}${segno}
@@ -158,18 +164,25 @@ export function avvia(el, api) {
     ultimoAlpha = e.alpha;
     if (!sensore || zero == null) return;
     psi = rel(psiZero - (e.alpha - zero));
+    // il sensore misura bene solo con il telefono in piano
+    const storto = Math.abs(e.beta || 0) > 35 || Math.abs(e.gamma || 0) > 35;
+    $('.cm-piano').hidden = !storto;
     disegnaCarta();
+    disegnaVista(ramiOra);
   };
   const chiedePermesso = window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function';
   let ascolto = false;
   const ascolta = () => { if (!ascolto) { addEventListener('deviceorientation', su); ascolto = true; } };
   const smetti = () => { removeEventListener('deviceorientation', su); ascolto = false; };
   $('#cmSensore').onclick = async () => {
-    if (sensore) { // si torna ai tasti: la carta resta girata com'era
+    if (sensore) { // si torna ai tasti: la carta resta girata com'era rispetto alla stanza
       sensore = false;
       $('#cmSensore').textContent = '📱 Gira il telefono vero';
       $('.cm-tasti').hidden = false;
+      $('.cm-piano').hidden = true;
+      $('.cm-vista').classList.remove('oblo');
       disegnaCarta();
+      disegnaVista(ramiOra);
       return;
     }
     try {
@@ -185,14 +198,21 @@ export function avvia(el, api) {
     psiZero = psi;
     $('#cmSensore').textContent = '⌨️ Usa i tasti';
     $('.cm-tasti').hidden = true;
-    msg('Tieni il telefono <b>in piano</b> e giralo con il polso: la carta sullo schermo gira con lui. Se lo schermo si gira da solo, blocca la rotazione dello schermo.');
+    $('.cm-vista').classList.add('oblo');
+    msg('Il telefono è la carta. Tienilo <b>in piano</b>, con lo schermo verso il cielo, e giralo come un volante appoggiato sul tavolo, <b>senza inclinarlo</b>. La vista del sentiero resta ferma come il sentiero vero: quando la carta è orientata, i sentieri vanno come nella vista. Se lo schermo si gira da solo, blocca la rotazione dello schermo.');
     disegnaCarta();
+    disegnaVista(ramiOra);
   };
 
   // ---------------------------------------------------------------- la vista: il sentiero davanti
   const disegnaVista = (bivio = null) => {
-    const h = direzione();
-    let s2 = `<svg viewBox="0 0 100 56" class="cm-vista-svg" role="img" aria-label="Il sentiero davanti a te">
+    const h = direzione(), oblo = sensore;
+    // con il telefono vero la vista è un oblò rotondo che gira al contrario del telefono: resta ferma nella stanza
+    let s2 = oblo
+      ? `<svg viewBox="0 -22 100 100" class="cm-vista-svg" role="img" aria-label="Il sentiero davanti a te">
+        <defs><clipPath id="cmOblo"><circle cx="50" cy="28" r="49"/></clipPath></defs><g clip-path="url(#cmOblo)"><g transform="rotate(${(-fisico()).toFixed(1)} 50 28)">
+        <rect x="-60" y="-140" width="220" height="158" fill="#cfe6f5"/><rect x="-60" y="18" width="220" height="150" fill="#b9d89a"/>`
+      : `<svg viewBox="0 0 100 56" class="cm-vista-svg" role="img" aria-label="Il sentiero davanti a te">
       <rect width="100" height="18" fill="#cfe6f5"/><rect y="18" width="100" height="38" fill="#b9d89a"/>`;
     const lim = (g) => Math.max(-80, Math.min(80, g));
     const ramo = (g, lun) => {
@@ -222,6 +242,7 @@ export function avvia(el, api) {
       }
       if (k === via.length - 1 && L - s < 160) s2 += `<text x="${(50 + sen(g) * 40).toFixed(1)}" y="${(20 + (L - s) / 12).toFixed(1)}" font-size="${(12 - (L - s) / 25).toFixed(1)}" text-anchor="middle">${meta.icona}</text>`;
     }
+    if (oblo) s2 += '</g></g><circle cx="50" cy="28" r="49" fill="none" stroke="#26241f" stroke-width="1.2"/>';
     $('.cm-vista').innerHTML = s2 + '</svg>';
   };
 
@@ -302,19 +323,19 @@ export function avvia(el, api) {
     // i sentieri nella vista rispetto alla direzione del tratto: così con la carta orientata vanno come sulla carta
     const nodo = via[k].a, usciti = T.filter((x) => x.da === nodo), h = hCorpo();
     const rami = r.mescola(usciti).map((t) => ({ t, a: rel(azimut(lungo(t, 0), lungo(t, 0.3)) - h) })).sort((x, y) => x.a - y.a);
+    ramiOra = rami;
     msg('Sei a un <b>bivio</b>. Riorienta la carta: quando è orientata, i sentieri sulla carta vanno come quelli che vedi. Poi tocca nella vista il sentiero da prendere.');
     disegnaVista(rami);
     let primo = true;
-    el.querySelectorAll('.cm-ramo').forEach((g) => {
-      g.__t = rami[Number(g.dataset.r)].t;
-      g.__a = rami[Number(g.dataset.r)].a;
-      const scegli = () => {
-        const scelto = g.__t, err = errore();
+    sceltaRamo = (i) => {
+        const scelto = rami[i].t, err = errore();
         if (primo) { controlli.push({ ...posizione(), pollice: null, carta: Math.abs(err) <= CARTA_OK, cosa: 'il bivio' }); primo = false; }
         if (scelto === via[k + 1]) {
           pollice = { ...posizione() };
           k++;
           s = 0;
+          ramiOra = null;
+          sceltaRamo = null;
           msg(`✅ Sentiero giusto · ${fraseCarta(err)}. Ora giri sul sentiero nuovo, e la carta con te: guarda l'ago.`);
           disegnaVista();
           disegnaCarta();
@@ -325,11 +346,14 @@ export function avvia(el, api) {
           $('.cm-conti').textContent = `Bivi sbagliati: ${errori}`;
           msg(`❌ Dopo un po' non trovi quello che ti aspettavi: torni al bivio. ${Math.abs(err) > CARTA_OK ? 'La carta non era orientata: guarda l\'ago e girala.' : 'Guarda bene la carta.'} Scegli di nuovo.`);
         }
-      };
-      g.onclick = scegli;
-      g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scegli(); } };
-    });
+    };
   }
+  const vista = $('.cm-vista');
+  vista.addEventListener('click', (e) => { const g = e.target.closest('.cm-ramo'); if (g && sceltaRamo) sceltaRamo(Number(g.dataset.r)); });
+  vista.addEventListener('keydown', (e) => {
+    const g = e.target.closest('.cm-ramo');
+    if (g && sceltaRamo && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sceltaRamo(Number(g.dataset.r)); }
+  });
 
   function arrivo() {
     ferma();
@@ -351,12 +375,13 @@ export function avvia(el, api) {
     errore,
     schermo: () => { const p = posizione(), pt = svg.createSVGPoint(); pt.x = p.x / 10; pt.y = 100 - p.y / 10; const q = pt.matrixTransform(gGiro.getScreenCTM()); return { x: q.x, y: q.y }; },
     // al bivio: per ogni sentiero, l'angolo sulla carta (sullo schermo, 0 = in alto) e quello nella vista
-    rami: () => [...el.querySelectorAll('.cm-ramo')].map((g) => {
+    // al bivio: per ogni sentiero, l'angolo sullo schermo sulla carta e nella vista (la vista gira con il sensore)
+    rami: () => (ramiOra || []).map((x) => {
       const sch = (q) => { const pt = svg.createSVGPoint(); pt.x = q.x / 10; pt.y = 100 - q.y / 10; return pt.matrixTransform(gGiro.getScreenCTM()); };
-      const p0 = sch(lungo(g.__t, 0)), p1 = sch(lungo(g.__t, 0.3));
-      return { carta: (Math.atan2(p1.x - p0.x, p0.y - p1.y) * 180) / Math.PI, vista: g.__a };
+      const p0 = sch(lungo(x.t, 0)), p1 = sch(lungo(x.t, 0.3));
+      return { carta: (Math.atan2(p1.x - p0.x, p0.y - p1.y) * 180) / Math.PI, vista: rel(x.a - fisico()) };
     }),
-    ramoGiusto: () => [...el.querySelectorAll('.cm-ramo')].findIndex((g) => g.__t === via[k + 1]),
+    ramoGiusto: () => (ramiOra ? ramiOra.findIndex((x) => x.t === via[k + 1]) : -1),
   };
   tasto.onclick = parti;
   $('#cmVeloce').onclick = () => { veloce = !veloce; $('#cmVeloce').textContent = veloce ? '🐇 Svelto' : '🐢 Piano'; };

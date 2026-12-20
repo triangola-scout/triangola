@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.7 — in preparazione
+
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3), con **📱 il telefono vero**: prima, girando il telefono, la carta girava anche sullo schermo (quindi il doppio, rispetto alla stanza) e la vista del sentiero girava con il telefono: i bivi non tornavano. Ora **il telefono è la carta**: la carta resta ferma sullo schermo e gira con la mano; la **vista del sentiero**, in un **oblò rotondo**, e l'ago della bussola da pollice girano al contrario e **restano fermi rispetto alla stanza**, come il sentiero vero davanti a te. Con la carta orientata i sentieri sulla carta vanno come quelli nella vista. Se il telefono è **inclinato** (il sensore misura bene solo in piano) compare un avviso. Con i tasti ↺ ↻ non cambia niente.
+
 ## 0.13.6 — 21 dicembre 2026
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): prima la bussola era già appoggiata e copriva la meta. Ora:
