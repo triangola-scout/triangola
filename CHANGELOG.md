@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.13.6 — in preparazione
+## 0.13.6 — 21 dicembre 2026
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): prima la bussola era già appoggiata e copriva la meta. Ora:
   - all'inizio la bussola **non è sulla carta**: si vedono bene i sentieri e le mete;
