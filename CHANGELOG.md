@@ -3,23 +3,23 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.13.5 — in preparazione
+## 0.13.5 — 21 dicembre 2026
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): la 🔍 lente stava sopra la scena, in alto a sinistra, e a volte copriva la freccia del nord della carta (che gira con la carta). Ora sta **sotto la scena, accanto ai tasti** della ghiera e della carta: non copre più niente.
 
-## 0.13.4 — in preparazione
+## 0.13.4 — 21 dicembre 2026
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): con la declinazione era difficile vedere di quanti gradi l'ago doveva restare fuori dalla casa, con la bussola così piccola. Ora:
   - c'è la **🔍 lente** in alto a sinistra: ingrandisce tre volte la bussola, girata dritta, con la carta e i meridiani sotto. Si vede bene se le linee della bussola sono parallele ai meridiani e dove sta l'ago;
   - nella **prima domanda con la declinazione** (la 3ª), sulla capsula c'è la **tacca della declinazione** (tratteggio blu), girata dalla casa dei gradi della declinazione, a destra se est e a sinistra se ovest: con la carta orientata l'ago entra nella tacca. È il trucco della tacca segnata a pennarello sulla capsula, o della vite della declinazione. Nella 4ª e nella 5ª la tacca non c'è: i gradi si stimano da soli, con la lente.
 - Teoria della sezione 12, «E la declinazione?»: il trucco della tacca della declinazione.
 
-## 0.13.3 — in preparazione
+## 0.13.3 — 21 dicembre 2026
 
 - **Punti cardinali sulla carta** (4.a3) e **sulla carta girata** (6.a3): le etichette dei luoghi (🅰️, 🅱️, 1️⃣, 2️⃣…) a volte finivano fuori dal foglio e non si vedevano bene, quando il luogo era vicino al bordo. Ora l'etichetta va sopra il luogo e, se lì non c'è posto, sotto, di lato o in diagonale: resta sempre tutta sul foglio, anche con la carta girata. Controllato su 300 serie di domande: prima 300 etichette su 6594 uscivano dal foglio, ora nessuna.
 - **Numeri e nomi dei sentieri leggibili** in tutte le carte dei sentieri (sezione 12: «Il pollice sulla carta», «Spuntare i punti di controllo», «Cammina con la carta in mano», «Che sentiero sto facendo?»). Prima il cartellino stava sempre a metà del tratto (o vicino a un capo) e spesso ci finivano sopra icone (ponte, fontana, croce…), mete o lettere. Ora si sceglie il posto lungo il sentiero (o appena di fianco, se lì è tutto pieno) più lontano da icone, mete, bivi, lettere, frecce del nord, incroci e dagli altri cartellini, sempre dentro la carta, e i cartellini si disegnano sopra le icone. Controllato su 4200 cartellini: prima ne erano coperti più di 2900, ora 9 (e solo di poco, con il numero sempre sopra).
 
-## 0.13.2 — in preparazione
+## 0.13.2 — 20 dicembre 2026
 
 - **Righello della sezione 4** («Misura con la scala», «Dettato di carta» e la prova finale «Dettato con scala variabile»): ora si sistema con calma. Due tocchi mettono i due punti, poi si **trascinano** e la misura cambia mentre li sposti; **toccare un punto** senza spostarlo lo toglie; il tasto **🗑️ Cancella** li toglie tutti e due. Con la misura fatta, toccare la carta non la cancella più per sbaglio. I punti sono più grandi da prendere con il dito. (Il «righello a pezzi» della sezione 15 è un altro strumento e non cambia.)
 - **Calcolatrice**: se il risultato era negativo (per esempio 100 − 340 = −240), continuare il conto con «+ 360» dava «Errore», perché il risultato veniva riscritto con un altro segno meno. Ora si continua senza problemi, e i risultati negativi si vedono con lo stesso «−» dei tasti.
