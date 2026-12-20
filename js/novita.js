@@ -15,15 +15,23 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.1',
+    data: '20 dicembre 2026',
+    testo:
+      'La prova finale della sezione 4 ora è davvero diversa dalla missione: scale diverse per tutti e due e il righello che dice solo i centimetri.',
+    rifatti: ['4.p'],
+  },
+  {
     versione: '0.13.0',
-    data: '',
-    testo: 'Nuovi allenamenti sui sentieri, sui punti cardinali e sulle carte vere, una missione nuova per orientare la carta e due strumenti nuovi.',
+    data: '20 dicembre 2026',
+    testo:
+      'Nuovi allenamenti sui sentieri, sui punti cardinali e sulle carte vere, una missione nuova per orientare la carta e due strumenti nuovi.',
     livelli: ['4.a3', '6.a3', '6.m3', '12.a3', '12.a5', '12.a6', '12.m3', '20.a5'],
     rifatti: ['12.a4'],
     altro: [
       'Strumento nuovo <b>Diario dei tratti</b>: cronometro per ogni tratto, la tabella di marcia effettiva, CSV e PDF.',
       'Strumento nuovo <b>Altimetro</b>: la quota dal GPS, da tarare con un punto di quota nota.',
-      'Teoria della sezione 12: l\'animazione della <b>bussola da pollice</b>.',
+      "Teoria della sezione 12: l'animazione della <b>bussola da pollice</b>.",
     ],
   },
 ];

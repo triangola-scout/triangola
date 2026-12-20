@@ -3,45 +3,49 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.13.0 — in preparazione
+## 0.13.1 — 20 dicembre 2026
+
+- **Sezione 4**, la prova finale «Dettato con scala variabile» (4.p) ora è diversa dalla missione «Dettato di carta» (che resta com'è): **la scala cambia per tutti e due**, a caso tra 1:10.000, 1:12.500, 1:15.000, 1:20.000 e 1:25.000 (le due carte sono sempre in scale diverse), e il **righello dice solo i centimetri** sulla carta: i metri si calcolano con la scala. Teoria della sezione 4, «Nel gioco», aggiornata.
+
+## 0.13.0 — 20 dicembre 2026
 
 - **Novità della versione** nella pagina iniziale: un riquadro «✨ Versione …» (con «Nuovo!» finché non lo apri) porta alla pagina **Novità** (`#/novita`), con due righe su cosa c'è di nuovo, le schede dei **livelli nuovi o rifatti** (toccandole si va alla loro sezione, con il livello evidenziato) e le altre novità. Le versioni precedenti restano in fondo, chiuse. Le novità **si scrivono a mano** in `js/novita.js`: c'è spiegato come in cima al file.
 
-## 0.12.14 — in preparazione
+## 0.12.14 — 20 dicembre 2026
 
-- **Sezione 12**, «Cammina con la carta in mano» (12.m3): ora la carta orientata è **girata come quello che vedi**. Lo schermo è come la carta in mano, con «davanti a te» in alto come nella vista (come nell'animazione della teoria): quando prendi la nuova direzione la carta resta com'era e l'ago della bussola da pollice non è più parallelo ai meridiani; sei tu a girare la carta finché lo è, e allora il sentiero che fai va in alto. **Al bivio** si orienta la carta *prima* di scegliere: con la carta orientata, i sentieri sulla carta vanno come quelli nella vista. Nessuna carta che si sistema da sola dopo la scelta. Anche con il **telefono vero** ora gira la carta sullo schermo (prima girava l'ago).
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3): ora la carta orientata è **girata come quello che vedi**. Lo schermo è come la carta in mano, con «davanti a te» in alto come nella vista (come nell'animazione della teoria): quando prendi la nuova direzione la carta resta com'era e l'ago della bussola da pollice non è più parallelo ai meridiani; sei tu a girare la carta finché lo è, e allora il sentiero che fai va in alto. **Al bivio** si orienta la carta _prima_ di scegliere: con la carta orientata, i sentieri sulla carta vanno come quelli nella vista. Nessuna carta che si sistema da sola dopo la scelta. Anche con il **telefono vero** ora gira la carta sullo schermo (prima girava l'ago).
 
-## 0.12.13 — in preparazione
+## 0.12.13 — 20 dicembre 2026
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3) rifatta di nuovo, al posto della carta che girava da sola nella 0.12.12:
   - un **sentiero suo**, dal parcheggio alla meta, con due bivi e tre punti di riferimento. Tra un punto e l'altro curva un po', ma a ogni punto di riferimento e a ogni bivio cambia direzione di molto (55°–120°);
   - **mentre cammini la carta resta ferma** in mano. L'ago della bussola da pollice resta fermo; quando a un punto o a un bivio prendi la nuova direzione, giri tu e **la carta gira con te**, e si vede girare: la sua N non è più verso l'ago;
   - così **a ogni punto di riferimento e a ogni bivio** la carta va riorientata (tasti ↺ ↻ o telefono vero) e al punto si mette il pollice dove si è, con la risposta subito.
 
-## 0.12.12 — in preparazione
+## 0.12.12 — 20 dicembre 2026
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3): la carta va **riorientata a ogni punto di riferimento**. Prima i sentieri giravano poco e bastava orientarla una volta. Ora, mentre si cammina, la carta **gira in mano** (si guarda il sentiero, non la carta) e si vede girare sullo schermo; il giro tiene conto delle curve del sentiero, così a ogni punto di riferimento e a ogni bivio la carta arriva sempre storta, tra 50° e 140°. L'ago della bussola da pollice resta fermo verso il nord: si gira il polso finché è parallelo ai meridiani.
 
-## 0.12.11 — in preparazione
+## 0.12.11 — 20 dicembre 2026
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3) si rifà e diventa un **allenamento** (si gioca da soli; l'id resta lo stesso, quindi chi l'aveva già fatta non perde niente). Il cammino va da solo e si ferma solo **ai punti di riferimento** (ponte, guado, fontana, uscita dal bosco…) e **ai bivi**. Sulla carta in mano c'è la **bussola da pollice** e ci sono i meridiani blu: quando il sentiero gira, l'ago non è più parallelo ai meridiani e si orienta la carta **girando il polso**, con i tasti ↺ ↻ oppure con **📱 il telefono vero** (sensore di rotazione: si gira il telefono tenuto in piano, come una carta; su iPhone chiede il permesso). Al punto di riferimento si tocca la carta dove si è (il pollice) e la risposta arriva subito: pollice entro 70 m, carta entro 30°, con il cerchio verde dove si era davvero. Al bivio si tocca il sentiero nella vista. Si supera con il 60% dei controlli giusti.
 - **Teoria della sezione 12**, «Il pollice sulla carta»: un'**animazione** della carta piegata in mano con il pollice e la bussola da pollice; quando il sentiero gira, si gira il polso finché l'ago è parallelo ai meridiani.
 
-## 0.12.10 — in preparazione
+## 0.12.10 — 20 dicembre 2026
 
 - **Sezione 6**, la missione 6.m3 cambia ancora e diventa **«Orienta la carta con un azimut»**: l'esploratore è nel bosco e vede un solo punto di riferimento; con la bussola ne legge l'azimut e lo dice. Il navigatore ha una carta senza freccia del nord, girata a caso, dentro un goniometro fermo con il nord in alto: finché non la orienta non sa nessun azimut. La gira finché il punto di riferimento sta sui gradi detti dall'esploratore, poi legge l'azimut della cosa nascosta (la tenda, la fonte…) e glielo dice. L'esploratore si gira a quell'azimut con la bussola e preme «È di qua»: il suo telefono controlla (entro 15°). 4 giri, ne servono 3. Teoria della sezione 6: «Orientare la carta con un azimut».
 
-## 0.12.9 — in preparazione
+## 0.12.9 — 20 dicembre 2026
 
 - **Sezione 6**, la missione 6.m3 cambia e diventa **«Orienta la carta con quello che vedi»**: niente bussola e niente freccia del nord. L'esploratore racconta cosa vede davanti, a destra, a sinistra e dietro; il navigatore gira la carta finché quello che lui ha davanti è in alto (la carta è orientata con il terreno) e gli dice da che parte è una cosa nascosta nel bosco, solo con davanti / destra / sinistra / dietro. L'esploratore si gira e preme «È di qua»: il suo telefono controlla (entro 30°). 4 giri, ne servono 3. Teoria della sezione 6: «Orientare la carta senza bussola».
 
-## 0.12.8 — in preparazione
+## 0.12.8 — 20 dicembre 2026
 
 - **Sezione 6**, nuova missione in coppia **«La carta in mano: cosa ho a destra?»** (6.m3): l'esploratore, fermo alla partenza, si gira verso un punto di riferimento, legge l'azimut e lo dice; il navigatore gira la carta (↺ ↻) finché quella direzione è in alto e risponde a «cosa ho a destra / a sinistra / alle spalle?». L'esploratore tocca la risposta e il suo telefono la controlla: 5 giri, ne servono 3. Paragrafo nuovo nella teoria della sezione 6.
 - **Sezione 12**, nuova missione da soli **«Cammina con la carta in mano»** (12.m3), una simulazione: si cammina su una rete di sentieri verso una meta, sopra si vede il sentiero davanti e sotto c'è la carta tenuta in mano, che gira con chi cammina. Bisogna riorientarla (↺ ↻) finché il sentiero punta in avanti, tenere il pollice 👍 dove si è (si trascina sulla carta) e ai bivi scegliere il sentiero toccandolo nella vista. A ogni cosa passata e a ogni bivio si controllano di nascosto pollice (entro 70 m) e carta (entro 30°); alla fine la carta con ✅ e ❌ e l'elenco dei controlli. Si supera con il 60%.
 - **Sezione 12, cose più vere lungo i sentieri**: al posto di masso, quercia, catasta e panchina (che sulle carte non ci sono) ora ci sono sorgente, guado, stazzo, uscita dal bosco e linea elettrica, disegnati anche sulla carta (torrente sotto ponte e guado, bosco prima dell'uscita, linea elettrica con i tralicci). Il racconto usa frasi vere («Attraversi il torrente al guado», «Esci dal bosco»). In «Spuntare i punti di controllo» c'è la domanda sul **tempo**: il punto doveva arrivare dopo 15 minuti, ne sono passati 30: cosa fai?
 
-## 0.12.7 — in preparazione
+## 0.12.7 — 20 dicembre 2026
 
 - **Modalità sviluppatore** (pagina Info, con il PIN): nuova parte «🗺️ Carte: punti e disegni», con l'elenco delle carte di `js/carte.js` e per ognuna i pulsanti 📍 Punti e ✏️ Disegno. Così alle pagine Calibra si arriva senza scrivere l'indirizzo; ai ragazzi restano nascoste.
 - **Missione speciale «Sopravvivi!»** (`speciale/`), rifatta da capo sulle regole nuove:
@@ -231,7 +235,7 @@ Il percorso del **reparto è completo**: si gioca fino alla sezione 12. Per ora 
 
 ## 0.6.1 — 16 dicembre 2026
 
-- **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo _proprio davanti_, _vicino_, _più avanti_, oppure *libero, fin dove vedi bene*.
+- **👀 Davanti a te**: nelle missioni sul campo, sotto la bussola dell'esploratore, una riga dice che cosa c'è nella direzione in cui guarda, a parole e senza metri: un ostacolo _proprio davanti_, _vicino_, _più avanti_, oppure _libero, fin dove vedi bene_.
 - Nel paesaggio gli ostacoli si vedono solo **entro 100 m**, disegnati come **fasce larghe**: si capisce dove cominciano e dove finiscono. I punti di riferimento alti si vedono sempre.
 - **Aggirare l'ostacolo** (sezione 7): il metodo dei 90° si fa **dalla parte dove c'è spazio**, a destra o a sinistra, e poi dalla parte opposta (istruzioni e teoria aggiornate). Il gioco tiene solo campi in cui almeno da una parte il giro si può fare senza altri ostacoli. Dopo il secondo tratto di lato l'esploratore sa se è tornato sulla linea dritta (_quasi esatto_, _un po' fuori_, _lontano_).
 - **Prova finale della sezione 6**: campo con circa il 30% di ostacoli, senza linea dritta libera (servono 2 o 3 tratti), al massimo **5 tratti** e 1 urto.
