@@ -74,7 +74,8 @@ export function avviaStrumenti(btn) {
 // Un piccolo interprete (niente eval): + − × ÷, parentesi, √ e ² (quadrato), virgola decimale.
 // Le parentesi rimaste aperte si chiudono da sole alla fine.
 function calcola(testo) {
-  const s = testo.replace(/\s/g, ''); let i = 0;
+  // il meno si accetta in tutti e due i modi: «−» dei tasti e «-» (quello dei numeri scritti da toLocaleString)
+  const s = testo.replace(/\s/g, '').replace(/[-\u2013]/g, '−'); let i = 0;
   const vedi = () => s[i];
   const numero = () => {
     const m = /^\d+(,\d*)?|^,\d+/.exec(s.slice(i));
@@ -111,7 +112,7 @@ function calcola(testo) {
   return v;
 }
 const corto = t => (t.length > 26 ? '…' + t.slice(-25) : t);   // la fine del conto, che è la parte che serve
-const bello = v => v.toLocaleString('it-IT', { maximumFractionDigits: 6, useGrouping: false });
+const bello = v => v.toLocaleString('it-IT', { maximumFractionDigits: 6, useGrouping: false }).replace('-', '−');   // il meno come sui tasti
 
 // ---------------------------------------------------------------- la finestra
 let fin = null;
@@ -160,7 +161,8 @@ function calcolatrice({ ridotta = false } = {}) {
     if (t === '√') t = '√(';
     if (fatto) {
       // dopo «=»: un numero comincia un conto nuovo, un'operazione continua dal risultato
-      testo = (/[+−×÷²]/.test(t[0]) && ultimo !== null) ? bello(ultimo) : '';
+      // il risultato negativo si riscrive con il «−» dei tasti: così «−240 + 360» si può continuare
+      testo = (/[+−×÷²]/.test(t[0]) && ultimo !== null) ? bello(ultimo).replace('-', '−') : '';
       fatto = false;
     }
     testo += t;
