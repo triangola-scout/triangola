@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.4',
+    data: '',
+    testo: 'Nella bussola lungo il sentiero c\'è la lente che ingrandisce la bussola, e alla prima domanda con la declinazione la tacca blu dove mettere l\'ago; poi la correzione si fa da soli.',
+    rifatti: ['12.a2'],
+  },
+  {
     versione: '0.13.3',
     data: '',
     rifatti: ['4.a3', '6.a3'],

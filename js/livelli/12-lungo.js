@@ -8,6 +8,12 @@
 // Angoli sullo schermo, in senso orario da «in alto»:
 //   nord vero = nord; sentiero vero i = nord + az_i; carta girata di R (lato alto); griglia ruotata di X;
 //   bussola B = R + az + X; N della ghiera = B − g; ago = nord + D. Carta orientata: R + X = nord.
+// Per vedere bene gli angoli piccoli (la declinazione è di 6°–12°):
+//   - la 🔍 lente, in alto a sinistra, ingrandisce tre volte la bussola (girata dritta) con i meridiani della carta sotto;
+//   - nella prima domanda con la declinazione (la 3ª), sulla capsula c'è la tacca della declinazione (tratteggio blu, D gradi a destra o a
+//     sinistra della casa), come quella che si segna a matita o che hanno le bussole con la declinazione
+//     regolabile: con la carta orientata l'ago rosso entra nella tacca. Nella 4ª e nella 5ª la tacca non c'è:
+//     la correzione la fa il giocatore, con la lente.
 
 import {casuale} from "../motore/caso.js";
 import {norm} from "../motore/direzioni.js";
@@ -40,7 +46,7 @@ function cartaSvg(b){
 }
 
 function scena(st, finale = null){
-  const {b, R, nord, g} = st, s0 = b.sentieri[b.meta];
+  const {b, R, nord, g, tacca} = st, s0 = b.sentieri[b.meta];
   const B = R + s0.az + b.X;
   let s = `<svg viewBox="-200 -200 400 400" class="orienta-svg" role="img" aria-label="Il bivio visto dall'alto, con la carta e la bussola">`;
   s += `<rect x="-200" y="-200" width="400" height="400" fill="#8fb36a"/>`;
@@ -51,18 +57,31 @@ function scena(st, finale = null){
   s += `<g transform="rotate(${f(R)})">${cartaSvg(b)}</g>`;
   const k = .5;
   s += `<g transform="rotate(${f(B)}) translate(0 -50)"><svg x="${-72 * k}" y="${-114 * k}" width="${144 * k}" height="${222 * k}" viewBox="-72 -114 144 222" overflow="visible">`;
-  s += bussolaSvg({ago: norm(nord + b.D - B), ghiera: g, gradi: true, colori: {meridiane: "#1f78c8"}}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
-  s += `</svg></g>`;
+  let bus = bussolaSvg({ago: norm(nord + b.D - B), ghiera: g, gradi: true, colori: {meridiane: "#1f78c8"}}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  // la tacca della declinazione: sotto l'ago (che è l'ultima cosa disegnata), D gradi dalla casa
+  if (b.D && tacca){
+    const segno = `<g transform="rotate(${f(b.D - g)} 0 25)" pointer-events="none"><line x1="0" y1="-12" x2="0" y2="19" stroke="#1f6fb3" stroke-width="2.2" stroke-dasharray="4 2.5"/><polygon points="0,-14 4,-7 -4,-7" fill="#1f6fb3"/></g>`;
+    const i = bus.lastIndexOf("<g transform=\"rotate(");
+    bus = i >= 0 ? bus.slice(0, i) + segno + bus.slice(i) : bus + segno;
+  }
+  s += bus + `</svg></g>`;
   if (finale) s += `<g transform="rotate(${f(nord)})"><line x1="0" y1="190" x2="0" y2="-172" stroke="#c62828" stroke-width="2.5" stroke-dasharray="8 6" opacity=".75"/><polygon points="0,-192 9,-172 -9,-172" fill="#c62828"/></g>`;
-  return s + `</svg>`;
+  s += `</svg>`;
+  // la lente: la stessa scena, ingrandita tre volte intorno al centro della capsula e girata con la bussola dritta,
+  // così si confrontano bene le linee della bussola con i meridiani e l'ago con la casa e la tacca
+  const rad = B * Math.PI / 180, cx = 37.5 * Math.sin(rad), cy = -37.5 * Math.cos(rad);
+  const dentro = s.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  const lente = `<svg viewBox="-34 -34 68 68" aria-hidden="true"><g transform="rotate(${f(-B)}) translate(${f(-cx)} ${f(-cy)})">${dentro}</g></svg>`;
+  return s + `<div class="lente-lungo" aria-hidden="true">${lente}<span>🔍 ×3</span></div>`;
 }
 
 function domanda(r, tipo, i){
   const b = creaBivio(r, tipo), s0 = b.sentieri[b.meta];
-  const st = {b, R: 5 * r.intero(72), nord: 5 * r.intero(72), g: 5 * r.intero(72)};
+  // la tacca della declinazione solo nella prima domanda con la declinazione
+  const st = {b, R: 5 * r.intero(72), nord: 5 * r.intero(72), g: 5 * r.intero(72), tacca: b.D && TIPI.findIndex(x => x.declinazione) === i};
   if (scarto(st.g, s0.az) < 25) st.g = norm(st.g + 100);
   if (scarto(st.R + b.X, st.nord) < 25) st.R = norm(st.R + 130);
-  const dNota = b.D ? ` Declinazione <b>${Math.abs(b.D)}° ${b.D > 0 ? "est" : "ovest"}</b>: con la carta orientata l'ago rosso resta <b>${Math.abs(b.D)}° ${b.D > 0 ? "a destra" : "a sinistra"}</b> della casa.` : "";
+  const dNota = b.D ? ` Declinazione <b>${Math.abs(b.D)}° ${b.D > 0 ? "est" : "ovest"}</b>: con la carta orientata l'ago rosso resta <b>${Math.abs(b.D)}° ${b.D > 0 ? "a destra" : "a sinistra"}</b> della casa${st.tacca ? `, nella <b>tacca blu</b> tratteggiata (la tacca della declinazione: c'è solo in questa domanda). Guarda nella 🔍 lente.` : `. Qui la tacca non c'è: stima tu i gradi, con la 🔍 lente.`}` : "";
   return {
     testo: `${i === 0 ? "La bussola è appoggiata lungo il sentiero che porta alla meta. <b>1.</b> Ghiera: linee della bussola parallele ai meridiani blu, N verso il nord della carta. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero indicato dalla freccia di direzione." : `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>: orienta la carta con la bussola lungo il sentiero e tocca il sentiero vero.`}${dNota}`,
     disegna(corpo, rispondi){
@@ -71,7 +90,7 @@ function domanda(r, tipo, i){
           <div><span>Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
           <div><span>Carta</span>${[-45, -10, -1, 1, 10, 45].map(p => `<button class="btn piccolo" data-carta="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
         </div>
-        <p class="hint centro">Quando la carta è orientata, tocca il sentiero vero (sull'erba, fuori dalla carta).</p>`;
+        <p class="hint centro">La 🔍 lente in alto a sinistra ingrandisce la bussola. Quando la carta è orientata, tocca il sentiero vero (sull'erba, fuori dalla carta).</p>`;
       const box = corpo.querySelector(".orienta-box");
       const disegna = () => { box.innerHTML = scena(st); };
       corpo.querySelectorAll("[data-ghiera]").forEach(el => el.onclick = () => { st.g = norm(st.g + Number(el.dataset.ghiera)); disegna(); });
