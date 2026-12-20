@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.4 — in preparazione
+
+- **Sezione 12**, «La bussola lungo il sentiero» (12.a2): con la declinazione era difficile vedere di quanti gradi l'ago doveva restare fuori dalla casa, con la bussola così piccola. Ora:
+  - c'è la **🔍 lente** in alto a sinistra: ingrandisce tre volte la bussola, girata dritta, con la carta e i meridiani sotto. Si vede bene se le linee della bussola sono parallele ai meridiani e dove sta l'ago;
+  - nelle domande con la declinazione, sulla capsula c'è la **tacca della declinazione** (tratteggio blu), girata dalla casa dei gradi della declinazione, a destra se est e a sinistra se ovest: con la carta orientata l'ago entra nella tacca. È il trucco della tacca segnata a pennarello sulla capsula, o della vite della declinazione.
+- Teoria della sezione 12, «E la declinazione?»: il trucco della tacca della declinazione.
+
 ## 0.13.3 — in preparazione
 
 - **Punti cardinali sulla carta** (4.a3) e **sulla carta girata** (6.a3): le etichette dei luoghi (🅰️, 🅱️, 1️⃣, 2️⃣…) a volte finivano fuori dal foglio e non si vedevano bene, quando il luogo era vicino al bordo. Ora l'etichetta va sopra il luogo e, se lì non c'è posto, sotto, di lato o in diagonale: resta sempre tutta sul foglio, anche con la carta girata. Controllato su 300 serie di domande: prima 300 etichette su 6594 uscivano dal foglio, ora nessuna.

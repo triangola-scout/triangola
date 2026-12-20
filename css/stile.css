@@ -2112,3 +2112,37 @@ pre.codice {
     animation: none;
   }
 }
+
+/* 12.a2 «La bussola lungo il sentiero»: la lente sulla bussola */
+.orienta-box {
+  position: relative;
+}
+.lente-lungo {
+  position: absolute;
+  left: 1.5%;
+  top: 1.5%;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #26241f;
+  box-shadow: 0 2px 8px #0005;
+  background: #8fb36a;
+  pointer-events: none;
+}
+.lente-lungo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lente-lungo span {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #fffd;
+  border-radius: 6px;
+  padding: 0 5px;
+}
