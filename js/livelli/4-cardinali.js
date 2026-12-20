@@ -27,9 +27,23 @@ const spiegaDiagonale = nome => nome.includes("-") ? `: un po' verso ${nome.spli
 
 // ------------------------------------------------------------------ la carta: dritta o girata
 const SCALA = 25000, K = 1000 / SCALA;   // mm di carta per metro
+
+// Dove scrivere l'etichetta di un luogo (🅰️, 1️⃣…: un'emoji larga circa 7 mm) perché resti tutta dentro il foglio.
+// p = il luogo sullo schermo (mm); dentro(q) dice se il punto q dello schermo sta sul foglio.
+// Si prova sopra il luogo, poi sotto, ai lati e in diagonale. Restituisce la linea di base del testo {x, y}.
+export function etichetta(p, dentro){
+  const prove = [[0, -1.6], [0, 7.5], [-6.5, 3], [6.5, 3], [-5, -1.6], [5, -1.6], [-5, 7.5], [5, 7.5]];
+  const sta = (x, y) => [[x - 3.6, y - 6.2], [x + 3.6, y - 6.2], [x - 3.6, y + 1.2], [x + 3.6, y + 1.2]].every(([a, b]) => dentro({x: a, y: b}));
+  for (const [dx, dy] of prove) if (sta(p.x + dx, p.y + dy)) return {x: p.x + dx, y: p.y + dy};
+  return {x: p.x, y: p.y - 1.6};
+}
 // carta dritta (nord in alto): i segni sono emoji sopra i luoghi
 const vistaDritta = t => ({
-  html: (segni = []) => `<div class="carta-box">${cartaSvg(t, {scala: SCALA, segni: segni.map(s => ({...s, y: s.y + 90}))})}</div>`,
+  // il foglio è tutto il territorio (2500 m = 100 mm); cartaSvg scrive il testo a Y(y) + 2
+  html: (segni = []) => `<div class="carta-box">${cartaSvg(t, {scala: SCALA, segni: segni.map(s => {
+    const e = etichetta({x: s.x * K, y: 100 - s.y * K}, q => q.x >= .5 && q.x <= 99.5 && q.y >= .5 && q.y <= 99.5);
+    return {...s, x: e.x / K, y: (100 - (e.y - 2)) / K};
+  })})}</div>`,
   dopo(){},
   // direzione (sul terreno) di un tocco, vista dal centro della carta; null se il tocco è fuori
   tocco(svg, e){
@@ -48,11 +62,13 @@ function vistaGirata(t, giro, {rosaGiusta = false} = {}){
   const centro = {x: 1250, y: 1250};
   // metri sul terreno → mm nel riquadro
   const aSchermo = q => { const dx = (q.x - centro.x) * K, dy = -(q.y - centro.y) * K; return {x: C + dx * cos - dy * sin, y: C + dx * sin + dy * cos}; };
+  // un punto dello schermo sta sul foglio girato?
+  const sulFoglio = q => { const dx = q.x - C, dy = q.y - C, fx = 50 + dx * cos + dy * sin, fy = 50 - dx * sin + dy * cos; return fx >= .5 && fx <= 99.5 && fy >= .5 && fy <= 99.5; };
   const foglio = cartaSvg(t, {scala: SCALA, scalaGrafica: false, scritta: false}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
   let rosa = null;
   return {
     html(segni = []){
-      const sg = segni.map(s => { const p = aSchermo(s); return `<text x="${p.x.toFixed(1)}" y="${(p.y - 2).toFixed(1)}" font-size="7" text-anchor="middle">${s.testo}</text>`; }).join("");
+      const sg = segni.map(s => { const e = etichetta(aSchermo(s), sulFoglio); return `<text x="${e.x.toFixed(1)}" y="${e.y.toFixed(1)}" font-size="7" text-anchor="middle">${s.testo}</text>`; }).join("");
       return `<div class="carta-box carta-girata"><svg viewBox="0 0 ${L} ${L}" class="carta-svg" role="img" aria-label="Carta girata: il nord lo indica la freccia rossa">
         <g transform="translate(${C} ${C}) rotate(${giro}) translate(-50 -50)"><rect x="-1" y="-1" width="102" height="102" fill="#00000010"/>${foglio}</g>${sg}
         <g class="rosa" style="cursor:grab;touch-action:none"></g></svg></div>

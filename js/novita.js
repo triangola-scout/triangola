@@ -15,6 +15,15 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.3',
+    data: '',
+    rifatti: ['4.a3', '6.a3'],
+    altro: [
+      'Nei punti cardinali sulla carta le etichette dei luoghi (🅰️, 1️⃣…) non escono più dal foglio.',
+      'Nelle carte dei sentieri i numeri e i nomi dei sentieri non sono più coperti dalle icone.',
+    ],
+  },
+  {
     versione: '0.13.2',
     data: '20 dicembre 2026',
     testo:
