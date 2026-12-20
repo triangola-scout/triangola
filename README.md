@@ -22,7 +22,7 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.12.14**.
+Versione **0.13.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -39,6 +39,10 @@ Versione **0.12.14**.
   - nei livelli c'è solo la calcolatrice. Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
 - **Profilo ↔ simbolo** (sezione 13): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
+
+### Novità della 0.13.0
+
+- **Novità della versione** nella pagina iniziale: il riquadro «✨ Versione 0.13.0» apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità. **Si scrivono a mano** in `js/novita.js`: a ogni versione si aggiunge un blocco in cima (versione, data, testo, livelli, rifatti, altro).
 
 ### Novità della 0.11.0
 
@@ -62,6 +66,7 @@ CHANGELOG.md            cosa è cambiato in ogni versione
 css/stile.css           stile comune
 js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
 js/dati.js              le sezioni, i livelli e i prerequisiti: si modifica qui
+js/novita.js            le novità di ogni versione (pagina «Novità»): si scrive a mano
 js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/importa
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»

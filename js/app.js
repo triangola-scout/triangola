@@ -4,6 +4,8 @@
 //                   #/teoria/4    teoria di una sezione
 //                   #/info        progressi, contatti, licenze, privacy
 //                   #/test        test d'ingresso: da dove conviene partire?
+//                   #/novita      le novità della versione (si scrivono a mano in js/novita.js)
+//                   #/sezione/12/12.m3   la sezione con quel livello evidenziato
 
 import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
@@ -18,6 +20,7 @@ import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
 import { paginaTabella, paginaProfilo, paginaGps, paginaDeclinazione } from './strumenti-pagine.js';
 import { paginaDiario } from './strumento-diario.js';
 import { paginaAltimetro } from './strumento-altimetro.js';
+import { paginaNovita, riquadroNovita } from './pagina-novita.js';
 import { carta } from './carte.js';
 import { paginaDisegnoAutore } from './autore-disegno.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
@@ -52,6 +55,7 @@ function paginaHome() {
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
     </section>
+    ${riquadroNovita()}
     <div id="ricerca"></div>`;
   // test d'ingresso: proposto al primo avvio (si può saltare), poi sempre disponibile
   const ut = ultimoTest();
@@ -94,7 +98,7 @@ function paginaHome() {
 }
 
 /* ---------- pagina di una sezione ---------- */
-function paginaSezione(n) {
+function paginaSezione(n, evidenzia) {
   const s = sezione(n);
   if (!s) return paginaHome();
   dove = `sezione ${s.n}`;
@@ -153,7 +157,7 @@ function paginaSezione(n) {
           `<label class="segna"><input type="checkbox" data-id="${l.id}" ${fatto ? 'checked' : ''}> fatto</label>`;
       }
     }
-    return `<div class="riga livello ${fatto ? 'fatto' : ''} ${chiuso ? 'chiuso' : ''}"><span class="ic">${chiuso ? '🔒' : t.icona}</span>
+    return `<div class="riga livello ${fatto ? 'fatto' : ''} ${chiuso ? 'chiuso' : ''} ${l.id === evidenzia ? 'evidenziato' : ''}" data-livello="${l.id}"><span class="ic">${chiuso ? '🔒' : t.icona}</span>
       <span class="txt"><b>${l.titolo}</b><span>${info}</span></span>
       <span class="azioni">${azioni}</span></div>`;
   };
@@ -176,13 +180,16 @@ function paginaSezione(n) {
   if (s.livelli.some((l) => !l.gioco))
     h += `<p class="hint">Dove c'è la casella «fatto», segnala tu quando completi il livello: quei giochi non registrano ancora i risultati da soli. I progressi restano solo su questo dispositivo.</p>`;
   main().innerHTML = h;
+  // arrivati dalle novità: si scorre fino al livello evidenziato
+  const ev = evidenzia && main().querySelector('.riga.evidenziato');
+  if (ev) setTimeout(() => ev.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
   main()
     .querySelectorAll('input[data-id]')
     .forEach(
       (c) =>
         (c.onchange = () => {
           PR.segnaLivello(c.dataset.id, c.checked);
-          paginaSezione(n);
+          paginaSezione(n, evidenzia);
         }),
     );
 }
@@ -366,7 +373,11 @@ function paginaCalibra(id) {
 function vai() {
   const mio = ++giro;
   const parti = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  if (parti[0] === 'sezione') paginaSezione(parti[1]);
+  if (parti[0] === 'sezione') paginaSezione(parti[1], parti[2] && decodeURIComponent(parti[2]));
+  else if (parti[0] === 'novita') {
+    dove = 'novità';
+    paginaNovita(main());
+  }
   else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
   else if (parti[0] === 'calibra' && parti[2] === 'disegno' && carta(parti[1])) {

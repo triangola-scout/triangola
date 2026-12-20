@@ -59,6 +59,8 @@ const FILE = [
   'js/dati.js',
   'js/progressi.js',
   'js/feedback.js',
+  'js/novita.js',
+  'js/pagina-novita.js',
   'js/gioco.js',
   'js/installa.js',
   'js/sviluppo.js',
