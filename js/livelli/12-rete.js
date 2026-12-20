@@ -13,7 +13,7 @@ import { numeroSentiero } from './12-segni.js';
 
 // le cose lungo i sentieri: solo cose che sulle carte vere ci sono (simbolo, nome o forma) e che sul terreno
 // si riconoscono. frase: come si dice quando la passi
-const COSE = [
+export const COSE = [
   { icona: '🌉', nome: 'il ponte', frase: 'Attraversi il ponte' },
   { icona: '🌊', nome: 'il guado', frase: 'Attraversi il torrente al guado' },
   { icona: '⛲', nome: 'la fontana', frase: 'Passi accanto alla fontana' },
@@ -31,7 +31,7 @@ export function prep(p, nome) {
   const [art, ...resto] = nome.split(' ');
   return ART[art] ? `${ART[art][p]} ${resto.join(' ')}` : `${p} ${nome}`;
 }
-const METE = [{ icona: '🏠', nome: 'il rifugio' }, { icona: '🛖', nome: 'la malga' }, { icona: '⛪', nome: 'la chiesetta' }, { icona: '🏞️', nome: 'il laghetto' }];
+export const METE = [{ icona: '🏠', nome: 'il rifugio' }, { icona: '🛖', nome: 'la malga' }, { icona: '⛪', nome: 'la chiesetta' }, { icona: '🏞️', nome: 'il laghetto' }];
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const dentro = (v) => Math.max(70, Math.min(930, v));

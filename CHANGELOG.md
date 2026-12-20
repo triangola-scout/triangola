@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.13 — in preparazione
+
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3) rifatta di nuovo, al posto della carta che girava da sola nella 0.12.12:
+  - un **sentiero suo**, dal parcheggio alla meta, con due bivi e tre punti di riferimento. Tra un punto e l'altro curva un po', ma a ogni punto di riferimento e a ogni bivio cambia direzione di molto (55°–120°);
+  - **mentre cammini la carta resta ferma** in mano. L'ago della bussola da pollice resta fermo; quando a un punto o a un bivio prendi la nuova direzione, giri tu e **la carta gira con te**, e si vede girare: la sua N non è più verso l'ago;
+  - così **a ogni punto di riferimento e a ogni bivio** la carta va riorientata (tasti ↺ ↻ o telefono vero) e al punto si mette il pollice dove si è, con la risposta subito.
+
 ## 0.12.12 — in preparazione
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3): la carta va **riorientata a ogni punto di riferimento**. Prima i sentieri giravano poco e bastava orientarla una volta. Ora, mentre si cammina, la carta **gira in mano** (si guarda il sentiero, non la carta) e si vede girare sullo schermo; il giro tiene conto delle curve del sentiero, così a ogni punto di riferimento e a ogni bivio la carta arriva sempre storta, tra 50° e 140°. L'ago della bussola da pollice resta fermo verso il nord: si gira il polso finché è parallelo ai meridiani.
