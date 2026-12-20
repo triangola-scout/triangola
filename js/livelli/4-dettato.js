@@ -9,7 +9,7 @@
 // la scala. Le distanze in metri sono le stesse per tutti e due, i centimetri no.
 
 import {generatore} from "../motore/caso.js";
-import {creaTerritorio, cartaSvg, misuratore, inMetri, distanza, cm, metriPerCm, LATO} from "../motore/carta.js";
+import {creaTerritorio, cartaSvg, righelloConLettura, inMetri, distanza, cm, metriPerCm, LATO} from "../motore/carta.js";
 
 // le scale della prova finale: la carta è larga 10 cm, quindi a 1:25.000 si vede tutto il territorio (2,5 km)
 export const SCALE = [10000, 12500, 15000, 20000, 25000];
@@ -67,10 +67,10 @@ export function dettato(el, api, {variabile = false} = {}){
           <p class="domanda">Descrivi all'esploratore dove si trova la <b>stella ⭐</b>, usando solo quello che c'è sulla carta: simboli, direzioni e distanze in metri.</p>
           <p class="hint">Per esempio «300 metri a est della chiesa, tra il sentiero e il bosco». Mai «in alto a destra»!${variabile ? ` Attenzione: la tua carta è in scala <b>${scalaTesto(scalaNav)}</b> e quella dell'esploratore in un'altra scala. Dagli le distanze in <b>metri</b>, non in centimetri: il righello ti dice i centimetri, i metri li calcoli tu.` : ""} Non far vedere la carta.</p>
           <div class="carta-box">${cartaSvg(t, {scala: scalaNav, centro: variabile ? centro : undefined, segni: [{...stelle[k], testo: "⭐", grande: true}]})}</div>
-          <p class="misura-letta" aria-live="polite">📏 Righello: tocca due punti sulla carta per misurarli.</p>
+          <p class="misura-letta" aria-live="polite"></p>
           <p class="centro"><button class="btn primario grande-btn" id="fatto">✅ L'ha trovata: prossima</button></p>
         </div>`;
-      misuratore(el.querySelector("svg"), c => { el.querySelector(".misura-letta").innerHTML = lettura(c, scalaNav); });
+      righelloConLettura(el.querySelector("svg"), el.querySelector(".misura-letta"), c => lettura(c, scalaNav));
       el.querySelector("#fatto").onclick = () => {
         k++;
         if (k < stelle.length) disegna();
@@ -94,11 +94,12 @@ export function dettato(el, api, {variabile = false} = {}){
         <div id="esito" aria-live="polite">${messaggio}</div>
       </div>`;
     const svg = el.querySelector("svg");
-    righello = misuratore(svg, c => { el.querySelector(".misura-letta").innerHTML = lettura(c, scalaEsp); });
+    righello = righelloConLettura(svg, el.querySelector(".misura-letta"), c => lettura(c, scalaEsp));
     righello.attiva(modo === "misura");
+    if (modo !== "misura") el.querySelector(".misura-letta").textContent = "";
     el.querySelectorAll("[data-m]").forEach(b => {
       b.classList.toggle("primario", b.dataset.m === modo);
-      b.onclick = () => { modo = b.dataset.m; righello.attiva(modo === "misura"); el.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("primario", x.dataset.m === modo)); el.querySelector(".misura-letta").textContent = modo === "misura" ? "📏 Tocca due punti per misurare." : ""; };
+      b.onclick = () => { modo = b.dataset.m; righello.attiva(modo === "misura"); el.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("primario", x.dataset.m === modo)); if (modo === "misura") righello.cancella(); else el.querySelector(".misura-letta").textContent = ""; };
     });
     svg.addEventListener("click", e => {
       if (modo !== "segna" || k >= stelle.length) return;

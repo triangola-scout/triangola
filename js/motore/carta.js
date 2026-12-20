@@ -8,7 +8,7 @@
 //   creaTerritorio(r)                          → territorio (vedi sotto)
 //   cartaSvg(t, {scala, centro, mm, segni, ...}) → stringa SVG; 1 unità del disegno = 1 mm di carta
 //   simboloSvg(tipo)                           → il simbolo da solo, per la legenda e i quiz
-//   misuratore(svg, onMisura)                  → righello: due tocchi, misura in cm sulla carta
+//   misuratore(svg, onMisura)                  → righello: due punti da spostare, misura in cm sulla carta
 //   inMetri(svg, evento)                       → dove ha toccato chi gioca, in metri sul terreno
 //   distanza(a, b)                             → metri
 
@@ -212,28 +212,89 @@ export function inMetri(svg, e){
   return {x: Number(svg.dataset.x0) + p.x / k, y: Number(svg.dataset.y1) - p.y / k, mmX: p.x, mmY: p.y};
 }
 
-// Righello: primo tocco = inizio, secondo tocco = fine; mostra la lunghezza in cm di carta.
-// Un terzo tocco ricomincia. onMisura(cm) dopo ogni misura.
+// Righello da sistemare con calma (in tutti i livelli che lo usano):
+//   - due tocchi mettono i due punti; si trascinano, e la misura cambia mentre li sposti;
+//   - toccare un punto senza spostarlo lo toglie; con due punti, toccare la carta non fa niente
+//     (così non si perde la misura per sbaglio);
+//   - cancella() toglie tutti e due i punti.
+// onMisura(cm) a ogni misura, onMisura(null) quando non c'è più una misura.
 export function misuratore(svg, onMisura = () => {}){
+  return righelloModificabile(svg, onMisura);
+}
+
+function righelloModificabile(svg, onMisura){
   const g = svg.querySelector(".misura");
-  let a = null, attivo = true;
-  const segno = (x, y) => `<circle cx="${f(x)}" cy="${f(y)}" r=".9" fill="#c9581f" stroke="#fff" stroke-width=".3"/>`;
-  svg.addEventListener("click", e => {
-    if (!attivo) return;
-    const p = inMetri(svg, e);
-    if (!a || a.fatto){ a = {x: p.mmX, y: p.mmY}; g.innerHTML = segno(a.x, a.y); return; }
-    const cm = Math.hypot(p.mmX - a.x, p.mmY - a.y) / 10;
-    const ang = Math.atan2(p.mmY - a.y, p.mmX - a.x);
-    let tacche = "";
-    for (let mm = 0; mm <= cm * 10; mm++){
-      const tx = a.x + Math.cos(ang) * mm, ty = a.y + Math.sin(ang) * mm, l = mm % 10 === 0 ? 1.6 : mm % 5 === 0 ? 1.1 : .6;
-      tacche += `<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(tx - Math.sin(ang) * l)}" y2="${f(ty + Math.cos(ang) * l)}" stroke="#c9581f" stroke-width=".2"/>`;
+  let punti = [], attivo = true, presa = null; // punti in mm sulla carta; presa = {i, x0, y0, mosso} o {tocco}
+  const mm = e => { const p = inMetri(svg, e); return {x: Math.max(0, Math.min(100, p.mmX)), y: Math.max(0, Math.min(100, p.mmY))}; };
+  const vicino = p => punti.findIndex(q => Math.hypot(q.x - p.x, q.y - p.y) < 4.5);
+  const segno = (q, i) => `<circle cx="${f(q.x)}" cy="${f(q.y)}" r="4.5" fill="transparent" class="presa" data-i="${i}" style="cursor:grab"/>
+    <circle cx="${f(q.x)}" cy="${f(q.y)}" r="1.5" fill="#c9581f" stroke="#fff" stroke-width=".4" pointer-events="none"/>`;
+  const disegna = () => {
+    svg.style.touchAction = attivo && punti.length ? "none" : "";
+    if (punti.length < 2){
+      g.innerHTML = punti.map(segno).join("");
+      onMisura(null);
+      return;
     }
-    g.innerHTML = `<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(p.mmX)}" y2="${f(p.mmY)}" stroke="#c9581f" stroke-width=".45"/>${tacche}${segno(a.x, a.y)}${segno(p.mmX, p.mmY)}`;
-    a.fatto = true;
+    const [a, b] = punti, cm = Math.hypot(b.x - a.x, b.y - a.y) / 10, ang = Math.atan2(b.y - a.y, b.x - a.x);
+    let tacche = "";
+    for (let m = 0; m <= cm * 10; m++){
+      const tx = a.x + Math.cos(ang) * m, ty = a.y + Math.sin(ang) * m, l = m % 10 === 0 ? 1.6 : m % 5 === 0 ? 1.1 : .6;
+      tacche += `<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(tx - Math.sin(ang) * l)}" y2="${f(ty + Math.cos(ang) * l)}" stroke="#c9581f" stroke-width=".2" pointer-events="none"/>`;
+    }
+    g.innerHTML = `<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}" stroke="#c9581f" stroke-width=".45" pointer-events="none"/>${tacche}${punti.map(segno).join("")}`;
     onMisura(cm);
+  };
+  svg.addEventListener("pointerdown", e => {
+    if (!attivo) return;
+    const p = mm(e), i = vicino(p);
+    presa = i >= 0 ? {i, x0: p.x, y0: p.y, mosso: false} : {tocco: p};
+    if (i >= 0){ svg.setPointerCapture?.(e.pointerId); e.preventDefault(); }
   });
-  return {attiva(v){ attivo = v; if (!v){ g.innerHTML = ""; a = null; } }, pulisci(){ g.innerHTML = ""; a = null; }};
+  svg.addEventListener("pointermove", e => {
+    if (!attivo || !presa || presa.i === undefined) return;
+    const p = mm(e);
+    if (!presa.mosso && Math.hypot(p.x - presa.x0, p.y - presa.y0) < 1) return;
+    presa.mosso = true;
+    punti[presa.i] = p;
+    disegna();
+  });
+  const fine = e => {
+    if (!attivo || !presa) return;
+    const pr = presa; presa = null;
+    if (pr.i !== undefined){
+      if (!pr.mosso){ punti.splice(pr.i, 1); disegna(); } // toccato senza spostarlo: si toglie
+      return;
+    }
+    const p = mm(e);
+    if (Math.hypot(p.x - pr.tocco.x, p.y - pr.tocco.y) > 2 || punti.length >= 2) return; // era uno scorrimento, o c'è già la misura
+    punti.push(p);
+    disegna();
+  };
+  svg.addEventListener("pointerup", fine);
+  svg.addEventListener("pointercancel", () => { presa = null; });
+  return {
+    attiva(v){ attivo = v; if (!v){ punti = []; g.innerHTML = ""; svg.style.touchAction = ""; } },
+    pulisci(){ punti = []; disegna(); },
+    cancella(){ punti = []; disegna(); },
+  };
+}
+
+// Il righello con la sua riga di lettura sotto la carta: la misura (testo(cm)), il tasto «Cancella» e due parole
+// su come si usa. Restituisce il righello (attiva, cancella).
+export function righelloConLettura(svg, letta, testo){
+  let r;
+  const scrivi = c => {
+    if (c == null){
+      letta.innerHTML = "📏 Righello: tocca due punti sulla carta. Poi puoi trascinarli per sistemarli; tocca un punto per toglierlo.";
+      return;
+    }
+    letta.innerHTML = `${testo(c)} <button type="button" class="btn piccolo righello-cancella">🗑️ Cancella</button>`;
+    letta.querySelector(".righello-cancella").onclick = () => r.cancella();
+  };
+  r = misuratore(svg, scrivi);
+  scrivi(null);
+  return r;
 }
 
 export const cm = v => v.toLocaleString("it-IT", {minimumFractionDigits: 1, maximumFractionDigits: 1});

@@ -5,7 +5,7 @@
 // Le distanze sono sempre in linea d'aria.
 
 import {casuale, generatore} from "../motore/caso.js";
-import {creaTerritorio, cartaSvg, misuratore, distanza, cm, metriPerCm, LATO} from "../motore/carta.js";
+import {creaTerritorio, cartaSvg, righelloConLettura, distanza, cm, metriPerCm, LATO} from "../motore/carta.js";
 import {tastierino} from "../motore/tasti.js";
 import {eseguiQuiz} from "../motore/quiz.js";
 
@@ -65,12 +65,12 @@ function misura(r, t, scala){
   return {
     testo: `Quanto dista <b>${nomeA}</b> da <b>${nomeB}</b>, in linea d'aria? Rispondi in metri.`,
     disegna(corpo, rispondi){
-      corpo.innerHTML = `<p class="hint">Tocca i due simboli per misurare con il righello, poi usa la scala.</p>
+      corpo.innerHTML = `<p class="hint">Metti i due punti del righello sui due simboli (puoi trascinarli), poi usa la scala.</p>
         <div class="carta-box">${cartaSvg(t, {scala, centro})}</div>
-        <p class="misura-letta" aria-live="polite">📏 Tocca il primo punto…</p>
+        <p class="misura-letta" aria-live="polite"></p>
         <div class="tastiera-box"></div>`;
       const letta = corpo.querySelector(".misura-letta");
-      misuratore(corpo.querySelector("svg"), c => { letta.innerHTML = `📏 Sulla carta: <b>${cm(c)} cm</b>`; });
+      righelloConLettura(corpo.querySelector("svg"), letta, c => `📏 Sulla carta: <b>${cm(c)} cm</b>`);
       tastierino(corpo.querySelector(".tastiera-box"), {cifre: 5, unita: " m", onInvio: n => {
         const err = Math.abs(n - vera), ok = err <= Math.max(60, vera * .1);
         const cmVeri = vera / metriPerCm(scala);
