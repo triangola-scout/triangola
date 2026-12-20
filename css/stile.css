@@ -2113,22 +2113,28 @@ pre.codice {
   }
 }
 
-/* 12.a2 «La bussola lungo il sentiero»: la lente sulla bussola */
-.orienta-box {
-  position: relative;
+/* 12.a2 «La bussola lungo il sentiero»: la lente sulla bussola, sotto la scena accanto ai tasti */
+.lungo-sotto {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+.lungo-sotto .orienta-comandi {
+  flex: 1;
+  margin: 0;
 }
 .lente-lungo {
-  position: absolute;
-  left: 1.5%;
-  top: 1.5%;
-  width: 40%;
+  position: relative;
+  flex: none;
+  width: 38%;
+  max-width: 220px;
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid #26241f;
   box-shadow: 0 2px 8px #0005;
   background: #8fb36a;
-  pointer-events: none;
 }
 .lente-lungo svg {
   display: block;

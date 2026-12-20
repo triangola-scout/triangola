@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.5 — in preparazione
+
+- **Sezione 12**, «La bussola lungo il sentiero» (12.a2): la 🔍 lente stava sopra la scena, in alto a sinistra, e a volte copriva la freccia del nord della carta (che gira con la carta). Ora sta **sotto la scena, accanto ai tasti** della ghiera e della carta: non copre più niente.
+
 ## 0.13.4 — in preparazione
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): con la declinazione era difficile vedere di quanti gradi l'ago doveva restare fuori dalla casa, con la bussola così piccola. Ora:

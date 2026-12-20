@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.5',
+    data: '',
+    rifatti: ['12.a2'],
+    altro: ['Nella bussola lungo il sentiero la lente ora sta sotto la scena e non copre più la freccia del nord.'],
+  },
+  {
     versione: '0.13.4',
     data: '',
     testo: 'Nella bussola lungo il sentiero c\'è la lente che ingrandisce la bussola, e alla prima domanda con la declinazione la tacca blu dove mettere l\'ago; poi la correzione si fa da soli.',
