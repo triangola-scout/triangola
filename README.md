@@ -26,29 +26,32 @@ Versione **0.13.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
-- **Sezioni 3 e 4 giocabili** («L'azimut» e «La carta»): bussola con la ghiera in gradi e la lente, carte topografiche con simboli, scala e righello.
+- **Sezioni 3 e 4 giocabili** («L'azimut» e «La carta»): bussola con la ghiera in gradi e la lente, carte topografiche con simboli, scala e righello, i punti cardinali sulla carta.
 - **Sezione 5 giocabile** («Il reticolo»): carte a quadretti con lettere e numeri, battaglia topografica e percorso dettato.
-- **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore.
+- **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore. Nella 6 anche i punti cardinali sulla carta girata e la missione «Orienta la carta con un azimut» (carta senza freccia del nord).
 - **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
-- **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Con queste il percorso del reparto è completo.
+- **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Nella 12 anche gli allenamenti sui sentieri: segnavia e cartelli, il pollice sulla carta, spuntare i punti di controllo, il punto di arresto, e la simulazione «Cammina con la carta in mano» (si orienta la carta girando il polso, anche con il telefono vero). Con queste il percorso del reparto è completo.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
-- **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso è giocabile; manca solo l'Approfondimento (sezione 19).
+- **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 18 sezioni è giocabile.
+- **Sezione speciale 19 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
+- **Sezione speciale 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica), descritte in `js/carte.js`, e **non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Ci sono gli allenamenti (legenda, dal disegno alla carta e dalla carta al disegno, scala, quote) e la missione «Triangolazione dal belvedere»; mancano ancora le carte vere per tutti i livelli, due missioni e la prova finale.
 - **Strumenti 🧰** nell'intestazione:
   - in finestre flottanti: calcolatrice, scala, tempi di percorrenza, il mio passo, azimut (reciproco e declinazione), pendenza;
   - a pagina intera: la **Bussola da carta** per le carte di carta vere, con la fotocamera o appoggiando il telefono, anche con i TIFF ([guida](guide/bussola-da-carta.html)); la **tabella di marcia** e il **profilo altimetrico**, da stampare; il **Diario dei tratti** (cosa hai fatto davvero, dove sei, come tornare indietro); **Dove sono**, la posizione del GPS in coordinate UTM; l'**Altimetro**, la quota dal GPS con la taratura a una quota nota e la media di più letture; la **declinazione magnetica** per un posto e un giorno, con il World Magnetic Model 2025;
   - nei livelli c'è solo la calcolatrice. Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
 - **Profilo ↔ simbolo** (sezione 13): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
+- La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
+- **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
 
 ### Novità della 0.13.0
 
-- **Novità della versione** nella pagina iniziale: il riquadro «✨ Versione 0.13.0» apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità. **Si scrivono a mano** in `js/novita.js`: a ogni versione si aggiunge un blocco in cima (versione, data, testo, livelli, rifatti, altro).
+- **Pagina «Novità»** (`#/novita`) e riquadro nella pagina iniziale. Le novità **si scrivono a mano** in `js/novita.js`.
+- **Livelli nuovi**: i punti cardinali sulla carta (4) e sulla carta girata (6); la missione «Orienta la carta con un azimut» (6); quattro allenamenti sui sentieri e «Cammina con la carta in mano» (12); «Dalla carta al disegno» (20).
+- **Strumenti nuovi**: il Diario dei tratti e l'Altimetro.
+- Teoria della sezione 12: l'animazione della bussola da pollice.
 
-### Novità della 0.11.0
-
-- **Ricerca** nella pagina iniziale: sezioni, livelli e teoria, senza accenti e anche con parole a metà. Le sezioni speciali compaiono solo se il giocatore può già vederne la lista.
-- **Approfondimento a lezioni** (sezione 19): otto lezioni, ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando. Mancano ancora due missioni (coordinate UTM, GPS) e la prova finale.
-- **Sezione 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica: Avezzano, Massa d'Albe, Forme), descritte in `js/carte.js`. **Non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline o usarla solo online. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). C'è l'allenamento «Dalla carta al disegno» (la carta vera dipinta a quadretti, come i disegni del gioco), che per ora usa una carta di prova inventata. Mancano ancora le carte, alcune missioni e la prova finale.
+Tutte le versioni, una per una: [CHANGELOG.md](CHANGELOG.md).
 
 ## Provarlo sul computer
 
@@ -67,6 +70,7 @@ css/stile.css           stile comune
 js/app.js               navigazione e pagine (percorso, sezione, teoria, info)
 js/dati.js              le sezioni, i livelli e i prerequisiti: si modifica qui
 js/novita.js            le novità di ogni versione (pagina «Novità»): si scrive a mano
+js/pagina-novita.js     la pagina «Novità» e il riquadro nella pagina iniziale
 js/progressi.js         progressi salvati sul dispositivo, sblocchi, esporta/importa
 js/feedback.js          collegamento al modulo di feedback anonimo
 js/installa.js          finestra e pulsante «Installa»
@@ -97,7 +101,7 @@ js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
 teoria/NN.html          testo della teoria di ogni sezione (19-N.html: le lezioni dell'Approfondimento)
 prototipo/index.html    il gioco del prototipo (v0.9)
 manifest.webmanifest    e sw.js: funzionamento come app e offline
-assets/                 icone
+assets/                 icone e disegni della teoria (assets/teoria/)
 ```
 
 Per aggiungere la teoria di una sezione: crea `teoria/NN.html` e scrivi il nome del file nel campo `teoria` della sezione in `js/dati.js`. Ricordati di aggiungerlo anche all'elenco `FILE` in `sw.js`, così funziona offline.
@@ -114,8 +118,9 @@ Per pubblicare una nuova versione:
 
 1. cambia il numero in **`versione.js`** (è l'unico punto);
 2. aggiungi in cima a **`CHANGELOG.md`** cosa è cambiato;
-3. su `develop`: commit e push; poi pull request da `develop` a `main` e merge;
-4. su GitHub: **Releases → Draft a new release**, tag `vX.Y.Z` su `main`, descrizione presa dal CHANGELOG, **Publish release**.
+3. se ci sono livelli nuovi o novità da far vedere, aggiungi un blocco in cima a **`js/novita.js`** (con la stessa versione di `versione.js`) e aggiorna lo «Stato» di questo README;
+4. su `develop`: commit e push; poi pull request da `develop` a `main` e merge;
+5. su GitHub: **Releases → Draft a new release**, tag `vX.Y.Z` su `main`, descrizione presa dal CHANGELOG, **Publish release**.
 
 GitHub Pages pubblica da `main`. Chi ha già il sito vedrà l'avviso «È disponibile una nuova versione».
 
