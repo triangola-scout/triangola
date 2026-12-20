@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## Prossima versione — in preparazione
+## 0.13.1 — in preparazione
 
 - **Sezione 4**, la prova finale «Dettato con scala variabile» (4.p) ora è diversa dalla missione «Dettato di carta» (che resta com'è): **la scala cambia per tutti e due**, a caso tra 1:10.000, 1:12.500, 1:15.000, 1:20.000 e 1:25.000 (le due carte sono sempre in scale diverse), e il **righello dice solo i centimetri** sulla carta: i metri si calcolano con la scala. Teoria della sezione 4, «Nel gioco», aggiornata.
 

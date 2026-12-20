@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.1',
+    data: '',
+    testo: 'La prova finale della sezione 4 ora è davvero diversa dalla missione: scale diverse per tutti e due e il righello che dice solo i centimetri.',
+    rifatti: ['4.p'],
+  },
+  {
     versione: '0.13.0',
     data: '',
     testo: 'Nuovi allenamenti sui sentieri, sui punti cardinali e sulle carte vere, una missione nuova per orientare la carta e due strumenti nuovi.',
