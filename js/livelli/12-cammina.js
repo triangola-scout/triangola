@@ -35,7 +35,11 @@ export function avvia(el, api) {
   };
   const giro0 = -direzione(); // all'inizio la carta è orientata e il sentiero punta in alto
   let psi = 0, sensore = false, zero = null, psiZero = 0, ultimoAlpha = null;
-  const errore = () => rel(direzione() + psi + giro0); // quanto è storta la carta
+  // mentre si cammina la carta gira in mano (si guarda il sentiero, non la carta): a ogni tratto un giro nuovo,
+  // così a ogni punto di riferimento la carta va riorientata. deriva va da derivaDa a derivaA nei primi metri.
+  let deriva = 0, derivaDa = 0, derivaA = 0, sPartenza = 0;
+  const DERIVA_M = 70;
+  const errore = () => rel(direzione() + psi + giro0 + deriva); // quanto è storta la carta
 
   el.innerHTML = `<div class="cm">
       <div class="quiz-testa"><span>Verso ${meta.icona} ${meta.nome}</span><span class="cm-conti">Bivi sbagliati: 0</span></div>
@@ -46,7 +50,7 @@ export function avvia(el, api) {
       <p class="centro cm-tasti"><button class="btn piccolo" data-g="-15" aria-label="Gira il polso a sinistra di 15 gradi">↺ 15°</button><button class="btn piccolo" data-g="-5" aria-label="Gira il polso a sinistra di 5 gradi">↺ 5°</button>
         <button class="btn piccolo" data-g="5" aria-label="Gira il polso a destra di 5 gradi">↻ 5°</button><button class="btn piccolo" data-g="15" aria-label="Gira il polso a destra di 15 gradi">↻ 15°</button></p>
       <p class="centro"><button class="btn piccolo" id="cmSensore">📱 Gira il telefono vero</button></p>
-      <p class="hint cm-aiuto">Quando il sentiero gira, l'ago della bussola da pollice non è più parallelo alle righe blu (i meridiani). Gira il polso (↺ ↻) finché l'ago è parallelo, con il rosso verso la N: la carta è orientata e il sentiero sulla carta va in alto, come davanti a te.</p>
+      <p class="hint cm-aiuto">Mentre cammini guardi il sentiero e la carta ti gira in mano; anche quando il sentiero gira, la carta non è più orientata: l'ago della bussola da pollice non è più parallelo alle righe blu (i meridiani). A ogni punto di riferimento gira il polso (↺ ↻) finché l'ago è parallelo, con il rosso verso la N: la carta è orientata e il sentiero sulla carta va in alto, come davanti a te.</p>
     </div>`;
   const $ = (q) => el.querySelector(q), svg = $('.cm-carta'), gGiro = $('.cm-giro');
   const fogliaRete = reteSvg(rete).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
@@ -56,7 +60,7 @@ export function avvia(el, api) {
   // ---------------------------------------------------------------- la carta in mano
   let segno = ''; // dov'eri davvero, dopo una risposta
   const disegnaCarta = () => {
-    const ruota = giro0 + (sensore ? 0 : psi), ago = -(direzione() + psi + giro0);
+    const ruota = giro0 + deriva + (sensore ? 0 : psi), ago = -(direzione() + psi + giro0 + deriva);
     const px = pollice.x / 10, py = 100 - pollice.y / 10;
     gGiro.setAttribute('transform', `rotate(${ruota.toFixed(1)} 50 52)`);
     gGiro.innerHTML = `${fogliaRete}${meridiani}${segno}
@@ -156,9 +160,17 @@ export function avvia(el, api) {
   const parti = () => {
     if (timer) return;
     segno = '';
+    // il giro della carta in mano in questo tratto: tra 50° e 140°, a destra o a sinistra
+    // scelto così che alla prossima fermata la carta sia storta davvero (50°–140°), qualunque giro faccia il sentiero
+    const L = via[k].lunghezza, prossima = via[k].cose.find((c) => c.t * L > s + 2), sFerma = prossima ? prossima.t * L : L;
+    const p1 = lungo(via[k], Math.max(0, sFerma - 40) / L), p2 = lungo(via[k], Math.min(L, sFerma + 40) / L);
+    const storta = (r() < 0.5 ? -1 : 1) * (50 + r.intero(19) * 5), voluta = storta - (azimut(p1, p2) + psi + giro0);
+    derivaDa = deriva;
+    derivaA = deriva + rel(voluta - deriva);
+    sPartenza = s;
     disegnaCarta();
     tasto.hidden = true;
-    msg('Cammini…');
+    msg('Cammini… guardi il sentiero, e la carta ti gira in mano.');
     timer = setInterval(passo, TICK);
   };
   // al punto di riferimento: si orienta la carta e si tocca dove si è
@@ -193,11 +205,13 @@ export function avvia(el, api) {
     if (!el.isConnected) { ferma(); smetti(); return; }
     const tr = via[k], L = tr.lunghezza;
     s = Math.min(L, s + (veloce ? 9 : 5));
+    const f = Math.min(1, Math.max(0, (s - sPartenza) / DERIVA_M));
+    deriva = derivaDa + (derivaA - derivaDa) * f * f * (3 - 2 * f);
     disegnaVista();
     disegnaCarta(); // l'ago si sposta quando il sentiero gira
     for (let i = 0; i < tr.cose.length; i++) {
       const c = tr.cose[i], id = k * 10 + i;
-      if (s >= c.t * L && ultimaCosa < id) { ultimaCosa = id; s = c.t * L; disegnaVista(); disegnaCarta(); return fermatiA(c); }
+      if (s >= c.t * L && ultimaCosa < id) { ultimaCosa = id; s = c.t * L; deriva = derivaA; disegnaVista(); disegnaCarta(); return fermatiA(c); }
     }
     if (s < L) return;
     if (k === via.length - 1) return arrivo();
@@ -219,6 +233,7 @@ export function avvia(el, api) {
           pollice = { ...posizione() };
           k++;
           s = 0;
+          deriva = derivaA;
           msg(`✅ Sentiero giusto · ${fraseCarta(err)}.`);
           disegnaVista();
           disegnaCarta();
@@ -261,5 +276,5 @@ export function avvia(el, api) {
   $('#cmVeloce').onclick = () => { veloce = !veloce; $('#cmVeloce').textContent = veloce ? '🐇 Svelto' : '🐢 Piano'; };
   disegnaCarta();
   disegnaVista();
-  msg(`Sei al parcheggio 🅿️, con la carta orientata e il pollice sul parcheggio. Vai ${a(meta.nome)} ${meta.icona}: premi ▶ Cammina. Ti fermi a ogni punto di riferimento e a ogni bivio.`);
+  msg(`Sei al parcheggio 🅿️, con la carta orientata e il pollice sul parcheggio. Vai ${a(meta.nome)} ${meta.icona}: premi ▶ Cammina. Ti fermi a ogni punto di riferimento e a ogni bivio: lì riorienta la carta.`);
 }

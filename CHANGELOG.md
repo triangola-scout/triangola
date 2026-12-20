@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.12 — in preparazione
+
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3): la carta va **riorientata a ogni punto di riferimento**. Prima i sentieri giravano poco e bastava orientarla una volta. Ora, mentre si cammina, la carta **gira in mano** (si guarda il sentiero, non la carta) e si vede girare sullo schermo; il giro tiene conto delle curve del sentiero, così a ogni punto di riferimento e a ogni bivio la carta arriva sempre storta, tra 50° e 140°. L'ago della bussola da pollice resta fermo verso il nord: si gira il polso finché è parallelo ai meridiani.
+
 ## 0.12.11 — in preparazione
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3) si rifà e diventa un **allenamento** (si gioca da soli; l'id resta lo stesso, quindi chi l'aveva già fatta non perde niente). Il cammino va da solo e si ferma solo **ai punti di riferimento** (ponte, guado, fontana, uscita dal bosco…) e **ai bivi**. Sulla carta in mano c'è la **bussola da pollice** e ci sono i meridiani blu: quando il sentiero gira, l'ago non è più parallelo ai meridiani e si orienta la carta **girando il polso**, con i tasti ↺ ↻ oppure con **📱 il telefono vero** (sensore di rotazione: si gira il telefono tenuto in piano, come una carta; su iPhone chiede il permesso). Al punto di riferimento si tocca la carta dove si è (il pollice) e la risposta arriva subito: pollice entro 70 m, carta entro 30°, con il cerchio verde dove si era davvero. Al bivio si tocca il sentiero nella vista. Si supera con il 60% dei controlli giusti.
