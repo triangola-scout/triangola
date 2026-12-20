@@ -16,20 +16,14 @@
 export const NOVITA = [
   {
     versione: '0.13.2',
-    data: '',
-    testo: 'Il righello della sezione 4 si sistema con calma: i punti si trascinano, si tolgono toccandoli e c\'è il tasto Cancella.',
+    data: '20 dicembre 2026',
+    testo:
+      "Il righello della sezione 4 si sistema con calma: i punti si trascinano, si tolgono toccandoli e c'è il tasto Cancella.",
     rifatti: ['4.a2', '4.m1', '4.p'],
   },
   {
-    versione: '0.13.1',
-    data: '20 dicembre 2026',
-    testo:
-      'La prova finale della sezione 4 ora è davvero diversa dalla missione: scale diverse per tutti e due e il righello che dice solo i centimetri.',
-    rifatti: ['4.p'],
-  },
-  {
     versione: '0.13.0',
-    data: '20 dicembre 2026',
+    data: '19 dicembre 2026',
     testo:
       'Nuovi allenamenti sui sentieri, sui punti cardinali e sulle carte vere, una missione nuova per orientare la carta e due strumenti nuovi.',
     livelli: ['4.a3', '6.a3', '6.m3', '12.a3', '12.a5', '12.a6', '12.m3', '20.a5'],
