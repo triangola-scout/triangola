@@ -322,7 +322,7 @@ export const SEZIONI = [
       { id: '12.a2', tipo: 'allenamento', titolo: 'La bussola lungo il sentiero', durata: 10, gioco: '12-lungo' },
       { id: '12.a3', tipo: 'allenamento', titolo: 'Segnavia e cartelli', durata: 10, gioco: '12-segnavia' },
       { id: '12.a4', tipo: 'allenamento', titolo: 'Il pollice sulla carta', durata: 10, gioco: '12-pollice' },
-      { id: '12.m3', tipo: 'missione', titolo: 'Cammina con la carta in mano', durata: 10, gioco: '12-cammina' },
+      { id: '12.m3', tipo: 'allenamento', titolo: 'Cammina con la carta in mano', durata: 10, gioco: '12-cammina' },
       { id: '12.a5', tipo: 'allenamento', titolo: 'Spuntare i punti di controllo', durata: 10, gioco: '12-controllo' },
       { id: '12.a6', tipo: 'allenamento', titolo: 'Il punto di arresto', durata: 10, gioco: '12-arresto' },
       { id: '12.m1', tipo: 'missione', titolo: 'Al bivio', durata: 15, coppia: true, gioco: '12-bivio' },
