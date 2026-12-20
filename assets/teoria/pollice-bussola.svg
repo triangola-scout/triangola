@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Animazione: la carta piegata in mano, il pollice sul punto dove sei e la bussola da pollice; quando il sentiero gira, giri il polso finché l'ago è parallelo ai meridiani">
+  <!-- Bozza per teoria/12.html. Lo schermo è quello che vedi tu: in alto c'è «davanti a te».
+       Ciclo di 14 s: cammini verso nord (carta orientata) → il sentiero gira a destra e tu giri:
+       la carta gira con te e l'ago non è più parallelo ai meridiani → giri il polso finché lo è →
+       il pollice va avanti fino al ponte. -->
+  <defs>
+    <marker id="fr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7b1fa2"/></marker>
+  </defs>
+  <rect width="360" height="330" fill="#e9f2df"/>
+  <!-- davanti a te -->
+  <line x1="180" y1="58" x2="180" y2="14" stroke="#7b1fa2" stroke-width="3" marker-end="url(#fr)"/>
+  <text x="190" y="26" font-size="13" font-weight="700" fill="#7b1fa2">davanti a te</text>
+
+  <g transform="translate(180 168)">
+    <!-- la carta piegata, con il pollice e la bussola: tutto gira insieme (il polso) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" dur="14s" repeatCount="indefinite"
+        keyTimes="0;0.22;0.36;0.52;0.9;0.95;1" values="0;0;0;-90;-90;0;0" calcMode="spline"
+        keySplines="0 0 1 1;0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+      <!-- foglio piegato: un riquadro con le pieghe -->
+      <rect x="-105" y="-105" width="210" height="210" rx="3" fill="#fbf8ef" stroke="#8a7f6a" stroke-width="1.5"/>
+      <line x1="-35" y1="-105" x2="-35" y2="105" stroke="#d8ceb8" stroke-width="2"/>
+      <line x1="35" y1="-105" x2="35" y2="105" stroke="#d8ceb8" stroke-width="2"/>
+      <line x1="-105" y1="0" x2="105" y2="0" stroke="#d8ceb8" stroke-width="2"/>
+      <!-- meridiani blu (verso il nord della carta) -->
+      <g stroke="#1f78c8" stroke-opacity=".6" stroke-width="1.2">
+        <line x1="-84" y1="-105" x2="-84" y2="105"/><line x1="-56" y1="-105" x2="-56" y2="105"/><line x1="-14" y1="-105" x2="-14" y2="105"/>
+        <line x1="14" y1="-105" x2="14" y2="105"/><line x1="56" y1="-105" x2="56" y2="105"/><line x1="84" y1="-105" x2="84" y2="105"/>
+      </g>
+      <g transform="translate(88 -86)"><path d="M0,-11 L5,5 L0,2 L-5,5 Z" fill="#c62828"/><text y="16" font-size="9" font-weight="700" text-anchor="middle">N</text></g>
+      <!-- il bosco e il torrente -->
+      <ellipse cx="-58" cy="40" rx="34" ry="44" fill="#cfe8c2"/>
+      <path d="M50,-105 Q40,-60 55,-10 T45,105" fill="none" stroke="#3d8fd1" stroke-width="3"/>
+      <!-- il sentiero: verso nord, poi a destra verso est, con il ponte -->
+      <path d="M0,105 L0,-20 L105,-20" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="7 4"/>
+      <text x="51" y="-15" font-size="15" text-anchor="middle">🌉</text>
+      <text x="-60" y="48" font-size="15" text-anchor="middle">🌲</text>
+      <!-- il pollice con la bussola: scorre lungo il sentiero -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite"
+          keyTimes="0;0.22;0.52;0.82;0.9;0.95;1" values="0,82;0,-20;0,-20;44,-20;44,-20;0,82;0,82"/>
+        <!-- il pollice (arriva dal basso della carta) -->
+        <path d="M-13,-2 C-14,-16 14,-16 13,-2 L15,70 L-15,70 Z" fill="#f2c9a5" stroke="#b9876a" stroke-width="1.2"/>
+        <path d="M-8,-9 C-6,-13 6,-13 8,-9" fill="none" stroke="#d9a88a" stroke-width="1.4"/>
+        <!-- la bussola da pollice: base trasparente, capsula, ago -->
+        <rect x="-22" y="6" width="44" height="34" rx="6" fill="#ffffff99" stroke="#555" stroke-width="1"/>
+        <circle cx="0" cy="23" r="13" fill="#ffffffcc" stroke="#555" stroke-width="1"/>
+        <line x1="-9" y1="23" x2="9" y2="23" stroke="#1f78c8" stroke-width=".8" transform="rotate(90 0 23)"/>
+        <line x1="-6" y1="14" x2="-6" y2="32" stroke="#1f78c8" stroke-width=".8"/><line x1="6" y1="14" x2="6" y2="32" stroke="#1f78c8" stroke-width=".8"/>
+        <g>
+          <!-- l'ago punta sempre al nord vero: nel disegno della carta il suo angolo è (nord sullo schermo − giro della carta) -->
+          <animateTransform attributeName="transform" type="rotate" dur="14s" repeatCount="indefinite"
+            keyTimes="0;0.22;0.3;0.36;0.52;0.9;0.95;1" values="0 0 23;0 0 23;-90 0 23;-90 0 23;0 0 23;0 0 23;0 0 23;0 0 23" calcMode="spline"
+            keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1;0 0 1 1;0 0 1 1"/>
+          <path d="M0,12 L3,23 L-3,23 Z" fill="#d32f2f"/><path d="M0,34 L3,23 L-3,23 Z" fill="#eeeeee" stroke="#999" stroke-width=".5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- le scritte, una per fase -->
+  <g font-size="13" fill="#26241f" text-anchor="middle">
+    <rect x="8" y="286" width="344" height="38" rx="6" fill="#ffffffd9"/>
+    <text x="180" y="304" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.02;0.2;0.22;1" values="0;1;1;0;0"/>Carta orientata: l'ago è parallelo ai meridiani.</text>
+    <text x="180" y="318" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.02;0.2;0.22;1" values="0;1;1;0;0"/>Cammini, e il pollice segue il sentiero.</text>
+    <text x="180" y="304" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.22;0.24;0.35;0.36;1" values="0;0;1;1;0;0"/>Il sentiero gira a destra: tu giri, la carta con te.</text>
+    <text x="180" y="318" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.22;0.24;0.35;0.36;1" values="0;0;1;1;0;0"/>L'ago non è più parallelo ai meridiani.</text>
+    <text x="180" y="304" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.36;0.38;0.52;0.54;1" values="0;0;1;1;0;0"/>Giri il polso finché l'ago è parallelo</text>
+    <text x="180" y="318" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.36;0.38;0.52;0.54;1" values="0;0;1;1;0;0"/>ai meridiani, con il rosso verso la N.</text>
+    <text x="180" y="304" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.54;0.56;0.88;0.9;1" values="0;0;1;1;0;0"/>Ora il sentiero sulla carta va avanti, come davanti a te:</text>
+    <text x="180" y="318" opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0;0.54;0.56;0.88;0.9;1" values="0;0;1;1;0;0"/>il pollice va avanti fino al ponte.</text>
+  </g>
+</svg>

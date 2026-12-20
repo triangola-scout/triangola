@@ -199,6 +199,7 @@ const FILE = [
   'assets/teoria/terra-campo-magnetico.svg',
   'assets/teoria/bussola-rosso-fuori.svg',
   'assets/teoria/bussola-rosso-nella-casa.svg',
+  'assets/teoria/pollice-bussola.svg',
   'assets/teoria/reticolo-esempio.svg',
   'assets/teoria/bussola-gradi.svg',
   'assets/teoria/lente-062.svg',

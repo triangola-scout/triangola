@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.11 — in preparazione
+
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3) si rifà e diventa un **allenamento** (si gioca da soli; l'id resta lo stesso, quindi chi l'aveva già fatta non perde niente). Il cammino va da solo e si ferma solo **ai punti di riferimento** (ponte, guado, fontana, uscita dal bosco…) e **ai bivi**. Sulla carta in mano c'è la **bussola da pollice** e ci sono i meridiani blu: quando il sentiero gira, l'ago non è più parallelo ai meridiani e si orienta la carta **girando il polso**, con i tasti ↺ ↻ oppure con **📱 il telefono vero** (sensore di rotazione: si gira il telefono tenuto in piano, come una carta; su iPhone chiede il permesso). Al punto di riferimento si tocca la carta dove si è (il pollice) e la risposta arriva subito: pollice entro 70 m, carta entro 30°, con il cerchio verde dove si era davvero. Al bivio si tocca il sentiero nella vista. Si supera con il 60% dei controlli giusti.
+- **Teoria della sezione 12**, «Il pollice sulla carta»: un'**animazione** della carta piegata in mano con il pollice e la bussola da pollice; quando il sentiero gira, si gira il polso finché l'ago è parallelo ai meridiani.
+
 ## 0.12.10 — in preparazione
 
 - **Sezione 6**, la missione 6.m3 cambia ancora e diventa **«Orienta la carta con un azimut»**: l'esploratore è nel bosco e vede un solo punto di riferimento; con la bussola ne legge l'azimut e lo dice. Il navigatore ha una carta senza freccia del nord, girata a caso, dentro un goniometro fermo con il nord in alto: finché non la orienta non sa nessun azimut. La gira finché il punto di riferimento sta sui gradi detti dall'esploratore, poi legge l'azimut della cosa nascosta (la tenda, la fonte…) e glielo dice. L'esploratore si gira a quell'azimut con la bussola e preme «È di qua»: il suo telefono controlla (entro 15°). 4 giri, ne servono 3. Teoria della sezione 6: «Orientare la carta con un azimut».
