@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.12.14 — in preparazione
+
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3): ora la carta orientata è **girata come quello che vedi**. Lo schermo è come la carta in mano, con «davanti a te» in alto come nella vista (come nell'animazione della teoria): quando prendi la nuova direzione la carta resta com'era e l'ago della bussola da pollice non è più parallelo ai meridiani; sei tu a girare la carta finché lo è, e allora il sentiero che fai va in alto. **Al bivio** si orienta la carta *prima* di scegliere: con la carta orientata, i sentieri sulla carta vanno come quelli nella vista. Nessuna carta che si sistema da sola dopo la scelta. Anche con il **telefono vero** ora gira la carta sullo schermo (prima girava l'ago).
+
 ## 0.12.13 — in preparazione
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3) rifatta di nuovo, al posto della carta che girava da sola nella 0.12.12:
