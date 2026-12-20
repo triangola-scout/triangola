@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.2 — in preparazione
+
+- **Righello della sezione 4** («Misura con la scala», «Dettato di carta» e la prova finale «Dettato con scala variabile»): ora si sistema con calma. Due tocchi mettono i due punti, poi si **trascinano** e la misura cambia mentre li sposti; **toccare un punto** senza spostarlo lo toglie; il tasto **🗑️ Cancella** li toglie tutti e due. Con la misura fatta, toccare la carta non la cancella più per sbaglio. I punti sono più grandi da prendere con il dito. (Il «righello a pezzi» della sezione 15 è un altro strumento e non cambia.)
+- **Calcolatrice**: se il risultato era negativo (per esempio 100 − 340 = −240), continuare il conto con «+ 360» dava «Errore», perché il risultato veniva riscritto con un altro segno meno. Ora si continua senza problemi, e i risultati negativi si vedono con lo stesso «−» dei tasti.
+
 ## 0.13.1 — 20 dicembre 2026
 
 - **Sezione 4**, la prova finale «Dettato con scala variabile» (4.p) ora è diversa dalla missione «Dettato di carta» (che resta com'è): **la scala cambia per tutti e due**, a caso tra 1:10.000, 1:12.500, 1:15.000, 1:20.000 e 1:25.000 (le due carte sono sempre in scale diverse), e il **righello dice solo i centimetri** sulla carta: i metri si calcolano con la scala. Teoria della sezione 4, «Nel gioco», aggiornata.

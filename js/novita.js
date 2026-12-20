@@ -20,6 +20,7 @@ export const NOVITA = [
     testo:
       "Il righello della sezione 4 si sistema con calma: i punti si trascinano, si tolgono toccandoli e c'è il tasto Cancella.",
     rifatti: ['4.a2', '4.m1', '4.p'],
+    altro: ['Calcolatrice: dopo un risultato negativo (−240) si può continuare il conto (+ 360) senza «Errore».'],
   },
   {
     versione: '0.13.0',
