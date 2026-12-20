@@ -101,6 +101,36 @@ export function svolta(t1, t2, altro) {
   return uscita(t2) > uscita(altro) ? 'di destra' : 'di sinistra';
 }
 
+// Dove scrivere il numero di ogni tratto (un cartellino di 90 × 44 m): lungo il tratto (o appena di fianco), tra il 15% e l'85%, il più
+// lontano possibile dalle icone (cose, parcheggio, mete, bivi), dai segni con le lettere, dalla freccia del nord e
+// dai numeri già messi, e dentro la carta. A parità, vicino a metà tratto. → [[tratto, {x, y}], …]
+export function postiNumeri(rete, segni = []) {
+  const N = rete.nodi, ost = [];
+  for (const tr of rete.tratti) for (const c of tr.cose) ost.push({ x: c.x, y: c.y, r: 28 });
+  ost.push({ ...N.P, r: 32 });
+  for (const k of ['B1', 'B2']) if (N[k]) ost.push({ ...N[k], r: 14 });
+  for (const k of ['F', 'E1', 'E2']) if (N[k]) ost.push({ x: N[k].x, y: N[k].y, r: 38 });
+  for (const g of segni) ost.push({ x: g.x, y: g.y, r: 32 });
+  ost.push({ x: 960, y: 960, r: 55 }); // la freccia del nord
+  const posti = [];
+  for (const tr of rete.tratti) {
+    let meglio = null;
+    // sul sentiero, oppure (se lì è tutto pieno) appena di fianco, a 55 m
+    for (let t = 0.15; t <= 0.851; t += 0.025) for (const lato of [0, -1, 1]) {
+      const q = lungo(tr, t), q2 = lungo(tr, Math.min(1, t + 0.02)), q1 = lungo(tr, Math.max(0, t - 0.02)), L = dist(q1, q2) || 1;
+      const p = { x: q.x - ((q2.y - q1.y) / L) * 55 * lato, y: q.y + ((q2.x - q1.x) / L) * 55 * lato };
+      if (p.x < 30 || p.x > 970 || p.y < 10 || p.y > 1000) continue;
+      let spazio = Infinity;
+      for (const o of ost) spazio = Math.min(spazio, Math.hypot(Math.max(0, Math.abs(p.x - o.x) - 45), Math.max(0, Math.abs(p.y - o.y) - 22)) - o.r);
+      for (const [, q] of posti) spazio = Math.min(spazio, Math.hypot(Math.max(0, Math.abs(p.x - q.x) - 90), Math.max(0, Math.abs(p.y - q.y) - 44)));
+      const voto = Math.min(spazio, 40) - Math.abs(t - 0.55) * 10 - (lato ? 12 : 0);
+      if (!meglio || voto > meglio.voto) meglio = { voto, p };
+    }
+    posti.push([tr, meglio ? meglio.p : lungo(tr, 0.55)]);
+  }
+  return posti;
+}
+
 // la carta: 1000 m in 100 unità
 const X = (v) => (v / 10).toFixed(1), Y = (v) => (100 - v / 10).toFixed(1);
 export function reteSvg(rete, { segni = [] } = {}) {
@@ -125,16 +155,15 @@ export function reteSvg(rete, { segni = [] } = {}) {
     s += `<path d="M${X(c.x - nx * 220)},${Y(c.y - ny * 220)} Q${X(c.x + 60)},${Y(c.y + 40)} ${X(c.x + nx * 220)},${Y(c.y + ny * 220)}" fill="none" stroke="#3d8fd1" stroke-width=".9"/>`;
   }
   for (const tr of rete.tratti) s += `<path d="${path(tr.punti)}" fill="none" stroke="#c62828" stroke-width=".8" stroke-dasharray="2 1.2"/>`;
-  // i numeri dei sentieri, a metà di ogni tratto
-  for (const tr of rete.tratti) {
-    const m = lungo(tr, 0.55);
-    s += `<g transform="translate(${X(m.x)} ${Y(m.y)})"><rect x="-4.5" y="-2.2" width="9" height="4.4" rx=".6" fill="#fff" stroke="#c62828" stroke-width=".5"/><text y="1.4" font-size="3.4" font-weight="700" text-anchor="middle" fill="#26241f">${tr.numero}</text></g>`;
-  }
   for (const tr of rete.tratti) for (const c of tr.cose) s += `<text x="${X(c.x)}" y="${(Number(Y(c.y)) + 1.6).toFixed(1)}" font-size="4.6" text-anchor="middle">${c.icona}</text>`;
   const N = rete.nodi;
   for (const b of [N.B1, N.B2]) s += `<circle cx="${X(b.x)}" cy="${Y(b.y)}" r="1.1" fill="#26241f"/>`;
   s += `<text x="${X(N.P.x)}" y="${(Number(Y(N.P.y)) + 3).toFixed(1)}" font-size="5.5" text-anchor="middle">🅿️</text>`;
   for (const k of ['F', 'E1', 'E2']) s += `<text x="${X(N[k].x)}" y="${(Number(Y(N[k].y)) + 2).toFixed(1)}" font-size="6.5" text-anchor="middle">${rete.mete[k].icona}</text>`;
+  // i numeri dei sentieri: lungo ogni tratto, dove non coprono e non sono coperti da niente; disegnati sopra le icone
+  for (const [tr, m] of postiNumeri(rete, segni)) {
+    s += `<g transform="translate(${X(m.x)} ${Y(m.y)})"><rect x="-4.5" y="-2.2" width="9" height="4.4" rx=".6" fill="#fff" stroke="#c62828" stroke-width=".5"/><text y="1.4" font-size="3.4" font-weight="700" text-anchor="middle" fill="#26241f">${tr.numero}</text></g>`;
+  }
   for (const g of segni) s += `<g transform="translate(${X(g.x)} ${Y(g.y)})"><circle r="3" fill="#1f6fb3" stroke="#fff" stroke-width=".6"/><text y="1.3" font-size="3.6" font-weight="700" text-anchor="middle" fill="#fff">${g.lettera}</text></g>`;
   // nord e scala
   s += `<g transform="translate(96 6)"><path d="M0,-4 L2,2 L0,1 L-2,2 Z" fill="#c62828"/><text y="6" font-size="3" text-anchor="middle" font-weight="700">N</text></g>

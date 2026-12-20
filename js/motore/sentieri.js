@@ -134,6 +134,38 @@ export function estremi(s){
   return [{x: a.x + t0 * dx, y: a.y + t0 * dy}, {x: a.x + t1 * dx, y: a.y + t1 * dy}];
 }
 
+// Dove scrivere il nome di ogni sentiero (un cartellino 30 × 18): lungo il sentiero, verso i capi (dove le linee non
+// si incrociano), lontano dai segni, dalle frecce del nord in alto a destra, dagli incroci e dai nomi già messi.
+export function postiNomi(rete, segni = []){
+  const ost = segni.map(g => ({x: g.x, y: g.y, r: 16}));
+  ost.push({x: 158, y: 150, r: 34}); // le frecce del nord
+  const S = rete.sentieri, linee = S.map(estremi);
+  // gli incroci tra i sentieri
+  for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++){
+    const [a, b] = linee[i], [c, d] = linee[j], den = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
+    if (Math.abs(den) < 1e-9) continue;
+    const u = ((c.x - a.x) * (d.y - c.y) - (c.y - a.y) * (d.x - c.x)) / den;
+    if (u > 0 && u < 1) ost.push({x: a.x + u * (b.x - a.x), y: a.y + u * (b.y - a.y), r: 6});
+  }
+  const posti = [];
+  S.forEach((t, i) => {
+    const [a, b] = linee[i];
+    let meglio = null;
+    for (let k = 0.08; k <= 0.921; k += 0.02){
+      const p = {x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k};
+      if (Math.abs(p.x) > 163 || Math.abs(p.y) > 168) continue;
+      let spazio = Infinity;
+      for (const o of ost) spazio = Math.min(spazio, Math.hypot(Math.max(0, Math.abs(p.x - o.x) - 15), Math.max(0, Math.abs(p.y - o.y) - 9)) - o.r);
+      for (const [, q] of posti) spazio = Math.min(spazio, Math.hypot(Math.max(0, Math.abs(p.x - q.x) - 30), Math.max(0, Math.abs(p.y - q.y) - 18)));
+      // come prima: meglio vicino a un capo (15% o 85%)
+      const voto = Math.min(spazio, 12) - Math.min(Math.abs(k - 0.15), Math.abs(k - 0.85)) * 8;
+      if (!meglio || voto > meglio.voto) meglio = {voto, p};
+    }
+    posti.push([t, meglio ? meglio.p : {x: a.x * .85 + b.x * .15, y: a.y * .85 + b.y * .15}]);
+  });
+  return posti;
+}
+
 export function reteSvg(rete, {goniometro = null, segni = [], evidenzia = null} = {}){
   let s = `<svg viewBox="-190 -190 380 410" class="bivio-svg" role="img" aria-label="La carta dei sentieri" font-family="system-ui, sans-serif">`;
   s += `<rect x="-180" y="-180" width="360" height="360" fill="#f6f1e3" stroke="#26241f" stroke-width="2"/>`;
@@ -141,10 +173,12 @@ export function reteSvg(rete, {goniometro = null, segni = [], evidenzia = null} 
   for (const t of rete.sentieri){
     const [a, b] = estremi(t), sel = evidenzia === t.id;
     s += `<line x1="${f(a.x)}" y1="${f(-a.y)}" x2="${f(b.x)}" y2="${f(-b.y)}" stroke="${sel ? "#2e7d32" : "#8a5a2b"}" stroke-width="${sel ? 5 : 3.5}" stroke-dasharray="10 5"/>`;
-    const m = {x: a.x * .85 + b.x * .15, y: a.y * .85 + b.y * .15};
-    s += `<rect x="${f(m.x - 15)}" y="${f(-m.y - 10)}" width="30" height="18" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.5"/><text x="${f(m.x)}" y="${f(-m.y + 4)}" font-size="11" font-weight="700" text-anchor="middle" fill="#c62828">${t.nome}</text>`;
   }
   for (const g of segni) s += `<text x="${f(g.x)}" y="${f(-g.y + 8)}" font-size="22" text-anchor="middle">${g.testo}</text>`;
+  // i nomi dei sentieri, sopra le linee e i segni, dove non coprono e non sono coperti da niente
+  for (const [t, m] of postiNomi(rete, segni)){
+    s += `<rect x="${f(m.x - 15)}" y="${f(-m.y - 10)}" width="30" height="18" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.5"/><text x="${f(m.x)}" y="${f(-m.y + 4)}" font-size="11" font-weight="700" text-anchor="middle" fill="#c62828">${t.nome}</text>`;
+  }
   if (goniometro && goniometro.a){
     const a = goniometro.a, b = goniometro.b;
     s += goniometroSvg(a, rete.X, rete.D, b);

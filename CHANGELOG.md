@@ -6,6 +6,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 ## 0.13.3 — in preparazione
 
 - **Punti cardinali sulla carta** (4.a3) e **sulla carta girata** (6.a3): le etichette dei luoghi (🅰️, 🅱️, 1️⃣, 2️⃣…) a volte finivano fuori dal foglio e non si vedevano bene, quando il luogo era vicino al bordo. Ora l'etichetta va sopra il luogo e, se lì non c'è posto, sotto, di lato o in diagonale: resta sempre tutta sul foglio, anche con la carta girata. Controllato su 300 serie di domande: prima 300 etichette su 6594 uscivano dal foglio, ora nessuna.
+- **Numeri e nomi dei sentieri leggibili** in tutte le carte dei sentieri (sezione 12: «Il pollice sulla carta», «Spuntare i punti di controllo», «Cammina con la carta in mano», «Che sentiero sto facendo?»). Prima il cartellino stava sempre a metà del tratto (o vicino a un capo) e spesso ci finivano sopra icone (ponte, fontana, croce…), mete o lettere. Ora si sceglie il posto lungo il sentiero (o appena di fianco, se lì è tutto pieno) più lontano da icone, mete, bivi, lettere, frecce del nord, incroci e dagli altri cartellini, sempre dentro la carta, e i cartellini si disegnano sopra le icone. Controllato su 4200 cartellini: prima ne erano coperti più di 2900, ora 9 (e solo di poco, con il numero sempre sopra).
 
 ## 0.13.2 — in preparazione
 
