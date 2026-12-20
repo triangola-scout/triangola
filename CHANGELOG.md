@@ -7,7 +7,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): con la declinazione era difficile vedere di quanti gradi l'ago doveva restare fuori dalla casa, con la bussola così piccola. Ora:
   - c'è la **🔍 lente** in alto a sinistra: ingrandisce tre volte la bussola, girata dritta, con la carta e i meridiani sotto. Si vede bene se le linee della bussola sono parallele ai meridiani e dove sta l'ago;
-  - nelle domande con la declinazione, sulla capsula c'è la **tacca della declinazione** (tratteggio blu), girata dalla casa dei gradi della declinazione, a destra se est e a sinistra se ovest: con la carta orientata l'ago entra nella tacca. È il trucco della tacca segnata a pennarello sulla capsula, o della vite della declinazione.
+  - nella **prima domanda con la declinazione** (la 3ª), sulla capsula c'è la **tacca della declinazione** (tratteggio blu), girata dalla casa dei gradi della declinazione, a destra se est e a sinistra se ovest: con la carta orientata l'ago entra nella tacca. È il trucco della tacca segnata a pennarello sulla capsula, o della vite della declinazione. Nella 4ª e nella 5ª la tacca non c'è: i gradi si stimano da soli, con la lente.
 - Teoria della sezione 12, «E la declinazione?»: il trucco della tacca della declinazione.
 
 ## 0.13.3 — in preparazione
