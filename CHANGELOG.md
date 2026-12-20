@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## Prossima versione — in preparazione
+
+- **Sezione 4**, la prova finale «Dettato con scala variabile» (4.p) ora è diversa dalla missione «Dettato di carta» (che resta com'è): **la scala cambia per tutti e due**, a caso tra 1:10.000, 1:12.500, 1:15.000, 1:20.000 e 1:25.000 (le due carte sono sempre in scale diverse), e il **righello dice solo i centimetri** sulla carta: i metri si calcolano con la scala. Teoria della sezione 4, «Nel gioco», aggiornata.
+
 ## 0.13.0 — in preparazione
 
 - **Novità della versione** nella pagina iniziale: un riquadro «✨ Versione …» (con «Nuovo!» finché non lo apri) porta alla pagina **Novità** (`#/novita`), con due righe su cosa c'è di nuovo, le schede dei **livelli nuovi o rifatti** (toccandole si va alla loro sezione, con il livello evidenziato) e le altre novità. Le versioni precedenti restano in fondo, chiuse. Le novità **si scrivono a mano** in `js/novita.js`: c'è spiegato come in cima al file.
