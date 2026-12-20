@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.2',
+    data: '',
+    testo: 'Il righello della sezione 4 si sistema con calma: i punti si trascinano, si tolgono toccandoli e c\'è il tasto Cancella.',
+    rifatti: ['4.a2', '4.m1', '4.p'],
+  },
+  {
     versione: '0.13.1',
     data: '20 dicembre 2026',
     testo:
