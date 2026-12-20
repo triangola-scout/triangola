@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.8',
+    data: '',
+    altro: ['Il test «🧪 Da dove parto?» ha cinque domande nuove sui livelli aggiunti: punti cardinali sulla carta, segnavia, declinazione e punto di arresto.'],
+  },
+  {
     versione: '0.13.7',
     data: '',
     testo: 'In «Cammina con la carta in mano», girando il telefono vero ora il telefono è la carta: la vista del sentiero resta ferma come il sentiero vero.',
