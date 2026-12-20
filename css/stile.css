@@ -2055,3 +2055,60 @@ pre.codice {
 .cm-tasti .btn {
   min-width: 56px;
 }
+
+/* Novità della versione (#/novita e riquadro nella pagina iniziale) */
+.novita-riquadro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--scheda);
+  border: 1.5px dashed var(--accento);
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+.novita-riquadro:hover {
+  border-style: solid;
+}
+.novita-riquadro .ic {
+  font-size: 1.5rem;
+}
+.novita-riquadro .txt,
+.novita-livello .txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.novita-riquadro .txt span,
+.novita-livello .txt > span {
+  color: var(--tenue);
+  font-size: 0.9rem;
+}
+.novita-riquadro.nuovo .badge {
+  background: var(--accento);
+  border-color: var(--accento);
+  color: #fff;
+}
+.novita-livello {
+  margin: 8px 0;
+}
+.riga.evidenziato {
+  border-color: var(--accento);
+  box-shadow: 0 0 0 3px #c9581f33;
+  animation: evidenzia 1.6s ease-out 2;
+}
+@keyframes evidenzia {
+  0% {
+    box-shadow: 0 0 0 8px #c9581f55;
+  }
+  100% {
+    box-shadow: 0 0 0 3px #c9581f33;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .riga.evidenziato {
+    animation: none;
+  }
+}

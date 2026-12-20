@@ -1,0 +1,29 @@
+// Le novità di ogni versione, per la pagina «Novità» (#/novita) e per il riquadro nella pagina iniziale.
+// QUESTO FILE SI SCRIVE A MANO: quando pubblichi una versione, aggiungi in cima un blocco come quelli qui sotto.
+//
+//   versione   come in versione.js (es. '0.13.0'). Il riquadro nella pagina iniziale mostra il blocco della versione
+//              del sito; se non c'è, il primo blocco dell'elenco.
+//   data       facoltativa, come vuoi tu (es. '21 dicembre 2026'); vuota = non si vede
+//   testo      facoltativo: due righe su cosa c'è di nuovo. Si può usare un po' di HTML (<b>, <i>, <br>)
+//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '12.m3', '19.4.m1').
+//              Nella pagina diventano schede con sezione, titolo e tipo: toccandole si va alla sezione,
+//              con il livello evidenziato. Un id che non esiste viene saltato (e segnalato nella console).
+//   rifatti    facoltativo: come livelli, ma per quelli che c'erano già e sono cambiati (badge «rifatto»)
+//   altro      facoltativo: altre novità, una frase ciascuna (strumenti, teoria, correzioni…). Un po' di HTML va bene.
+//
+// I blocchi più vecchi restano in fondo alla pagina, chiusi, sotto «Versioni precedenti».
+
+export const NOVITA = [
+  {
+    versione: '0.13.0',
+    data: '',
+    testo: 'Nuovi allenamenti sui sentieri, sui punti cardinali e sulle carte vere, una missione nuova per orientare la carta e due strumenti nuovi.',
+    livelli: ['4.a3', '6.a3', '6.m3', '12.a3', '12.a5', '12.a6', '12.m3', '20.a5'],
+    rifatti: ['12.a4'],
+    altro: [
+      'Strumento nuovo <b>Diario dei tratti</b>: cronometro per ogni tratto, la tabella di marcia effettiva, CSV e PDF.',
+      'Strumento nuovo <b>Altimetro</b>: la quota dal GPS, da tarare con un punto di quota nota.',
+      'Teoria della sezione 12: l\'animazione della <b>bussola da pollice</b>.',
+    ],
+  },
+];

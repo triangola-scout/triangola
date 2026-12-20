@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.0 — in preparazione
+
+- **Novità della versione** nella pagina iniziale: un riquadro «✨ Versione …» (con «Nuovo!» finché non lo apri) porta alla pagina **Novità** (`#/novita`), con due righe su cosa c'è di nuovo, le schede dei **livelli nuovi o rifatti** (toccandole si va alla loro sezione, con il livello evidenziato) e le altre novità. Le versioni precedenti restano in fondo, chiuse. Le novità **si scrivono a mano** in `js/novita.js`: c'è spiegato come in cima al file.
+
 ## 0.12.14 — in preparazione
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3): ora la carta orientata è **girata come quello che vedi**. Lo schermo è come la carta in mano, con «davanti a te» in alto come nella vista (come nell'animazione della teoria): quando prendi la nuova direzione la carta resta com'era e l'ago della bussola da pollice non è più parallelo ai meridiani; sei tu a girare la carta finché lo è, e allora il sentiero che fai va in alto. **Al bivio** si orienta la carta *prima* di scegliere: con la carta orientata, i sentieri sulla carta vanno come quelli nella vista. Nessuna carta che si sistema da sola dopo la scelta. Anche con il **telefono vero** ora gira la carta sullo schermo (prima girava l'ago).
