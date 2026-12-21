@@ -36,7 +36,7 @@ const a = (n) => n.replace(/^il /, 'al ').replace(/^la /, 'alla ').replace(/^l'/
 const azimut = (a, b) => norm((Math.atan2(b.x - a.x, b.y - a.y) * 180) / Math.PI);
 
 // una domanda: il perno su un luogo, gli altri luoghi (almeno 3, ben separati) con una lettera; la meta è uno di loro
-function prepara(r) {
+export function prepara(r) {
   for (let t = 0; t < 300; t++) {
     const terr = creaTerritorio(r), L = terr.luoghi.filter((l) => l.tipo !== 'lago');
     const perno = r.scegli(L);
@@ -83,6 +83,59 @@ function scena(st, { finale = false } = {}) {
   return { svg, lente };
 }
 
+// La carta con la bussola sul perno: la usano «Traccia l'azimut sulla carta» e «Che cima è quella?».
+// st = prepara(r) (con st.g, la ghiera); D, mag = declinazione e azimut magnetico; rispondi(giusto, spiega).
+// ghieraSbagliata(g): se c'è, spiega l'errore quando all'indice non c'è l'azimut giusto.
+export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghieraSbagliata = null }) {
+  const m = st.meta, nomeD = `${Math.abs(D)}° ${D > 0 ? 'est' : 'ovest'}`;
+    corpo.innerHTML = `<div class="orienta-box perno-box"></div>
+      <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
+      <div class="orienta-comandi">
+        <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟳</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟳</button></div>
+        <div><b>Bussola sul perno</b> <button class="btn piccolo" data-b="-45" aria-label="Bussola meno 45 gradi">⟲ 45°</button><button class="btn piccolo" data-b="-10" aria-label="Bussola meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-b="-1" aria-label="Bussola meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-b="1" aria-label="Bussola più 1 grado">1° ⟳</button><button class="btn piccolo" data-b="10" aria-label="Bussola più 10 gradi">10° ⟳</button><button class="btn piccolo" data-b="45" aria-label="Bussola più 45 gradi">45° ⟳</button></div>
+        <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
+      </div></div>
+      <div class="lente-box" aria-hidden="true"></div>
+      <p class="centro">Arrivi a: ${st.mete.map((x) => `<button class="btn" data-m="${x.lettera}">${x.lettera}</button>`).join(' ')}</p>
+      <p class="hint centro">La 🔍 lente rotonda ingrandisce la capsula, con la bussola dritta; quella lunga è sopra l'indice e fa leggere il grado esatto della ghiera.</p>`;
+    const box = corpo.querySelector('.perno-box'), lenteBox = corpo.querySelector('.lente-lungo');
+    const mostra = (sc) => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; };
+    const appoggia = corpo.querySelector('#appoggia');
+    const disegna = () => {
+      mostra(scena(st));
+      corpo.querySelector('.lente-box').innerHTML = lenteSvg(st.g); // la lente sull'indice: il grado esatto
+      appoggia.textContent = st.su ? '↩︎ Togli la bussola' : '📌 Appoggia la bussola';
+      appoggia.classList.toggle('primario', !st.su);
+      corpo.querySelectorAll('[data-b]').forEach((x) => (x.disabled = !st.su));
+    };
+    appoggia.onclick = () => { st.su = !st.su; disegna(); };
+    corpo.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.g)); disegna(); }));
+    corpo.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { st.B = norm(st.B + Number(b.dataset.b)); disegna(); }));
+    disegna();
+    // per i test automatici
+    if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.perno = { st, disegna, mag, D };
+    corpo.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => {
+      const scelta = st.mete.find((x) => x.lettera === b.dataset.m);
+      const eG = scarto(st.g, m.az), eN = Math.abs(rel(st.B - st.g));
+      let spiega;
+      if (!st.su) spiega = 'La bussola non era appoggiata sulla carta: premi «📌 Appoggia la bussola» e girala sul perno.';
+      else if (eG > 2 && ghieraSbagliata) spiega = ghieraSbagliata(st.g);
+    else if (eG > 2 && D && scarto(st.g, mag) <= 2) spiega = `All'indice c'era l'azimut magnetico, ${tre(mag)}°. Sulla carta, con la declinazione di ${nomeD}, è ${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° = <b>${tre(m.az)}°</b>.`;
+      else if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° di declinazione)` : ''}: prima si imposta l'azimut sulla ghiera.`;
+      else if (eN > 3 && scarto(st.nordVero - st.B, -st.g) <= 8) spiega = `Hai messo l'ago nella casa: ma la carta non è orientata, e l'ago punta al nord vero, non al nord della carta. Qui l'ago non serve: le linee della capsula vanno parallele ai meridiani, con la N della ghiera in alto.`;
+      else if (eN > 150) spiega = 'La N della ghiera era in basso: le linee erano parallele, ma la freccia puntava dalla parte opposta. La N della ghiera va verso il nord della carta, in alto.';
+      else if (eN > 3) spiega = `Le linee della capsula non erano parallele ai meridiani (storte di ${Math.round(eN)}°): gira la bussola sul perno finché lo sono, con la N in alto.`;
+      else if (scelta !== m) spiega = `Bussola a posto! Ma la freccia di direzione (e la riga arancione) arrivava su ${m.lettera}, ${m.nome}.`;
+      else spiega = `Giusto: con ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}°)` : ''} ${da(st.perno.nome)} si arriva ${a(m.nome)}.`;
+      corpo.querySelectorAll('[data-m]').forEach((x) => { x.disabled = true; x.classList.toggle('giusta', x.dataset.m === m.lettera); });
+      if (scelta !== m) b.classList.add('sbagliata');
+      corpo.querySelectorAll('[data-g],[data-b]').forEach((x) => (x.disabled = true));
+      mostra(scena(st, { finale: true }));
+      appoggia.disabled = true;
+      rispondi(st.su && eG <= 2 && eN <= 3 && scelta === m, spiega);
+    }));
+}
+
 function domanda(r, i) {
   const st = prepara(r), m = st.meta;
   // la declinazione nelle ultime due domande: l'azimut misurato con la bussola è magnetico
@@ -93,53 +146,7 @@ function domanda(r, i) {
     : `${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(m.az)}°</b>: dove arrivi?`;
   return {
     testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele ai meridiani blu, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione.<br><b>⚠️ L\'ago qui non serve:</b> la carta non è orientata, è appoggiata come capita. <b>Non mettere l\'ago nella casa</b>: conta solo la N della ghiera verso il nord della carta. (L\'ago finisce nella casa da solo solo se prima hai orientato la carta.) ' : ''}${chiede}`,
-    disegna(corpo, rispondi) {
-      corpo.innerHTML = `<div class="orienta-box perno-box"></div>
-        <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
-        <div class="orienta-comandi">
-          <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟳</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟳</button></div>
-          <div><b>Bussola sul perno</b> <button class="btn piccolo" data-b="-45" aria-label="Bussola meno 45 gradi">⟲ 45°</button><button class="btn piccolo" data-b="-10" aria-label="Bussola meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-b="-1" aria-label="Bussola meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-b="1" aria-label="Bussola più 1 grado">1° ⟳</button><button class="btn piccolo" data-b="10" aria-label="Bussola più 10 gradi">10° ⟳</button><button class="btn piccolo" data-b="45" aria-label="Bussola più 45 gradi">45° ⟳</button></div>
-          <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
-        </div></div>
-        <div class="lente-box" aria-hidden="true"></div>
-        <p class="centro">Arrivi a: ${st.mete.map((x) => `<button class="btn" data-m="${x.lettera}">${x.lettera}</button>`).join(' ')}</p>
-        <p class="hint centro">La 🔍 lente rotonda ingrandisce la capsula, con la bussola dritta; quella lunga è sopra l'indice e fa leggere il grado esatto della ghiera.</p>`;
-      const box = corpo.querySelector('.perno-box'), lenteBox = corpo.querySelector('.lente-lungo');
-      const mostra = (sc) => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; };
-      const appoggia = corpo.querySelector('#appoggia');
-      const disegna = () => {
-        mostra(scena(st));
-        corpo.querySelector('.lente-box').innerHTML = lenteSvg(st.g); // la lente sull'indice: il grado esatto
-        appoggia.textContent = st.su ? '↩︎ Togli la bussola' : '📌 Appoggia la bussola';
-        appoggia.classList.toggle('primario', !st.su);
-        corpo.querySelectorAll('[data-b]').forEach((x) => (x.disabled = !st.su));
-      };
-      appoggia.onclick = () => { st.su = !st.su; disegna(); };
-      corpo.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.g)); disegna(); }));
-      corpo.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { st.B = norm(st.B + Number(b.dataset.b)); disegna(); }));
-      disegna();
-      // per i test automatici
-      if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.perno = { st, disegna, mag, D };
-      corpo.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => {
-        const scelta = st.mete.find((x) => x.lettera === b.dataset.m);
-        const eG = scarto(st.g, m.az), eN = Math.abs(rel(st.B - st.g));
-        let spiega;
-        if (!st.su) spiega = 'La bussola non era appoggiata sulla carta: premi «📌 Appoggia la bussola» e girala sul perno.';
-        else if (eG > 2 && D && scarto(st.g, mag) <= 2) spiega = `All'indice c'era l'azimut magnetico, ${tre(mag)}°. Sulla carta, con la declinazione di ${nomeD}, è ${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° = <b>${tre(m.az)}°</b>.`;
-        else if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° di declinazione)` : ''}: prima si imposta l'azimut sulla ghiera.`;
-        else if (eN > 3 && scarto(st.nordVero - st.B, -st.g) <= 8) spiega = `Hai messo l'ago nella casa: ma la carta non è orientata, e l'ago punta al nord vero, non al nord della carta. Qui l'ago non serve: le linee della capsula vanno parallele ai meridiani, con la N della ghiera in alto.`;
-        else if (eN > 150) spiega = 'La N della ghiera era in basso: le linee erano parallele, ma la freccia puntava dalla parte opposta. La N della ghiera va verso il nord della carta, in alto.';
-        else if (eN > 3) spiega = `Le linee della capsula non erano parallele ai meridiani (storte di ${Math.round(eN)}°): gira la bussola sul perno finché lo sono, con la N in alto.`;
-        else if (scelta !== m) spiega = `Bussola a posto! Ma la freccia di direzione (e la riga arancione) arrivava su ${m.lettera}, ${m.nome}.`;
-        else spiega = `Giusto: con ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}°)` : ''} ${da(st.perno.nome)} si arriva ${a(m.nome)}.`;
-        corpo.querySelectorAll('[data-m]').forEach((x) => { x.disabled = true; x.classList.toggle('giusta', x.dataset.m === m.lettera); });
-        if (scelta !== m) b.classList.add('sbagliata');
-        corpo.querySelectorAll('[data-g],[data-b]').forEach((x) => (x.disabled = true));
-        mostra(scena(st, { finale: true }));
-        appoggia.disabled = true;
-        rispondi(st.su && eG <= 2 && eN <= 3 && scelta === m, spiega);
-      }));
-    },
+    disegna: (corpo, rispondi) => giocaCarta(corpo, st, { D, mag, rispondi }),
   };
 }
 

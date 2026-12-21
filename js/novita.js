@@ -15,6 +15,13 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.11',
+    data: '',
+    testo: 'Un allenamento nuovo, «Che cima è quella?»: prendi l\'azimut nel panorama e lo porti sulla carta. E nella bussola lungo il sentiero la declinazione ora si corregge sulla ghiera.',
+    livelli: ['12.a8'],
+    rifatti: ['12.a2'],
+  },
+  {
     versione: '0.13.10',
     data: '',
     testo: 'In «Traccia l\'azimut sulla carta» la carta non è orientata: l\'ago non serve, e non va messo nella casa.',
