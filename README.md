@@ -22,7 +22,7 @@ Il percorso è diviso in **18 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.13.12**.
+Versione **0.14.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -33,7 +33,7 @@ Versione **0.13.12**.
 - **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Nella 12 anche la bussola come goniometro per tracciare un azimut sulla carta, «Che cima è quella?» (dal panorama alla carta), e gli allenamenti sui sentieri: segnavia e cartelli, il pollice sulla carta, spuntare i punti di controllo, il punto di arresto, e la simulazione «Cammina con la carta in mano» (si orienta la carta girando il polso, anche con il telefono vero). Con queste il percorso del reparto è completo.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
 - **Sezioni 13–18 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 18 sezioni è giocabile.
-- **Sezione speciale 19 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
+- **Sezione speciale 19 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo e bussola con la vite della declinazione, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
 - **Sezione speciale 20 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 13. Le carte vere sono **immagini** (si parte dalla Marsica), descritte in `js/carte.js`, e **non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Ci sono gli allenamenti (legenda, dal disegno alla carta e dalla carta al disegno, scala, quote) e la missione «Triangolazione dal belvedere»; mancano ancora le carte vere per tutti i livelli, due missioni e la prova finale.
 - **Strumenti 🧰** nell'intestazione:
   - in finestre flottanti: calcolatrice, scala, tempi di percorrenza, il mio passo, azimut (reciproco e declinazione), pendenza;
@@ -43,6 +43,10 @@ Versione **0.13.12**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.14.0
+
+- Approfondimento, lezione 19.1: l'allenamento **«La bussola con la vite»**, con la vite della declinazione da regolare e la trappola della doppia correzione.
 
 ### Novità della 0.13.2
 

@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.14.0',
+    data: '',
+    testo: 'Nell\'Approfondimento arriva la bussola con la vite della declinazione: la regoli una volta e poi niente più conti.',
+    livelli: ['19.1.a3'],
+  },
+  {
     versione: '0.13.12',
     data: '',
     altro: ['La bussola ora è trasparente, come una vera: appoggiata sulla carta, si vedono sotto la carta e i meridiani.'],

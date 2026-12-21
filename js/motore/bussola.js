@@ -37,7 +37,10 @@ const R_GHIERA = 59, R_CAPSULA = 39;
 
 // trasparente (di solito sì, in tutti i livelli): la basetta e il fondo della capsula si vedono attraverso, come una bussola vera
 // (restano il bordo, la ghiera, le linee meridiane, la casa e l'ago). trasparente: false per il disegno pieno di prima.
-export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true} = {}){
+// vite (gradi, est positivo; null = bussola senza vite): la vite della declinazione gira la casa rispetto alle linee
+// meridiane, e dentro la capsula c'è la sua scala (ogni 5°, E da una parte e O dall'altra). Con la vite regolata
+// sulla declinazione, «rosso nella casa» mette le linee meridiane e la N della ghiera sul nord vero.
+export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true, vite = null} = {}){
   const c = (id, normale) => colori[id] || normale;
   const tocca = id => parti ? ` data-parte="${id}" class="parte"` : ` data-pz="${id}"`;
   const spesso = id => colori[id] ? 3 : 0;
@@ -93,7 +96,20 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gra
     if (parti) s += `<line x1="${x}" y1="${CY - h}" x2="${x}" y2="${CY + h}" stroke="transparent" stroke-width="9"/>`;
   }
   s += `</g>`;
+  if (vite !== null){
+    // la scala della vite, in fondo alla capsula: la coda della casa ci fa da lancetta
+    for (let v = -30; v <= 30; v += 5){
+      const a = (180 + v) * Math.PI / 180, r1 = R_CAPSULA - 1, r2 = R_CAPSULA - (v % 10 ? 4 : 6.5);
+      s += `<line x1="${(r1 * Math.sin(a)).toFixed(2)}" y1="${(CY - r1 * Math.cos(a)).toFixed(2)}" x2="${(r2 * Math.sin(a)).toFixed(2)}" y2="${(CY - r2 * Math.cos(a)).toFixed(2)}" stroke="#7b1fa2" stroke-width="${v ? .7 : 1.3}"/>`;
+    }
+    for (const [v, l] of [[22, "E"], [-22, "O"]]){
+      const a = (180 + v) * Math.PI / 180, r = R_CAPSULA - 11;
+      s += `<text x="${(r * Math.sin(a)).toFixed(2)}" y="${(CY - r * Math.cos(a) + 2.2).toFixed(2)}" font-size="6.5" font-weight="700" text-anchor="middle" fill="#7b1fa2">${l}</text>`;
+    }
+  }
+  if (vite) s += `<g transform="rotate(${vite} 0 ${CY})">`;
   s += `<g${tocca("casa")}><polygon points="0,${CY - 33} 9,${CY - 17} 4,${CY - 17} 4,${CY + 29} -4,${CY + 29} -4,${CY - 17} -9,${CY - 17}" fill="${colori.casa ? colori.casa : "rgba(255,255,255,0.01)"}" stroke="#c62828" stroke-width="1.6"/></g>`;
+  if (vite) s += `</g>`;
   s += `</g>`;
   // ago magnetico
   s += `<g${tocca("ago")} transform="rotate(${ago} 0 ${CY})">`;
@@ -107,7 +123,7 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gra
 export const scarto = (a, b) => { const d = Math.abs(norm(a) - norm(b)) % 360; return d > 180 ? 360 - d : d; };
 
 // declinazione: gradi tra nord vero e nord magnetico (positiva = est). L'ago indica il nord MAGNETICO.
-export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, declinazione = 0, onCambia = () => {}} = {}){
+export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, declinazione = 0, vite = null, onCambia = () => {}} = {}){
   let dir = 0, g = ghiera;
   const passi = gradi ? [-10, -1, 1, 10] : [-45, 45];
   const nome = p => gradi ? (p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`) : (p < 0 ? "⟲ ghiera" : "ghiera ⟳");
@@ -121,7 +137,7 @@ export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false,
   const disegno = el.querySelector(".bussola-disegno"), lente = el.querySelector(".lente-box");
   // l'ago indica il nord: se guardo verso dir, il nord è a -dir rispetto alla freccia di direzione
   const ridisegna = () => {
-    disegno.innerHTML = bussolaSvg({ago: norm(declinazione - dir), ghiera: g, gradi});
+    disegno.innerHTML = bussolaSvg({ago: norm(declinazione - dir), ghiera: g, gradi, vite});
     if (lente) lente.innerHTML = lenteSvg(g);
   };
   el.querySelectorAll("[data-ghiera]").forEach(b => b.onclick = () => { g = norm(g + Number(b.dataset.ghiera)); ridisegna(); onCambia(g); });
@@ -130,7 +146,8 @@ export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false,
     gira(d){ dir = d; ridisegna(); },
     ghiera: () => g,
     imposta(v){ g = norm(v); ridisegna(); },
-    rossoInCasa: (tolleranza = 20) => scarto(dir - declinazione, g) <= tolleranza,
+    // con la vite la casa è girata di «vite» gradi: il rosso ci entra quando la ghiera segna dir − declinazione + vite
+    rossoInCasa: (tolleranza = 20) => scarto(dir - declinazione + (vite || 0), g) <= tolleranza,
   };
 }
 
@@ -152,9 +169,9 @@ export function lenteSvg(g){
 const SFONDO = ["🌳", "🌲", "🏠", "⛰️", "🌳", "🪨"];
 
 // Panorama + bussola, collegati: quando ti giri, l'ago si sposta
-export function scenaConBussola(corpo, r, {oggetti, onTocca, onGira = () => {}, gradi = false, inizio, ghiera = 0, seme, declinazione = 0} = {}){
+export function scenaConBussola(corpo, r, {oggetti, onTocca, onGira = () => {}, gradi = false, inizio, ghiera = 0, seme, declinazione = 0, vite = null} = {}){
   corpo.innerHTML = `<div class="con-bussola"><div class="cb-pano"></div><div class="cb-bussola"></div></div>`;
-  const b = creaBussola(corpo.querySelector(".cb-bussola"), {gradi, ghiera, declinazione});
+  const b = creaBussola(corpo.querySelector(".cb-bussola"), {gradi, ghiera, declinazione, vite});
   const ogg = oggetti || r.mescola(DIREZIONI).slice(0, 5).map((d, k) => ({id: k, icona: SFONDO[k], gradi: (d.gradi + 10 + r.intero(25)) % 360}));
   const p = creaPanorama(corpo.querySelector(".cb-pano"), {oggetti: ogg, seme: seme ?? String(r()), nastro: "nessuno", inizio: inizio ?? 10 * r.intero(36), onGira: d => { b.gira(d); onGira(d); }, onTocca, ...(gradi ? {passi: [-45, -10, -1, 1, 10, 45]} : {})});
   return {pano: p, bussola: b};
