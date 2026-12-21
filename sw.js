@@ -116,6 +116,7 @@ const FILE = [
   'js/livelli/11-prova.js',
   'js/livelli/12-azimut.js',
   'js/livelli/12-lungo.js',
+  'js/livelli/12-perno.js',
   'js/livelli/12-bivio.js',
   'js/livelli/12-sentiero.js',
   'js/livelli/12-prova.js',

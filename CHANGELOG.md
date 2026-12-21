@@ -3,6 +3,15 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.8 — in preparazione
+
+- **Test d'ingresso** («🧪 Da dove parto?») allineato ai livelli nuovi: cinque domande in più (da 38 a 43).
+  - Sezione 4: i punti cardinali sulla carta con il nord in alto («la fontana è proprio a destra del rifugio: è a…»).
+  - Sezione 6: i punti cardinali sulla carta girata («la freccia del nord punta verso destra: cosa sta in alto?»).
+  - Sezione 12: il segnavia bianco e rosso con il numero; la declinazione quando orienti la carta con la bussola (l'ago resta a destra o a sinistra della casa); il punto di arresto.
+  Controllato su 3000 test: domande in ordine di sezione, una sola risposta giusta, nessuna risposta doppia.
+- **Sezione 12**, allenamento nuovo **«Traccia l'azimut sulla carta»** (12.a7, da soli, prima della «Bussola lungo il sentiero»): la bussola come goniometro sulla carta. Ti danno un azimut e un punto di partenza (📌): imposti l'azimut all'indice girando la ghiera, poi giri **tutta la bussola intorno al perno** (il fondo della linea di direzione sul punto) finché le linee della capsula sono parallele ai meridiani blu, con la **N della ghiera in alto**; la freccia di direzione, con il bordo che continua a matita sulla carta, arriva su uno dei luoghi segnati con una lettera: tocchi quale. C'è la 🔍 lente sulla capsula. 5 domande, si supera con 4; la risposta dice cosa non andava (ghiera, linee storte, N in basso, luogo). Teoria della sezione 12: «Tracciare un azimut sulla carta, con la bussola».
+
 ## 0.13.7 — in preparazione
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3), con **📱 il telefono vero**: prima, girando il telefono, la carta girava anche sullo schermo (quindi il doppio, rispetto alla stanza) e la vista del sentiero girava con il telefono: i bivi non tornavano. Ora **il telefono è la carta**: la carta resta ferma sullo schermo e gira con la mano; la **vista del sentiero**, in un **oblò rotondo**, e l'ago della bussola da pollice girano al contrario e **restano fermi rispetto alla stanza**, come il sentiero vero davanti a te. Con la carta orientata i sentieri sulla carta vanno come quelli nella vista. Se il telefono è **inclinato** (il sensore misura bene solo in piano) compare un avviso. Con i tasti ↺ ↻ non cambia niente.

@@ -54,6 +54,9 @@ export function domande(r) {
   { const scala = r.scegli([10000, 25000, 50000]), cm = r.scegli([2, 3, 4, 6]), m = cm * scala / 100;
     const f = (x) => (x >= 1000 ? `${num(x / 1000)} km` : `${num(x)} m`);
     q(4, `Su una carta in scala 1:${num(scala)}, ${cm} cm corrispondono sul terreno a…`, f(m), [f(m / 10), f(m * 10), f(cm * 100)].filter((x) => x !== f(m))); }
+  { const [dove, giusta] = r.scegli([['proprio sopra', 'Nord'], ['proprio sotto', 'Sud'], ['proprio a destra', 'Est'], ['proprio a sinistra', 'Ovest'], ['in alto a destra', 'Nord-est'], ['in basso a sinistra', 'Sud-ovest']]);
+    const altre = r.mescola(['Nord', 'Sud', 'Est', 'Ovest', 'Nord-est', 'Sud-ovest', 'Nord-ovest', 'Sud-est'].filter((x) => x !== giusta)).slice(0, 3);
+    q(4, `Su una carta con il nord in alto, la fontana è disegnata ${dove} rispetto al rifugio. La fontana, rispetto al rifugio, è a…`, giusta, altre); }
   q(4, 'Che cos\'è la legenda di una carta?', 'Lo specchietto che spiega cosa vuole dire ogni simbolo', ['Il titolo della carta', 'La freccia del nord', 'Il nome di chi l\'ha disegnata']);
 
   // 5 · Il reticolo
@@ -66,6 +69,9 @@ export function domande(r) {
   // 6 · Orientare la carta
   { const X = 10 + 5 * r.intero(8), a = 60 + 5 * r.intero(40);
     q(6, `Su una carta la freccia del nord è ruotata: è a ${tre(X)}° sul goniometro. Sulla griglia misuri ${tre(a)}°. Che azimut detti?`, `${tre(a - X)}°`, [`${tre(a + X)}°`, `${tre(a)}°`, `${tre(a - X + 180)}°`]); }
+  { const [verso, giusta] = r.scegli([['verso destra', 'Ovest'], ['verso sinistra', 'Est'], ['verso il basso', 'Sud']]);
+    const altre = ['Nord', 'Est', 'Ovest', 'Sud'].filter((x) => x !== giusta);
+    q(6, `Su una carta la freccia del nord punta ${verso}. Che punto cardinale sta in alto sulla carta?`, giusta, altre); }
   q(6, 'Per orientare la carta con la bussola metti le linee della bussola parallele ai meridiani della carta. E poi?', 'Giri tutta la carta, con la bussola sopra, finché il rosso entra nella casa', ['Giri la ghiera finché il rosso entra nella casa', 'Ti giri tu, lasciando ferma la carta', 'Non serve altro: è già orientata']);
 
   // 7 · Marciare all'azimut
@@ -96,6 +102,11 @@ export function domande(r) {
   q(12, 'Al bivio appoggi la bussola con il bordo lungo il sentiero sulla carta, metti le linee parallele ai meridiani e giri la carta finché il rosso è nella casa. Adesso che cosa ti indica la strada?', 'La freccia di direzione della bussola', ['La punta rossa dell\'ago', 'Il lato alto della carta', 'La parte bianca dell\'ago']);
   { const a = 10 + 5 * r.intero(30), b = (a + 60 + 5 * r.intero(6)) % 180, c = (b + 50) % 180;
     q(12, `Sei su un sentiero dritto e misuri l'azimut della strada: ${tre(a + 180)}°. Sulla carta (nord in alto, niente declinazione) ci sono tre sentieri dritti. Quale può essere il tuo?`, `Quello che va a ${tre(a)}° (e dall'altra parte a ${tre(a + 180)}°)`, [`Quello che va a ${tre(b)}° (e dall'altra parte a ${tre(b + 180)}°)`, `Quello che va a ${tre(c)}° (e dall'altra parte a ${tre(c + 180)}°)`]); }
+
+  q(12, 'Su un sasso lungo il sentiero c\'è il segno bianco e rosso con il numero 350. Che cosa ti dice?', 'Che sei sul sentiero numero 350: lo confronti con la carta', ['Che mancano 350 m alla meta', 'Che sei a 350 m di quota', 'Che il sentiero 350 è chiuso']);
+  { const Dg = 6 + r.intero(7), est = r() < 0.5;
+    q(12, `La declinazione è di ${Dg}° ${est ? 'est' : 'ovest'}. Orienti la carta con la bussola: linee della bussola parallele ai meridiani. Dove deve stare l'ago rosso?`, `${Dg}° ${est ? 'a destra' : 'a sinistra'} della casa`, ['Proprio dentro la casa', `${Dg}° ${est ? 'a sinistra' : 'a destra'} della casa`, 'Sulla freccia di direzione']); }
+  q(12, 'Cerchi una fontana piccola nel bosco. Quale scegli come «punto di arresto», per accorgerti se l\'hai superata?', 'Un torrente poco dopo la fontana, di traverso alla tua strada', ['Un grosso masso vicino alla fontana', 'Un sentiero che corre accanto alla tua strada', 'Il punto da cui sei partito']);
 
   // 13 · Altimetria
   q(13, 'Sulla carta le curve di livello sono molto vicine tra loro. Che cosa vuol dire?', 'Che il terreno è molto ripido', ['Che il terreno è pianeggiante', 'Che c\'è un fiume', 'Che c\'è un sentiero']);
