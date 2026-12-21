@@ -301,6 +301,7 @@ export const SEZIONI = [
     teoria: '12.html',
     livelli: [
       { id: '12.a1', tipo: 'allenamento', titolo: 'Quale nord?', durata: 5, gioco: '12-quale' },
+      { id: '12.a5', tipo: 'allenamento', titolo: 'Accendi e spegni le righe', durata: 10, gioco: '12-accendi' },
       {
         id: '12.a2',
         tipo: 'allenamento',

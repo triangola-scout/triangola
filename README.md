@@ -22,7 +22,7 @@ Il percorso è diviso in **19 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.16.0**.
+Versione **0.17.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -31,7 +31,7 @@ Versione **0.16.0**.
 - **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore. Nella 6 anche i punti cardinali sulla carta girata e la missione «Orienta la carta con un azimut» (carta senza freccia del nord).
 - **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
 - **Sezione 11 giocabile** («Le conoscenze dell'escursionista saggio»): segnavia e cartelli, il pollice sulla carta, spuntare i punti di controllo, il punto di arresto e la simulazione «Cammina con la carta in mano» (si orienta la carta girando il polso, anche con il telefono vero; le righe blu sono le linee del nord magnetico, come sulle carte da orienteering); la missione in coppia «Carta in mano, voce al compagno» e la prova finale a quiz «La patente dell'escursionista saggio».
-- **Sezioni 12 e 13 giocabili** («I tre nord: declinazione e convergenza», «Tecniche con bussola e carta»): nord della rete, nord vero e nord magnetico, la convergenza e lo **schemino del margine** con l'angolo rete–magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? La bussola come goniometro per tracciare un azimut sulla carta, «Che cima è quella?» (dal panorama alla carta) e «Dalla carta al terreno» (il contrario). Ogni esercizio va dal più facile (niente da correggere) all'angolo rete–magnetico scritto, fino allo schemino da leggere. Con queste il percorso del reparto è completo.
+- **Sezioni 12 e 13 giocabili** («I tre nord: declinazione e convergenza», «Tecniche con bussola e carta»): nord della rete, nord vero e nord magnetico, la convergenza e lo **schemino del margine** con l'angolo rete–magnetico, e una carta con le righe da accendere e spegnere (reticolo, meridiani, linee magnetiche; anche un fuso intero visto da lontano); al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? La bussola come goniometro per tracciare un azimut sulla carta, «Che cima è quella?» (dal panorama alla carta) e «Dalla carta al terreno» (il contrario). Ogni esercizio va dal più facile (niente da correggere) all'angolo rete–magnetico scritto, fino allo schemino da leggere. Con queste il percorso del reparto è completo.
 - **Carte disegnate e carte vere**: fino alla sezione 10 ci sono anche cartine disegnate con la freccia del nord girata di molto; dalla 11 le carte sono come quelle vere, con il nord in alto e il reticolo girato di pochi gradi (la convergenza). Colori uguali in tutti i disegni: blu il reticolo, rosso ★ il nord vero, viola tratteggiato il nord magnetico.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
 - **Sezioni 14–19 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 19 sezioni è giocabile.
@@ -45,6 +45,10 @@ Versione **0.16.0**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.17.0
+
+- Sezione 12, allenamento nuovo **«Accendi e spegni le righe»**: reticolo, meridiani e linee magnetiche da accendere e spegnere su un foglio e su un fuso intero, per vedere dove nascono convergenza e declinazione.
 
 ### Novità della 0.16.0
 

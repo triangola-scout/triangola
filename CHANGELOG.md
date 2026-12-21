@@ -3,6 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.17.0 — in preparazione
+
+- **Le righe si accendono e si spengono**: un motore nuovo (`js/motore/strati.js`) disegna una carta con tre famiglie di righe, da accendere e spegnere con tre tasti: il **reticolo** (blu), i **meridiani e i paralleli** (rosso) e le **linee magnetiche** (viola tratteggiato). Due viste: un **foglio** di carta topografica (angoli ingranditi per vederli) e un **fuso intero** visto da lontano, con i meridiani che si stringono verso il Polo e il reticolo dritto, parallelo al meridiano centrale.
+- **Sezione 12**, allenamento nuovo **«Accendi e spegni le righe»** (12.a5, da soli, dopo «Quale nord?»): accendere solo le righe su cui si misura, quelle che vanno al Polo, quelle che segue l'ago; accendere le due famiglie il cui angolo è la convergenza, la declinazione o l'angolo rete–magnetico; nel fuso, toccare dove la convergenza è zero, scegliere il foglio dove è più grande e dire se il nord vero è a est o a ovest della rete. 8 domande, 6 giuste.
+- Teoria della sezione 12: la figura del fuso (convergenza zero sul meridiano centrale, verso est e verso ovest il nord vero gira dalle due parti) e il paragrafo sulle righe da accendere.
+
 ## 0.16.0 — in preparazione
 
 - **Le sezioni 11, 12 e 13 cambiano ordine**: «Le conoscenze dell'escursionista saggio» passa dalla 13 alla **11**, «I tre nord» dalla 11 alla **12**, «Tecniche con bussola e carta» dalla 12 alla **13**. Così la sezione dei sentieri viene prima di quella dei tre nord, e non ha bisogno di spiegarli. Aggiornati id dei livelli, file della teoria e dei livelli, requisiti, testi che citano le sezioni, test d'ingresso, README e novità.

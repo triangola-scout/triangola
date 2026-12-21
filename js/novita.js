@@ -15,6 +15,13 @@
 
 export const NOVITA = [
   {
+    versione: '0.17.0',
+    data: '',
+    testo: 'Nella sezione 12 le righe della carta <b>si accendono e si spengono</b>: reticolo, meridiani e linee magnetiche. Guarda dove nascono la convergenza e la declinazione, anche su un fuso intero visto da lontano.',
+    livelli: ['12.a5'],
+    altro: ['Nella teoria della sezione 12 c\'è la figura del fuso, con i meridiani che si stringono verso il Polo.'],
+  },
+  {
     versione: '0.16.0',
     data: '',
     testo: 'Le sezioni 11, 12 e 13 cambiano ordine: prima <b>«Le conoscenze dell\'escursionista saggio»</b> (11), poi <b>«I tre nord»</b> (12) e <b>«Tecniche con bussola e carta»</b> (13). Dalla sezione 11 le carte sono come quelle vere: nord in alto, reticolo girato di pochi gradi, e lo <b>schemino del margine</b> per trovare l\'angolo rete–magnetico. I tuoi progressi sono stati spostati da soli.',
