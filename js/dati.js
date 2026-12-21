@@ -150,11 +150,24 @@ export const SEZIONI = [
         durata: 5,
         gioco: '6-freccia',
       },
-      { id: '6.a3', tipo: 'allenamento', titolo: 'I punti cardinali sulla carta girata', durata: 10, gioco: '6-cardinali' },
+      {
+        id: '6.a3',
+        tipo: 'allenamento',
+        titolo: 'I punti cardinali sulla carta girata',
+        durata: 10,
+        gioco: '6-cardinali',
+      },
       { id: '6.a2', tipo: 'allenamento', titolo: 'Orienta la carta con la bussola', durata: 5, gioco: '6-orienta' },
       { id: '6.m1', tipo: 'missione', titolo: 'Il nord in alto', durata: 15, coppia: true, gioco: '6-nordalto' },
       { id: '6.m2', tipo: 'missione', titolo: 'La freccia ruotata', durata: 15, coppia: true, gioco: '6-ruotata' },
-      { id: '6.m3', tipo: 'missione', titolo: 'Orienta la carta con un azimut', durata: 15, coppia: true, gioco: '6-amano' },
+      {
+        id: '6.m3',
+        tipo: 'missione',
+        titolo: 'Orienta la carta con un azimut',
+        durata: 15,
+        coppia: true,
+        gioco: '6-amano',
+      },
       {
         id: '6.p',
         tipo: 'prova',
@@ -278,7 +291,8 @@ export const SEZIONI = [
   {
     n: 11,
     titolo: "Le conoscenze dell'escursionista saggio",
-    breve: 'Camminare con la testa, oltre alla bussola: segnavia e cartelli, il pollice sulla carta, i punti di controllo, il punto di arresto, la carta in mano mentre cammini.',
+    breve:
+      'Camminare con la testa, oltre alla bussola: segnavia e cartelli, il pollice sulla carta, i punti di controllo, il punto di arresto, la carta in mano mentre cammini.',
     eta: 'reparto',
     prima: [6],
     teoria: '11.html',
@@ -288,7 +302,14 @@ export const SEZIONI = [
       { id: '11.a3', tipo: 'allenamento', titolo: 'Spuntare i punti di controllo', durata: 10, gioco: '11-controllo' },
       { id: '11.a4', tipo: 'allenamento', titolo: 'Il punto di arresto', durata: 10, gioco: '11-arresto' },
       { id: '11.a5', tipo: 'allenamento', titolo: 'Cammina con la carta in mano', durata: 10, gioco: '11-cammina' },
-      { id: '11.m1', tipo: 'missione', titolo: 'Carta in mano, voce al compagno', durata: 15, coppia: true, gioco: '11-guida' },
+      {
+        id: '11.m1',
+        tipo: 'missione',
+        titolo: 'Carta in mano, voce al compagno',
+        durata: 15,
+        coppia: true,
+        gioco: '11-guida',
+      },
       { id: '11.p', tipo: 'prova', titolo: "La patente dell'escursionista saggio", durata: 10, gioco: '11-prova' },
     ],
   },
@@ -296,7 +317,7 @@ export const SEZIONI = [
     n: 12,
     titolo: 'I tre nord: declinazione e convergenza',
     breve: 'Nord vero, magnetico e della rete; lo schemino del margine; quando la correzione conta e come si fa',
-    eta: 'reparto',
+    eta: 'clan',
     prima: [6],
     teoria: '12.html',
     livelli: [
@@ -332,8 +353,9 @@ export const SEZIONI = [
   {
     n: 13,
     titolo: 'Tecniche con bussola e carta',
-    breve: "La bussola sulla carta come goniometro: l'azimut del sentiero, tracciare un azimut, che cima è quella, dalla carta al terreno, la bussola lungo il sentiero; al bivio e che sentiero sto facendo?",
-    eta: 'reparto',
+    breve:
+      "La bussola sulla carta come goniometro: l'azimut del sentiero, tracciare un azimut, che cima è quella, dalla carta al terreno, la bussola lungo il sentiero; al bivio e che sentiero sto facendo?",
+    eta: 'clan',
     prima: [6, 12],
     teoria: '13.html',
     livelli: [
@@ -370,10 +392,23 @@ export const SEZIONI = [
     teoria: '14.html',
     livelli: [
       { id: '14.a1', tipo: 'allenamento', titolo: 'Le coordinate polari', durata: 10, gioco: '14-polari' },
-      { id: '14.a2', tipo: 'allenamento', titolo: 'Le coordinate chilometriche', durata: 10, gioco: '14-chilometriche' },
+      {
+        id: '14.a2',
+        tipo: 'allenamento',
+        titolo: 'Le coordinate chilometriche',
+        durata: 10,
+        gioco: '14-chilometriche',
+      },
       { id: '14.a3', tipo: 'allenamento', titolo: 'Le coordinate geografiche', durata: 10, gioco: '14-geografiche' },
       { id: '14.m1', tipo: 'missione', titolo: 'Tre punti a 6 cifre', durata: 15, coppia: true, gioco: '14-messaggio' },
-      { id: '14.m2', tipo: 'missione', titolo: 'Sono qui: ti do le polari', durata: 15, coppia: true, gioco: '14-sonoqui' },
+      {
+        id: '14.m2',
+        tipo: 'missione',
+        titolo: 'Sono qui: ti do le polari',
+        durata: 15,
+        coppia: true,
+        gioco: '14-sonoqui',
+      },
       { id: '14.p', tipo: 'prova', titolo: 'La patente delle coordinate', durata: 15, gioco: '14-prova' },
     ],
   },
@@ -395,8 +430,22 @@ export const SEZIONI = [
         gioco: '15-costruisci',
         disegno: true,
       },
-      { id: '15.a2', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '15-profilo', disegno: true },
-      { id: '15.a5', tipo: 'allenamento', titolo: 'Abbina profilo e montagna', durata: 5, gioco: '15-abbina', disegno: true },
+      {
+        id: '15.a2',
+        tipo: 'allenamento',
+        titolo: 'Quale è il profilo giusto?',
+        durata: 10,
+        gioco: '15-profilo',
+        disegno: true,
+      },
+      {
+        id: '15.a5',
+        tipo: 'allenamento',
+        titolo: 'Abbina profilo e montagna',
+        durata: 5,
+        gioco: '15-abbina',
+        disegno: true,
+      },
       { id: '15.a6', tipo: 'allenamento', titolo: 'Trascina e abbina', durata: 5, gioco: '15-trascina', disegno: true },
       { id: '15.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true, gioco: '15-salita' },
       { id: '15.m2', tipo: 'missione', titolo: 'In cima!', durata: 15, coppia: true, gioco: '15-cima' },
@@ -418,7 +467,14 @@ export const SEZIONI = [
     prima: [15],
     teoria: '16.html',
     livelli: [
-      { id: '16.a1', tipo: 'allenamento', titolo: 'Calcola la pendenza', durata: 10, gioco: '16-pendenza', disegno: true },
+      {
+        id: '16.a1',
+        tipo: 'allenamento',
+        titolo: 'Calcola la pendenza',
+        durata: 10,
+        gioco: '16-pendenza',
+        disegno: true,
+      },
       { id: '16.a2', tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '16-gradi' },
       { id: '16.a3', tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '16-reale' },
       { id: '16.m1', tipo: 'missione', titolo: 'Scegli il passaggio', durata: 15, coppia: true, gioco: '16-passaggio' },
@@ -553,7 +609,8 @@ export const SEZIONI = [
     apreCon: [10],
     prima: [10],
     teoria: null,
-    chiusa: "Qui si va oltre il gioco: declinazione reale, coordinate geografiche, UTM, datum e GPS. È divisa in lezioni: ognuna, con la sua teoria, si sblocca a sua volta giocando.",
+    chiusa:
+      'Qui si va oltre il gioco: declinazione reale, coordinate geografiche, UTM, datum e GPS. È divisa in lezioni: ognuna, con la sua teoria, si sblocca a sua volta giocando.',
     // Le lezioni: ognuna è una piccola sezione, con la sua teoria e i suoi livelli.
     // richiede: "sN" (prova finale della sezione N) o l'id di un'altra lezione (completata).
     lezioni: [
@@ -563,7 +620,13 @@ export const SEZIONI = [
         teoria: '21-1.html',
         richiede: ['s10', 's12'],
         livelli: [
-          { id: '21.1.a1', tipo: 'allenamento', titolo: 'La declinazione di oggi', durata: 10, gioco: '21-declinazione' },
+          {
+            id: '21.1.a1',
+            tipo: 'allenamento',
+            titolo: 'La declinazione di oggi',
+            durata: 10,
+            gioco: '21-declinazione',
+          },
           { id: '21.1.a2', tipo: 'allenamento', titolo: 'Tre nord sulla carta', durata: 10, gioco: '21-tre-nord' },
           { id: '21.1.a3', tipo: 'allenamento', titolo: 'La bussola con la vite', durata: 10, gioco: '21-vite' },
         ],
@@ -583,7 +646,9 @@ export const SEZIONI = [
         titolo: 'Proiezioni cartografiche',
         teoria: '21-3.html',
         richiede: ['21.2'],
-        livelli: [{ id: '21.3.a1', tipo: 'allenamento', titolo: 'Dalla Terra al foglio', durata: 10, gioco: '21-proiezioni' }],
+        livelli: [
+          { id: '21.3.a1', tipo: 'allenamento', titolo: 'Dalla Terra al foglio', durata: 10, gioco: '21-proiezioni' },
+        ],
       },
       {
         id: '21.4',
@@ -592,7 +657,14 @@ export const SEZIONI = [
         richiede: ['21.3'],
         livelli: [
           { id: '21.4.a1', tipo: 'allenamento', titolo: 'Leggi le coordinate UTM', durata: 10, gioco: '21-utm-leggi' },
-          { id: '21.4.m1', tipo: 'missione', titolo: 'Ti mando le coordinate', durata: 15, coppia: true, gioco: '21-coordinate' },
+          {
+            id: '21.4.m1',
+            tipo: 'missione',
+            titolo: 'Ti mando le coordinate',
+            durata: 15,
+            coppia: true,
+            gioco: '21-coordinate',
+          },
         ],
       },
       {
@@ -600,7 +672,9 @@ export const SEZIONI = [
         titolo: 'Datum e sistemi di riferimento',
         teoria: '21-5.html',
         richiede: ['21.4'],
-        livelli: [{ id: '21.5.a1', tipo: 'allenamento', titolo: 'Che datum ha la mia carta?', durata: 10, gioco: '21-datum' }],
+        livelli: [
+          { id: '21.5.a1', tipo: 'allenamento', titolo: 'Che datum ha la mia carta?', durata: 10, gioco: '21-datum' },
+        ],
       },
       {
         id: '21.6',
@@ -609,7 +683,14 @@ export const SEZIONI = [
         richiede: ['21.5'],
         livelli: [
           { id: '21.6.a1', tipo: 'allenamento', titolo: 'Il GPS dice, la carta mostra', durata: 10, gioco: '21-gps' },
-          { id: '21.6.m1', tipo: 'missione', titolo: 'Dal GPS alla bandiera', durata: 20, coppia: true, gioco: '21-gps-bandiera' },
+          {
+            id: '21.6.m1',
+            tipo: 'missione',
+            titolo: 'Dal GPS alla bandiera',
+            durata: 20,
+            coppia: true,
+            gioco: '21-gps-bandiera',
+          },
         ],
       },
       {
@@ -619,7 +700,14 @@ export const SEZIONI = [
         richiede: ['s7'],
         livelli: [
           { id: '21.7.a1', tipo: 'allenamento', titolo: 'I conti per aggirare', durata: 10, gioco: '21-aggira-conti' },
-          { id: '21.7.m1', tipo: 'missione', titolo: 'Il lago in mezzo', durata: 15, coppia: true, gioco: '21-aggira-missione' },
+          {
+            id: '21.7.m1',
+            tipo: 'missione',
+            titolo: 'Il lago in mezzo',
+            durata: 15,
+            coppia: true,
+            gioco: '21-aggira-missione',
+          },
         ],
       },
       {
@@ -631,19 +719,29 @@ export const SEZIONI = [
       },
     ],
     livelli: [
-      { id: '21.p', tipo: 'prova', titolo: 'Dal GPS alla carta', durata: 30, coppia: true, richiede: ['21.6'], gioco: '21-prova' },
+      {
+        id: '21.p',
+        tipo: 'prova',
+        titolo: 'Dal GPS alla carta',
+        durata: 30,
+        coppia: true,
+        richiede: ['21.6'],
+        gioco: '21-prova',
+      },
     ],
   },
   {
     n: 22,
     titolo: 'Dal disegno alla carta reale',
-    breve: 'Le carte topografiche vere: legenda, scala, quote e forme, e le missioni già fatte, ma in un posto vero (la Marsica)',
+    breve:
+      'Le carte topografiche vere: legenda, scala, quote e forme, e le missioni già fatte, ma in un posto vero (la Marsica)',
     eta: 'clan',
     bloccata: true,
     apreCon: [10, 15],
     prima: [10, 15],
     teoria: '22.html',
-    chiusa: "Qui si passa dai disegni del gioco a una carta topografica vera di un posto vero, la Marsica. Le carte si scaricano solo quando apri un livello che le usa.",
+    chiusa:
+      'Qui si passa dai disegni del gioco a una carta topografica vera di un posto vero, la Marsica. Le carte si scaricano solo quando apri un livello che le usa.',
     livelli: [
       { id: '22.a1', tipo: 'allenamento', titolo: 'La legenda della carta reale', durata: 10, gioco: '22-legenda' },
       { id: '22.a2', tipo: 'allenamento', titolo: 'Dal disegno alla carta', durata: 10, gioco: '22-disegno' },
@@ -651,7 +749,14 @@ export const SEZIONI = [
       { id: '22.a3', tipo: 'allenamento', titolo: 'La scala vera', durata: 10, gioco: '22-scala' },
       { id: '22.a4', tipo: 'allenamento', titolo: 'Le quote vere', durata: 10, gioco: '22-quote' },
       { id: '22.m1', tipo: 'missione', titolo: 'Orienta la carta reale', durata: 15, coppia: true },
-      { id: '22.m2', tipo: 'missione', titolo: 'Triangolazione dal belvedere', durata: 20, coppia: true, gioco: '22-triangola' },
+      {
+        id: '22.m2',
+        tipo: 'missione',
+        titolo: 'Triangolazione dal belvedere',
+        durata: 20,
+        coppia: true,
+        gioco: '22-triangola',
+      },
       { id: '22.m3', tipo: 'missione', titolo: 'Dove sono sul sentiero?', durata: 15, coppia: true },
       { id: '22.p', tipo: 'prova', titolo: "Un'uscita vera: dal parcheggio al traguardo", durata: 30, coppia: true },
     ],
@@ -669,7 +774,9 @@ export const TIPO = {
 for (const s of SEZIONI)
   if (s.lezioni)
     s.livelli = [
-      ...s.lezioni.flatMap((lz) => lz.livelli.map((l) => ({ ...l, lezione: lz.id, richiede: [...(lz.richiede || []), ...(l.richiede || [])] }))),
+      ...s.lezioni.flatMap((lz) =>
+        lz.livelli.map((l) => ({ ...l, lezione: lz.id, richiede: [...(lz.richiede || []), ...(l.richiede || [])] })),
+      ),
       ...s.livelli,
     ];
 
