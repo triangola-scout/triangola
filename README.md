@@ -22,7 +22,7 @@ Il percorso è diviso in **20 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.18.2**.
+Versione **0.19.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -36,7 +36,7 @@ Versione **0.18.2**.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
 - **Sezione 14 giocabile** («Le coordinate», per reparto avanzato, noviziato e clan): coordinate polari (azimut e distanza da un punto noto), chilometriche UTM (4 e 6 cifre, il romer) e geografiche (gradi, primi e secondi o decimali); due missioni in coppia («Tre punti a 6 cifre», «Sono qui: ti do le polari») e la prova finale a quiz «La patente delle coordinate».
 - **Sezioni 15–20 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 20 sezioni è giocabile.
-- **Sezione speciale 21 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo e bussola con la vite della declinazione, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
+- **Sezione speciale 21 «Approfondimento»**, a lezioni: nove lezioni (declinazione nel tempo e bussola con la vite della declinazione, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso», errori e interferenze), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
 - **Sezione speciale 22 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 15. Le carte vere sono **immagini** (si parte dalla Marsica), descritte in `js/carte.js`, e **non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Ci sono gli allenamenti (legenda, dal disegno alla carta e dalla carta al disegno, scala, quote) e la missione «Triangolazione dal belvedere»; mancano ancora le carte vere per tutti i livelli, due missioni e la prova finale.
 - **Strumenti 🧰** nell'intestazione:
   - in finestre flottanti: calcolatrice, scala, tempi di percorrenza, il mio passo, azimut (reciproco e declinazione), pendenza;
@@ -46,6 +46,11 @@ Versione **0.18.2**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.19.0
+
+- Approfondimento, lezione nuova **21.9 «Errori e interferenze»**: teoria, cinque allenamenti (la macchia, gli errori che si sommano, l'ago impazzito, controlla la bussola, che errore è?) e la missione in coppia «Il triangolo d'errore».
+- In programma: una modalità «sfida» con errori compresi, che si apre solo a percorso completato.
 
 ### Novità della 0.18.0
 

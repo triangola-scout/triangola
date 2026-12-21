@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.19.0',
+    data: '',
+    testo: 'Nell\'Approfondimento c\'è una lezione nuova, <b>«Errori e interferenze»</b>: quanto sbagli, come gli errori si sommano, l\'ago disturbato da macchine, tralicci e telefono, la bussola guasta e il triangolo d\'errore.',
+    livelli: ['21.9.a1', '21.9.a2', '21.9.a3', '21.9.a4', '21.9.a5', '21.9.m1'],
+  },
+  {
     versione: '0.18.2',
     data: '21 dicembre 2026',
     altro: [

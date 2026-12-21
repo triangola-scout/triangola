@@ -7,7 +7,7 @@
 //   eta           "lupetti" | "reparto" | "clan"   (fascia consigliata)
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
-//   bloccata      true per le sezioni speciali (19 Approfondimento, 20 Dal disegno alla carta reale)
+//   bloccata      true per le sezioni speciali (21 Approfondimento, 22 Dal disegno alla carta reale)
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   chiusa        testo che si vede finché la sezione speciale è bloccata
 //   lezioni       (solo 19) lezioni: {id, titolo, teoria, richiede, livelli}; i loro livelli vengono aggiunti
@@ -603,7 +603,7 @@ export const SEZIONI = [
   {
     n: 21,
     titolo: 'Approfondimento',
-    breve: 'Declinazione nel tempo e nord del reticolo, coordinate, UTM, datum, GPS e carta, ostacoli, mi sono perso',
+    breve: 'Declinazione nel tempo e nord del reticolo, coordinate, UTM, datum, GPS e carta, ostacoli, mi sono perso, errori e interferenze',
     eta: 'clan',
     bloccata: true,
     apreCon: [10],
@@ -716,6 +716,20 @@ export const SEZIONI = [
         teoria: '21-8.html',
         richiede: ['s20'],
         livelli: [{ id: '21.8.a1', tipo: 'allenamento', titolo: 'Cosa fai adesso?', durata: 10, gioco: '21-perso' }],
+      },
+      {
+        id: '21.9',
+        titolo: 'Errori e interferenze: quanto sbagli e come te ne accorgi',
+        teoria: '21-9.html',
+        richiede: ['s13', '21.1'],
+        livelli: [
+          { id: '21.9.a1', tipo: 'allenamento', titolo: 'Quanto è grande la macchia?', durata: 10, gioco: '21-macchia' },
+          { id: '21.9.a2', tipo: 'allenamento', titolo: 'Errori che si sommano', durata: 10, gioco: '21-sommano' },
+          { id: '21.9.a3', tipo: 'allenamento', titolo: "L'ago impazzito", durata: 10, gioco: '21-ago' },
+          { id: '21.9.a4', tipo: 'allenamento', titolo: 'Controlla la bussola', durata: 10, gioco: '21-controlla' },
+          { id: '21.9.a5', tipo: 'allenamento', titolo: 'Che errore è?', durata: 10, gioco: '21-cheerrore' },
+          { id: '21.9.m1', tipo: 'missione', titolo: "Il triangolo d'errore", durata: 20, coppia: true, gioco: '21-triangolo' },
+        ],
       },
     ],
     livelli: [

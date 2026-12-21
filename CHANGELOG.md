@@ -3,6 +3,18 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.19.0 — in preparazione
+
+- **Approfondimento, lezione nuova 21.9 «Errori e interferenze: quanto sbagli e come te ne accorgi»** (si sblocca con la prova finale della sezione 13 e la lezione 21.1):
+  - **teoria**: da dove vengono gli errori (bussola, carta, passo, sbagli), il cono dell'errore e la «macchia», gli errori che si sommano e i punti di controllo, come si arriva lo stesso (punto d'attacco, corrimano, mira di lato, punto di arresto), le **interferenze magnetiche** (cose che hai con te e cose ferme sul terreno), la **bussola guasta** (bolla, polarità invertita, ago storto), come accorgersene (azimut noto, controllo del reciproco, **triangolo d'errore**) e gli errori di testa;
+  - allenamento **«Quanto è grande la macchia?»** (21.9.a1): errore di lato e in avanti, la macchia disegnata, quale errore pesa di più, perché i controlli;
+  - allenamento **«Errori che si sommano»** (21.9.a2): un giro di quattro tratti con piccoli errori a caso; di quanto si finisce lontano, e con un controllo al ponte;
+  - allenamento **«L'ago impazzito»** (21.9.a3): prendere un azimut noto accanto a una macchina, sotto un traliccio, appoggiati a una recinzione, con il telefono o il coltellino in mano (o senza disturbi); se non torna con la carta si rimedia: ci si allontana (la deviazione cala in fretta) o si mette via quello che si ha in mano;
+  - allenamento **«Controlla la bussola»** (21.9.a4): provare una bussola su un azimut noto nel panorama (buona, polarità invertita, sbaglia di parecchi gradi), la bolla d'aria, le calamite;
+  - allenamento **«Che errore è?»** (21.9.a5): dal disegno di dove è finito l'esploratore, capire l'errore (reciproco, correzione dimenticata o al contrario, passi, interferenza);
+  - missione in coppia **«Il triangolo d'errore»** (21.9.m1): l'esploratore è vicino a un traliccio senza saperlo e tutti i suoi azimut sono sbagliati; il navigatore vede un triangolo grande, lo fa allontanare e lo ritrova.
+- Nel percorso le missioni restano senza errori nascosti. In programma per il futuro: una **modalità «sfida»** con un po' di tutto, errori compresi, che si apre solo dopo aver completato tutto il percorso.
+
 ## 0.18.2 — in preparazione
 
 - **Segna qui l'esploratore, dal goniometro.** Quando il navigatore ha misurato con il goniometro (dal punto di riferimento, con l'angolo e la distanza giusti), sotto la lettura compare «🧒 Segna qui l'esploratore»: il segno va proprio dove arriva il goniometro, senza doverlo centrare a mano. Dove si segna anche la bandiera c'è «🚩 Segna qui la bandiera». Con il reticolato UTM si vedono subito anche le coordinate del segno.
