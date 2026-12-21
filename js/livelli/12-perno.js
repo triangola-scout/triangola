@@ -1,5 +1,5 @@
-// Sezione 4 · Allenamento «Traccia l'azimut sulla carta» (da soli)
-// La bussola usata come goniometro sulla carta (nord in alto). Ti danno un azimut:
+// Sezione 12 · Allenamento «Traccia l'azimut sulla carta» (da soli)
+// La bussola usata come goniometro sulla carta (nord in alto): il contrario della «bussola lungo il sentiero». Ti danno un azimut:
 //   1. lo imposti all'indice, girando la ghiera;
 //   2. appoggi la bussola sulla carta con il bordo posteriore della linea di direzione sul punto dove sei (il perno 📌)
 //      e giri TUTTA la bussola intorno al perno finché le linee della capsula sono parallele ai meridiani blu

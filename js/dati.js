@@ -108,7 +108,6 @@ export const SEZIONI = [
       { id: '4.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5, gioco: '4-simboli' },
       { id: '4.a3', tipo: 'allenamento', titolo: 'I punti cardinali sulla carta', durata: 5, gioco: '4-cardinali' },
       { id: '4.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '4-scala' },
-      { id: '4.a4', tipo: 'allenamento', titolo: "Traccia l'azimut sulla carta", durata: 10, gioco: '4-perno' },
       { id: '4.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '4-dettato' },
       {
         id: '4.p',
@@ -320,6 +319,7 @@ export const SEZIONI = [
     teoria: '12.html',
     livelli: [
       { id: '12.a1', tipo: 'allenamento', titolo: "L'azimut del sentiero", durata: 10, gioco: '12-azimut' },
+      { id: '12.a7', tipo: 'allenamento', titolo: "Traccia l'azimut sulla carta", durata: 10, gioco: '12-perno' },
       { id: '12.a2', tipo: 'allenamento', titolo: 'La bussola lungo il sentiero', durata: 10, gioco: '12-lungo' },
       { id: '12.a3', tipo: 'allenamento', titolo: 'Segnavia e cartelli', durata: 10, gioco: '12-segnavia' },
       { id: '12.a4', tipo: 'allenamento', titolo: 'Il pollice sulla carta', durata: 10, gioco: '12-pollice' },
