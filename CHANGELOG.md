@@ -15,7 +15,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - prova finale **«La patente delle coordinate»** (14.p, da soli): 10 domande su polari, chilometriche e geografiche, 8 giuste.
 - **Le sezioni dalla 14 in poi hanno un numero in più**: Altimetria 14 → 15, …, «Ritrovare il sentiero» 19 → 20; l'Approfondimento 20 → **21** (lezioni 20.k → 21.k), «Dal disegno alla carta reale» 21 → **22**. Aggiornati id, file, requisiti, testi, test d'ingresso, README e novità. Nell'Approfondimento le lezioni sulle coordinate rimandano alla sezione 14 per le basi.
 - **I progressi salvati si spostano da soli** (dati versione 8), e anche l'ultimo risultato del test d'ingresso (risultati versione 4: chi partiva dalla 14 o dopo ora parte dalla 14 nuova).
-- **Test d'ingresso**: tre domande sulle coordinate (polari, prima la Est, gradi e primi).
+- **Test d'ingresso aggiornato** (53 domande): le sezioni nell'ordine nuovo (11, 12, 13, 14); nella 6 si parla di «cartina disegnata»; nella 11 una domanda sulla carta in mano (si gira il polso); nella 12 la declinazione misurata sui meridiani e una domanda sulle righe accese (convergenza, declinazione o angolo rete–magnetico); nella 14 quattro domande: polari, prima la Est, dalle coordinate del GPS alle 6 cifre, gradi e primi.
 - **Nei livelli si torna su**: con «Avanti →», «Bivio successivo ▶», «Prossimo sentiero ▶» e simili la pagina torna in alto, all'inizio della domanda nuova.
 
 ## 0.17.0 — in preparazione

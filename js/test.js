@@ -92,10 +92,10 @@ export function domande(r) {
 
   // 6 · Orientare la carta
   { const X = 10 + 5 * r.intero(8), a = 60 + 5 * r.intero(40);
-    q(6, `Su una carta la freccia del nord è ruotata: è a ${tre(X)}° sul goniometro. Sulla griglia misuri ${tre(a)}°. Che azimut detti?`, `${tre(a - X)}°`, [`${tre(a + X)}°`, `${tre(a)}°`, `${tre(a - X + 180)}°`]); }
+    q(6, `Su una cartina disegnata la freccia del nord è ruotata: è a ${tre(X)}° sul goniometro. Sulla griglia misuri ${tre(a)}°. Che azimut detti?`, `${tre(a - X)}°`, [`${tre(a + X)}°`, `${tre(a)}°`, `${tre(a - X + 180)}°`]); }
   { const [verso, giusta] = r.scegli([['verso destra', 'Ovest'], ['verso sinistra', 'Est'], ['verso il basso', 'Sud']]);
     const altre = ['Nord', 'Est', 'Ovest', 'Sud'].filter((x) => x !== giusta);
-    q(6, `Su una carta la freccia del nord punta ${verso}. Che punto cardinale sta in alto sulla carta?`, giusta, altre); }
+    q(6, `Su una cartina disegnata la freccia del nord punta ${verso}. Che punto cardinale sta in alto sulla carta?`, giusta, altre); }
   q(6, 'Per orientare la carta con la bussola metti le linee della bussola parallele ai meridiani della carta. E poi?', 'Giri tutta la carta, con la bussola sopra, finché il rosso entra nella casa', ['Giri la ghiera finché il rosso entra nella casa', 'Ti giri tu, lasciando ferma la carta', 'Non serve altro: è già orientata']);
 
   // 7 · Marciare all'azimut
@@ -117,13 +117,20 @@ export function domande(r) {
     q(10, `Su una carta 1:${num(scala)} misuri ${num(cm)} cm. Quanti metri sono sul terreno?`, `${num(m)} m`, [`${num(m / 10)} m`, `${num(m * 10)} m`, `${num(cm * 100)} m`].filter((x) => x !== `${num(m)} m`)); }
   q(10, 'Il navigatore non sa dove si trova l\'esploratore. Che cosa gli conviene fare per prima cosa?', 'Farsi dire gli azimut di due o tre punti alti e triangolare', ['Dettargli subito l\'azimut della bandiera', 'Dirgli di camminare dritto finché trova qualcosa', 'Indovinare dove può essere']);
 
+  // 11 · Le conoscenze dell'escursionista saggio
+  q(11, 'Su un sasso lungo il sentiero c\'è il segno bianco e rosso con il numero 350. Che cosa ti dice?', 'Che sei sul sentiero numero 350: lo confronti con la carta', ['Che mancano 350 m alla meta', 'Che sei a 350 m di quota', 'Che il sentiero 350 è chiuso']);
+  q(11, 'Mentre cammini tieni il pollice sulla carta, nel punto dove sei. A che cosa serve?', 'A ritrovare subito dove sei quando guardi la carta', ['A tenere ferma la carta col vento', 'A misurare le distanze', 'A orientare la carta senza bussola']);
+  q(11, 'Cammini con la carta orientata in mano. Il sentiero gira a destra e tu giri con lui. Che cosa fai con la carta?', 'Giro il polso finché l\'ago è di nuovo parallelo alle righe, con il rosso verso il nord', ['Niente: orientata una volta, resta orientata', 'La giro sempre con il nord verso di me', 'La metto via fino al prossimo bivio']);
+  q(11, 'Cerchi una fontana piccola nel bosco. Quale scegli come «punto di arresto», per accorgerti se l\'hai superata?', 'Un torrente poco dopo la fontana, di traverso alla tua strada', ['Un grosso masso vicino alla fontana', 'Un sentiero che corre accanto alla tua strada', 'Il punto da cui sei partito']);
+
   // 12 · I tre nord
   { const Dg = 2 + r.intero(6), a = 40 + r.intero(250);
-    q(12, `La declinazione è di ${Dg}° est. Sulla carta (nord vero) misuri ${tre(a)}°. Che azimut metti sulla bussola?`, `${tre(a - Dg)}°`, [`${tre(a + Dg)}°`, `${tre(a)}°`, `${tre(a - 2 * Dg)}°`]); }
+    q(12, `La declinazione è di ${Dg}° est. Su una carta senza reticolo misuri ${tre(a)}° rispetto ai meridiani (il nord vero). Che azimut metti sulla bussola?`, `${tre(a - Dg)}°`, [`${tre(a + Dg)}°`, `${tre(a)}°`, `${tre(a - 2 * Dg)}°`]); }
   { const C = 1 + r.intero(2), Dg = 3 + r.intero(4), stessa = r() < 0.5, G = stessa ? C + Dg : Dg - C;
     q(12, `Nello schemino del margine il nord vero è ${C}° ${stessa ? 'est' : 'ovest'} del nord della rete, e il nord magnetico è ${Dg}° est del nord vero. Qual è l'angolo rete–magnetico?`, `${G}° est`, [`${stessa ? Dg - C : C + Dg}° est`, `${Dg}° est`, `${G}° ovest`]); }
   q(12, 'Perché le righe del reticolo di una carta non puntano proprio al nord vero?', 'Sono tutte parallele, mentre i meridiani si stringono verso il Polo', ['Perché sono stampate storte', 'Perché seguono il nord magnetico', 'Perché la carta è vecchia']);
-  q(12, 'Che cos\'è la declinazione magnetica?', 'L\'angolo tra il nord geografico e il nord magnetico', ['Quanto l\'ago si inclina verso terra', 'L\'errore di una bussola rotta', 'L\'angolo tra il sentiero e il nord']);
+  { const [righe, giusta] = r.scegli([['il reticolo e i meridiani', 'La convergenza'], ['i meridiani e le linee magnetiche', 'La declinazione'], ['il reticolo e le linee magnetiche', 'L\'angolo rete–magnetico']]);
+    q(12, `Su una carta accendi solo ${righe}. Come si chiama l'angolo tra queste due famiglie di righe?`, giusta, ['La convergenza', 'La declinazione', 'L\'angolo rete–magnetico', 'L\'azimut'].filter((x) => x !== giusta)); }
 
   // 13 · Tecniche con bussola e carta
   q(13, 'Al bivio appoggi la bussola con il bordo lungo il sentiero sulla carta, metti le linee parallele alle righe del reticolo e giri la carta finché il rosso è nella casa. Adesso che cosa ti indica la strada?', 'La freccia di direzione della bussola', ['La punta rossa dell\'ago', 'Il lato alto della carta', 'La parte bianca dell\'ago']);
@@ -136,15 +143,12 @@ export function domande(r) {
   { const Dg = 4 + r.intero(8), est = r() < 0.5, m = 30 + r.intero(280);
     q(13, `Con la bussola hai misurato l'azimut di una cima: ${tre(m)}°. L'angolo rete–magnetico è di ${Dg}° ${est ? 'est' : 'ovest'}. Che angolo tracci sulla carta, rispetto alla rete, per capire che cima è?`, `${tre(est ? m + Dg : m - Dg)}°`, [`${tre(est ? m - Dg : m + Dg)}°`, `${tre(m)}°`, `${tre(m + 180)}°`]); }
 
-  // 11 · Le conoscenze dell'escursionista saggio
-  q(11, 'Su un sasso lungo il sentiero c\'è il segno bianco e rosso con il numero 350. Che cosa ti dice?', 'Che sei sul sentiero numero 350: lo confronti con la carta', ['Che mancano 350 m alla meta', 'Che sei a 350 m di quota', 'Che il sentiero 350 è chiuso']);
-  q(11, 'Mentre cammini tieni il pollice sulla carta, nel punto dove sei. A che cosa serve?', 'A ritrovare subito dove sei quando guardi la carta', ['A tenere ferma la carta col vento', 'A misurare le distanze', 'A orientare la carta senza bussola']);
-  q(11, 'Cerchi una fontana piccola nel bosco. Quale scegli come «punto di arresto», per accorgerti se l\'hai superata?', 'Un torrente poco dopo la fontana, di traverso alla tua strada', ['Un grosso masso vicino alla fontana', 'Un sentiero che corre accanto alla tua strada', 'Il punto da cui sei partito']);
-
   // 14 · Le coordinate
   { const az = 20 + 5 * r.intero(30), m = 300 + 100 * r.intero(8);
     q(14, `Dal campanile vedi la tua tenda a ${tre(az)}°, a ${m} m. Che coordinate polari ha la tenda, partendo dal campanile?`, `${tre(az)}°, ${m} m`, [`${tre(az + 180)}°, ${m} m`, `${m}°, ${az} m`, `${tre(az)}°, ${m * 10} m`]); }
   q(14, 'Con le coordinate chilometriche (UTM) che cosa si legge per primo?', 'La Est: la riga verticale, da sinistra a destra; poi la Nord', ['La Nord: la riga orizzontale, dal basso in alto', 'Si può leggere in tutti e due i modi', 'Il numero del foglio']);
+  { const e = 350 + r.intero(60), n = 4600 + r.intero(90), de = 1 + r.intero(9), dn = 1 + r.intero(9), sei = `${String(e % 100).padStart(2, '0')}${de} ${String(n % 100).padStart(2, '0')}${dn}`;
+    q(14, `Il GPS dice E ${e} ${de}00 · N ${String(n).replace(/^(\d)(\d{3})$/, '$1 $2')} ${dn}00. Che coordinate a 6 cifre detti al compagno?`, sei, [sei.split(' ').reverse().join(' '), `${e} ${String(n).slice(0, 3)}`, `${de}00 ${dn}00`, `${String(e % 100).padStart(2, '0')} ${String(n % 100).padStart(2, '0')}`].filter((x, k, v) => x !== sei && v.indexOf(x) === k).slice(0, 3)); }
   q(14, 'Mezzo grado di latitudine (0,5°) quanti primi sono?', '30 primi (30\'): circa 55 km', ['50 primi (50\')', '5 primi (5\')', '0,5 primi']);
   // 15 · Altimetria
   q(15, 'Sulla carta le curve di livello sono molto vicine tra loro. Che cosa vuol dire?', 'Che il terreno è molto ripido', ['Che il terreno è pianeggiante', 'Che c\'è un fiume', 'Che c\'è un sentiero']);
