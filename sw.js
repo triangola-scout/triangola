@@ -99,6 +99,7 @@ const FILE = [
   'js/livelli/6-cardinali.js',
   'js/livelli/6-amano.js',
   'js/livelli/4-scala.js',
+  'js/livelli/4-perno.js',
   'js/livelli/4-dettato.js',
   'js/livelli/4-variabile.js',
   'js/livelli/campo-missione.js',

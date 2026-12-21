@@ -108,6 +108,7 @@ export const SEZIONI = [
       { id: '4.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5, gioco: '4-simboli' },
       { id: '4.a3', tipo: 'allenamento', titolo: 'I punti cardinali sulla carta', durata: 5, gioco: '4-cardinali' },
       { id: '4.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '4-scala' },
+      { id: '4.a4', tipo: 'allenamento', titolo: "Traccia l'azimut sulla carta", durata: 10, gioco: '4-perno' },
       { id: '4.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '4-dettato' },
       {
         id: '4.p',

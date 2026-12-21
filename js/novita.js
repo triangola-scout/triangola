@@ -17,6 +17,8 @@ export const NOVITA = [
   {
     versione: '0.13.8',
     data: '',
+    testo: 'Un allenamento nuovo nella sezione 4: la bussola come goniometro, girata sul perno per tracciare un azimut sulla carta.',
+    livelli: ['4.a4'],
     altro: ['Il test «🧪 Da dove parto?» ha cinque domande nuove sui livelli aggiunti: punti cardinali sulla carta, segnavia, declinazione e punto di arresto.'],
   },
   {
