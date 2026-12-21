@@ -21,7 +21,8 @@
 //     prepara     (campo, r) → true/false: ritocchi della scena (sentieri, torrenti, tappe…); false = rifai
 //     esploratore {altimetro, salita, nebbia, errore, raggio, bandieraVista, bandieraIcona}: opzioni della marcia
 //     arrivo      la frase finale, es. «Rifugio raggiunto» (default «Bandiera raggiunta»)
-//     utm         true: la carta ha il reticolato con le coordinate UTM (sezione 21); scena.utm = {e0, n0, fuso}
+//     utm         true: la carta ha il reticolato con le coordinate UTM; scena.utm = {e0, n0, fuso}. Se non si dice,
+//                 c'è dalla sezione 14 in poi (dal prefisso)
 //     gps         true (con utm): l'esploratore ha il pulsante 📡 GPS con le sue coordinate
 //     cartaNav    opzioni in più per la carta del navigatore (per esempio {bandiera: false, segnaBandiera: true})
 
@@ -62,8 +63,7 @@ export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nas
     }
     // le coordinate UTM dell'angolo in basso a sinistra (da un generatore a parte, per non cambiare i campi delle altre missioni):
     // dalle parti della Marsica, fuso 33T
-    const ru = generatore(`${prefisso}-${codice}-utm`);
-    const utm = {e0: (355 + ru.intero(30)) * 1000 + ru.intero(10) * 100, n0: (4640 + ru.intero(25)) * 1000 + ru.intero(10) * 100, fuso: "33T"};
+    const utm = utmPer(prefisso, codice);
     return {campo, minimo, utm, passo: Math.round((1.4 + r.intero(7) * .05) * 100) / 100, inizio: r.intero(36) * 10, scala: scala ? r.scegli([5000, 10000, 20000]) : null};
   }
   throw new Error("Missione non generata");
@@ -88,10 +88,18 @@ function latoLibero(campo, colpo, celle, lato){
   return false;
 }
 
+// Il reticolato UTM della carta (uguale sui due telefoni): {e0, n0, fuso}
+export function utmPer(prefisso, codice){
+  const ru = generatore(`${prefisso}-${codice}-utm`);
+  return {e0: (355 + ru.intero(30)) * 1000 + ru.intero(10) * 100, n0: (4640 + ru.intero(25)) * 1000 + ru.intero(10) * 100, fuso: "33T"};
+}
+// Dalla sezione 14 («Le coordinate») in poi tutte le carte hanno il reticolato con le coordinate UTM
+export const conCoordinate = prefisso => parseInt(prefisso, 10) >= 14;
+
 export function missioneCampo(el, api, opz){
   const {passi = false, nascosta = false, prova = null, istruzioniNav = "", istruzioniEsp = "", titolo = ""} = opz;
   const {campo, minimo, passo, inizio, scala, utm: U} = scenaCampo(api.codice, opz);
-  const utm = opz.utm ? U : null;
+  const utm = (opz.utm ?? conCoordinate(opz.prefisso)) ? U : null;
   const D = campo.D;
   const G = campo.X + D;
   const avvisoNord = campo.conv

@@ -17,7 +17,7 @@
 
 import {norm} from "./direzioni.js";
 import {creaRilievo, quota, pendenza, isoipseSvg} from "./rilievo.js";
-import {convergenza, declinazione as declinazioneA, VIOLA} from "./nord.js";
+import {convergenza, declinazione as declinazioneA, VIOLA, BLU} from "./nord.js";
 
 export const CELLA = 100, N = 10, LATO = CELLA * N;
 export const LETTERE = "ABCDEFGHIJ";
@@ -254,8 +254,10 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
     for (const m of l.segni || []) s += `<text x="${f(m.x)}" y="${f(Y(m.y) + 18)}" font-size="${m.grande ? 56 : 44}" text-anchor="middle">${m.icona}</text>`;
   }
   for (let k = 0; k <= N; k++){
-    s += `<line x1="${k * CELLA}" y1="0" x2="${k * CELLA}" y2="${LATO}" stroke="#26241f" stroke-opacity=".3" stroke-width="2"/>`;
-    s += `<line x1="0" y1="${k * CELLA}" x2="${LATO}" y2="${k * CELLA}" stroke="#26241f" stroke-opacity=".3" stroke-width="2"/>`;
+    // sulle carte vere (dalla sezione 12) il reticolo è blu, come in tutti i disegni dei tre nord
+    const riga = campo.conv || utm ? `stroke="${BLU}" stroke-opacity=".45"` : `stroke="#26241f" stroke-opacity=".3"`;
+    s += `<line x1="${k * CELLA}" y1="0" x2="${k * CELLA}" y2="${LATO}" ${riga} stroke-width="2"/>`;
+    s += `<line x1="0" y1="${k * CELLA}" x2="${LATO}" y2="${k * CELLA}" ${riga} stroke-width="2"/>`;
   }
   for (const t of tratti) if (t.length > 1) s += `<polyline points="${t.map(p => `${f(p.x)},${f(Y(p.y))}`).join(" ")}" fill="none" stroke="#c9581f" stroke-width="6" stroke-dasharray="14 10" stroke-linejoin="round"/>`;
   for (const rt of rette){

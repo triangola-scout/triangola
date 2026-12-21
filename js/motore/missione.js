@@ -50,14 +50,19 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     retta: "Tocca il punto da cui parte la retta (per esempio un punto di riferimento), poi scrivi l'angolo sulla griglia.",
   };
   segnaPunti.forEach((q, i) => (spiega[`punto${i}`] = `Tocca la carta dove sta ${q.nome} (${q.icona}): trovala con le sue coordinate sul reticolato.`));
-  if (utm) spiega.esploratore = "Tocca la carta dove sta l'esploratore: trovalo con le coordinate del suo GPS sul reticolato.";
-  if (utm) spiega.bandiera = "Tocca la carta dove sta la bandiera: trovala con le sue coordinate sul reticolato.";
+  if (utm) spiega.esploratore = "Tocca la carta dove pensi che sia l'esploratore (se ti detta le coordinate, trovale sul reticolato).";
+  if (utm) spiega.bandiera = "Tocca la carta dove pensi che sia la bandiera (se hai le sue coordinate, trovale sul reticolato).";
+  // con il reticolato UTM: le coordinate di un punto segnato (complete e a 6 cifre)
+  const coord = p => { const e = utm.e0 + p.x, n = utm.n0 + p.y, t = v => String(Math.floor(v / 100) % 1000).padStart(3, "0"), m = v => Math.round(v).toLocaleString("it-IT").replace(/\./g, " ");
+    return `<b>${t(e)} ${t(n)}</b> <span class="hint">(E ${m(e)} · N ${m(n)})</span>`; };
   function disegna(){
     box.innerHTML = campoSvg(campo, {partenza, bandiera, scala, bandieraIcona, utm, rette: lineeTracciate, goniometro: modo === "goniometro" ? gon : null,
       segni: [...fissi, ...(marcatore ? [{...marcatore, testo: "🧒", grande: true}] : []), ...(bandieraSegnata ? [{...bandieraSegnata, testo: "🚩", grande: true}] : []),
         ...puntiSegnati.map((q, i) => q && {...q, testo: segnaPunti[i].icona, grande: true}).filter(Boolean), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
     el.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("primario", b.dataset.m === modo));
     if (modo === "goniometro" && gon.a && gon.b) lettura.innerHTML = `📐 Angolo sulla griglia: <b>${tre(angoloGriglia(gon.a, gon.b))}°</b> · ${scala ? `sulla carta: <b>${(dist(gon.a, gon.b) / (scala / 100)).toLocaleString("it-IT", {maximumFractionDigits: 1, minimumFractionDigits: 1})} cm</b> (scala 1:${scala.toLocaleString("it-IT")})` : `distanza: <b>${Math.round(dist(gon.a, gon.b) / 5) * 5} m</b>`}`;
+    else if (utm && modo === "esploratore" && marcatore) lettura.innerHTML = `🧒 Coordinate del segno: ${coord(marcatore)}`;
+    else if (utm && modo === "bandiera" && bandieraSegnata) lettura.innerHTML = `🚩 Coordinate del segno: ${coord(bandieraSegnata)}`;
     else lettura.innerHTML = `<span class="hint">${spiega[modo]}</span>`;
     el.querySelector(".rette-elenco").innerHTML = lineeTracciate.length ? `<div class="row">${lineeTracciate.map((r, i) => `<button class="btn piccolo" data-cancella="${i}" style="border-color:${r.colore};color:${r.colore}">✖ retta a ${tre(r.angolo)}°</button>`).join("")}</div>` : "";
     el.querySelectorAll("[data-cancella]").forEach(b => b.onclick = () => { lineeTracciate.splice(Number(b.dataset.cancella), 1); disegna(); });

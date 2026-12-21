@@ -35,7 +35,7 @@ export function percorribile(campo, max){
   return false;
 }
 
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "16.m1", ruotata: false, densita: .06, rilievo: {ripida: true, soglia: 99}, titolo: "Scegli il passaggio",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "16.m1", ruotata: "convergenza", densita: .06, rilievo: {ripida: true, soglia: 99}, titolo: "Scegli il passaggio",
   prepara: campo => drittoRipido(campo, 40) && percorribile(campo, 40),
   esploratore: {altimetro: true, pendenzaMax: 40},
   istruzioniNav: "Guida l'esploratore alla bandiera 🚩, ma <b>mai su pendii più ripidi del 40%</b>: ogni tratto che ci passa conta come un urto. Con le curve ogni 10 m, il 40% vuol dire curve più vicine di 25 m. La linea dritta è troppo ripida: cerca un passaggio più dolce.",

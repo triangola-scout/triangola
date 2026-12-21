@@ -35,7 +35,9 @@ export async function paginaGioco(main, id, mio, attuale){
   const t = trovaLivello(id);
   if (!t || !t.l.gioco){ location.hash = "#/"; return; }
   const {s, l} = t;
-  const testa = `<p><a href="#/sezione/${s.n}" class="indietro">← ${s.n} · ${s.titolo}</a></p><h2 class="gioco-titolo">${l.titolo}</h2>`;
+  // disegno: true nei dati = qui la carta è ancora un disegno semplificato (senza reticolo e coordinate): si dice
+  const testa = `<p><a href="#/sezione/${s.n}" class="indietro">← ${s.n} · ${s.titolo}</a></p><h2 class="gioco-titolo">${l.titolo}</h2>`
+    + (l.disegno ? `<p class="hint disegno-nota">✏️ Qui la carta è un <b>disegno semplificato</b>, senza reticolo e coordinate: serve per allenarsi su una cosa sola. Nelle missioni e nella prova le carte sono vere.</p>` : '');
 
   const avvia = async (ruolo, codice) => {
     main.innerHTML = testa + `<div id="area-gioco" class="area-gioco"><p class="hint">Caricamento…</p></div>`;
