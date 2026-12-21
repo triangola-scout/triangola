@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.15.0 — in preparazione
+## 0.15.0 — 21 dicembre 2026
 
 - **Sezione 13 nuova, «Le conoscenze dell'escursionista saggio»**. La 12 era troppo piena: ora la **12 «Tecniche con bussola e carta»** ha solo quello che si fa con carta e bussola insieme (l'azimut del sentiero, traccia l'azimut sulla carta, che cima è quella, dalla carta al terreno, la bussola lungo il sentiero, le missioni dei bivi e la prova), e la **13** le abitudini di chi cammina con la testa:
   - gli allenamenti spostati dalla 12: «Segnavia e cartelli» (13.a1), «Il pollice sulla carta» (13.a2), «Spuntare i punti di controllo» (13.a3), «Il punto di arresto» (13.a4), «Cammina con la carta in mano» (13.a5);
@@ -15,16 +15,16 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Test d'ingresso**: le domande su segnavia, pollice e punto di arresto sono nella sezione 13; nella 12 c'è la correzione della declinazione sulla ghiera, la bussola come goniometro e l'azimut dalla bussola alla carta (46 domande).
 - **Teoria**: i riferimenti alle altre sezioni («sezione 6», «sezione 16»…) sono **link** alla sezione.
 
-## 0.14.2 — in preparazione
+## 0.14.2 — 21 dicembre 2026
 
 - **Sezione 12**, allenamento nuovo **«Dalla carta al terreno»** (12.a9, da soli, dopo «Che cima è quella?»), il contrario: prima navigatore, poi esploratore. Sulla carta (non orientata: l'ago non serve) appoggi la bussola sul 📌 e la giri sul perno finché la freccia di direzione passa sulla meta (una lettera); poi giri la ghiera finché le linee sono parallele ai meridiani con la N in alto: all'indice c'è l'azimut della carta. Poi **🏞️ Vai sul posto**: con la stessa bussola correggi la declinazione (**dalla carta alla bussola: est si toglie, ovest si aggiunge**), ti giri finché il rosso è nella casa e tocchi la bandierina 🚩 che hai davanti (sul posto le bandierine sono tutte uguali). Domande 1–2 senza declinazione, 3–5 con (promemoria solo nella 3ª); si supera con 4 su 5. La risposta dice dove si è sbagliato: bussola non sulla meta, N in basso, linee storte, declinazione dimenticata o al contrario, bandierina.
 - Teoria della sezione 12: il paragrafo «Dalla carta al terreno».
 
-## 0.14.1 — in preparazione
+## 0.14.1 — 21 dicembre 2026
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3): **l'ago si muove mentre cammini**. Prima girava solo ai punti di riferimento e ai bivi; ora segue le curve del sentiero (la direzione degli ultimi 30 m, senza anticipare le svolte), come la bussola da pollice vera mentre il sentiero gira un po' a destra e a sinistra. Ai punti di riferimento e ai bivi si ferma sulla direzione del tratto, quella su cui si controlla la carta.
 
-## 0.14.0 — in preparazione
+## 0.14.0 — 21 dicembre 2026
 
 - **Approfondimento, lezione 19.1** («La declinazione nel tempo e il nord del reticolo»): allenamento nuovo **«La bussola con la vite»** (19.1.a3, da soli). Una bussola con la **vite della declinazione**: la vite gira la casa rispetto alle linee meridiane, con una scala viola in fondo alla capsula (E da una parte, O dall'altra). Cinque domande: regolare la vite sulla declinazione del posto; prendere l'azimut nel panorama con la vite regolata e scrivere quello da tracciare sulla carta (è lo stesso dell'indice: **niente conti**); la trappola della doppia correzione; cosa fare cambiando zona; di nuovo il panorama con la declinazione dall'altra parte. Si supera con 4 su 5; se si corregge anche a mano, la risposta spiega che si sbaglia del doppio.
 - La bussola del gioco sa disegnare la vite della declinazione (la casa girata e la sua scala), e con la vite regolata «rosso nella casa» tiene conto della vite.
@@ -34,38 +34,38 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - **alla partenza si orienta la carta**: guardi l'inizio del sentiero (nella vista) e la carta ce l'hai con il nord in alto, non orientata. Prima la orienti, poi premi ▶ Cammina: è il primo controllo («la partenza»); se premi con la carta storta il gioco lo dice e non si parte finché non è orientata. Prima la carta partiva già orientata su una direzione diversa da quella della vista.
 - **Novità** (`js/novita.js`): resta solo il blocco della 0.14.0.
 
-## 0.13.12 — in preparazione
+## 0.13.12 — 21 dicembre 2026
 
 - **La bussola è trasparente**, in tutti i livelli e nello strumento Bussola: la basetta e il fondo della capsula si vedono attraverso, come una bussola vera. Restano il bordo, la ghiera (ora un anello), le linee meridiane, la casa e l'ago. Quando la bussola è appoggiata sulla carta (orientare la carta, la bussola lungo il sentiero, tracciare l'azimut, «Che cima è quella?») si vedono sotto la carta e i meridiani.
 
-## 0.13.11 — in preparazione
+## 0.13.11 — 21 dicembre 2026
 
 - **Sezione 12**, allenamento nuovo **«Che cima è quella?»** (12.a8, da soli, dopo «Traccia l'azimut sulla carta»): tutta la catena dal panorama alla carta. Come esploratore, nel punto 📌, prendi l'azimut di una cosa lontana segnata con il ❓ (rosso nella casa, lente sull'indice; se vuoi lo scrivi nel 📒 taccuino). Poi **🗺️ Porta l'azimut sulla carta**: la stessa bussola, con la ghiera com'era, va sulla carta: correggi l'indice per la declinazione (**dalla bussola alla carta: est si aggiunge, ovest si toglie**), la appoggi sul perno, la giri con la N della ghiera in alto e tocchi la lettera dove arriva la freccia. Domande 1–2 senza declinazione, 3–5 con (il promemoria solo nella 3ª); si supera con 4 su 5. Se si sbaglia, la risposta dice dove: declinazione dimenticata, corretta al contrario, rilevamento sbagliato, bussola sulla carta.
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): la declinazione ora **si corregge sulla ghiera**, non più a occhio con l'ago fuori dalla casa. Con le linee parallele ai meridiani all'indice c'è l'azimut della carta; lo si corregge come nella sezione 11 (**dalla carta alla bussola: est si toglie, ovest si aggiunge**) e poi il rosso va nella casa, come sempre. Tolta la tacca blu della 0.13.4. Il gioco controlla l'indice (entro 3°) e, se si dimentica la correzione o la si fa al contrario, mostra il conto giusto.
 - In tutte e due, e in «Traccia l'azimut sulla carta», c'è la **lente sull'indice** per leggere il grado esatto della ghiera.
 - Teoria della sezione 12: «E la declinazione?» rifatto (prima la ghiera, poi la vite o la tacca come alternative) e il paragrafo nuovo «Che cima è quella?».
 
-## 0.13.10 — in preparazione
+## 0.13.10 — 21 dicembre 2026
 
 - **Sezione 12**, «Traccia l'azimut sulla carta» (12.a7): l'ago ora **non serve davvero**. La carta è appoggiata come capita, **non orientata**: il nord vero, dove punta l'ago, è girato di almeno 40° rispetto al nord della carta, così con la bussola messa bene l'ago non è mai nella casa. Nella prima domanda c'è scritto chiaro: **non mettere l'ago nella casa**, conta solo la N della ghiera verso il nord della carta (l'ago finisce nella casa da solo solo se prima si è orientata la carta). Se lo si mette nella casa, la risposta spiega l'errore. Anche la teoria della sezione 12 lo dice.
 
-## 0.13.9 — in preparazione
+## 0.13.9 — 21 dicembre 2026
 
 - **Sezione 12**, «Traccia l'azimut sulla carta» (12.a7):
   - all'inizio la bussola **non è sulla carta**: si vede tutta la carta, e la bussola ce l'hai in mano (nella 🔍 lente) per impostare l'azimut all'indice. Con **📌 Appoggia la bussola** si mette sul punto, con il fondo della linea di direzione **fermato dal perno**, e solo allora si gira sul perno; con **↩︎ Togli la bussola** la si toglie di nuovo. Se si risponde senza averla appoggiata, la risposta lo dice;
   - oltre alla lente rotonda sulla capsula c'è la **lente sull'indice**, come nelle bussole della sezione 3, per leggere il grado esatto della ghiera;
   - nella 4ª e nella 5ª domanda c'è la **declinazione**: l'azimut l'hai misurato sul posto con la bussola (magnetico) e sulla carta si traccia quello vero: con la declinazione est si aggiunge, con quella ovest si toglie (il promemoria c'è solo nella 4ª). Se all'indice resta l'azimut magnetico, la risposta mostra il conto giusto.
 
-## 0.13.8 — in preparazione
+## 0.13.8 — 21 dicembre 2026
 
 - **Test d'ingresso** («🧪 Da dove parto?») allineato ai livelli nuovi: cinque domande in più (da 38 a 43).
   - Sezione 4: i punti cardinali sulla carta con il nord in alto («la fontana è proprio a destra del rifugio: è a…»).
   - Sezione 6: i punti cardinali sulla carta girata («la freccia del nord punta verso destra: cosa sta in alto?»).
   - Sezione 12: il segnavia bianco e rosso con il numero; la declinazione quando orienti la carta con la bussola (l'ago resta a destra o a sinistra della casa); il punto di arresto.
-  Controllato su 3000 test: domande in ordine di sezione, una sola risposta giusta, nessuna risposta doppia.
+    Controllato su 3000 test: domande in ordine di sezione, una sola risposta giusta, nessuna risposta doppia.
 - **Sezione 12**, allenamento nuovo **«Traccia l'azimut sulla carta»** (12.a7, da soli, prima della «Bussola lungo il sentiero»): la bussola come goniometro sulla carta. Ti danno un azimut e un punto di partenza (📌): imposti l'azimut all'indice girando la ghiera, poi giri **tutta la bussola intorno al perno** (il fondo della linea di direzione sul punto) finché le linee della capsula sono parallele ai meridiani blu, con la **N della ghiera in alto**; la freccia di direzione, con il bordo che continua a matita sulla carta, arriva su uno dei luoghi segnati con una lettera: tocchi quale. C'è la 🔍 lente sulla capsula. 5 domande, si supera con 4; la risposta dice cosa non andava (ghiera, linee storte, N in basso, luogo). Teoria della sezione 12: «Tracciare un azimut sulla carta, con la bussola».
 
-## 0.13.7 — in preparazione
+## 0.13.7 — 21 dicembre 2026
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3), con **📱 il telefono vero**: prima, girando il telefono, la carta girava anche sullo schermo (quindi il doppio, rispetto alla stanza) e la vista del sentiero girava con il telefono: i bivi non tornavano. Ora **il telefono è la carta**: la carta resta ferma sullo schermo e gira con la mano; la **vista del sentiero**, in un **oblò rotondo**, e l'ago della bussola da pollice girano al contrario e **restano fermi rispetto alla stanza**, come il sentiero vero davanti a te. Con la carta orientata i sentieri sulla carta vanno come quelli nella vista. Se il telefono è **inclinato** (il sensore misura bene solo in piano) compare un avviso. Con i tasti ↺ ↻ non cambia niente.
 
@@ -75,10 +75,8 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - all'inizio la bussola **non è sulla carta**: si vedono bene i sentieri e le mete;
   - **si tocca sulla carta il sentiero che porta alla meta** e la bussola ci si appoggia **con il bordo lungo il sentiero**, di fianco, così il sentiero e la meta restano visibili (le mete sono disegnate sopra la bussola). Se si sbaglia, si tocca un altro sentiero della carta oppure **↩︎ Togli la bussola**; se si va avanti con la bussola sul sentiero sbagliato, la risposta lo dice;
   - il **bordo della bussola continua sull'erba** come una riga tratteggiata arancione: con la carta orientata cade proprio sul sentiero vero, così si sceglie con precisione anche sul telefono, dove i sentieri sono piccoli.
-                
 
 ## 0.13.5 — 21 dicembre 2026
-
 
 - **Sezione 12**, «La bussola lungo il sentiero» (12.a2): la 🔍 lente stava sopra la scena, in alto a sinistra, e a volte copriva la freccia del nord della carta (che gira con la carta). Ora sta **sotto la scena, accanto ai tasti** della ghiera e della carta: non copre più niente.
 
