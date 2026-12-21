@@ -16,7 +16,7 @@
 
 import { casuale } from '../motore/caso.js';
 import { creaTerritorio, cartaSvg } from '../motore/carta.js';
-import { bussolaSvg, scarto } from '../motore/bussola.js';
+import { bussolaSvg, scarto, lenteSvg } from '../motore/bussola.js';
 import { eseguiQuiz } from '../motore/quiz.js';
 
 const K = 1000 / 25000;          // mm di carta per metro (carta intera 1:25.000, 100 mm)
@@ -97,13 +97,15 @@ function domanda(r, i) {
           <div><b>Bussola sul perno</b> <button class="btn piccolo" data-b="-45" aria-label="Bussola meno 45 gradi">⟲ 45°</button><button class="btn piccolo" data-b="-10" aria-label="Bussola meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-b="-1" aria-label="Bussola meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-b="1" aria-label="Bussola più 1 grado">1° ⟳</button><button class="btn piccolo" data-b="10" aria-label="Bussola più 10 gradi">10° ⟳</button><button class="btn piccolo" data-b="45" aria-label="Bussola più 45 gradi">45° ⟳</button></div>
           <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
         </div></div>
+        <div class="lente-box" aria-hidden="true"></div>
         <p class="centro">Arrivi a: ${st.mete.map((x) => `<button class="btn" data-m="${x.lettera}">${x.lettera}</button>`).join(' ')}</p>
-        <p class="hint centro">La 🔍 lente ingrandisce la capsula, con la bussola dritta.</p>`;
+        <p class="hint centro">La 🔍 lente rotonda ingrandisce la capsula, con la bussola dritta; quella lunga è sopra l'indice e fa leggere il grado esatto della ghiera.</p>`;
       const box = corpo.querySelector('.perno-box'), lenteBox = corpo.querySelector('.lente-lungo');
       const mostra = (sc) => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; };
       const appoggia = corpo.querySelector('#appoggia');
       const disegna = () => {
         mostra(scena(st));
+        corpo.querySelector('.lente-box').innerHTML = lenteSvg(st.g); // la lente sull'indice: il grado esatto
         appoggia.textContent = st.su ? '↩︎ Togli la bussola' : '📌 Appoggia la bussola';
         appoggia.classList.toggle('primario', !st.su);
         corpo.querySelectorAll('[data-b]').forEach((x) => (x.disabled = !st.su));
