@@ -1,67 +1,104 @@
-<h2>Pendenze e distanza reale</h2>
+<h2>Altimetria</h2>
 <p>
-  Le curve di livello dicono dove si sale. Ma quanto è ripido? E quanta strada si fa davvero su un pendio?
+  Una carta è piatta, ma il terreno no: ci sono colline, valli, pendii dolci e ripidi. Sulle carte topografiche il
+  rilievo si legge con le <b>curve di livello</b>.
 </p>
 
-<h3>La pendenza in percentuale</h3>
-<div class="ricorda">
-  <b>Pendenza (%) = dislivello ÷ distanza sulla carta × 100</b><br>
-  Esempio: sulla carta 200 m, dislivello 30 m → 30 ÷ 200 × 100 = <b>15%</b>: ogni 100 m sali di 15 m.
-</div>
+<h3>Le curve di livello</h3>
 <p>
-  Sulla carta il dislivello si legge contando le curve di livello; la distanza si misura con la scala. Un trucco con
-  le curve ogni 10 m: se due curve distano 100 m la pendenza è del 10%, se distano 25 m è del 40%, se distano 10 m
-  è del 100%.
+  Una curva di livello unisce tutti i punti che stanno alla <b>stessa quota</b> (la stessa altezza sul livello del
+  mare). Immagina di tagliare una collina a fette orizzontali, tutte della stessa altezza, e di guardarle dall'alto:
+  i bordi delle fette sono le curve di livello.
 </p>
-
-<h3>Percentuale e gradi</h3>
-<p>
-  La pendenza si può dire anche in <b>gradi</b>, l'angolo del pendio. Non sono la stessa cosa, e i gradi sono sempre
-  meno della percentuale:
-</p>
-<table class="tabella-teoria">
-  <tr><th>Pendenza</th><td>10%</td><td>20%</td><td>30%</td><td>50%</td><td>70%</td><td>100%</td></tr>
-  <tr><th>Gradi</th><td>≈ 6°</td><td>≈ 11°</td><td>≈ 17°</td><td>≈ 27°</td><td>≈ 35°</td><td>45°</td></tr>
-</table>
-<p>
-  Il <b>100% non è una parete verticale</b>: è un pendio di 45°, dove per ogni metro avanti sali di un metro.
-</p>
-
-<h3>Quanto è ripido?</h3>
+<figure>
+  <svg viewBox="0 0 240 120" role="img" aria-label="Una collina tagliata a fette e le sue curve di livello">
+    <g font-family="system-ui, sans-serif" fill="none" stroke="#a86b2d" stroke-width="1.6">
+      <path d="M10 100 Q60 20 110 100" stroke="#26241f" />
+      <line x1="22" y1="82" x2="98" y2="82" stroke-dasharray="4 3" /><line x1="36" y1="62" x2="84" y2="62" stroke-dasharray="4 3" /><line x1="52" y1="44" x2="68" y2="44" stroke-dasharray="4 3" />
+      <ellipse cx="180" cy="60" rx="50" ry="40" /><ellipse cx="178" cy="58" rx="32" ry="26" /><ellipse cx="176" cy="56" rx="12" ry="10" />
+      <text x="216" y="112" font-size="10" fill="#26241f" stroke="none">dall'alto</text><text x="40" y="114" font-size="10" fill="#26241f" stroke="none">di lato</text>
+    </g>
+  </svg>
+  <figcaption>La stessa collina vista di lato (a sinistra) e dall'alto, come sulla carta (a destra).</figcaption>
+</figure>
 <ul>
-  <li><b>Fino al 10%</b>: si cammina tranquilli.</li>
-  <li><b>Dal 10 al 25%</b>: si fatica, il passo si accorcia.</li>
-  <li><b>Dal 25 al 50%</b>: ripido, si sale piano; in discesa si scivola facilmente.</li>
-  <li><b>Oltre il 50%</b>: molto ripido, fuori dai sentieri è meglio evitarlo; i pendii fittissimi della sezione 13
-    non si possono proprio percorrere.</li>
+  <li>L'<b>equidistanza</b> è il dislivello tra una curva e la successiva: nel gioco 10 m. Ogni 50 m c'è una curva più
+    marcata, con la quota scritta (la <b>curva maestra</b>).</li>
+  <li><b>Curve vicine</b> = pendio <b>ripido</b>. <b>Curve lontane</b> = pendio dolce. Curve fittissime: una parete
+    o un pendio dove non si passa.</li>
+  <li>Curve chiuse una dentro l'altra, con le quote che salgono: una <b>cima</b>. Con le quote che scendono: una
+    conca.</li>
 </ul>
-<p class="hint">Sono indicazioni per il gioco: quanto un pendio è faticoso o pericoloso dipende anche dal terreno
-(erba, sassi, neve) e da chi cammina.</p>
 
-<h3>Distanza sulla carta e distanza reale</h3>
+<h3>Le forme del terreno</h3>
+<ul>
+  <li><b>Cima</b>: curve chiuse una dentro l'altra, la quota sale verso il centro.</li>
+  <li><b>Conca</b> (una buca, una dolina, il cratere di un vulcano): curve chiuse, ma la quota scende verso il
+    centro. Spesso ha i <b>trattini di pendenza</b> (vedi sotto).</li>
+  <li><b>Colle</b> (o sella): il punto basso tra due cime; le curve delle due cime si «guardano».</li>
+  <li><b>Cresta</b> (o dorsale): curve a forma di U con la punta verso il <b>basso</b>.</li>
+  <li><b>Valle</b> (o impluvio): curve a forma di V con la punta verso l'<b>alto</b>: lì scorre l'acqua.</li>
+  <li><b>Versante regolare</b>: curve dritte, parallele, alla stessa distanza.</li>
+</ul>
+
+<h3>I trattini di pendenza</h3>
 <p>
-  La carta misura le distanze <b>in orizzontale</b>: è la distanza <b>planimetrica</b>. Ma su un pendio si cammina in
-  salita o in discesa, quindi la strada vera è <b>sempre più lunga</b> di quella misurata sulla carta (uguale solo in
-  piano). Si calcola con il teorema di Pitagora:
+  Curve chiuse una dentro l'altra possono essere una cima o una conca: senza quote scritte vicino non si capisce.
+  Allora, <b>solo dove non è chiaro</b>, sulla carta si aggiunge un piccolo <b>trattino</b>: parte dalla curva e
+  punta <b>verso il basso</b>, cioè verso dove il terreno scende. Ne basta <b>uno</b>, su una sola curva: le altre
+  si capiscono di conseguenza. Se invece intorno ci sono almeno due quote scritte diverse, il trattino non serve:
+  dai numeri si capisce già. Nei disegni del gioco senza nessuna quota c'è sempre almeno un trattino.
 </p>
 <div class="ricorda">
-  <b>Distanza reale = √(distanza sulla carta² + dislivello²)</b><br>
-  Esempio: 100 m sulla carta e 50 m di dislivello → √(10 000 + 2 500) ≈ 112 m.
+  Trattini rivolti verso l'interno delle curve = si scende verso il centro: è una <b>conca</b>, non una cima.
 </div>
-<table class="tabella-teoria">
-  <tr><th>Pendenza</th><td>10%</td><td>30%</td><td>50%</td><td>100%</td></tr>
-  <tr><th>Strada vera più lunga di</th><td>0,5%</td><td>4%</td><td>12%</td><td>41%</td></tr>
-</table>
+
+<h3>Sali o scendi?</h3>
 <p>
-  Per le pendenze di tutti i giorni la differenza è piccola. Allora perché in salita servono tanti passi in più?
-  Soprattutto perché <b>il passo si accorcia</b>: la fatica conta molto più della geometria. Per questo, per i tempi,
-  si usa il <b>dislivello</b> (sezione 17) e non la distanza reale.
+  Per sapere se un percorso sale o scende, parti da una curva maestra con la quota scritta e conta le curve che
+  attraversi: ognuna vale un'equidistanza. Se attraversi 4 curve salendo, sali di 40 m. Il <b>dislivello</b> è
+  la differenza di quota tra la partenza e l'arrivo.
+</p>
+
+<h3>Il profilo altimetrico</h3>
+<p>
+  Il <b>profilo altimetrico</b> è il disegno del percorso visto di lato: in orizzontale la strada (come sulla carta),
+  in verticale la quota. Ti fa vedere a colpo d'occhio dove sali, dove scendi e dove è ripido. Si usa per preparare
+  un'uscita (<a href="#/sezione/18">sezione 18</a>) e per capire quanta fatica ti aspetta.
+</p>
+<p><b>Come si fa</b>, con carta e matita:</p>
+<ol>
+  <li>Traccia sulla carta il percorso da A a B.</li>
+  <li>Appoggia il bordo di un foglio lungo il percorso e segna con una tacca ogni punto dove incrocia una curva di
+    livello, scrivendo accanto la sua quota. Segna anche A e B con la loro quota.</li>
+  <li>Sotto, disegna un grafico: in orizzontale riporta le tacche alla stessa distanza che hanno sul foglio; in
+    verticale metti una riga ogni 10 m (l'equidistanza).</li>
+  <li>Sopra ogni tacca metti un punto alla sua quota, poi unisci i punti con una linea morbida: è il profilo.</li>
+</ol>
+<div class="ricorda">
+  Dove le tacche sono vicine il profilo è ripido; dove sono lontane è dolce. Attenzione alle cime e ai colli lungo
+  il percorso: lì il profilo cambia verso (da salita a discesa o al contrario). Se la scala verticale è molto più
+  grande di quella orizzontale, il profilo sembra più ripido di com'è: è normale, serve a vederlo meglio.
+</div>
+
+<h3>In salita il passo si accorcia</h3>
+<div class="ricorda">
+  In salita i doppi passi diventano più corti: su un pendio ripido anche di un quinto o di un quarto. In discesa si
+  allungano un poco. Se conti i doppi passi calcolati in piano, in salita arrivi meno lontano. L'<b>altimetro</b>
+  (sul telefono o sull'orologio) ti dice la quota: confrontata con le curve di livello, ti aiuta a capire dove sei.
+</div>
+
+<p>
+  Quanto è ripido un pendio, in percentuale e in gradi, e perché la strada vera è sempre più lunga di quella misurata
+  sulla carta: lo vedi nella <a href="#/sezione/15">sezione 15</a>.
 </p>
 
 <h3>Nel gioco</h3>
 <p>
-  Negli allenamenti calcoli la pendenza (con i numeri e dalla carta), passi dalla percentuale ai gradi e calcoli la
-  distanza reale. Nelle missioni le colline sono ripide ma percorribili: ogni tratto che passa su un pendio più
-  ripido del limite conta come un urto, quindi il navigatore deve scegliere un passaggio più dolce, anche se più
-  lungo. Nella prova finale il limite è il 30%.
+  Negli allenamenti leggi le curve (sali o scendi, dove è più ripido, che quota ha un punto), riconosci le forme del
+  terreno, costruisci un profilo punto per punto, scegli il profilo giusto di un percorso e abbini il profilo di una montagna
+  al suo simbolo con le curve di livello. Nelle missioni il campo
+  ha colline: l'esploratore ha l'altimetro e in salita il suo passo si accorcia; in una bisogna arrivare in cima.
+  Nella prova finale ci sono pendii troppo ripidi per passare: sulla carta <b>non sono colorati</b>, si capiscono
+  solo dalle curve fittissime.
 </p>

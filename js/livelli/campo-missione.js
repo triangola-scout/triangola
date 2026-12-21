@@ -16,11 +16,11 @@
 //     scala       true: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e il goniometro misura
 //                 in centimetri (sezione 10)
 //     lontana     distanza minima tra partenza e bandiera, in quadretti (default 8)
-//     rilievo     true o {ripida}: colline e curve di livello (sezioni 13–17)
+//     rilievo     true o {ripida}: colline e curve di livello (sezioni 14–18)
 //     prepara     (campo, r) → true/false: ritocchi della scena (sentieri, torrenti, tappe…); false = rifai
 //     esploratore {altimetro, salita, nebbia, errore, raggio, bandieraVista, bandieraIcona}: opzioni della marcia
 //     arrivo      la frase finale, es. «Rifugio raggiunto» (default «Bandiera raggiunta»)
-//     utm         true: la carta ha il reticolato con le coordinate UTM (sezione 19); scena.utm = {e0, n0, fuso}
+//     utm         true: la carta ha il reticolato con le coordinate UTM (sezione 20); scena.utm = {e0, n0, fuso}
 //     gps         true (con utm): l'esploratore ha il pulsante 📡 GPS con le sue coordinate
 //     cartaNav    opzioni in più per la carta del navigatore (per esempio {bandiera: false, segnaBandiera: true})
 

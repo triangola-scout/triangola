@@ -3,6 +3,18 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.15.0 — in preparazione
+
+- **Sezione 13 nuova, «Le conoscenze dell'escursionista saggio»**. La 12 era troppo piena: ora la **12 «Tecniche con bussola e carta»** ha solo quello che si fa con carta e bussola insieme (l'azimut del sentiero, traccia l'azimut sulla carta, che cima è quella, dalla carta al terreno, la bussola lungo il sentiero, le missioni dei bivi e la prova), e la **13** le abitudini di chi cammina con la testa:
+  - gli allenamenti spostati dalla 12: «Segnavia e cartelli» (13.a1), «Il pollice sulla carta» (13.a2), «Spuntare i punti di controllo» (13.a3), «Il punto di arresto» (13.a4), «Cammina con la carta in mano» (13.a5);
+  - la missione nuova in coppia **«Carta in mano, voce al compagno»** (13.m1): il navigatore ha la carta con la meta e segue l'esploratore con il pollice; l'esploratore non ha la carta, cammina, dice dove si trova e ai bivi legge i **numeri dei segnavia**; il navigatore gli dice quale prendere. Se si arriva alla meta sbagliata si torna al bivio (un errore); si supera con al massimo due errori;
+  - la prova finale nuova **«Dal parcheggio alla meta senza sbagliare»** (13.p, da soli): «Cammina con la carta in mano» con almeno l'85% dei controlli giusti e nessun bivio sbagliato;
+  - la teoria nuova della sezione 13 (le parti spostate dalla 12, più «Cammina con la carta in mano»).
+- **Le sezioni dalla 13 in poi hanno un numero in più**: 13 «Altimetria» → 14, 14 → 15, 15 → 16, 16 → 17, 17 → 18, 18 «Ritrovare il sentiero» → 19; le speciali: l'Approfondimento 19 → **20** (lezioni 19.1 → 20.1…), «Dal disegno alla carta reale» 20 → **21**. Aggiornati gli id dei livelli, i file della teoria e dei livelli, i requisiti (sezioni consigliate, lezioni, sblocco delle speciali), i testi che citano le sezioni, il test d'ingresso, il README e le novità.
+- **I progressi salvati si spostano da soli** (dati versione 6): i livelli presi dalla 12 vanno ai loro nuovi id, quelli dalla 13 in poi scalano di uno, anche teoria letta e lezioni. Anche l'ultimo risultato del test d'ingresso viene riletto con i numeri nuovi.
+- **Test d'ingresso**: le domande su segnavia, pollice e punto di arresto sono nella sezione 13; nella 12 c'è la correzione della declinazione sulla ghiera, la bussola come goniometro e l'azimut dalla bussola alla carta (46 domande).
+- **Teoria**: i riferimenti alle altre sezioni («sezione 6», «sezione 16»…) sono **link** alla sezione.
+
 ## 0.14.2 — in preparazione
 
 - **Sezione 12**, allenamento nuovo **«Dalla carta al terreno»** (12.a9, da soli, dopo «Che cima è quella?»), il contrario: prima navigatore, poi esploratore. Sulla carta (non orientata: l'ago non serve) appoggi la bussola sul 📌 e la giri sul perno finché la freccia di direzione passa sulla meta (una lettera); poi giri la ghiera finché le linee sono parallele ai meridiani con la N in alto: all'indice c'è l'azimut della carta. Poi **🏞️ Vai sul posto**: con la stessa bussola correggi la declinazione (**dalla carta alla bussola: est si toglie, ovest si aggiunge**), ti giri finché il rosso è nella casa e tocchi la bandierina 🚩 che hai davanti (sul posto le bandierine sono tutte uguali). Domande 1–2 senza declinazione, 3–5 con (promemoria solo nella 3ª); si supera con 4 su 5. La risposta dice dove si è sbagliato: bussola non sulla meta, N in basso, linee storte, declinazione dimenticata o al contrario, bandierina.
