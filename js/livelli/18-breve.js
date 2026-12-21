@@ -3,7 +3,7 @@
 // lunga ma si fa senza rischi: si conta il successo senza urti, non la strada più corta.
 import {missioneCampo} from "./campo-missione.js";
 import {ripidiOk} from "./15-prova.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "18.m1", ruotata: false, densita: .05, rilievo: {ripida: true}, titolo: "La strada breve non è la più sicura",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "18.m1", ruotata: "convergenza", densita: .05, rilievo: {ripida: true}, titolo: "La strada breve non è la più sicura",
   prepara: campo => ripidiOk(campo, 8, 24),
   esploratore: {altimetro: true},
   istruzioniNav: "Guida l'esploratore alla bandiera 🚩. La linea dritta è la più corta, ma guarda le curve di livello: dove sono fittissime c'è un pendio troppo ripido. Scegli una strada più lunga ma <b>sicura</b>: qui conta arrivare senza urti.",

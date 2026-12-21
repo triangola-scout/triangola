@@ -7,7 +7,7 @@ import {generatore} from "../motore/caso.js";
 import {dist, cammina, azimutTra, urtoIn} from "../motore/campo.js";
 import {quota} from "../motore/rilievo.js";
 import {cartaNavigatore} from "../motore/missione.js";
-import {missioneCampo, scenaCampo} from "./campo-missione.js";
+import {missioneCampo, scenaCampo, utmPer} from "./campo-missione.js";
 import {tempo} from "./19-tempi.js";
 import {nomeAngolo} from "../motore/nord.js";
 import {norm} from "../motore/direzioni.js";
@@ -65,7 +65,7 @@ export function tabella(el, api, {prefisso, n, ruotata, prova = null, titolo}){
       <div id="giudizio" aria-live="polite"></div>
       <div id="risultato"></div>
     </div>`;
-  cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: true, bandiera: false, fissi: campo.tappe.map(t => ({...t, testo: t.icona, grande: true}))});
+  cartaNavigatore(el.querySelector(".nav-carta"), campo, {partenza: true, bandiera: false, utm: utmPer(prefisso, api.codice), fissi: campo.tappe.map(t => ({...t, testo: t.icona, grande: true}))});
   el.querySelector("#controlla").onclick = () => {
     let giuste = 0, tot = 0;
     el.querySelectorAll("tbody tr").forEach(tr => {
@@ -85,4 +85,4 @@ export function tabella(el, api, {prefisso, n, ruotata, prova = null, titolo}){
   };
 }
 
-export const avvia = (el, api) => tabella(el, api, {prefisso: "19.m1", n: 3, ruotata: false, titolo: "Tabella di marcia"});
+export const avvia = (el, api) => tabella(el, api, {prefisso: "19.m1", n: 3, ruotata: "convergenza", titolo: "Tabella di marcia"});

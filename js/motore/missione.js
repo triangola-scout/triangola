@@ -13,6 +13,7 @@ import {tastierino} from "./tasti.js";
 import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, LINEE, frecciaSvg, incrocioLinee, quotaIn, vicinoLinea} from "./campo.js";
 import {salita as pendioTra, quota as quotaR} from "./rilievo.js";
 import {scheminoHtml} from "./nord.js";
+import {norm} from "./direzioni.js";
 
 const tre = g => String(Math.round(g) % 360).padStart(3, "0");
 const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
@@ -23,6 +24,10 @@ const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
 // utm: {e0, n0} la carta ha il reticolato con le coordinate UTM (sezione 21)
 // segnaPunti: [{icona, nome}] in più uno strumento per segnare ciascuno di questi punti (per esempio le tappe
 //             date con le coordinate); il goniometro si aggancia anche a loro
+// l'aggancio ai simboli, acceso o spento, resta com'era (per tutte le missioni)
+const AGGANCIO = "triangola.aggancio";
+const agganciaSi = () => { try { return localStorage.getItem(AGGANCIO) !== "0"; } catch (e) { return true; } };
+
 export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, rette = false, esploratore = true, scala = null, segnaBandiera = false, fissi = [], bandieraIcona = "🚩", utm = null, segnaPunti = []} = {}){
   let modo = "goniometro", gon = {a: null, b: null}, marcatore = null, lineeTracciate = [], puntoRetta = null, bandieraSegnata = null;
   const puntiSegnati = segnaPunti.map(() => null);
@@ -31,14 +36,18 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
   el.innerHTML = `<div class="carta-nav">
       <div class="schede strumenti">${strumenti.map(([m, t]) => `<button class="btn" data-m="${m}">${t}</button>`).join("")}</div>
       <div class="campo-box"></div>
+      <p class="centro aggancio-riga"><label><input type="checkbox" class="aggancio"${agganciaSi() ? " checked" : ""}> 🧲 Aggancia al centro dei simboli</label></p>
       <div class="lettura" aria-live="polite"></div>
       <div class="retta-box"></div>
       <div class="rette-elenco"></div>
       ${campo.conv ? `<details class="freccia-pannello" open><summary>🧭 Lo schemino del margine di questa carta</summary>${scheminoHtml(campo.X, campo.D)}</details>` : campo.X || campo.D ? `<details class="freccia-pannello" open><summary>🧭 La freccia del nord${campo.D ? " (e del nord magnetico)" : ""} di questa carta, sul goniometro</summary><div class="freccia-box">${frecciaSvg(campo.X, campo.D)}</div></details>` : ""}
     </div>`;
   const box = el.querySelector(".campo-box"), lettura = el.querySelector(".lettura");
+  el.querySelector(".aggancio").onchange = e => { try { localStorage.setItem(AGGANCIO, e.target.checked ? "1" : "0"); } catch (x) {} };
+  // l'aggancio: un tocco vicino (entro 40 m) a un simbolo va proprio al suo centro; si può spegnere
   const aggancio = p => {
-    const punti = [...campo.punti, ...(partenza ? [campo.partenza] : []), ...(bandiera ? [campo.bandiera] : []), ...(marcatore ? [marcatore] : []), ...(bandieraSegnata ? [bandieraSegnata] : []), ...puntiSegnati.filter(Boolean)];
+    if (!el.querySelector(".aggancio").checked) return p;
+    const punti = [...campo.punti, ...fissi, ...(partenza ? [campo.partenza] : []), ...(bandiera ? [campo.bandiera] : []), ...(marcatore ? [marcatore] : []), ...(bandieraSegnata ? [bandieraSegnata] : []), ...puntiSegnati.filter(Boolean)];
     let migliore = null;
     for (const q of punti){ const d = dist(p, q); if (d < 40 && (!migliore || d < migliore.d)) migliore = {q, d}; }
     return migliore ? {x: migliore.q.x, y: migliore.q.y} : p;
@@ -50,14 +59,19 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
     retta: "Tocca il punto da cui parte la retta (per esempio un punto di riferimento), poi scrivi l'angolo sulla griglia.",
   };
   segnaPunti.forEach((q, i) => (spiega[`punto${i}`] = `Tocca la carta dove sta ${q.nome} (${q.icona}): trovala con le sue coordinate sul reticolato.`));
-  if (utm) spiega.esploratore = "Tocca la carta dove sta l'esploratore: trovalo con le coordinate del suo GPS sul reticolato.";
-  if (utm) spiega.bandiera = "Tocca la carta dove sta la bandiera: trovala con le sue coordinate sul reticolato.";
+  if (utm) spiega.esploratore = "Tocca la carta dove pensi che sia l'esploratore (se ti detta le coordinate, trovale sul reticolato).";
+  if (utm) spiega.bandiera = "Tocca la carta dove pensi che sia la bandiera (se hai le sue coordinate, trovale sul reticolato).";
+  // con il reticolato UTM: le coordinate di un punto segnato (complete e a 6 cifre)
+  const coord = p => { const e = utm.e0 + p.x, n = utm.n0 + p.y, t = v => String(Math.floor(v / 100) % 1000).padStart(3, "0"), m = v => Math.round(v).toLocaleString("it-IT").replace(/\./g, " ");
+    return `<b>${t(e)} ${t(n)}</b> <span class="hint">(E ${m(e)} · N ${m(n)})</span>`; };
   function disegna(){
     box.innerHTML = campoSvg(campo, {partenza, bandiera, scala, bandieraIcona, utm, rette: lineeTracciate, goniometro: modo === "goniometro" ? gon : null,
       segni: [...fissi, ...(marcatore ? [{...marcatore, testo: "🧒", grande: true}] : []), ...(bandieraSegnata ? [{...bandieraSegnata, testo: "🚩", grande: true}] : []),
         ...puntiSegnati.map((q, i) => q && {...q, testo: segnaPunti[i].icona, grande: true}).filter(Boolean), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
     el.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("primario", b.dataset.m === modo));
     if (modo === "goniometro" && gon.a && gon.b) lettura.innerHTML = `📐 Angolo sulla griglia: <b>${tre(angoloGriglia(gon.a, gon.b))}°</b> · ${scala ? `sulla carta: <b>${(dist(gon.a, gon.b) / (scala / 100)).toLocaleString("it-IT", {maximumFractionDigits: 1, minimumFractionDigits: 1})} cm</b> (scala 1:${scala.toLocaleString("it-IT")})` : `distanza: <b>${Math.round(dist(gon.a, gon.b) / 5) * 5} m</b>`}`;
+    else if (utm && modo === "esploratore" && marcatore) lettura.innerHTML = `🧒 Coordinate del segno: ${coord(marcatore)}`;
+    else if (utm && modo === "bandiera" && bandieraSegnata) lettura.innerHTML = `🚩 Coordinate del segno: ${coord(bandieraSegnata)}`;
     else lettura.innerHTML = `<span class="hint">${spiega[modo]}</span>`;
     el.querySelector(".rette-elenco").innerHTML = lineeTracciate.length ? `<div class="row">${lineeTracciate.map((r, i) => `<button class="btn piccolo" data-cancella="${i}" style="border-color:${r.colore};color:${r.colore}">✖ retta a ${tre(r.angolo)}°</button>`).join("")}</div>` : "";
     el.querySelectorAll("[data-cancella]").forEach(b => b.onclick = () => { lineeTracciate.splice(Number(b.dataset.cancella), 1); disegna(); });
@@ -177,7 +191,7 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     tratti++; metri += ris.fatti;
     if (ris.urto) urti++;
     const da = {...pos};
-    pos = ris.pos; percorso.push({...pos});
+    pos = ris.pos; percorso.push({...pos, az: norm(Math.round(dir - D)), metri: ris.fatti, passi: passo ? n : null, urto: ris.urto || null, linea: ris.linea ? true : false});
     if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.pos = {...pos};   // solo per i test automatici
     $(".m-tratti").textContent = tratti; $(".m-urti").textContent = urti; $(".m-metri").textContent = Math.round(metri);
     const d = dist(pos, campo.bandiera);

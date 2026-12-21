@@ -35,7 +35,9 @@ export async function paginaGioco(main, id, mio, attuale){
   const t = trovaLivello(id);
   if (!t || !t.l.gioco){ location.hash = "#/"; return; }
   const {s, l} = t;
-  const testa = `<p><a href="#/sezione/${s.n}" class="indietro">← ${s.n} · ${s.titolo}</a></p><h2 class="gioco-titolo">${l.titolo}</h2>`;
+  // disegno: true nei dati = qui la carta è ancora un disegno semplificato (senza reticolo e coordinate): si dice
+  const testa = `<p><a href="#/sezione/${s.n}" class="indietro">← ${s.n} · ${s.titolo}</a></p><h2 class="gioco-titolo">${l.titolo}</h2>`
+    + (l.disegno ? `<p class="hint disegno-nota">✏️ Qui la carta è un <b>disegno semplificato</b>, senza reticolo e coordinate: serve per allenarsi su una cosa sola. Nelle missioni e nella prova le carte sono vere.</p>` : '');
 
   const avvia = async (ruolo, codice) => {
     main.innerHTML = testa + `<div id="area-gioco" class="area-gioco"><p class="hint">Caricamento…</p></div>`;
@@ -45,13 +47,14 @@ export async function paginaGioco(main, id, mio, attuale){
     if (mio !== attuale()) return;
     const area = main.querySelector("#area-gioco");
 
-    const mostraFine = (n, superato, messaggio, codiceFine) => {
+    const mostraFine = (n, superato, messaggio, codiceFine, extra = "") => {
       if (superato) PR.segnaLivello(l.id, true, n);
       area.innerHTML = `<div class="fine">
           <div class="fine-stelle">${stelle(n)}</div>
           <h3>${superato ? (l.tipo === "prova" ? "🏅 Distintivo conquistato!" : "Livello superato!") : "Quasi! Riprova"}</h3>
           ${messaggio ? `<p>${messaggio}</p>` : ""}
           ${codiceFine ? `<div class="codice-risultato"><span>Codice risultato</span><b>${codiceFine}</b><span class="hint">Dillo al tuo compagno: lo scrive sul suo telefono e avrà le stesse stelle.</span></div>` : ""}
+          ${extra}
           <div class="row centro-row"><button class="btn primario" id="ancora">🔁 Gioca ancora</button><a class="btn" href="#/sezione/${s.n}">Torna alla sezione</a></div>
         </div>`;
       area.querySelector("#ancora").onclick = () => l.coppia ? scegli() : avvia();
@@ -60,8 +63,9 @@ export async function paginaGioco(main, id, mio, attuale){
     modulo.avvia(area, {
       ruolo, codice, titolo: l.titolo,
       // chi sa com'è andata: stelle + (in coppia) codice da dire al compagno
-      fine({stelle: n = 0, superato = false, messaggio = ""}){
-        mostraFine(n, superato, messaggio, l.coppia ? codiceRisultato(l.id, codice, n, superato) : null);
+      // extra: HTML in più sotto il codice (per esempio la carta con il cammino fatto)
+      fine({stelle: n = 0, superato = false, messaggio = "", extra = ""}){
+        mostraFine(n, superato, messaggio, l.coppia ? codiceRisultato(l.id, codice, n, superato) : null, extra);
       },
       // chi non lo sa: scrive il codice del compagno. dove = elemento in cui mettere la richiesta
       chiediRisultato(dove = area, testo = "Quando il tuo compagno ha finito, sul suo telefono compare un <b>codice risultato</b> di 4 cifre. Fattelo dire e scrivilo qui."){

@@ -2264,3 +2264,33 @@ pre.codice {
 .coord-box .coord-svg {
   cursor: crosshair;
 }
+
+/* Fine missione: il cammino dell'esploratore */
+.riepilogo-cammino {
+  text-align: left;
+  margin: 10px 0;
+}
+.riepilogo-cammino summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabella-cammino {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 6px 0;
+}
+.tabella-cammino th,
+.tabella-cammino td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #e0d6c2;
+  text-align: center;
+}
+.tabella-cammino tr.urto td {
+  color: #c62828;
+  font-weight: 700;
+}
+.aggancio-riga {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}

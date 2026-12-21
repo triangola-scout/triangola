@@ -3,6 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.18.1 — in preparazione
+
+- **Fine missione: il cammino dell'esploratore.** Nelle missioni sul campo, quando l'esploratore arriva, sul suo telefono c'è la carta con il **cammino fatto davvero** (arancione, con il numero di ogni tratto; rosso dove ha sbattuto) e la **strada più corta** (verde, tratteggiata), più la tabella dei tratti: azimut, metri (e doppi passi), urti. Il navigatore non ce l'ha sul suo telefono: la si guarda insieme.
+- **Aggancio ai simboli**, per il navigatore: sotto la carta c'è «🧲 Aggancia al centro dei simboli». Acceso (come prima), un tocco vicino a un simbolo (entro 40 m) mette il goniometro o la retta proprio al centro; ora vale anche per le tappe. Si può spegnere, e resta come lo lasci.
+- **Correzione: ostacoli invisibili sulla carta.** Nelle missioni sul campo (dalla sezione 6 in poi) tra gli ostacoli messi a caso poteva capitare anche il «pendio troppo ripido» (⛰️), che sulla carta non si colora perché si deve capire dalle curve di livello. Così l'esploratore vedeva ostacoli che sul foglio del navigatore non c'erano, anche nelle carte senza curve (per esempio nella sezione 10). Ora gli ostacoli a caso sono solo laghi, rocce e rovi; i pendii ripidi nascono solo dalle curve di livello, nelle sezioni che le hanno. C'era dalla 0.9.0.
+
 ## 0.18.0 — in preparazione
 
 - **Sezione 14 nuova, «Le coordinate»** (reparto avanzato, noviziato e clan), con un motore nuovo (`js/motore/coordinate.js`: carta con il reticolo chilometrico numerato ai bordi, carta con meridiani e paralleli ogni primo e tacche ogni 30"):
@@ -16,6 +22,11 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Le sezioni dalla 14 in poi hanno un numero in più**: Altimetria 14 → 15, …, «Ritrovare il sentiero» 19 → 20; l'Approfondimento 20 → **21** (lezioni 20.k → 21.k), «Dal disegno alla carta reale» 21 → **22**. Aggiornati id, file, requisiti, testi, test d'ingresso, README e novità. Nell'Approfondimento le lezioni sulle coordinate rimandano alla sezione 14 per le basi.
 - **I progressi salvati si spostano da soli** (dati versione 8), e anche l'ultimo risultato del test d'ingresso (risultati versione 4: chi partiva dalla 14 o dopo ora parte dalla 14 nuova).
 - **Test d'ingresso aggiornato** (53 domande): le sezioni nell'ordine nuovo (11, 12, 13, 14); nella 6 si parla di «cartina disegnata»; nella 11 una domanda sulla carta in mano (si gira il polso); nella 12 la declinazione misurata sui meridiani e una domanda sulle righe accese (convergenza, declinazione o angolo rete–magnetico); nella 14 quattro domande: polari, prima la Est, dalle coordinate del GPS alle 6 cifre, gradi e primi.
+- **Dalla sezione 14 in poi le carte sono tutte vere, con il reticolo e le coordinate**:
+  - tutte le missioni e le prove delle sezioni 14–21 usano carte vere (reticolo girato per la convergenza, angolo rete–magnetico sotto la carta e schemino del margine); anche quelle che prima avevano il nord in alto senza correzioni (Marcia in salita, Scegli il passaggio, La strada breve, Tabella di marcia, Il corrimano, Mira di lato, e le missioni con il GPS dell'Approfondimento) e «Dove sono?» della 17;
+  - sulle carte ci sono il **reticolato UTM con le coordinate** ai bordi (al posto di lettere e numeri), anche in «Dove sono?», nella tabella di marcia, in «Sono qui: ti do le polari» e nell'allenamento sulla strada percorsa (17); segnando l'esploratore o la bandiera, sotto la carta compaiono le sue coordinate (a 6 cifre e complete);
+  - gli allenamenti che usano ancora un **disegno semplificato** (curve di livello e profili della 15, la pendenza della 16) lo dicono sotto il titolo: «Qui la carta è un disegno semplificato, senza reticolo e coordinate».
+- Teoria 17 e 19 aggiornate (carte vere, azimut corretto per l'angolo rete–magnetico); 21.6 e la prova dell'Approfondimento parlano di angolo rete–magnetico.
 - **Nei livelli si torna su**: con «Avanti →», «Bivio successivo ▶», «Prossimo sentiero ▶» e simili la pagina torna in alto, all'inizio della domanda nuova.
 
 ## 0.17.0 — in preparazione

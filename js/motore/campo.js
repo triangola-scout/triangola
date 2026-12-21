@@ -17,7 +17,7 @@
 
 import {norm} from "./direzioni.js";
 import {creaRilievo, quota, pendenza, isoipseSvg} from "./rilievo.js";
-import {convergenza, declinazione as declinazioneA, VIOLA} from "./nord.js";
+import {convergenza, declinazione as declinazioneA, VIOLA, BLU} from "./nord.js";
 
 export const CELLA = 100, N = 10, LATO = CELLA * N;
 export const LETTERE = "ABCDEFGHIJ";
@@ -84,7 +84,8 @@ export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi =
       punti.push({id: `b${i}`, ...p, alto: false, c, r: rr, ...centro(c, rr)});
     });
     // ostacoli a macchie
-    const tipi = Object.keys(OSTACOLI), obiettivo = Math.round(N * N * densita);
+    // solo gli ostacoli che si vedono sulla carta: il «ripido» (nascosto) nasce solo dalle curve di livello, più sotto
+    const tipi = Object.keys(OSTACOLI).filter(k => !OSTACOLI[k].nascosto), obiettivo = Math.round(N * N * densita);
     let pieni = 0, macchia = 0, guardia = 0;
     while (pieni < obiettivo && guardia++ < 3000){
       const sx = r.intero(N), sy = r.intero(N);
@@ -174,7 +175,10 @@ const libera = (campo, a, b) => {
 };
 
 // La strada più corta che evita gli ostacoli (tratti dritti che girano attorno agli spigoli)
-export function strada(campo, a, b){
+export function strada(campo, a, b){ return stradaPunti(campo, a, b).d; }
+
+// La strada più corta con i suoi punti: {d, punti: [a, …spigoli…, b]} (punti vuoto se non c'è strada)
+export function stradaPunti(campo, a, b){
   const nodi = [a, b], off = 6;
   for (let c = 0; c < N; c++) for (let r = 0; r < N; r++){
     const g = campo.griglia[c][r]; if (!g || g.tipo === "punto") continue;
@@ -183,7 +187,7 @@ export function strada(campo, a, b){
       if (!urtoIn(campo, p, 3)) nodi.push(p);
     }
   }
-  const n = nodi.length, D = Array(n).fill(Infinity), fatto = Array(n).fill(false);
+  const n = nodi.length, D = Array(n).fill(Infinity), fatto = Array(n).fill(false), prima = Array(n).fill(-1);
   D[0] = 0;
   for (let it = 0; it < n; it++){
     let u = -1;
@@ -193,10 +197,12 @@ export function strada(campo, a, b){
     for (let v = 0; v < n; v++){
       if (fatto[v]) continue;
       const w = D[u] + dist(nodi[u], nodi[v]);
-      if (w < D[v] && libera(campo, nodi[u], nodi[v])) D[v] = w;
+      if (w < D[v] && libera(campo, nodi[u], nodi[v])){ D[v] = w; prima[v] = u; }
     }
   }
-  return D[1];
+  const punti = [];
+  if (isFinite(D[1])) for (let k = 1; k >= 0; k = prima[k]){ punti.unshift(nodi[k]); if (k === 0) break; }
+  return {d: D[1], punti};
 }
 
 // Il minimo numero di tratti dritti per andare da a a b senza urti (grafo di visibilità
@@ -234,7 +240,9 @@ let contatore = 0;
 //   scala      es. 10000: al posto della barra in metri si scrive «Scala 1:10 000» (sezione 10)
 //   bandieraIcona  al posto di 🚩 (per esempio 🏠 il rifugio)
 //   utm        {e0, n0}: al posto di lettere e numeri, le coordinate UTM delle righe (ogni 100 m) ai bordi (sezione 21)
-export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null, bandieraIcona = "🚩", utm = null} = {}){
+//   percorsi  [{punti, colore, tratteggio, numeri}]  linee sopra la carta (la strada più corta, il cammino fatto);
+//              numeri: true = un cerchietto numerato dove finisce ogni tratto
+export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null, bandieraIcona = "🚩", utm = null, percorsi = []} = {}){
   const Y = y => LATO - y, id = `campo${++contatore}`;
   let s = `<svg viewBox="${-M} ${-M} ${LATO + 2 * M} ${LATO + 2 * M + 60}" class="campo-svg" role="img" aria-label="Carta del campo" font-family="system-ui, sans-serif">`;
   s += `<defs><clipPath id="${id}"><rect x="0" y="0" width="${LATO}" height="${LATO}"/></clipPath></defs>`;
@@ -254,8 +262,15 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
     for (const m of l.segni || []) s += `<text x="${f(m.x)}" y="${f(Y(m.y) + 18)}" font-size="${m.grande ? 56 : 44}" text-anchor="middle">${m.icona}</text>`;
   }
   for (let k = 0; k <= N; k++){
-    s += `<line x1="${k * CELLA}" y1="0" x2="${k * CELLA}" y2="${LATO}" stroke="#26241f" stroke-opacity=".3" stroke-width="2"/>`;
-    s += `<line x1="0" y1="${k * CELLA}" x2="${LATO}" y2="${k * CELLA}" stroke="#26241f" stroke-opacity=".3" stroke-width="2"/>`;
+    // sulle carte vere (dalla sezione 12) il reticolo è blu, come in tutti i disegni dei tre nord
+    const riga = campo.conv || utm ? `stroke="${BLU}" stroke-opacity=".45"` : `stroke="#26241f" stroke-opacity=".3"`;
+    s += `<line x1="${k * CELLA}" y1="0" x2="${k * CELLA}" y2="${LATO}" ${riga} stroke-width="2"/>`;
+    s += `<line x1="0" y1="${k * CELLA}" x2="${LATO}" y2="${k * CELLA}" ${riga} stroke-width="2"/>`;
+  }
+  for (const q of percorsi) if (q.punti.length > 1){
+    s += `<polyline points="${q.punti.map(p => `${f(p.x)},${f(Y(p.y))}`).join(" ")}" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>`;
+    s += `<polyline points="${q.punti.map(p => `${f(p.x)},${f(Y(p.y))}`).join(" ")}" fill="none" stroke="${q.colore}" stroke-width="7" ${q.tratteggio ? `stroke-dasharray="${q.tratteggio}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (q.numeri) q.punti.slice(1).forEach((p, i) => { s += `<circle cx="${f(p.x)}" cy="${f(Y(p.y))}" r="17" fill="${p.urto ? "#c62828" : q.colore}" stroke="#fff" stroke-width="4"/><text x="${f(p.x)}" y="${f(Y(p.y) + 8)}" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text>`; });
   }
   for (const t of tratti) if (t.length > 1) s += `<polyline points="${t.map(p => `${f(p.x)},${f(Y(p.y))}`).join(" ")}" fill="none" stroke="#c9581f" stroke-width="6" stroke-dasharray="14 10" stroke-linejoin="round"/>`;
   for (const rt of rette){

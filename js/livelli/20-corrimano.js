@@ -50,7 +50,7 @@ export const scenaLinea = ({tipo, distanza = [250, 450], segni = 2, verso = null
   return false;
 };
 
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "20.m1", ruotata: false, densita: .12, nascosta: true, titolo: "Il corrimano",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "20.m1", ruotata: "convergenza", densita: .12, nascosta: true, titolo: "Il corrimano",
   prepara: scenaLinea({tipo: "torrente"}), arrivo: "Ponte raggiunto",
   esploratore: {nebbia: 70, errore: 3, raggio: 30, bandieraVista: 45, bandieraIcona: "🌉"},
   istruzioniNav: campo => `L'esploratore si è perso nella nebbia: sai solo che è <b>a ${campo.lato}</b> del torrente. Non puoi triangolare (non vede i punti alti). Mandalo verso il <b>torrente</b>, che è lungo e non si può mancare: quando lo trova, fatti dire che cosa vede lì e guidalo lungo il torrente fino al ponte 🌉.`,

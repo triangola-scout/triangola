@@ -4,7 +4,7 @@
 import {missioneCampo} from "./campo-missione.js";
 import {mil} from "./21-comune.js";
 
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "21.4.m1", ruotata: false, densita: .14, lontana: 6, utm: true, titolo: "Ti mando le coordinate",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "21.4.m1", ruotata: "convergenza", densita: .14, lontana: 6, utm: true, titolo: "Ti mando le coordinate",
   cartaNav: {bandiera: false, segnaBandiera: true},
   istruzioniNav: "Sulla tua carta la bandiera <b>non c'è</b>: le sue coordinate UTM le ha l'esploratore. Fattele dettare, trova il punto sul reticolato (una riga ogni 100 m; i numeri blu ai bordi sono scritti una riga sì e una no) e segnalo con «🚩 Segna la bandiera». Poi con il goniometro dal pallino blu (dove parte l'esploratore) alla tua bandiera: azimut e metri.",
   istruzioniEsp: (campo, utm) => `Il capo ti ha mandato le coordinate della bandiera. <b>Dettale al navigatore</b>, cifra per cifra:

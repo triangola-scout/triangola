@@ -385,18 +385,19 @@ export const SEZIONI = [
     prima: [4, 7],
     teoria: '15.html',
     livelli: [
-      { id: '15.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5, gioco: '15-sali' },
-      { id: '15.a3', tipo: 'allenamento', titolo: 'Le forme del terreno', durata: 5, gioco: '15-forme' },
+      { id: '15.a1', tipo: 'allenamento', titolo: 'Sali o scendi?', durata: 5, gioco: '15-sali', disegno: true },
+      { id: '15.a3', tipo: 'allenamento', titolo: 'Le forme del terreno', durata: 5, gioco: '15-forme', disegno: true },
       {
         id: '15.a4',
         tipo: 'allenamento',
         titolo: 'Costruisci il profilo, punto per punto',
         durata: 10,
         gioco: '15-costruisci',
+        disegno: true,
       },
-      { id: '15.a2', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '15-profilo' },
-      { id: '15.a5', tipo: 'allenamento', titolo: 'Abbina profilo e montagna', durata: 5, gioco: '15-abbina' },
-      { id: '15.a6', tipo: 'allenamento', titolo: 'Trascina e abbina', durata: 5, gioco: '15-trascina' },
+      { id: '15.a2', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '15-profilo', disegno: true },
+      { id: '15.a5', tipo: 'allenamento', titolo: 'Abbina profilo e montagna', durata: 5, gioco: '15-abbina', disegno: true },
+      { id: '15.a6', tipo: 'allenamento', titolo: 'Trascina e abbina', durata: 5, gioco: '15-trascina', disegno: true },
       { id: '15.m1', tipo: 'missione', titolo: 'Marcia in salita', durata: 15, coppia: true, gioco: '15-salita' },
       { id: '15.m2', tipo: 'missione', titolo: 'In cima!', durata: 15, coppia: true, gioco: '15-cima' },
       {
@@ -417,7 +418,7 @@ export const SEZIONI = [
     prima: [15],
     teoria: '16.html',
     livelli: [
-      { id: '16.a1', tipo: 'allenamento', titolo: 'Calcola la pendenza', durata: 10, gioco: '16-pendenza' },
+      { id: '16.a1', tipo: 'allenamento', titolo: 'Calcola la pendenza', durata: 10, gioco: '16-pendenza', disegno: true },
       { id: '16.a2', tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '16-gradi' },
       { id: '16.a3', tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '16-reale' },
       { id: '16.m1', tipo: 'missione', titolo: 'Scegli il passaggio', durata: 15, coppia: true, gioco: '16-passaggio' },

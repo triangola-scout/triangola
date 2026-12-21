@@ -33,6 +33,8 @@ function domanda(r){
   const l = sentiero(r), scala = r.scegli([5000, 10000, 20000]), mPerCm = scala / 100;
   const v = 60 + 5 * r.intero(7), t = 6 + r.intero(Math.floor(Math.min(14, (lunghezza(l) - 150) / v - 6)));
   const d = v * t;
+  // carta con il reticolato UTM, come tutte dalla sezione 14
+  const utm = {e0: (355 + r.intero(30)) * 1000 + r.intero(10) * 100, n0: (4640 + r.intero(25)) * 1000 + r.intero(10) * 100};
   const campo = {X: 0, D: 0, griglia: Array.from({length: N}, () => Array(N).fill(null)), punti: [], linee: [l], partenza: l.punti[0], bandiera: l.punti[0]};
   return {
     testo: `Sei partito dal parcheggio 🅿️ lungo il sentiero. Cammini a <b>${v} m al minuto</b> e sono passati <b>${t} minuti</b> di cammino. <b>Tocca la carta dove sei.</b>`,
@@ -44,7 +46,7 @@ function domanda(r){
         <div class="righello-tasti centro"><button class="btn piccolo" id="annulla">↶ Togli l'ultimo punto</button><button class="btn piccolo" id="ricomincia">↺ Ricomincia</button></div>`;
       const box = corpo.querySelector(".campo-box"), lettura = corpo.querySelector(".misura-letta"), tasti = corpo.querySelector(".righello-tasti");
       let modo = "righello", finito = false;
-      box.innerHTML = campoSvg(campo, {partenza: false, bandiera: false, scala, segni: [{...l.punti[0], testo: "🅿️", grande: true}]});
+      box.innerHTML = campoSvg(campo, {partenza: false, bandiera: false, scala, utm, segni: [{...l.punti[0], testo: "🅿️", grande: true}]});
       const svg = box.querySelector("svg");
       const rig = righello(svg, {scala, onCambia: ({pezzi, totale, punti}) => {
         if (modo !== "righello") return;
@@ -70,7 +72,7 @@ function domanda(r){
         if (v0.d > 60){ lettura.innerHTML = "📍 Tocca un punto <b>sul sentiero</b>."; return; }
         finito = true; rig.nascondi(); tasti.hidden = true;
         const fatti = lungoLinea(l, p), giusto = puntoLungo(l, d), err = Math.abs(fatti - d);
-        box.innerHTML = campoSvg(campo, {partenza: false, bandiera: false, scala, segni: [{...l.punti[0], testo: "🅿️", grande: true}, {...v0.p, testo: "📍"}, {...giusto, testo: "✅", grande: true}]});
+        box.innerHTML = campoSvg(campo, {partenza: false, bandiera: false, scala, utm, segni: [{...l.punti[0], testo: "🅿️", grande: true}, {...v0.p, testo: "📍"}, {...giusto, testo: "✅", grande: true}]});
         rispondi(err <= Math.max(60, d * .08), `${v} × ${t} = <b>${num(d)} m</b> lungo il sentiero. Con la scala 1:${scala.toLocaleString("it-IT")} 1 cm = ${num(mPerCm)} m, quindi sulla carta sono <b>${cm1(d / mPerCm)} cm</b>. Il tuo segno 📍 è a ${num(Math.round(fatti / 10) * 10)} m dal parcheggio; il punto giusto è ✅.`);
       });
     },
