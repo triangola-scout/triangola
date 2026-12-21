@@ -13,6 +13,7 @@ import {tastierino} from "./tasti.js";
 import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, LINEE, frecciaSvg, incrocioLinee, quotaIn, vicinoLinea} from "./campo.js";
 import {salita as pendioTra, quota as quotaR} from "./rilievo.js";
 import {scheminoHtml} from "./nord.js";
+import {norm} from "./direzioni.js";
 
 const tre = g => String(Math.round(g) % 360).padStart(3, "0");
 const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
@@ -23,6 +24,10 @@ const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
 // utm: {e0, n0} la carta ha il reticolato con le coordinate UTM (sezione 21)
 // segnaPunti: [{icona, nome}] in più uno strumento per segnare ciascuno di questi punti (per esempio le tappe
 //             date con le coordinate); il goniometro si aggancia anche a loro
+// l'aggancio ai simboli, acceso o spento, resta com'era (per tutte le missioni)
+const AGGANCIO = "triangola.aggancio";
+const agganciaSi = () => { try { return localStorage.getItem(AGGANCIO) !== "0"; } catch (e) { return true; } };
+
 export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, rette = false, esploratore = true, scala = null, segnaBandiera = false, fissi = [], bandieraIcona = "🚩", utm = null, segnaPunti = []} = {}){
   let modo = "goniometro", gon = {a: null, b: null}, marcatore = null, lineeTracciate = [], puntoRetta = null, bandieraSegnata = null;
   const puntiSegnati = segnaPunti.map(() => null);
@@ -31,14 +36,18 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
   el.innerHTML = `<div class="carta-nav">
       <div class="schede strumenti">${strumenti.map(([m, t]) => `<button class="btn" data-m="${m}">${t}</button>`).join("")}</div>
       <div class="campo-box"></div>
+      <p class="centro aggancio-riga"><label><input type="checkbox" class="aggancio"${agganciaSi() ? " checked" : ""}> 🧲 Aggancia al centro dei simboli</label></p>
       <div class="lettura" aria-live="polite"></div>
       <div class="retta-box"></div>
       <div class="rette-elenco"></div>
       ${campo.conv ? `<details class="freccia-pannello" open><summary>🧭 Lo schemino del margine di questa carta</summary>${scheminoHtml(campo.X, campo.D)}</details>` : campo.X || campo.D ? `<details class="freccia-pannello" open><summary>🧭 La freccia del nord${campo.D ? " (e del nord magnetico)" : ""} di questa carta, sul goniometro</summary><div class="freccia-box">${frecciaSvg(campo.X, campo.D)}</div></details>` : ""}
     </div>`;
   const box = el.querySelector(".campo-box"), lettura = el.querySelector(".lettura");
+  el.querySelector(".aggancio").onchange = e => { try { localStorage.setItem(AGGANCIO, e.target.checked ? "1" : "0"); } catch (x) {} };
+  // l'aggancio: un tocco vicino (entro 40 m) a un simbolo va proprio al suo centro; si può spegnere
   const aggancio = p => {
-    const punti = [...campo.punti, ...(partenza ? [campo.partenza] : []), ...(bandiera ? [campo.bandiera] : []), ...(marcatore ? [marcatore] : []), ...(bandieraSegnata ? [bandieraSegnata] : []), ...puntiSegnati.filter(Boolean)];
+    if (!el.querySelector(".aggancio").checked) return p;
+    const punti = [...campo.punti, ...fissi, ...(partenza ? [campo.partenza] : []), ...(bandiera ? [campo.bandiera] : []), ...(marcatore ? [marcatore] : []), ...(bandieraSegnata ? [bandieraSegnata] : []), ...puntiSegnati.filter(Boolean)];
     let migliore = null;
     for (const q of punti){ const d = dist(p, q); if (d < 40 && (!migliore || d < migliore.d)) migliore = {q, d}; }
     return migliore ? {x: migliore.q.x, y: migliore.q.y} : p;
@@ -182,7 +191,7 @@ export function marciaEsploratore(el, campo, {seme = "campo", passo = null, part
     tratti++; metri += ris.fatti;
     if (ris.urto) urti++;
     const da = {...pos};
-    pos = ris.pos; percorso.push({...pos});
+    pos = ris.pos; percorso.push({...pos, az: norm(Math.round(dir - D)), metri: ris.fatti, passi: passo ? n : null, urto: ris.urto || null, linea: ris.linea ? true : false});
     if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.pos = {...pos};   // solo per i test automatici
     $(".m-tratti").textContent = tratti; $(".m-urti").textContent = urti; $(".m-metri").textContent = Math.round(metri);
     const d = dist(pos, campo.bandiera);

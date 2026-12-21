@@ -17,6 +17,7 @@ export const NOVITA = [
   {
     versione: '0.18.1',
     data: '',
+    testo: 'A fine missione l\'esploratore vede sulla carta il <b>cammino che ha fatto</b> e la <b>strada più corta</b>, con il riepilogo dei tratti. Il navigatore può spegnere l\'<b>aggancio</b> al centro dei simboli.',
     altro: ['Corretto: nelle missioni sul campo l\'esploratore poteva incontrare pendii ripidi (⛰️) che sulla carta del navigatore non c\'erano. Ora quello che vede l\'esploratore è sempre anche sulla carta.'],
   },
   {

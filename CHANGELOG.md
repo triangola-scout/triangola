@@ -5,6 +5,8 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.18.1 — in preparazione
 
+- **Fine missione: il cammino dell'esploratore.** Nelle missioni sul campo, quando l'esploratore arriva, sul suo telefono c'è la carta con il **cammino fatto davvero** (arancione, con il numero di ogni tratto; rosso dove ha sbattuto) e la **strada più corta** (verde, tratteggiata), più la tabella dei tratti: azimut, metri (e doppi passi), urti. Il navigatore non ce l'ha sul suo telefono: la si guarda insieme.
+- **Aggancio ai simboli**, per il navigatore: sotto la carta c'è «🧲 Aggancia al centro dei simboli». Acceso (come prima), un tocco vicino a un simbolo (entro 40 m) mette il goniometro o la retta proprio al centro; ora vale anche per le tappe. Si può spegnere, e resta come lo lasci.
 - **Correzione: ostacoli invisibili sulla carta.** Nelle missioni sul campo (dalla sezione 6 in poi) tra gli ostacoli messi a caso poteva capitare anche il «pendio troppo ripido» (⛰️), che sulla carta non si colora perché si deve capire dalle curve di livello. Così l'esploratore vedeva ostacoli che sul foglio del navigatore non c'erano, anche nelle carte senza curve (per esempio nella sezione 10). Ora gli ostacoli a caso sono solo laghi, rocce e rovi; i pendii ripidi nascono solo dalle curve di livello, nelle sezioni che le hanno. C'era dalla 0.9.0.
 
 ## 0.18.0 — in preparazione

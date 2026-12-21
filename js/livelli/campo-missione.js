@@ -27,7 +27,7 @@
 //     cartaNav    opzioni in più per la carta del navigatore (per esempio {bandiera: false, segnaBandiera: true})
 
 import {generatore} from "../motore/caso.js";
-import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
+import {creaCampo, strada, stradaPunti, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra, campoSvg, OSTACOLI} from "../motore/campo.js";
 import {cartaNavigatore, marciaEsploratore} from "../motore/missione.js";
 import {nomeAngolo} from "../motore/nord.js";
 
@@ -88,6 +88,26 @@ function latoLibero(campo, colpo, celle, lato){
   return false;
 }
 
+// A fine missione, sul telefono dell'esploratore: la carta con la strada più corta (verde, tratteggiata) e il cammino
+// fatto davvero (arancione, con i numeri dei tratti; rosso dove c'è stato un urto), più il riepilogo dei tratti.
+function riepilogo(campo, percorso = [], {utm = null, scala = null, passi = false, bandieraIcona = "🚩"} = {}){
+  if (percorso.length < 2) return "";
+  const giro = [percorso[0], ...(campo.tappe || [campo.bandiera])];
+  const corta = [];
+  for (let i = 0; i + 1 < giro.length; i++){ const s = stradaPunti(campo, giro[i], giro[i + 1]).punti; corta.push(...(i ? s.slice(1) : s)); }
+  const carta = campoSvg(campo, {partenza: true, bandiera: !campo.tappe, bandieraIcona, scala, utm,
+    segni: (campo.tappe || []).map(t => ({...t, testo: t.icona || "🚩", grande: true})),
+    percorsi: [{punti: corta, colore: "#2e7d32", tratteggio: "4 14"}, {punti: percorso, colore: "#c9581f", numeri: true}]});
+  const tre = g => String(g).padStart(3, "0");
+  const righe = percorso.slice(1).map((p, i) => `<tr${p.urto ? ' class="urto"' : ""}><td>${i + 1}</td><td>${tre(p.az)}°</td><td>${Math.round(p.metri)} m${p.passi ? ` <span class="hint">(${p.passi} d.p.)</span>` : ""}</td><td>${p.urto ? `${OSTACOLI[p.urto] ? OSTACOLI[p.urto].icona : "🚧"} urto` : p.linea ? "fermo sulla linea" : "✓"}</td></tr>`).join("");
+  return `<details class="riepilogo-cammino" open><summary>🗺️ Il cammino dell'esploratore e la strada più corta</summary>
+      <div class="campo-box">${carta}</div>
+      <p class="legenda-nord"><span><i style="background:#c9581f"></i>il cammino fatto (i numeri sono i tratti)</span><span><i class="tratt" style="border-color:#2e7d32"></i>la strada più corta</span></p>
+      <table class="tabella-cammino"><thead><tr><th>Tratto</th><th>Azimut</th><th>${passi ? "Metri (doppi passi)" : "Metri"}</th><th></th></tr></thead><tbody>${righe}</tbody></table>
+      <p class="hint">Fai vedere questa carta anche al navigatore: sul suo telefono non c'è.</p>
+    </details>`;
+}
+
 // Il reticolato UTM della carta (uguale sui due telefoni): {e0, n0, fuso}
 export function utmPer(prefisso, codice){
   const ru = generatore(`${prefisso}-${codice}-utm`);
@@ -144,7 +164,7 @@ export function missioneCampo(el, api, opz){
       t.classList.toggle("oltre", minuti() > prova.minuti);
     }, 1000);
   }
-  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {...(opz.esploratore || {}), gps: utm && opz.gps ? {...utm, errore: 8} : null, tappe: campo.tappe || null, seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri}) => {
+  marciaEsploratore(el.querySelector(".esp-marcia"), campo, {...(opz.esploratore || {}), gps: utm && opz.gps ? {...utm, errore: 8} : null, tappe: campo.tappe || null, seme: `${api.codice}-vista`, passo: passi ? passo : null, inizio, linea: opz.aggira ? {da: campo.partenza, a: campo.bandiera} : null, onArrivo: ({tratti, urti, metri, percorso}) => {
     const rapporto = metri / minimo;
     let stelle = rapporto <= 1.3 && urti <= 1 ? 3 : rapporto <= 1.8 && urti <= 3 ? 2 : 1;
     let superato = true, extra = "";
@@ -154,6 +174,6 @@ export function missioneCampo(el, api, opz){
       if (prova.minuti) extra += ` Tempo: <b>${fmt(m)}</b>.`;
       if (!superato){ stelle = 0; extra += ` Per la prova servono ${[prova.tratti != null ? `al massimo ${prova.tratti} tratti` : "", prova.urti != null ? `al massimo ${prova.urti} ${prova.urti === 1 ? "urto" : "urti"}` : "", prova.minuti ? `al massimo ${prova.minuti} minuti` : ""].filter(Boolean).join(", ")}.`; }
     }
-    api.fine({stelle, superato, messaggio: `${opz.arrivo || "Bandiera raggiunta"} in <b>${tratti} ${tratti === 1 ? "tratto" : "tratti"}</b>, con ${urti} ${urti === 1 ? "urto" : "urti"} e ${Math.round(metri)} m di cammino (la strada più corta era di circa ${Math.round(minimo / 10) * 10} m).${extra}`});
+    api.fine({stelle, superato, extra: riepilogo(campo, percorso, {utm, scala, passi, bandieraIcona: (opz.esploratore || {}).bandieraIcona}), messaggio: `${opz.arrivo || "Bandiera raggiunta"} in <b>${tratti} ${tratti === 1 ? "tratto" : "tratti"}</b>, con ${urti} ${urti === 1 ? "urto" : "urti"} e ${Math.round(metri)} m di cammino (la strada più corta era di circa ${Math.round(minimo / 10) * 10} m).${extra}`});
   }});
 }
