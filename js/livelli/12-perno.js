@@ -54,7 +54,7 @@ export function prepara(r) {
 }
 
 // la scena: la carta, i meridiani, le lettere, il perno e la bussola girata di B intorno al perno
-function scena(st, { finale = false } = {}) {
+export function scena(st, { finale = false } = {}) {
   const { terr, perno, mete, g, B, su } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
   let carta = cartaSvg(terr, { scala: 25000 }).replace(/<\/svg>$/, '');
   // i meridiani: righe blu verso il nord della carta
