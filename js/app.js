@@ -51,7 +51,7 @@ function paginaHome() {
   const gruppi = ['lupetti', 'reparto', 'clan'];
   let h = `<section class="intro">
       <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Venti sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
+      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Ventidue sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
     </section>
@@ -377,8 +377,7 @@ function vai() {
   else if (parti[0] === 'novita') {
     dove = 'novità';
     paginaNovita(main());
-  }
-  else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
+  } else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
   else if (parti[0] === 'calibra' && parti[2] === 'disegno' && carta(parti[1])) {
     dove = 'disegno carta';
