@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.10 — in preparazione
+
+- **Sezione 12**, «Traccia l'azimut sulla carta» (12.a7): l'ago ora **non serve davvero**. La carta è appoggiata come capita, **non orientata**: il nord vero, dove punta l'ago, è girato di almeno 40° rispetto al nord della carta, così con la bussola messa bene l'ago non è mai nella casa. Nella prima domanda c'è scritto chiaro: **non mettere l'ago nella casa**, conta solo la N della ghiera verso il nord della carta (l'ago finisce nella casa da solo solo se prima si è orientata la carta). Se lo si mette nella casa, la risposta spiega l'errore. Anche la teoria della sezione 12 lo dice.
+
 ## 0.13.9 — in preparazione
 
 - **Sezione 12**, «Traccia l'azimut sulla carta» (12.a7):

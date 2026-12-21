@@ -6,7 +6,9 @@
 //      e giri TUTTA la bussola intorno al perno finché le linee della capsula sono parallele ai meridiani blu
 //      della carta, con la N della ghiera verso l'alto (il nord della carta);
 //   3. la freccia di direzione ora segue l'azimut: tocchi il luogo (A, B, C…) dove arriva.
-// L'ago non conta: qui la bussola fa da goniometro (sulla carta il nord è in alto, senza declinazione).
+// L'ago non conta: qui la bussola fa da goniometro. La carta è appoggiata come capita, NON orientata: il nord vero
+// (dove punta l'ago) è girato di 40°–320° rispetto al nord della carta, così l'ago non finisce mai nella casa quando
+// la bussola è messa bene. Mettere l'ago nella casa sarebbe un errore (lo si fa solo se prima si è orientata la carta).
 // Nella 4ª e nella 5ª domanda c'è la declinazione: l'azimut l'hai misurato sul posto con la bussola (magnetico);
 // sulla carta si traccia quello vero: con la declinazione est si aggiunge, con quella ovest si toglie.
 // 5 domande, se ne superano con 4 giuste. Ogni domanda: ghiera entro 2°, linee parallele entro 3°, luogo giusto.
@@ -44,7 +46,9 @@ function prepara(r) {
     for (const l of altri) if (scelti.every((s) => Math.abs(rel(azimut(perno, s) - azimut(perno, l))) >= 25)) scelti.push(l);
     if (scelti.length < 3) continue;
     const mete = scelti.slice(0, 4).map((l, i) => ({ ...l, lettera: LETTERE[i], az: azimut(perno, l) }));
-    return { terr, perno, mete, meta: r.scegli(mete), g: 5 * r.intero(72), B: 5 * r.intero(72), su: false };
+    // il nord vero rispetto alla carta (la carta non è orientata): lontano almeno 40° dal nord della carta
+    const nordVero = 40 + 5 * r.intero(57);
+    return { terr, perno, mete, meta: r.scegli(mete), g: 5 * r.intero(72), B: 5 * r.intero(72), su: false, nordVero };
   }
   throw new Error('carta non trovata');
 }
@@ -58,7 +62,7 @@ function scena(st, { finale = false } = {}) {
   // il bordo della linea di direzione che continua sulla carta (la riga a matita), e la bussola: solo se è appoggiata
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
   // la bussola: il perno (in fondo alla linea di direzione) sta sul luogo dove sei
-  const bus = bussolaSvg({ ago: rel(-B), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const bus = bussolaSvg({ ago: rel(st.nordVero - B), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)}) scale(${S}) translate(0 ${-PERNO_Y})" opacity=".93">${bus}</g>`;
   // le lettere sopra la bussola, così non le copre mai
   let sopra = '';
@@ -70,7 +74,7 @@ function scena(st, { finale = false } = {}) {
   carta += `<circle cx="${f(P.x)}" cy="${f(P.y)}" r="1.3" fill="#26241f" stroke="#fff" stroke-width=".4"/><text x="${f(P.x)}" y="${f(P.y - 2)}" font-size="4" text-anchor="middle">📌</text>`;
   const svg = carta + '</svg>';
   // la bussola in mano (non ancora appoggiata): nella lente, dritta, per impostare l'indice
-  if (!su) return { svg, lente: bussolaSvg({ ago: 0, ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/viewBox="[^"]*"/, 'viewBox="-68 -43 136 136"') };
+  if (!su) return { svg, lente: bussolaSvg({ ago: rel(st.nordVero), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/viewBox="[^"]*"/, 'viewBox="-68 -43 136 136"') };
   // la lente: la capsula ingrandita, con la bussola dritta (così si legge l'indice e si vedono le linee e i meridiani)
   const rad = (B * Math.PI) / 180, d = (25 - PERNO_Y) * S; // il centro della capsula, lungo la linea di direzione
   const cx = P.x - d * Math.sin(rad), cy = P.y + d * Math.cos(rad);
@@ -88,7 +92,7 @@ function domanda(r, i) {
     ? `${maiuscola(da(st.perno.nome))} 📌, sul posto, con la bussola hai misurato <b>${tre(mag)}°</b> (azimut magnetico). La declinazione è di <b>${nomeD}</b>: sulla carta si traccia l'azimut vero.${i === 3 ? ' Dalla bussola alla carta: con la declinazione est si <b>aggiunge</b>, con quella ovest si <b>toglie</b>.' : ''} Dove arrivi?`
     : `${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(m.az)}°</b>: dove arrivi?`;
   return {
-    testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele ai meridiani blu, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione. ' : ''}${chiede}`,
+    testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele ai meridiani blu, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione.<br><b>⚠️ L\'ago qui non serve:</b> la carta non è orientata, è appoggiata come capita. <b>Non mettere l\'ago nella casa</b>: conta solo la N della ghiera verso il nord della carta. (L\'ago finisce nella casa da solo solo se prima hai orientato la carta.) ' : ''}${chiede}`,
     disegna(corpo, rispondi) {
       corpo.innerHTML = `<div class="orienta-box perno-box"></div>
         <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
@@ -123,6 +127,7 @@ function domanda(r, i) {
         if (!st.su) spiega = 'La bussola non era appoggiata sulla carta: premi «📌 Appoggia la bussola» e girala sul perno.';
         else if (eG > 2 && D && scarto(st.g, mag) <= 2) spiega = `All'indice c'era l'azimut magnetico, ${tre(mag)}°. Sulla carta, con la declinazione di ${nomeD}, è ${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° = <b>${tre(m.az)}°</b>.`;
         else if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° di declinazione)` : ''}: prima si imposta l'azimut sulla ghiera.`;
+        else if (eN > 3 && scarto(st.nordVero - st.B, -st.g) <= 8) spiega = `Hai messo l'ago nella casa: ma la carta non è orientata, e l'ago punta al nord vero, non al nord della carta. Qui l'ago non serve: le linee della capsula vanno parallele ai meridiani, con la N della ghiera in alto.`;
         else if (eN > 150) spiega = 'La N della ghiera era in basso: le linee erano parallele, ma la freccia puntava dalla parte opposta. La N della ghiera va verso il nord della carta, in alto.';
         else if (eN > 3) spiega = `Le linee della capsula non erano parallele ai meridiani (storte di ${Math.round(eN)}°): gira la bussola sul perno finché lo sono, con la N in alto.`;
         else if (scelta !== m) spiega = `Bussola a posto! Ma la freccia di direzione (e la riga arancione) arrivava su ${m.lettera}, ${m.nome}.`;

@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.10',
+    data: '',
+    testo: 'In «Traccia l\'azimut sulla carta» la carta non è orientata: l\'ago non serve, e non va messo nella casa.',
+    rifatti: ['12.a7'],
+  },
+  {
     versione: '0.13.9',
     data: '',
     testo: 'In «Traccia l\'azimut sulla carta» la bussola si appoggia sul punto e si ferma con il perno quando sei pronto, e nelle ultime domande c\'è la declinazione.',
