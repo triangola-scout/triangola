@@ -35,13 +35,15 @@ export const parte = id => PARTI.find(p => p.id === id);
 const CY = 25;            // centro della ghiera
 const R_GHIERA = 59, R_CAPSULA = 39;
 
-export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false} = {}){
+// trasparente (di solito sì, in tutti i livelli): la basetta e il fondo della capsula si vedono attraverso, come una bussola vera
+// (restano il bordo, la ghiera, le linee meridiane, la casa e l'ago). trasparente: false per il disegno pieno di prima.
+export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true} = {}){
   const c = (id, normale) => colori[id] || normale;
   const tocca = id => parti ? ` data-parte="${id}" class="parte"` : ` data-pz="${id}"`;
   const spesso = id => colori[id] ? 3 : 0;
   let s = `<svg viewBox="-72 -114 144 222" class="bussola-svg" role="img" aria-label="Bussola da orientamento">`;
   // basetta
-  s += `<rect${tocca("basetta")} x="-62" y="-108" width="124" height="208" rx="12" fill="${c("basetta", "#e3eef5")}" stroke="#26241f" stroke-width="1.4"/>`;
+  s += `<rect${tocca("basetta")} x="-62" y="-108" width="124" height="208" rx="12" fill="${c("basetta", trasparente ? "rgba(214,232,242,0.16)" : "#e3eef5")}" stroke="#26241f" stroke-width="1.4"/>`;
   // righello sul bordo sinistro
   s += `<g${tocca("righello")}><rect x="-62" y="-100" width="11" height="192" fill="${colori.righello ? colori.righello : "transparent"}" opacity="${colori.righello ? .55 : 1}"/>`;
   for (let y = -96; y <= 88; y += 6) s += `<line x1="-62" y1="${y}" x2="${(y + 96) % 30 === 0 ? -53 : -57}" y2="${y}" stroke="#26241f" stroke-width=".8"/>`;
@@ -50,7 +52,10 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gra
   s += `<g${tocca("freccia")}><polygon points="0,-104 14,-78 5,-78 5,-58 -5,-58 -5,-78 -14,-78" fill="${c("freccia", "#c9581f")}" stroke="${colori.freccia ? "#26241f" : "none"}" stroke-width="${spesso("freccia")}"/></g>`;
   s += `<line x1="0" y1="-58" x2="0" y2="${CY - R_GHIERA - 8}" stroke="#c9581f" stroke-width="1.5" stroke-dasharray="3 3" pointer-events="none"/>`;
   // ghiera (gira: la lettura «ghiera» sta in alto, all'indice)
-  s += `<g${tocca("ghiera")}><circle cx="0" cy="${CY}" r="${R_GHIERA}" fill="${c("ghiera", "#26241f")}"/></g>`;
+  // la ghiera: con la bussola trasparente è un anello (dentro si vede attraverso la capsula), altrimenti un disco
+  s += trasparente
+    ? `<g${tocca("ghiera")}><circle cx="0" cy="${CY}" r="${(R_GHIERA + R_CAPSULA) / 2}" fill="none" stroke="${c("ghiera", "#26241f")}" stroke-width="${R_GHIERA - R_CAPSULA}"/></g>`
+    : `<g${tocca("ghiera")}><circle cx="0" cy="${CY}" r="${R_GHIERA}" fill="${c("ghiera", "#26241f")}"/></g>`;
   s += `<g transform="rotate(${-ghiera} 0 ${CY})" pointer-events="none">`;
   const bianco = colori.ghiera ? "#26241f" : "#fff";
   if (gradi){
@@ -79,7 +84,7 @@ export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gra
   // indice: il segno in alto sulla ghiera
   s += `<g${tocca("indice")}><circle cx="0" cy="${CY - R_GHIERA - 4}" r="8" fill="${colori.indice ? colori.indice : "transparent"}"/><polygon points="-5,${CY - R_GHIERA - 8} 5,${CY - R_GHIERA - 8} 0,${CY - R_GHIERA}" fill="#c9581f" stroke="#26241f" stroke-width="${colori.indice ? 1 : 0}"/></g>`;
   // capsula, linee meridiane e casa (girano con la ghiera)
-  s += `<circle cx="0" cy="${CY}" r="${R_CAPSULA}" fill="#f4f9fb" pointer-events="none"/>`;
+  s += `<circle cx="0" cy="${CY}" r="${R_CAPSULA}" fill="${trasparente ? "rgba(244,249,251,0.12)" : "#f4f9fb"}" pointer-events="none"/>`;
   s += `<g transform="rotate(${-ghiera} 0 ${CY})">`;
   s += `<g${tocca("meridiane")}>`;
   for (const x of [-24, -12, 12, 24]){

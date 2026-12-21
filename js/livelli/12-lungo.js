@@ -79,7 +79,7 @@ function scena(st, finale = null){
   // il bordo della bussola che continua sull'erba
   s += `<g transform="rotate(${f(B)})"><line x1="0" y1="-100" x2="0" y2="-290" stroke="#c9581f" stroke-width="2.5" stroke-dasharray="9 6" opacity=".9"/></g>`;
   s += `<g transform="rotate(${f(B)}) translate(${LATO} -50)"><svg x="${-72 * k}" y="${-114 * k}" width="${144 * k}" height="${222 * k}" viewBox="-72 -114 144 222" overflow="visible">`;
-  let bus = bussolaSvg({ago: norm(nord + b.D - B), ghiera: g, gradi: true, colori: {meridiane: "#1f78c8"}}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  let bus = bussolaSvg({ago: norm(nord + b.D - B), ghiera: g, gradi: true, colori: {meridiane: "#1f78c8"}, trasparente: true}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
   // la tacca della declinazione: sotto l'ago (che è l'ultima cosa disegnata), D gradi dalla casa
   if (b.D && tacca){
     const segno = `<g transform="rotate(${f(b.D - g)} 0 25)" pointer-events="none"><line x1="0" y1="-12" x2="0" y2="19" stroke="#1f6fb3" stroke-width="2.2" stroke-dasharray="4 2.5"/><polygon points="0,-14 4,-7 -4,-7" fill="#1f6fb3"/></g>`;

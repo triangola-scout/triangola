@@ -62,8 +62,8 @@ function scena(st, { finale = false } = {}) {
   // il bordo della linea di direzione che continua sulla carta (la riga a matita), e la bussola: solo se è appoggiata
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
   // la bussola: il perno (in fondo alla linea di direzione) sta sul luogo dove sei
-  const bus = bussolaSvg({ ago: rel(st.nordVero - B), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-  if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)}) scale(${S}) translate(0 ${-PERNO_Y})" opacity=".93">${bus}</g>`;
+  const bus = bussolaSvg({ ago: rel(st.nordVero - B), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' }, trasparente: true }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)}) scale(${S}) translate(0 ${-PERNO_Y})">${bus}</g>`;
   // le lettere sopra la bussola, così non le copre mai
   let sopra = '';
   for (const m of mete) {
