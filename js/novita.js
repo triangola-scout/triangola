@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.9',
+    data: '',
+    testo: 'In «Traccia l\'azimut sulla carta» la bussola si appoggia sul punto e si ferma con il perno quando sei pronto, e nelle ultime domande c\'è la declinazione.',
+    rifatti: ['12.a7'],
+  },
+  {
     versione: '0.13.8',
     data: '',
     testo: 'Un allenamento nuovo nella sezione 12: la bussola come goniometro, girata sul perno per tracciare un azimut sulla carta.',

@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.9 — in preparazione
+
+- **Sezione 12**, «Traccia l'azimut sulla carta» (12.a7):
+  - all'inizio la bussola **non è sulla carta**: si vede tutta la carta, e la bussola ce l'hai in mano (nella 🔍 lente) per impostare l'azimut all'indice. Con **📌 Appoggia la bussola** si mette sul punto, con il fondo della linea di direzione **fermato dal perno**, e solo allora si gira sul perno; con **↩︎ Togli la bussola** la si toglie di nuovo. Se si risponde senza averla appoggiata, la risposta lo dice;
+  - oltre alla lente rotonda sulla capsula c'è la **lente sull'indice**, come nelle bussole della sezione 3, per leggere il grado esatto della ghiera;
+  - nella 4ª e nella 5ª domanda c'è la **declinazione**: l'azimut l'hai misurato sul posto con la bussola (magnetico) e sulla carta si traccia quello vero: con la declinazione est si aggiunge, con quella ovest si toglie (il promemoria c'è solo nella 4ª). Se all'indice resta l'azimut magnetico, la risposta mostra il conto giusto.
+
 ## 0.13.8 — in preparazione
 
 - **Test d'ingresso** («🧪 Da dove parto?») allineato ai livelli nuovi: cinque domande in più (da 38 a 43).
