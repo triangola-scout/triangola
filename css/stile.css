@@ -2248,3 +2248,19 @@ pre.codice {
   height: auto;
   border-radius: 8px;
 }
+
+/* Le coordinate (sezione 14) */
+.coord-box {
+  max-width: 440px;
+  margin: 0 auto 8px;
+}
+.coord-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.coord-box .coord-svg {
+  cursor: crosshair;
+}

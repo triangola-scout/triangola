@@ -1,9 +1,20 @@
-// Sezione 15 · Prova finale «Mai sopra il 30%» (in coppia): carta vera (reticolo girato per la convergenza), colline ripide;
-// nessun tratto sopra il 30% (al massimo 1 «urto»), in 7 tratti.
+// Sezione 15 · Prova finale «Missione con il rilievo» (in coppia): sul campo ci sono pendii troppo
+// ripidi per passare. Sulla carta NON sono colorati: si capiscono dalle curve di livello fitte.
+// La linea dritta tra partenza e bandiera ci passa sopra: bisogna girarci attorno.
+// Al massimo 6 tratti e 1 urto.
 import {missioneCampo} from "./campo-missione.js";
-import {drittoRipido, percorribile} from "./15-passaggio.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "15.p", ruotata: "convergenza", densita: .06, rilievo: {ripida: true, soglia: 99}, prova: {tratti: 7, urti: 1}, titolo: "Prova finale",
-  prepara: campo => drittoRipido(campo, 30) && percorribile(campo, 30),
-  esploratore: {altimetro: true, pendenzaMax: 30},
-  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>7 tratti al massimo</b>, senza passare su pendii più ripidi del <b>30%</b> (al massimo un errore). Con le curve ogni 10 m, il 30% vuol dire curve più vicine di circa 33 m.",
-  istruzioniEsp: "Segui il navigatore. Dopo ogni tratto vedi la pendenza più ripida che hai incontrato: sopra il 30% conta come un urto."});
+import {cammina, azimutTra, dist} from "../motore/campo.js";
+
+export const ripidiOk = (campo, min = 6, max = 22) => {
+  let n = 0;
+  for (const col of campo.griglia) for (const g of col) if (g && g.tipo === "ripido") n++;
+  if (n < min || n > max) return false;
+  const dritto = cammina(campo, campo.partenza, azimutTra(campo, campo.partenza, campo.bandiera), dist(campo.partenza, campo.bandiera));
+  return dritto.urto === "ripido";
+};
+
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "15.p", ruotata: "convergenza", densita: .05, passi: true, rilievo: {ripida: true}, prova: {tratti: 6, urti: 1}, titolo: "Prova finale",
+  prepara: campo => ripidiOk(campo),
+  esploratore: {altimetro: true, salita: true},
+  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>6 tratti al massimo</b> e con <b>1 urto al massimo</b>. Attento: dove le curve di livello sono <b>fittissime</b> il pendio è troppo ripido e non si passa, anche se sulla carta non è colorato. Giraci attorno, e ricorda che in salita il passo si accorcia.",
+  istruzioniEsp: "Segui le indicazioni del navigatore, conta i doppi passi e tieni d'occhio l'altimetro. Se davanti c'è un pendio troppo ripido, ti fermi: diglielo."});

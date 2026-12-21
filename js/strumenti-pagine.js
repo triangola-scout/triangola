@@ -73,7 +73,7 @@ export function paginaTabella(main) {
       <p class="hint">Fatta con Triangola! · regola: 15 min/km + 15 min ogni 100 m di salita + 5 min ogni 100 m di discesa.</p>`;
   };
   main.innerHTML = `${indietro}<h2>📋 Tabella di marcia</h2>
-    <p class="hint">Scrivi le tappe: tempi, doppi passi e orari si calcolano da soli (sezione 18). Tutto resta salvato sul telefono. Alla fine puoi stamparla o salvarla in PDF.</p>
+    <p class="hint">Scrivi le tappe: tempi, doppi passi e orari si calcolano da soli (sezione 19). Tutto resta salvato sul telefono. Alla fine puoi stamparla o salvarla in PDF.</p>
     <div class="tm-campi tm-generale">
       <label>Uscita <input id="nome" value="${esc(T.nome)}" placeholder="Monte Velino"></label>
       <label>Partenza alle <input id="partenza" type="time" value="${esc(T.partenza)}"></label>
@@ -172,7 +172,7 @@ export function paginaProfilo(main) {
       <button class="btn piccolo" data-via="${i}" aria-label="Togli il punto ${i + 1}">🗑️</button></div>`).join('');
   };
   main.innerHTML = `${indietro}<h2>⛰️ Profilo altimetrico</h2>
-    <p class="hint">Scrivi i punti del percorso: quanti metri dalla partenza (misurati sulla carta, in orizzontale) e a che quota sono. Come costruirlo a mano: teoria della sezione 14. Tutto resta salvato sul telefono.</p>
+    <p class="hint">Scrivi i punti del percorso: quanti metri dalla partenza (misurati sulla carta, in orizzontale) e a che quota sono. Come costruirlo a mano: teoria della sezione 15. Tutto resta salvato sul telefono.</p>
     <label>Percorso <input id="nome" value="${esc(P.nome)}" placeholder="Rifugio – Monte Velino"></label>
     <div class="pr-punti"></div>
     <p class="centro"><button class="btn" id="aggiungi">➕ Aggiungi un punto</button> <button class="btn" id="daTabella">📋 Prendi dalla tabella di marcia</button></p>
@@ -246,13 +246,13 @@ const mil = (v) => Math.round(v).toLocaleString('it-IT').replace(/\./g, ' ');
 
 export function paginaGps(main) {
   main.innerHTML = `${indietro}<h2>📍 Dove sono</h2>
-    <p class="hint">La posizione del telefono in gradi e in coordinate <b>UTM</b>, pronte da riportare sul reticolato chilometrico della carta (lezioni 19.4 e 19.6). La posizione resta sul telefono: non si salva e non si manda a nessuno.</p>
+    <p class="hint">La posizione del telefono in gradi e in coordinate <b>UTM</b>, pronte da riportare sul reticolato chilometrico della carta (lezioni 21.4 e 19.6). La posizione resta sul telefono: non si salva e non si manda a nessuno.</p>
     <p class="centro"><button class="btn primario" id="dove">📍 Trova dove sono</button></p>
     <div class="gps-out" aria-live="polite"></div>
     <section class="scheda"><h3>Converti delle coordinate</h3>
       <div class="row"><label>Latitudine <input id="lat" inputmode="decimal" placeholder="42,0411"></label><label>Longitudine <input id="lon" inputmode="decimal" placeholder="13,4397"></label></div>
       <div class="gps-conv"></div></section>
-    <p class="hint">Il GPS usa il sistema <b>WGS84</b> (per chi cammina uguale all'ETRF2000 ufficiale). Se la tua carta è in <b>ED50</b> o <b>Gauss-Boaga</b>, i suoi numeri sono diversi anche di un centinaio di metri e più: guarda a margine della carta (lezione 19.5).</p>`;
+    <p class="hint">Il GPS usa il sistema <b>WGS84</b> (per chi cammina uguale all'ETRF2000 ufficiale). Se la tua carta è in <b>ED50</b> o <b>Gauss-Boaga</b>, i suoi numeri sono diversi anche di un centinaio di metri e più: guarda a margine della carta (lezione 21.5).</p>`;
   const mostra = (lat, lon, prec) => {
     const u = utm(lat, lon);
     return `<div class="gps-coord"><div><b>UTM</b> fuso <b>${u.fuso}${u.banda}</b></div>
@@ -330,7 +330,7 @@ export function paginaDeclinazione(main) {
       <div class="gps-grande">${Math.floor(t / 60)}°${String(t % 60).padStart(2, '0')}' ${verso}</div>
       <div>${g.toFixed(2).replace('.', ',')}° · cambia di <b>${va >= 0 ? '+' : '−'}${Math.abs(va)}' all'anno</b> (${va >= 0 ? 'verso Est' : 'verso Ovest'})</div>
       <div class="hint">Alla bussola = sulla carta ${g >= 0 ? '−' : '+'} ${Math.abs(g).toFixed(1).replace('.', ',')}° · sulla carta = alla bussola ${g >= 0 ? '+' : '−'} ${Math.abs(g).toFixed(1).replace('.', ',')}°</div>
-      ${r.fuoriValidita ? `<div class="msg avviso">Il modello vale dal ${EPOCA} al ${VALIDO_FINO - 1}: per altri anni il numero è solo una stima. Per una carta vecchia usa il valore stampato e la variazione annua (lezione 19.1).</div>` : ''}
+      ${r.fuoriValidita ? `<div class="msg avviso">Il modello vale dal ${EPOCA} al ${VALIDO_FINO - 1}: per altri anni il numero è solo una stima. Per una carta vecchia usa il valore stampato e la variazione annua (lezione 21.1).</div>` : ''}
       <p class="centro"><button class="btn" id="usa">✅ Usala negli strumenti</button></p></div>`;
     $('#usa').onclick = () => {
       try { localStorage.setItem(DECL, JSON.stringify({ gradi: Math.round(g * 10) / 10, nome: posto.nome || '', data: $('#data').value })); } catch (e) { /* niente */ }

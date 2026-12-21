@@ -3,6 +3,21 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.18.0 — in preparazione
+
+- **Sezione 14 nuova, «Le coordinate»** (reparto avanzato, noviziato e clan), con un motore nuovo (`js/motore/coordinate.js`: carta con il reticolo chilometrico numerato ai bordi, carta con meridiani e paralleli ogni primo e tacche ogni 30"):
+  - **teoria**: coordinate polari (dal punto noto, azimut e distanza; il reciproco), chilometriche UTM (prima la Est, poi la Nord; 4, 6 e 8 cifre; il romer; dalle coordinate del GPS alle 6 cifre), geografiche (latitudine e longitudine, gradi, primi e secondi o decimali, 1' ≈ 1,85 km), quale usare e quando (anche per chiamare il 112);
+  - allenamento **«Le coordinate polari»** (14.a1): dove arrivi, da lì a qui (il reciproco), misura con il goniometro le polari di un punto;
+  - allenamento **«Le coordinate chilometriche»** (14.a2): il quadretto a 4 cifre, le 6 cifre di un punto, tocca il punto delle 6 cifre, il quadretto diviso in 100 m come il romer, dalle coordinate complete alle 6 cifre;
+  - allenamento **«Le coordinate geografiche»** (14.a3): da gradi e primi a decimali e ritorno, leggi le coordinate di un punto, tocca il punto, latitudine e longitudine, quanto è lungo un primo;
+  - missione **«Tre punti a 6 cifre»** (14.m1, in coppia): il navigatore detta le coordinate di tre stelle, l'esploratore le segna su una carta senza stelle;
+  - missione **«Sono qui: ti do le polari»** (14.m2, in coppia): l'esploratore misura le sue polari da un punto noto, il navigatore lo ritrova sulla carta;
+  - prova finale **«La patente delle coordinate»** (14.p, da soli): 10 domande su polari, chilometriche e geografiche, 8 giuste.
+- **Le sezioni dalla 14 in poi hanno un numero in più**: Altimetria 14 → 15, …, «Ritrovare il sentiero» 19 → 20; l'Approfondimento 20 → **21** (lezioni 20.k → 21.k), «Dal disegno alla carta reale» 21 → **22**. Aggiornati id, file, requisiti, testi, test d'ingresso, README e novità. Nell'Approfondimento le lezioni sulle coordinate rimandano alla sezione 14 per le basi.
+- **I progressi salvati si spostano da soli** (dati versione 8), e anche l'ultimo risultato del test d'ingresso (risultati versione 4: chi partiva dalla 14 o dopo ora parte dalla 14 nuova).
+- **Test d'ingresso**: tre domande sulle coordinate (polari, prima la Est, gradi e primi).
+- **Nei livelli si torna su**: con «Avanti →», «Bivio successivo ▶», «Prossimo sentiero ▶» e simili la pagina torna in alto, all'inizio della domanda nuova.
+
 ## 0.17.0 — in preparazione
 
 - **Le righe si accendono e si spengono**: un motore nuovo (`js/motore/strati.js`) disegna una carta con tre famiglie di righe, da accendere e spegnere con tre tasti: il **reticolo** (blu), i **meridiani e i paralleli** (rosso) e le **linee magnetiche** (viola tratteggiato). Due viste: un **foglio** di carta topografica (angoli ingranditi per vederli) e un **fuso intero** visto da lontano, con i meridiani che si stringono verso il Polo e il reticolo dritto, parallelo al meridiano centrale.

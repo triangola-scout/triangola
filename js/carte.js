@@ -1,4 +1,4 @@
-// Le carte vere della sezione 21 «Dal disegno alla carta reale».
+// Le carte vere della sezione 22 «Dal disegno alla carta reale».
 // Ogni carta è un'immagine (in /carte) più la sua descrizione qui sotto. Le immagini NON si scaricano con il
 // sito: si scaricano solo quando si apre un livello che le usa, e chi gioca sceglie se tenerle offline.
 // Come aggiungere una carta, passo per passo: carte/LEGGIMI.md

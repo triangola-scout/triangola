@@ -4,7 +4,7 @@ Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per g
 
 Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti di riferimento, un **esploratore** è sul terreno con la sola bussola. Comunicando azimut e distanze, devono trovare dove si trova l'esploratore, dov'è il traguardo e la strada per arrivarci.
 
-Il percorso è diviso in **19 sezioni a difficoltà crescente**, più due sezioni speciali che si sbloccano giocando: l'Approfondimento e il passaggio alle carte vere. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
+Il percorso è diviso in **20 sezioni a difficoltà crescente**, più due sezioni speciali che si sbloccano giocando: l'Approfondimento e il passaggio alle carte vere. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
 | Fascia                                 | Sezioni                                                                                                                    |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -15,14 +15,14 @@ Il percorso è diviso in **19 sezioni a difficoltà crescente**, più due sezion
 
 ## Principi
 
-- Tutto aperto, tranne le sezioni speciali 20 (Approfondimento) e 20 (Dal disegno alla carta reale): se si salta avanti, il sito avvisa cosa conviene fare prima.
+- Tutto aperto, tranne le sezioni speciali 21 (Approfondimento) e 20 (Dal disegno alla carta reale): se si salta avanti, il sito avvisa cosa conviene fare prima.
 - Nessun account e nessun server: i progressi restano sul dispositivo di chi gioca.
 - Funziona nel browser, anche offline (PWA installabile).
 - Teoria breve e concreta: quanto basta per giocare e per uscire davvero con carta e bussola.
 
 ## Stato
 
-Versione **0.17.0**.
+Versione **0.18.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -34,17 +34,23 @@ Versione **0.17.0**.
 - **Sezioni 12 e 13 giocabili** («I tre nord: declinazione e convergenza», «Tecniche con bussola e carta»): nord della rete, nord vero e nord magnetico, la convergenza e lo **schemino del margine** con l'angolo rete–magnetico, e una carta con le righe da accendere e spegnere (reticolo, meridiani, linee magnetiche; anche un fuso intero visto da lontano); al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? La bussola come goniometro per tracciare un azimut sulla carta, «Che cima è quella?» (dal panorama alla carta) e «Dalla carta al terreno» (il contrario). Ogni esercizio va dal più facile (niente da correggere) all'angolo rete–magnetico scritto, fino allo schemino da leggere. Con queste il percorso del reparto è completo.
 - **Carte disegnate e carte vere**: fino alla sezione 10 ci sono anche cartine disegnate con la freccia del nord girata di molto; dalla 11 le carte sono come quelle vere, con il nord in alto e il reticolo girato di pochi gradi (la convergenza). Colori uguali in tutti i disegni: blu il reticolo, rosso ★ il nord vero, viola tratteggiato il nord magnetico.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
-- **Sezioni 14–19 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 19 sezioni è giocabile.
-- **Sezione speciale 20 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo e bussola con la vite della declinazione, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
-- **Sezione speciale 21 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 14. Le carte vere sono **immagini** (si parte dalla Marsica), descritte in `js/carte.js`, e **non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Ci sono gli allenamenti (legenda, dal disegno alla carta e dalla carta al disegno, scala, quote) e la missione «Triangolazione dal belvedere»; mancano ancora le carte vere per tutti i livelli, due missioni e la prova finale.
+- **Sezione 14 giocabile** («Le coordinate», per reparto avanzato, noviziato e clan): coordinate polari (azimut e distanza da un punto noto), chilometriche UTM (4 e 6 cifre, il romer) e geografiche (gradi, primi e secondi o decimali); due missioni in coppia («Tre punti a 6 cifre», «Sono qui: ti do le polari») e la prova finale a quiz «La patente delle coordinate».
+- **Sezioni 15–20 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 20 sezioni è giocabile.
+- **Sezione speciale 21 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo e bussola con la vite della declinazione, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
+- **Sezione speciale 22 «Dal disegno alla carta reale»**: si sblocca con le prove finali delle sezioni 10 e 15. Le carte vere sono **immagini** (si parte dalla Marsica), descritte in `js/carte.js`, e **non si scaricano con il sito**: solo quando si apre un livello che le usa, e per ognuna si sceglie se tenerla offline. Come aggiungere una carta: [carte/LEGGIMI.md](carte/LEGGIMI.md). Ci sono gli allenamenti (legenda, dal disegno alla carta e dalla carta al disegno, scala, quote) e la missione «Triangolazione dal belvedere»; mancano ancora le carte vere per tutti i livelli, due missioni e la prova finale.
 - **Strumenti 🧰** nell'intestazione:
   - in finestre flottanti: calcolatrice, scala, tempi di percorrenza, il mio passo, azimut (reciproco e declinazione), pendenza;
   - a pagina intera: la **Bussola da carta** per le carte di carta vere, con la fotocamera o appoggiando il telefono, anche con i TIFF ([guida](guide/bussola-da-carta.html)); la **tabella di marcia** e il **profilo altimetrico**, da stampare; il **Diario dei tratti** (cosa hai fatto davvero, dove sei, come tornare indietro); **Dove sono**, la posizione del GPS in coordinate UTM; l'**Altimetro**, la quota dal GPS con la taratura a una quota nota e la media di più letture; la **declinazione magnetica** per un posto e un giorno, con il World Magnetic Model 2025;
   - nei livelli c'è solo la calcolatrice. Nei livelli dove serve c'è il **righello a pezzi** (per misurare lungo un sentiero che curva).
-- **Profilo ↔ simbolo** (sezione 14): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
+- **Profilo ↔ simbolo** (sezione 15): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.18.0
+
+- **Sezione 14 nuova, «Le coordinate»**: polari, chilometriche e geografiche, con teoria, tre allenamenti, due missioni in coppia e la prova finale. Le sezioni dalla 14 in poi hanno un numero in più (Altimetria è la 15, l'Approfondimento la 21, le carte vere la 22); i progressi salvati si spostano da soli (dati versione 8).
+- Nei livelli, con «Avanti» la pagina torna su, all'inizio della domanda nuova.
 
 ### Novità della 0.17.0
 
@@ -59,12 +65,12 @@ Versione **0.17.0**.
 ### Novità della 0.15.0
 
 - **Sezione nuova «Le conoscenze dell'escursionista saggio»** (allora era la 13, dalla 0.16.0 è la 11): gli allenamenti sui sentieri spostati dalla vecchia 12, con una missione in coppia e una prova finale nuove.
-- **Le sezioni dalla 13 in poi hanno un numero in più**: la vecchia 13 «Altimetria» è la 14, …, «Ritrovare il sentiero» è la 19; l'Approfondimento è la sezione speciale 20 e le carte vere la 21. I progressi salvati si spostano da soli (dati versione 6).
+- **Le sezioni dalla 13 in poi hanno un numero in più**: la vecchia 13 «Altimetria» è la 14, …, «Ritrovare il sentiero» è la 19; l'Approfondimento è la sezione speciale 21 e le carte vere la 21. I progressi salvati si spostano da soli (dati versione 6).
 - Il test d'ingresso è aggiornato; nella teoria i riferimenti alle sezioni sono link.
 
 ### Novità della 0.14.0
 
-- Approfondimento, lezione 19.1 (dalla 0.15.0 è la 20.1): l'allenamento **«La bussola con la vite»**, con la vite della declinazione da regolare e la trappola della doppia correzione.
+- Approfondimento, lezione 21.1 (dalla 0.15.0 è la 20.1): l'allenamento **«La bussola con la vite»**, con la vite della declinazione da regolare e la trappola della doppia correzione.
 
 ### Novità della 0.13.2
 
@@ -125,7 +131,7 @@ js/csv.js               tabella di marcia in CSV (scrivere, leggere, scaricare)
 js/motore/wmm.js        World Magnetic Model 2025 (coefficienti di pubblico dominio, NOAA e BGS)
 guide/                  le guide scritte degli strumenti
 js/ricerca.js           la ricerca nella pagina iniziale
-js/carte.js             le carte vere della sezione 21: immagine, scala, nord, punti
+js/carte.js             le carte vere della sezione 22: immagine, scala, nord, punti
 carte/                  le immagini delle carte vere (con la guida LEGGIMI.md)
 js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
 teoria/NN.html          testo della teoria di ogni sezione (19-N.html: le lezioni dell'Approfondimento)
@@ -169,4 +175,4 @@ Puoi riusare e adattare tutto citando Triangola! e, per i testi, condividendo co
 
 Nella cartella `js/vendor/` ci sono librerie di altri, ognuna con la sua licenza (vedi `js/vendor/LEGGIMI.md`): UTIF.js e pako, tutte e due MIT, per leggere i file TIFF nella Bussola da carta.
 
-Le **carte vere** della sezione 21 hanno ognuna la sua fonte e la sua licenza: sono scritte in `js/carte.js` (campo `fonte`) e si vedono sotto ogni carta nel sito. Si aggiungono solo carte con licenza aperta o con il permesso scritto di chi le ha fatte.
+Le **carte vere** della sezione 22 hanno ognuna la sua fonte e la sua licenza: sono scritte in `js/carte.js` (campo `fonte`) e si vedono sotto ogni carta nel sito. Si aggiungono solo carte con licenza aperta o con il permesso scritto di chi le ha fatte.

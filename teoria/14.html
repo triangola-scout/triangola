@@ -1,104 +1,91 @@
-<h2>Altimetria</h2>
+<h2>Le coordinate</h2>
 <p>
-  Una carta è piatta, ma il terreno no: ci sono colline, valli, pendii dolci e ripidi. Sulle carte topografiche il
-  rilievo si legge con le <b>curve di livello</b>.
+  «Sono vicino al bosco, dopo il ponte» va bene tra amici, ma non basta per ritrovarsi con precisione, per scrivere un
+  punto nel quaderno di caccia o per chiamare i soccorsi. Le <b>coordinate</b> dicono dove sei con dei numeri. Ce ne
+  sono di tre tipi, e ognuno ha il suo momento.
 </p>
 
-<h3>Le curve di livello</h3>
+<h3>Le coordinate polari: un azimut e una distanza</h3>
 <p>
-  Una curva di livello unisce tutti i punti che stanno alla <b>stessa quota</b> (la stessa altezza sul livello del
-  mare). Immagina di tagliare una collina a fette orizzontali, tutte della stessa altezza, e di guardarle dall'alto:
-  i bordi delle fette sono le curve di livello.
+  Si parte da un <b>punto noto</b>, che si vede sulla carta e sul terreno, e si dice in che direzione e quanto lontano:
+  «dal campanile, <b>230°, 450 m</b>». Sono le coordinate che hai già usato marciando all'azimut: sono le più comode a
+  voce, tra compagni che hanno la stessa carta.
 </p>
 <figure>
-  <svg viewBox="0 0 240 120" role="img" aria-label="Una collina tagliata a fette e le sue curve di livello">
-    <g font-family="system-ui, sans-serif" fill="none" stroke="#a86b2d" stroke-width="1.6">
-      <path d="M10 100 Q60 20 110 100" stroke="#26241f" />
-      <line x1="22" y1="82" x2="98" y2="82" stroke-dasharray="4 3" /><line x1="36" y1="62" x2="84" y2="62" stroke-dasharray="4 3" /><line x1="52" y1="44" x2="68" y2="44" stroke-dasharray="4 3" />
-      <ellipse cx="180" cy="60" rx="50" ry="40" /><ellipse cx="178" cy="58" rx="32" ry="26" /><ellipse cx="176" cy="56" rx="12" ry="10" />
-      <text x="216" y="112" font-size="10" fill="#26241f" stroke="none">dall'alto</text><text x="40" y="114" font-size="10" fill="#26241f" stroke="none">di lato</text>
-    </g>
+  <svg viewBox="0 0 240 170" role="img" aria-label="Dal campanile, una freccia a 120 gradi lunga 400 metri arriva alla tenda" font-family="system-ui, sans-serif">
+    <rect x="1" y="1" width="238" height="168" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
+    <text x="70" y="66" font-size="22" text-anchor="middle">⛪</text>
+    <line x1="70" y1="58" x2="70" y2="18" stroke="#26241f" stroke-dasharray="3 3" />
+    <text x="70" y="14" font-size="10" text-anchor="middle">N</text>
+    <path d="M70 34 A24 24 0 0 1 90.8 70" fill="none" stroke="#c9581f" stroke-width="2" />
+    <text x="100" y="40" font-size="12" font-weight="700" fill="#c9581f">120°</text>
+    <line x1="70" y1="58" x2="180" y2="122" stroke="#c9581f" stroke-width="3" />
+    <text x="128" y="108" font-size="12" font-weight="700" fill="#c9581f" transform="rotate(30 128 108)">400 m</text>
+    <text x="190" y="132" font-size="22" text-anchor="middle">⛺</text>
   </svg>
-  <figcaption>La stessa collina vista di lato (a sinistra) e dall'alto, come sulla carta (a destra).</figcaption>
+  <figcaption>«Dal campanile, 120°, 400 m»: la tenda.</figcaption>
 </figure>
+<div class="ricorda">
+  Le polari si danno <b>dal punto noto verso il punto da dire</b>. Se tu vedi il campanile a 300°, a 500 m, allora tu
+  sei «dal campanile, <b>120°</b>, 500 m»: si usa il <b>reciproco</b> (± 180°).
+</div>
+
+<h3>Le coordinate chilometriche (UTM)</h3>
+<p>
+  Sulle carte topografiche c'è un <b>reticolo</b> di righe blu, una ogni chilometro. Ogni riga ha un numero, scritto sul
+  bordo: in grande le due cifre che cambiano, in piccolo le altre. Le righe verticali danno la <b>Est</b> (crescono
+  verso destra), quelle orizzontali la <b>Nord</b> (crescono verso l'alto).
+</p>
+<div class="ricorda">
+  <b>Prima la Est, poi la Nord.</b> Un modo per ricordarlo: prima si cammina lungo il corridoio, poi si salgono le
+  scale.<br>
+  <b>4 cifre</b> (71 38): il quadretto di 1 km, chiamato con le righe del suo angolo in basso a sinistra.<br>
+  <b>6 cifre</b> (712 384): il quadratino di 100 m. Si aggiungono i <b>decimi</b> del quadretto, verso destra per la
+  Est e verso l'alto per la Nord.<br>
+  <b>8 cifre</b>: il quadratino di 10 m, con il romer e una carta ben stampata.
+</div>
+<p>
+  Per misurare i decimi si usa il <b>romer</b>: una piccola squadra con le tacche, stampata su molte bussole da carta o
+  su un righello, fatta per la scala della carta (1:25 000 o 1:50 000). Si appoggia con l'angolo sul punto e si leggono
+  le tacche lungo le righe. Il GPS invece dà le coordinate complete, in metri: <b>E 371 260 · N 4 638 440</b>. Per
+  le 6 cifre si tengono le due cifre dei chilometri che si leggono sulla carta e la cifra delle centinaia: 712 384.
+</p>
+
+<h3>Le coordinate geografiche: latitudine e longitudine</h3>
+<p>
+  Sono quelle di tutto il mondo, che usa il telefono. La <b>latitudine</b> dice quanto sei lontano dall'equatore,
+  verso nord o verso sud (da 0° a 90°): si legge sui <b>paralleli</b>. La <b>longitudine</b> dice quanto sei lontano
+  dal meridiano di Greenwich, verso est o verso ovest: si legge sui <b>meridiani</b>. In Italia sono sempre
+  latitudine <b>N</b> e longitudine <b>E</b>: Roma è circa 41°54' N, 12°30' E.
+</p>
+<div class="ricorda">
+  Un grado ha <b>60 primi</b> (60'), un primo ha <b>60 secondi</b> (60"). Il telefono spesso scrive i gradi con la
+  virgola: <b>42°30' = 42,5°</b>; 13,25° = 13°15' (0,25 × 60 = 15).<br>
+  Un primo di latitudine è lungo circa <b>1,85 km</b> (un miglio marino); un secondo circa 31 m.
+</div>
+<p>
+  Sulle carte topografiche italiane i bordi del foglio sono meridiani e paralleli, con le tacche dei primi: si
+  leggono come le chilometriche, contando dal parallelo sotto e dal meridiano a sinistra. Di solito si dice prima la
+  latitudine.
+</p>
+
+<h3>Quale usare?</h3>
 <ul>
-  <li>L'<b>equidistanza</b> è il dislivello tra una curva e la successiva: nel gioco 10 m. Ogni 50 m c'è una curva più
-    marcata, con la quota scritta (la <b>curva maestra</b>).</li>
-  <li><b>Curve vicine</b> = pendio <b>ripido</b>. <b>Curve lontane</b> = pendio dolce. Curve fittissime: una parete
-    o un pendio dove non si passa.</li>
-  <li>Curve chiuse una dentro l'altra, con le quote che salgono: una <b>cima</b>. Con le quote che scendono: una
-    conca.</li>
+  <li><b>Polari</b>: a voce, tra compagni, quando c'è un punto noto che si vede.</li>
+  <li><b>Chilometriche</b>: sulla carta topografica, per scrivere un punto o dettarlo con precisione (sono in metri:
+    facili da misurare).</li>
+  <li><b>Geografiche</b>: con il GPS e il telefono, e per chiamare i <b>soccorsi</b> (112): leggi e detta le
+    coordinate che ti dà il telefono, con calma, ripetendole.</li>
 </ul>
-
-<h3>Le forme del terreno</h3>
-<ul>
-  <li><b>Cima</b>: curve chiuse una dentro l'altra, la quota sale verso il centro.</li>
-  <li><b>Conca</b> (una buca, una dolina, il cratere di un vulcano): curve chiuse, ma la quota scende verso il
-    centro. Spesso ha i <b>trattini di pendenza</b> (vedi sotto).</li>
-  <li><b>Colle</b> (o sella): il punto basso tra due cime; le curve delle due cime si «guardano».</li>
-  <li><b>Cresta</b> (o dorsale): curve a forma di U con la punta verso il <b>basso</b>.</li>
-  <li><b>Valle</b> (o impluvio): curve a forma di V con la punta verso l'<b>alto</b>: lì scorre l'acqua.</li>
-  <li><b>Versante regolare</b>: curve dritte, parallele, alla stessa distanza.</li>
-</ul>
-
-<h3>I trattini di pendenza</h3>
 <p>
-  Curve chiuse una dentro l'altra possono essere una cima o una conca: senza quote scritte vicino non si capisce.
-  Allora, <b>solo dove non è chiaro</b>, sulla carta si aggiunge un piccolo <b>trattino</b>: parte dalla curva e
-  punta <b>verso il basso</b>, cioè verso dove il terreno scende. Ne basta <b>uno</b>, su una sola curva: le altre
-  si capiscono di conseguenza. Se invece intorno ci sono almeno due quote scritte diverse, il trattino non serve:
-  dai numeri si capisce già. Nei disegni del gioco senza nessuna quota c'è sempre almeno un trattino.
-</p>
-<div class="ricorda">
-  Trattini rivolti verso l'interno delle curve = si scende verso il centro: è una <b>conca</b>, non una cima.
-</div>
-
-<h3>Sali o scendi?</h3>
-<p>
-  Per sapere se un percorso sale o scende, parti da una curva maestra con la quota scritta e conta le curve che
-  attraversi: ognuna vale un'equidistanza. Se attraversi 4 curve salendo, sali di 40 m. Il <b>dislivello</b> è
-  la differenza di quota tra la partenza e l'arrivo.
-</p>
-
-<h3>Il profilo altimetrico</h3>
-<p>
-  Il <b>profilo altimetrico</b> è il disegno del percorso visto di lato: in orizzontale la strada (come sulla carta),
-  in verticale la quota. Ti fa vedere a colpo d'occhio dove sali, dove scendi e dove è ripido. Si usa per preparare
-  un'uscita (<a href="#/sezione/18">sezione 18</a>) e per capire quanta fatica ti aspetta.
-</p>
-<p><b>Come si fa</b>, con carta e matita:</p>
-<ol>
-  <li>Traccia sulla carta il percorso da A a B.</li>
-  <li>Appoggia il bordo di un foglio lungo il percorso e segna con una tacca ogni punto dove incrocia una curva di
-    livello, scrivendo accanto la sua quota. Segna anche A e B con la loro quota.</li>
-  <li>Sotto, disegna un grafico: in orizzontale riporta le tacche alla stessa distanza che hanno sul foglio; in
-    verticale metti una riga ogni 10 m (l'equidistanza).</li>
-  <li>Sopra ogni tacca metti un punto alla sua quota, poi unisci i punti con una linea morbida: è il profilo.</li>
-</ol>
-<div class="ricorda">
-  Dove le tacche sono vicine il profilo è ripido; dove sono lontane è dolce. Attenzione alle cime e ai colli lungo
-  il percorso: lì il profilo cambia verso (da salita a discesa o al contrario). Se la scala verticale è molto più
-  grande di quella orizzontale, il profilo sembra più ripido di com'è: è normale, serve a vederlo meglio.
-</div>
-
-<h3>In salita il passo si accorcia</h3>
-<div class="ricorda">
-  In salita i doppi passi diventano più corti: su un pendio ripido anche di un quinto o di un quarto. In discesa si
-  allungano un poco. Se conti i doppi passi calcolati in piano, in salita arrivi meno lontano. L'<b>altimetro</b>
-  (sul telefono o sull'orologio) ti dice la quota: confrontata con le curve di livello, ti aiuta a capire dove sei.
-</div>
-
-<p>
-  Quanto è ripido un pendio, in percentuale e in gradi, e perché la strada vera è sempre più lunga di quella misurata
-  sulla carta: lo vedi nella <a href="#/sezione/15">sezione 15</a>.
+  Il reticolo, i meridiani e i paralleli li hai già visti accesi e spenti nella <a href="#/sezione/12">sezione 12</a>.
+  Le proiezioni, i datum e i fusi UTM sono nell'Approfondimento (<a href="#/sezione/21">sezione 21</a>).
 </p>
 
 <h3>Nel gioco</h3>
 <p>
-  Negli allenamenti leggi le curve (sali o scendi, dove è più ripido, che quota ha un punto), riconosci le forme del
-  terreno, costruisci un profilo punto per punto, scegli il profilo giusto di un percorso e abbini il profilo di una montagna
-  al suo simbolo con le curve di livello. Nelle missioni il campo
-  ha colline: l'esploratore ha l'altimetro e in salita il suo passo si accorcia; in una bisogna arrivare in cima.
-  Nella prova finale ci sono pendii troppo ripidi per passare: sulla carta <b>non sono colorati</b>, si capiscono
-  solo dalle curve fittissime.
+  Negli allenamenti trovi e leggi le coordinate polari, chilometriche e geografiche, e tocchi sulla carta il punto che
+  ti dicono. Nella missione «Tre punti a 6 cifre» il navigatore detta le coordinate di tre stelle e l'esploratore le
+  segna su una carta senza stelle; in «Sono qui: ti do le polari» l'esploratore misura le sue polari da un punto noto e
+  il navigatore lo ritrova. La prova finale è una patente a quiz su tutte e tre.
 </p>
