@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.14.2 — in preparazione
+
+- **Sezione 12**, allenamento nuovo **«Dalla carta al terreno»** (12.a9, da soli, dopo «Che cima è quella?»), il contrario: prima navigatore, poi esploratore. Sulla carta (non orientata: l'ago non serve) appoggi la bussola sul 📌 e la giri sul perno finché la freccia di direzione passa sulla meta (una lettera); poi giri la ghiera finché le linee sono parallele ai meridiani con la N in alto: all'indice c'è l'azimut della carta. Poi **🏞️ Vai sul posto**: con la stessa bussola correggi la declinazione (**dalla carta alla bussola: est si toglie, ovest si aggiunge**), ti giri finché il rosso è nella casa e tocchi la bandierina 🚩 che hai davanti (sul posto le bandierine sono tutte uguali). Domande 1–2 senza declinazione, 3–5 con (promemoria solo nella 3ª); si supera con 4 su 5. La risposta dice dove si è sbagliato: bussola non sulla meta, N in basso, linee storte, declinazione dimenticata o al contrario, bandierina.
+- Teoria della sezione 12: il paragrafo «Dalla carta al terreno».
+
 ## 0.14.1 — in preparazione
 
 - **Sezione 12**, «Cammina con la carta in mano» (12.m3): **l'ago si muove mentre cammini**. Prima girava solo ai punti di riferimento e ai bivi; ora segue le curve del sentiero (la direzione degli ultimi 30 m, senza anticipare le svolte), come la bussola da pollice vera mentre il sentiero gira un po' a destra e a sinistra. Ai punti di riferimento e ai bivi si ferma sulla direzione del tratto, quella su cui si controlla la carta.

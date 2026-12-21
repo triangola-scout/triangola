@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.14.2',
+    data: '',
+    testo: 'Un allenamento nuovo nella sezione 12, «Dalla carta al terreno»: misuri l\'azimut sulla carta con la bussola e poi lo trovi sul posto.',
+    livelli: ['12.a9'],
+  },
+  {
     versione: '0.14.1',
     data: '',
     altro: ['In «Cammina con la carta in mano» l\'ago della bussola da pollice si muove mentre cammini, seguendo le curve del sentiero.'],

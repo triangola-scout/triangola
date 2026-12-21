@@ -1,0 +1,96 @@
+// Sezione 12 · Allenamento «Dalla carta al terreno» (da soli): il contrario di «Che cima è quella?».
+//   1. Come navigatore: sulla carta (nord in alto, NON orientata: l'ago non serve) ci sono il punto dove sei 📌 e la
+//      meta, una lettera. Appoggi la bussola sul perno 📌 e la giri finché la freccia di direzione (e la riga a matita)
+//      passa sulla meta; poi giri la ghiera finché le linee della capsula sono parallele ai meridiani, con la N in alto:
+//      all'indice c'è l'azimut della carta (la bussola come goniometro).
+//   2. Con la declinazione, correggi l'indice: dalla carta alla bussola, est si toglie, ovest si aggiunge.
+//   3. Come esploratore, sul posto: la stessa bussola (con la ghiera com'era). Ti giri finché il rosso è nella casa e
+//      tocchi la bandierina 🚩 che hai davanti: sul posto ogni luogo della carta ha una bandierina, tutte uguali.
+// Domande 1–2 senza declinazione, 3–5 con (promemoria solo nella 3ª). Si supera con 4 su 5. Se si sbaglia, la
+// risposta dice dove: bussola non sulla meta, linee storte o N in basso, declinazione, scelta sul posto.
+
+import { casuale } from '../motore/caso.js';
+import { scenaConBussola, scarto, lenteSvg } from '../motore/bussola.js';
+import { eseguiQuiz } from '../motore/quiz.js';
+import { prepara, scena } from './12-perno.js';
+
+const norm = (g) => ((Math.round(g) % 360) + 360) % 360;
+const tre = (g) => String(norm(g)).padStart(3, '0');
+const rel = (g) => ((((g + 540) % 360) + 360) % 360) - 180;
+const da = (n) => n.replace(/^il /, 'dal ').replace(/^la /, 'dalla ').replace(/^l'/, "dall'");
+const maiuscola = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function domanda(r, i) {
+  const st = prepara(r), m = st.meta;
+  const D = i >= 2 ? (r() < 0.5 ? -1 : 1) * (6 + r.intero(7)) : 0, mag = norm(m.az - D);
+  const nomeD = `${Math.abs(D)}° ${D > 0 ? 'est' : 'ovest'}`, segno = D > 0 ? '−' : '+';
+  // sul posto: una bandierina per ogni luogo segnato sulla carta, più lontana = più piccola
+  const oggetti = st.mete.map((x, k) => ({ id: k, icona: '🚩', nome: `la bandierina ${x.lettera}`, gradi: x.az, distanza: Math.hypot(x.x - st.perno.x, x.y - st.perno.y) / 20 }));
+  return {
+    testo: `${i === 0 ? '<b>1.</b> Sulla carta: appoggia la bussola sul 📌 e girala sul perno finché la freccia di direzione passa sulla meta; poi gira la ghiera finché le linee della capsula sono parallele ai meridiani blu, con la <b>N in alto</b> (la carta non è orientata: l\'ago non serve). All\'indice c\'è l\'azimut. <b>2.</b> Premi «🏞️ Vai sul posto»: girati finché il rosso è nella casa e tocca la bandierina 🚩 che hai davanti. ' : ''}`
+      + `${maiuscola(da(st.perno.nome))} 📌 vuoi andare a <b>${m.lettera}</b>: sul posto, quale bandierina è?`
+      + (D ? ` La declinazione è di <b>${nomeD}</b>.${i === 2 ? ' Dalla carta alla bussola: est si <b>toglie</b>, ovest si <b>aggiunge</b>.' : ''}` : ''),
+    disegna(corpo, rispondi) {
+      // fase 1: il navigatore, sulla carta
+      corpo.innerHTML = `<div class="orienta-box perno-box"></div>
+        <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
+        <div class="orienta-comandi">
+          <div><b>Ghiera</b> ${[-10, -1, 1, 10].map((p) => `<button class="btn piccolo" data-g="${p}" aria-label="Ghiera ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
+          <div><b>Bussola sul perno</b> ${[-45, -10, -1, 1, 10, 45].map((p) => `<button class="btn piccolo" data-b="${p}" aria-label="Bussola ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
+          <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
+        </div></div>
+        <div class="lente-box" aria-hidden="true"></div>
+        <p class="centro"><button class="btn primario" id="sulPosto">🏞️ Vai sul posto</button></p>
+        <p class="hint centro avviso-terreno" aria-live="polite"></p>`;
+      const box = corpo.querySelector('.perno-box'), appoggia = corpo.querySelector('#appoggia');
+      const disegna = () => {
+        const sc = scena(st);
+        box.innerHTML = sc.svg;
+        corpo.querySelector('.lente-lungo').innerHTML = sc.lente;
+        corpo.querySelector('.lente-box').innerHTML = lenteSvg(st.g);
+        appoggia.textContent = st.su ? '↩︎ Togli la bussola' : '📌 Appoggia la bussola';
+        appoggia.classList.toggle('primario', !st.su);
+        corpo.querySelectorAll('[data-b]').forEach((x) => (x.disabled = !st.su));
+      };
+      corpo.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.g)); disegna(); }));
+      corpo.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { st.B = norm(st.B + Number(b.dataset.b)); disegna(); }));
+      appoggia.onclick = () => { st.su = !st.su; disegna(); };
+      disegna();
+      if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.terreno = { st, D, mag, fase: 1 };
+      corpo.querySelector('#sulPosto').onclick = () => {
+        if (!st.su) { corpo.querySelector('.avviso-terreno').textContent = 'Prima appoggia la bussola sulla carta e misura l\'azimut.'; return; }
+        const B = st.B, gCarta = st.g; // come era la bussola sulla carta
+        // fase 2: l'esploratore, sul posto
+        corpo.innerHTML = `<p class="msg">Sul posto, con la stessa bussola: la ghiera è come l'hai lasciata.${D ? ` Declinazione <b>${nomeD}</b>: se non l'hai già fatto, correggi l'indice.` : ''} Girati finché il rosso è nella casa, poi <b>tocca la bandierina</b> che hai davanti.</p><div class="terreno-scena"></div>`;
+        let finito = false;
+        const sc = scenaConBussola(corpo.querySelector('.terreno-scena'), r, {
+          oggetti, gradi: true, declinazione: D, ghiera: gCarta, inizio: norm(m.az + 90 + r.intero(180)),
+          onTocca: (o) => {
+            if (finito) return;
+            finito = true;
+            const scelta = st.mete[o.id], g = sc.bussola.ghiera(), giusta = scelta === m;
+            let spiega;
+            if (scarto(B, m.az) > 4) spiega = `Sulla carta la freccia di direzione non passava sulla meta ${m.lettera}: la bussola, girata sul perno, va messa con la riga a matita proprio sopra la meta (${tre(m.az)}°).`;
+            else if (scarto(gCarta, B) > 150) spiega = `Sulla carta la N della ghiera era in basso: così all'indice c'era l'azimut contrario. La N della ghiera va verso il nord della carta, in alto: ${tre(m.az)}°.`;
+            else if (scarto(gCarta, B) > 3 && scarto(g, mag) > 3) spiega = `Sulla carta le linee della capsula non erano parallele ai meridiani: all'indice c'era ${tre(gCarta)}°, l'azimut della carta era ${tre(m.az)}°.`;
+            else if (D && scarto(g, m.az) <= 3) spiega = `All'indice è rimasto l'azimut della carta, ${tre(m.az)}°: sul posto, con la declinazione di ${nomeD}, dalla carta alla bussola si ${D > 0 ? 'toglie' : 'aggiunge'}: ${tre(m.az)}° ${segno} ${Math.abs(D)}° = <b>${tre(mag)}°</b>.`;
+            else if (D && scarto(g, m.az + D) <= 3) spiega = `Hai corretto la declinazione al contrario: dalla carta alla bussola, est si toglie e ovest si aggiunge. Era ${tre(m.az)}° ${segno} ${Math.abs(D)}° = <b>${tre(mag)}°</b>.`;
+            else if (scarto(g, mag) > 3) spiega = `All'indice c'era ${tre(g)}°, doveva esserci ${tre(mag)}°${D ? ` (${tre(m.az)}° ${segno} ${Math.abs(D)}°)` : ''}.`;
+            else if (!giusta) spiega = `La bussola era a posto, ma la bandierina ${m.lettera} era un'altra: girati finché il rosso è proprio nella casa, e la bandierina giusta è quella davanti, sulla freccia di direzione.`;
+            else spiega = `Giusto: ${tre(m.az)}° sulla carta${D ? `, ${tre(mag)}° sulla bussola` : ''}: con il rosso nella casa, davanti avevi la bandierina ${m.lettera}.`;
+            sc.pano.evidenzia(o.id, giusta ? 'giusto' : 'sbagliato');
+            if (!giusta) sc.pano.evidenzia(st.mete.indexOf(m), 'giusto');
+            corpo.querySelectorAll('.cb-bussola button, .cb-pano button').forEach((b) => (b.disabled = true));
+            rispondi(giusta && scarto(g, mag) <= 3, spiega);
+          },
+        });
+        if (window.__TRIANGOLA_TEST) Object.assign(window.__TRIANGOLA_TEST.terreno, { fase: 2, bussola: sc.bussola, pano: sc.pano, B, gCarta });
+      };
+    },
+  };
+}
+
+export function avvia(el, api) {
+  const r = casuale();
+  eseguiQuiz(el, api, { domande: Array.from({ length: 5 }, (_, i) => domanda(r, i)), minimo: 4 });
+}
