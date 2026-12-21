@@ -1,20 +1,17 @@
-// Sezione 14 · Prova finale «Missione con il rilievo» (in coppia): sul campo ci sono pendii troppo
-// ripidi per passare. Sulla carta NON sono colorati: si capiscono dalle curve di livello fitte.
-// La linea dritta tra partenza e bandiera ci passa sopra: bisogna girarci attorno.
-// Al massimo 6 tratti e 1 urto.
-import {missioneCampo} from "./campo-missione.js";
-import {cammina, azimutTra, dist} from "../motore/campo.js";
+// Sezione 14 · Prova finale «La patente delle coordinate» (da soli)
+// Un po' di tutto, come le patenti delle sezioni 2, 5 e 11: coordinate polari, chilometriche e geografiche.
+// 10 domande, ne servono 8 giuste.
 
-export const ripidiOk = (campo, min = 6, max = 22) => {
-  let n = 0;
-  for (const col of campo.griglia) for (const g of col) if (g && g.tipo === "ripido") n++;
-  if (n < min || n > max) return false;
-  const dritto = cammina(campo, campo.partenza, azimutTra(campo, campo.partenza, campo.bandiera), dist(campo.partenza, campo.bandiera));
-  return dritto.urto === "ripido";
-};
+import { casuale } from '../motore/caso.js';
+import { eseguiQuiz } from '../motore/quiz.js';
+import { domandePolari } from './14-polari.js';
+import { domandeChilometriche } from './14-chilometriche.js';
+import { domandeGeografiche } from './14-geografiche.js';
 
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.p", ruotata: "convergenza", densita: .05, passi: true, rilievo: {ripida: true}, prova: {tratti: 6, urti: 1}, titolo: "Prova finale",
-  prepara: campo => ripidiOk(campo),
-  esploratore: {altimetro: true, salita: true},
-  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>6 tratti al massimo</b> e con <b>1 urto al massimo</b>. Attento: dove le curve di livello sono <b>fittissime</b> il pendio è troppo ripido e non si passa, anche se sulla carta non è colorato. Giraci attorno, e ricorda che in salita il passo si accorcia.",
-  istruzioniEsp: "Segui le indicazioni del navigatore, conta i doppi passi e tieni d'occhio l'altimetro. Se davanti c'è un pendio troppo ripido, ti fermi: diglielo."});
+export function avvia(el, api) {
+  const r = casuale();
+  const p = domandePolari(r), c = domandeChilometriche(r), g = domandeGeografiche(r);
+  // polari: tutte e tre; chilometriche: 6 cifre, tocca, romer, complete; geografiche: decimali, leggi, concetto
+  const domande = [...p, c[1], c[2], c[3], c[4], g[0], g[2], g[4]];
+  eseguiQuiz(el, api, { domande: r.mescola(domande), minimo: 8 });
+}

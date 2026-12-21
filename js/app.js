@@ -266,7 +266,7 @@ function paginaInfo() {
       <div class="row"><button class="btn pericolo" id="azBtn">Azzera i progressi</button></div>
       <div id="infoMsg"></div></section>
     <section class="scheda"><h3>Carte vere sul telefono</h3>
-      <p>Le carte della sezione 21 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
+      <p>Le carte della sezione 22 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
       <div id="carteSalvate"></div></section>
     <section class="scheda"><h3>Contatti</h3>
       <p>Per dubbi, errori o idee usa il modulo anonimo: <button class="btn" id="fbInfo">💬 Dicci la tua</button></p>
@@ -416,6 +416,15 @@ avviaStrumenti($('#strumentiBtn'));
 vai();
 
 avviaInstallazione();
+
+// Nei livelli, «Avanti →», «Bivio successivo ▶», «Prossimo sentiero ▶»…: la domanda nuova si legge dall'inizio,
+// quindi si torna su. Si ascolta in cattura: il tasto, quando ha fatto il suo lavoro, spesso non c'è più (la pagina
+// del livello si ridisegna), e si scorre al fotogramma dopo, a domanda nuova già disegnata.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#avanti, #prossimo');
+  if (!b || !b.closest('main')) return;
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+}, true);
 
 // PWA: funziona anche offline dopo la prima visita.
 // Quando arriva una versione nuova del sito, compare l'avviso "Aggiorna".

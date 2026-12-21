@@ -5,7 +5,7 @@
 //              del sito; se non c'è, il primo blocco dell'elenco.
 //   data       facoltativa, come vuoi tu (es. '21 dicembre 2026'); vuota = non si vede
 //   testo      facoltativo: due righe su cosa c'è di nuovo. Si può usare un po' di HTML (<b>, <i>, <br>)
-//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '13.m3', '20.4.m1').
+//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '13.m3', '21.4.m1').
 //              Nella pagina diventano schede con sezione, titolo e tipo: toccandole si va alla sezione,
 //              con il livello evidenziato. Un id che non esiste viene saltato (e segnalato nella console).
 //   rifatti    facoltativo: come livelli, ma per quelli che c'erano già e sono cambiati (badge «rifatto»)
@@ -14,6 +14,13 @@
 // I blocchi più vecchi restano in fondo alla pagina, chiusi, sotto «Versioni precedenti».
 
 export const NOVITA = [
+  {
+    versione: '0.18.0',
+    data: '',
+    testo: 'C\'è una <b>sezione 14 nuova, «Le coordinate»</b>: polari, chilometriche e geografiche, con teoria, allenamenti, due missioni in coppia e la prova finale. Le sezioni dalla 14 in poi hanno un numero in più (l\'Approfondimento è la 21): i tuoi progressi sono stati spostati da soli.',
+    livelli: ['14.a1', '14.a2', '14.a3', '14.m1', '14.m2', '14.p'],
+    altro: ['Nei livelli, con «Avanti» la pagina torna su, all\'inizio della domanda nuova.'],
+  },
   {
     versione: '0.17.0',
     data: '',
@@ -51,7 +58,7 @@ export const NOVITA = [
     versione: '0.14.0',
     data: '',
     testo: 'Nell\'Approfondimento arriva la bussola con la vite della declinazione: la regoli una volta e poi niente più conti. E «Cammina con la carta in mano» ha sentieri in tutte le direzioni e si parte orientando la carta.',
-    livelli: ['20.1.a3'],
+    livelli: ['21.1.a3'],
     rifatti: ['11.a5'],
   },
 ];

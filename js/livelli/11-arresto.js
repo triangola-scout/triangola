@@ -107,7 +107,7 @@ export const CONCETTI = [
   { testo: 'Perché un masso isolato non va bene come punto di arresto?', giusta: 'È piccolo: se sbagli di poco la direzione ci passi accanto senza vederlo',
     sbagliate: ['Perché i massi si spostano', 'Va benissimo, anzi è il migliore'], spiega: 'Il punto di arresto deve «prenderti» anche se hai sbagliato un po’ la direzione: per questo va bene una cosa lunga, come un torrente o una strada.' },
   { testo: 'Un sentiero che corre accanto a te, parallelo, ti fa da punto di arresto?', giusta: 'No: non lo attraversi, quindi non ti ferma (però è un buon corrimano)',
-    sbagliate: ['Sì, perché è lungo', 'Sì, se è segnato bianco e rosso'], spiega: 'Per fermarti deve attraversare la tua strada. Una linea parallela si usa in un altro modo: come corrimano da seguire (sezione 19).' },
+    sbagliate: ['Sì, perché è lungo', 'Sì, se è segnato bianco e rosso'], spiega: 'Per fermarti deve attraversare la tua strada. Una linea parallela si usa in un altro modo: come corrimano da seguire (sezione 20).' },
 ];
 
 export function avvia(el, api) {
