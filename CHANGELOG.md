@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.18.1 — in preparazione
+
+- **Correzione: ostacoli invisibili sulla carta.** Nelle missioni sul campo (dalla sezione 6 in poi) tra gli ostacoli messi a caso poteva capitare anche il «pendio troppo ripido» (⛰️), che sulla carta non si colora perché si deve capire dalle curve di livello. Così l'esploratore vedeva ostacoli che sul foglio del navigatore non c'erano, anche nelle carte senza curve (per esempio nella sezione 10). Ora gli ostacoli a caso sono solo laghi, rocce e rovi; i pendii ripidi nascono solo dalle curve di livello, nelle sezioni che le hanno. C'era dalla 0.9.0.
+
 ## 0.18.0 — in preparazione
 
 - **Sezione 14 nuova, «Le coordinate»** (reparto avanzato, noviziato e clan), con un motore nuovo (`js/motore/coordinate.js`: carta con il reticolo chilometrico numerato ai bordi, carta con meridiani e paralleli ogni primo e tacche ogni 30"):

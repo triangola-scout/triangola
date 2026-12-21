@@ -84,7 +84,8 @@ export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi =
       punti.push({id: `b${i}`, ...p, alto: false, c, r: rr, ...centro(c, rr)});
     });
     // ostacoli a macchie
-    const tipi = Object.keys(OSTACOLI), obiettivo = Math.round(N * N * densita);
+    // solo gli ostacoli che si vedono sulla carta: il «ripido» (nascosto) nasce solo dalle curve di livello, più sotto
+    const tipi = Object.keys(OSTACOLI).filter(k => !OSTACOLI[k].nascosto), obiettivo = Math.round(N * N * densita);
     let pieni = 0, macchia = 0, guardia = 0;
     while (pieni < obiettivo && guardia++ < 3000){
       const sx = r.intero(N), sy = r.intero(N);

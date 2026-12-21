@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.18.1',
+    data: '',
+    altro: ['Corretto: nelle missioni sul campo l\'esploratore poteva incontrare pendii ripidi (⛰️) che sulla carta del navigatore non c\'erano. Ora quello che vede l\'esploratore è sempre anche sulla carta.'],
+  },
+  {
     versione: '0.18.0',
     data: '',
     testo: 'C\'è una <b>sezione 14 nuova, «Le coordinate»</b>: polari, chilometriche e geografiche, con teoria, allenamenti, due missioni in coppia e la prova finale. Le sezioni dalla 14 in poi hanno un numero in più (l\'Approfondimento è la 21): i tuoi progressi sono stati spostati da soli.',
