@@ -26,6 +26,7 @@ const FILE = [
   'js/livelli/19-comune.js',
   'js/livelli/19-declinazione.js',
   'js/livelli/19-tre-nord.js',
+  'js/livelli/19-vite.js',
   'js/livelli/19-gradi-primi.js',
   'js/livelli/19-latlon.js',
   'js/livelli/19-proiezioni.js',

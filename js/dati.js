@@ -533,6 +533,7 @@ export const SEZIONI = [
         livelli: [
           { id: '19.1.a1', tipo: 'allenamento', titolo: 'La declinazione di oggi', durata: 10, gioco: '19-declinazione' },
           { id: '19.1.a2', tipo: 'allenamento', titolo: 'Tre nord sulla carta', durata: 10, gioco: '19-tre-nord' },
+          { id: '19.1.a3', tipo: 'allenamento', titolo: 'La bussola con la vite', durata: 10, gioco: '19-vite' },
         ],
       },
       {

@@ -3,6 +3,16 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.14.0 — in preparazione
+
+- **Approfondimento, lezione 19.1** («La declinazione nel tempo e il nord del reticolo»): allenamento nuovo **«La bussola con la vite»** (19.1.a3, da soli). Una bussola con la **vite della declinazione**: la vite gira la casa rispetto alle linee meridiane, con una scala viola in fondo alla capsula (E da una parte, O dall'altra). Cinque domande: regolare la vite sulla declinazione del posto; prendere l'azimut nel panorama con la vite regolata e scrivere quello da tracciare sulla carta (è lo stesso dell'indice: **niente conti**); la trappola della doppia correzione; cosa fare cambiando zona; di nuovo il panorama con la declinazione dall'altra parte. Si supera con 4 su 5; se si corregge anche a mano, la risposta spiega che si sbaglia del doppio.
+- La bussola del gioco sa disegnare la vite della declinazione (la casa girata e la sua scala), e con la vite regolata «rosso nella casa» tiene conto della vite.
+- Teoria della lezione 19.1: il paragrafo «La bussola con la vite della declinazione».
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3):
+  - **sentieri in tutte le direzioni**: prima il sentiero partiva sempre dal basso della carta e andava più o meno verso nord; ora parte da un punto qualsiasi e in una direzione qualsiasi (almeno 40° lontana dal nord). Controllato su 2000 sentieri: le partenze sono sparse su tutta la carta e le prime direzioni in tutti gli ottanti;
+  - **alla partenza si orienta la carta**: guardi l'inizio del sentiero (nella vista) e la carta ce l'hai con il nord in alto, non orientata. Prima la orienti, poi premi ▶ Cammina: è il primo controllo («la partenza»); se premi con la carta storta il gioco lo dice e non si parte finché non è orientata. Prima la carta partiva già orientata su una direzione diversa da quella della vista.
+- **Novità** (`js/novita.js`): resta solo il blocco della 0.14.0.
+
 ## 0.13.12 — in preparazione
 
 - **La bussola è trasparente**, in tutti i livelli e nello strumento Bussola: la basetta e il fondo della capsula si vedono attraverso, come una bussola vera. Restano il bordo, la ghiera (ora un anello), le linee meridiane, la casa e l'ago. Quando la bussola è appoggiata sulla carta (orientare la carta, la bussola lungo il sentiero, tracciare l'azimut, «Che cima è quella?») si vedono sotto la carta e i meridiani.
