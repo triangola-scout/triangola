@@ -12,7 +12,8 @@
 //     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 7)
 //     tratti      [min, max]: si tengono solo i campi in cui servono almeno min e al massimo max tratti dritti
 //     prova       {tratti, urti, minuti}: limiti per superare la prova finale
-//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 11)
+//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 12)
+//     schemino    true (con ruotata "convergenza"): l'angolo rete–magnetico non è scritto, va trovato nello schemino
 //     scala       true: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e il goniometro misura
 //                 in centimetri (sezione 10)
 //     lontana     distanza minima tra partenza e bandiera, in quadretti (default 8)
@@ -27,6 +28,7 @@
 import {generatore} from "../motore/caso.js";
 import {creaCampo, strada, trattiMinimi, dist, CELLA, N, angoloGriglia, vettore, urtoIn, cammina, azimutTra} from "../motore/campo.js";
 import {cartaNavigatore, marciaEsploratore} from "../motore/missione.js";
+import {nomeAngolo} from "../motore/nord.js";
 
 export function scenaCampo(codice, {prefisso, ruotata = true, densita = .22, nascosta = false, aggira = false, tratti = null, declinazione = false, scala = false, lontana = 8, rilievo = false, prepara = null}){
   const r = generatore(`${prefisso}-${codice}`);
@@ -91,10 +93,15 @@ export function missioneCampo(el, api, opz){
   const {campo, minimo, passo, inizio, scala, utm: U} = scenaCampo(api.codice, opz);
   const utm = opz.utm ? U : null;
   const D = campo.D;
-  const avvisoNord = campo.X
-    ? `⚠️ Su questa carta la freccia del nord non punta verso il lato alto: guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
+  const G = campo.X + D;
+  const avvisoNord = campo.conv
+    ? `🗺️ Carta vera: nord in alto, con il reticolo girato di ${Math.abs(campo.X)}° rispetto al nord vero (la convergenza). La bussola segna il nord magnetico: guarda lo schemino del margine sotto la carta.`
+      + (opz.schemino ? ` 🧭 Trova tu l'<b>angolo rete–magnetico</b> e correggi ogni angolo prima di dettarlo.`
+        : ` 🧭 Angolo rete–magnetico <b>${nomeAngolo(G)}</b>${G ? `: azimut per la bussola = angolo sulla rete ${G > 0 ? `− ${G}` : `+ ${-G}`}; e al contrario, quello che legge l'esploratore ${G > 0 ? `+ ${G}` : `− ${-G}`}` : ": niente da correggere"}.`)
+    : campo.X
+    ? `⚠️ È una cartina disegnata: la freccia del nord vero non punta verso il lato alto. Guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
     : `Su questa carta il nord è in alto: l'angolo sulla griglia è già l'azimut.`;
-  const avvisoD = D ? ` 🧭 Declinazione <b>${Math.abs(D)}° ${D > 0 ? "est" : "ovest"}</b>: la bussola segna il nord magnetico. Azimut per la bussola = azimut della carta ${D > 0 ? `− ${D}` : `+ ${-D}`}; e al contrario, quello che legge l'esploratore ${D > 0 ? `+ ${D}` : `− ${-D}`}.` : "";
+  const avvisoD = D && !campo.conv ? ` 🧭 Declinazione <b>${Math.abs(D)}° ${D > 0 ? "est" : "ovest"}</b>: la bussola segna il nord magnetico. Azimut per la bussola = azimut della carta ${D > 0 ? `− ${D}` : `+ ${-D}`}; e al contrario, quello che legge l'esploratore ${D > 0 ? `+ ${D}` : `− ${-D}`}.` : "";
   const avvisoScala = scala ? ` 📏 Scala <b>1:${scala.toLocaleString("it-IT")}</b>: 1 cm sulla carta = ${scala / 100} m sul terreno. Il goniometro misura in centimetri.` : "";
 
   if (api.ruolo === "nav"){

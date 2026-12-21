@@ -22,7 +22,7 @@ Il percorso è diviso in **19 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.15.0**.
+Versione **0.16.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -30,8 +30,9 @@ Versione **0.15.0**.
 - **Sezione 5 giocabile** («Il reticolo»): carte a quadretti con lettere e numeri, battaglia topografica e percorso dettato.
 - **Sezioni 6, 7 e 8 giocabili** («Orientare la carta», «Marciare all'azimut», «Dove sono?»): campo con ostacoli, goniometro e rette per il navigatore, marcia all'azimut per l'esploratore. Nella 6 anche i punti cardinali sulla carta girata e la missione «Orienta la carta con un azimut» (carta senza freccia del nord).
 - **Sezioni 9 e 10 giocabili** («Dov'è quella cosa? L'intersezione in avanti», «Missione completa»): la caccia alla bandiera con due rilievi, e la missione con tutto insieme (partenza sconosciuta, freccia ruotata, carta con la scala, doppi passi, prova a tempo).
-- **Sezioni 11 e 12 giocabili** («I tre nord: la declinazione magnetica», «Tecniche con bussola e carta»): la bussola segna il nord magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? Nella 12 solo carta e bussola insieme: anche la bussola come goniometro per tracciare un azimut sulla carta, «Che cima è quella?» (dal panorama alla carta) e «Dalla carta al terreno» (il contrario).
-- **Sezione 13 giocabile** («Le conoscenze dell'escursionista saggio»): segnavia e cartelli, il pollice sulla carta, spuntare i punti di controllo, il punto di arresto e la simulazione «Cammina con la carta in mano» (si orienta la carta girando il polso, anche con il telefono vero); la missione in coppia «Carta in mano, voce al compagno» (il navigatore con la carta guida a voce l'esploratore, che vede solo il sentiero e i numeri dei segnavia) e la prova finale «Dal parcheggio alla meta senza sbagliare». Con queste il percorso del reparto è completo.
+- **Sezione 11 giocabile** («Le conoscenze dell'escursionista saggio»): segnavia e cartelli, il pollice sulla carta, spuntare i punti di controllo, il punto di arresto e la simulazione «Cammina con la carta in mano» (si orienta la carta girando il polso, anche con il telefono vero; le righe blu sono le linee del nord magnetico, come sulle carte da orienteering); la missione in coppia «Carta in mano, voce al compagno» e la prova finale a quiz «La patente dell'escursionista saggio».
+- **Sezioni 12 e 13 giocabili** («I tre nord: declinazione e convergenza», «Tecniche con bussola e carta»): nord della rete, nord vero e nord magnetico, la convergenza e lo **schemino del margine** con l'angolo rete–magnetico; al bivio con l'azimut del sentiero o con la bussola lungo il sentiero; che sentiero sto facendo? La bussola come goniometro per tracciare un azimut sulla carta, «Che cima è quella?» (dal panorama alla carta) e «Dalla carta al terreno» (il contrario). Ogni esercizio va dal più facile (niente da correggere) all'angolo rete–magnetico scritto, fino allo schemino da leggere. Con queste il percorso del reparto è completo.
+- **Carte disegnate e carte vere**: fino alla sezione 10 ci sono anche cartine disegnate con la freccia del nord girata di molto; dalla 11 le carte sono come quelle vere, con il nord in alto e il reticolo girato di pochi gradi (la convergenza). Colori uguali in tutti i disegni: blu il reticolo, rosso ★ il nord vero, viola tratteggiato il nord magnetico.
 - **Test d'ingresso** «Da dove parto?»: consiglia da quale sezione partire, senza mai dire le risposte giuste (così si può rifare).
 - **Sezioni 14–19 giocabili** («Altimetria», «Pendenze e distanza reale», «Sapere sempre dove sei», «Tecniche da esperti», «Preparare un'uscita», «Ritrovare il sentiero»): curve di livello, forme del terreno e profilo altimetrico, pendenza e distanza reale, velocità media e un solo azimut su un sentiero, punto d'attacco e nebbia, tabella di marcia, corrimano e mira di lato. Tutto il percorso delle 19 sezioni è giocabile.
 - **Sezione speciale 20 «Approfondimento»**, a lezioni: otto lezioni (declinazione nel tempo e bussola con la vite della declinazione, gradi e coordinate, proiezioni, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso»), ognuna con la sua teoria e i suoi livelli, che si sbloccano giocando; le missioni «Ti mando le coordinate», «Dal GPS alla bandiera», «Il lago in mezzo» e la prova finale «Dal GPS alla carta».
@@ -45,9 +46,15 @@ Versione **0.15.0**.
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
 
+### Novità della 0.16.0
+
+- **Sezioni in un ordine nuovo**: «Le conoscenze dell'escursionista saggio» è la **11**, «I tre nord» la **12**, «Tecniche con bussola e carta» la **13**. I progressi salvati si spostano da soli (dati versione 7).
+- **I tre nord delle carte vere**: nella 12 il reticolo, la convergenza, lo schemino del margine e l'angolo rete–magnetico, con l'allenamento nuovo «Lo schemino del margine» (12.a4); nella 13 tutti gli esercizi usano il reticolo, dal più facile al più difficile.
+- Prova finale della 11 nuova: una patente a quiz su tutta la sezione.
+
 ### Novità della 0.15.0
 
-- **Sezione 13 nuova**, «Le conoscenze dell'escursionista saggio»: gli allenamenti sui sentieri passano dalla 12 alla 13, con una missione in coppia e una prova finale nuove. La 12 resta solo per carta e bussola insieme.
+- **Sezione nuova «Le conoscenze dell'escursionista saggio»** (allora era la 13, dalla 0.16.0 è la 11): gli allenamenti sui sentieri spostati dalla vecchia 12, con una missione in coppia e una prova finale nuove.
 - **Le sezioni dalla 13 in poi hanno un numero in più**: la vecchia 13 «Altimetria» è la 14, …, «Ritrovare il sentiero» è la 19; l'Approfondimento è la sezione speciale 20 e le carte vere la 21. I progressi salvati si spostano da soli (dati versione 6).
 - Il test d'ingresso è aggiornato; nella teoria i riferimenti alle sezioni sono link.
 
@@ -68,7 +75,7 @@ Versione **0.15.0**.
 - **Pagina «Novità»** (`#/novita`) e riquadro nella pagina iniziale. Le novità **si scrivono a mano** in `js/novita.js`.
 - **Livelli nuovi**: i punti cardinali sulla carta (4) e sulla carta girata (6); la missione «Orienta la carta con un azimut» (6); quattro allenamenti sui sentieri e «Cammina con la carta in mano» (12); «Dalla carta al disegno» (20).
 - **Strumenti nuovi**: il Diario dei tratti e l'Altimetro.
-- Teoria della sezione 12: l'animazione della bussola da pollice.
+- Teoria della sezione 12 (oggi la 11): l'animazione della bussola da pollice.
 
 Tutte le versioni, una per una: [CHANGELOG.md](CHANGELOG.md).
 

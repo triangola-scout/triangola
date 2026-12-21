@@ -2163,3 +2163,50 @@ pre.codice {
   font-size: 0.8rem;
   background: #f6f1e3;
 }
+
+/* I tre nord delle carte vere (dalla sezione 11): schemino del margine, nota e legenda */
+.schemino {
+  margin: 8px auto;
+  max-width: 300px;
+  text-align: center;
+}
+.schemino-svg {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+}
+.schemino figcaption {
+  font-size: 0.9rem;
+}
+.figura-quiz .schemino-svg {
+  max-width: 260px;
+}
+.nota-nord {
+  margin: 6px 0;
+}
+.nota-nord p {
+  margin: 4px 0;
+}
+.legenda-nord {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #4a463d;
+  margin: 4px 0;
+}
+.legenda-nord i {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.legenda-nord i.tratt {
+  height: 0;
+  border-top: 3px dashed;
+  background: none;
+}

@@ -25,7 +25,7 @@
 import {SEZIONI, sezione, lezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
-const VERSIONE_DATI = 6;
+const VERSIONE_DATI = 7;
 const vuoto = () => ({versione: VERSIONE_DATI, teoria: {}, livelli: {}});
 
 // Porta i progressi salvati con una versione vecchia alla struttura attuale
@@ -91,6 +91,21 @@ function aggiorna(p){
       teoria[resto !== undefined ? `${sposta(Number(n))}.${resto}` : sposta(Number(n))] = v;
     }
     p = {...p, livelli, teoria, versione: 6};
+  }
+  if (p.versione < 7){
+    // 0.16.0: la 13 (escursionista saggio) diventa la 11, la 11 (tre nord) la 12, la 12 (tecniche) la 13
+    const sposta = n => ({11: 12, 12: 13, 13: 11})[n] || n;
+    const livelli = {};
+    for (const [id, v] of Object.entries(p.livelli || {})){
+      const [n, resto] = id.split(/\.(.*)/);
+      livelli[`${sposta(Number(n))}.${resto}`] = v;
+    }
+    const teoria = {};
+    for (const [k, v] of Object.entries(p.teoria || {})){
+      const [n, resto] = String(k).split(/\.(.*)/);
+      teoria[resto !== undefined ? `${sposta(Number(n))}.${resto}` : sposta(Number(n))] = v;
+    }
+    p = {...p, livelli, teoria, versione: 7};
   }
   return p;
 }

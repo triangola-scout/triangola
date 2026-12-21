@@ -12,6 +12,7 @@ import {scenaConBussola} from "./bussola.js";
 import {tastierino} from "./tasti.js";
 import {campoSvg, inMetriCampo, angoloGriglia, dist, cammina, visibili, davanti, azimutTra, OSTACOLI, LINEE, frecciaSvg, incrocioLinee, quotaIn, vicinoLinea} from "./campo.js";
 import {salita as pendioTra, quota as quotaR} from "./rilievo.js";
+import {scheminoHtml} from "./nord.js";
 
 const tre = g => String(Math.round(g) % 360).padStart(3, "0");
 const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
@@ -33,7 +34,7 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
       <div class="lettura" aria-live="polite"></div>
       <div class="retta-box"></div>
       <div class="rette-elenco"></div>
-      ${campo.X || campo.D ? `<details class="freccia-pannello" open><summary>🧭 La freccia del nord${campo.D ? " (e del nord magnetico)" : ""} di questa carta, sul goniometro</summary><div class="freccia-box">${frecciaSvg(campo.X, campo.D)}</div></details>` : ""}
+      ${campo.conv ? `<details class="freccia-pannello" open><summary>🧭 Lo schemino del margine di questa carta</summary>${scheminoHtml(campo.X, campo.D)}</details>` : campo.X || campo.D ? `<details class="freccia-pannello" open><summary>🧭 La freccia del nord${campo.D ? " (e del nord magnetico)" : ""} di questa carta, sul goniometro</summary><div class="freccia-box">${frecciaSvg(campo.X, campo.D)}</div></details>` : ""}
     </div>`;
   const box = el.querySelector(".campo-box"), lettura = el.querySelector(".lettura");
   const aggancio = p => {

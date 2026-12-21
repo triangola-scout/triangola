@@ -1,16 +1,18 @@
-// Sezione 12 · Allenamento «Traccia l'azimut sulla carta» (da soli)
+// Sezione 13 · Allenamento «Traccia l'azimut sulla carta» (da soli)
 // La bussola usata come goniometro sulla carta (nord in alto): il contrario della «bussola lungo il sentiero». Ti danno un azimut:
 // All'inizio la bussola non è sulla carta (si vede tutta la carta): ce l'hai in mano, nella lente.
 //   1. lo imposti all'indice, girando la ghiera;
 //   2. «📌 Appoggia la bussola»: la appoggi sulla carta con il bordo posteriore della linea di direzione sul punto dove sei (il perno 📌)
-//      e giri TUTTA la bussola intorno al perno finché le linee della capsula sono parallele ai meridiani blu
-//      della carta, con la N della ghiera verso l'alto (il nord della carta);
+//      e giri TUTTA la bussola intorno al perno finché le linee della capsula sono parallele alle righe blu del
+//      reticolo, con la N della ghiera verso l'alto (il nord della carta);
 //   3. la freccia di direzione ora segue l'azimut: tocchi il luogo (A, B, C…) dove arriva.
-// L'ago non conta: qui la bussola fa da goniometro. La carta è appoggiata come capita, NON orientata: il nord vero
-// (dove punta l'ago) è girato di 40°–320° rispetto al nord della carta, così l'ago non finisce mai nella casa quando
-// la bussola è messa bene. Mettere l'ago nella casa sarebbe un errore (lo si fa solo se prima si è orientata la carta).
-// Nella 4ª e nella 5ª domanda c'è la declinazione: l'azimut l'hai misurato sul posto con la bussola (magnetico);
-// sulla carta si traccia quello vero: con la declinazione est si aggiunge, con quella ovest si toglie.
+// L'ago non conta: qui la bussola fa da goniometro. La carta è appoggiata come capita, NON orientata: il nord
+// magnetico (dove punta l'ago; st.nordVero, il nome è rimasto) è girato di 40°–320° rispetto al nord della carta, così
+// l'ago non finisce mai nella casa quando la bussola è messa bene. Mettere l'ago nella casa sarebbe un errore (lo si
+// fa solo se prima si è orientata la carta).
+// Dalla 4ª domanda c'è l'angolo rete–magnetico G (motore/nord.js; qui il parametro D di giocaCarta): l'azimut l'hai
+// misurato sul posto con la bussola (magnetico); sulla carta si traccia l'angolo sulla rete: est si aggiunge, ovest si
+// toglie. Nella 4ª G è scritto, nella 5ª c'è lo schemino del margine.
 // 5 domande, se ne superano con 4 giuste. Ogni domanda: ghiera entro 2°, linee parallele entro 3°, luogo giusto.
 //
 // Angoli in senso orario, 0 = in alto (nord della carta). g = lettura all'indice; B = dove punta la freccia di
@@ -20,6 +22,7 @@ import { casuale } from '../motore/caso.js';
 import { creaTerritorio, cartaSvg } from '../motore/carta.js';
 import { bussolaSvg, scarto, lenteSvg } from '../motore/bussola.js';
 import { eseguiQuiz } from '../motore/quiz.js';
+import { convergenza, declinazione, notaNord, legendaNord, nomeAngolo } from '../motore/nord.js';
 
 const K = 1000 / 25000;          // mm di carta per metro (carta intera 1:25.000, 100 mm)
 const S = 0.21;                  // la bussola sulla carta: 208 unità × 0,21 ≈ 44 mm
@@ -57,7 +60,7 @@ export function prepara(r) {
 export function scena(st, { finale = false } = {}) {
   const { terr, perno, mete, g, B, su } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
   let carta = cartaSvg(terr, { scala: 25000 }).replace(/<\/svg>$/, '');
-  // i meridiani: righe blu verso il nord della carta
+  // il reticolo: righe blu verso il nord della carta
   for (let x = 5; x < 100; x += 10) carta += `<line x1="${x}" y1="0" x2="${x}" y2="100" stroke="#1f78c8" stroke-opacity=".5" stroke-width=".35"/>`;
   // il bordo della linea di direzione che continua sulla carta (la riga a matita), e la bussola: solo se è appoggiata
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
@@ -86,9 +89,10 @@ export function scena(st, { finale = false } = {}) {
 // La carta con la bussola sul perno: la usano «Traccia l'azimut sulla carta» e «Che cima è quella?».
 // st = prepara(r) (con st.g, la ghiera); D, mag = declinazione e azimut magnetico; rispondi(giusto, spiega).
 // ghieraSbagliata(g): se c'è, spiega l'errore quando all'indice non c'è l'azimut giusto.
-export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghieraSbagliata = null }) {
-  const m = st.meta, nomeD = `${Math.abs(D)}° ${D > 0 ? 'est' : 'ovest'}`;
-    corpo.innerHTML = `<div class="orienta-box perno-box"></div>
+// D qui è l'angolo rete–magnetico (G). nota: l'HTML con l'angolo o lo schemino, sopra la carta.
+export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghieraSbagliata = null, nota = '' }) {
+  const m = st.meta, nomeD = nomeAngolo(D);
+    corpo.innerHTML = `${nota}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false })}
       <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
       <div class="orienta-comandi">
         <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟳</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟳</button></div>
@@ -120,11 +124,11 @@ export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghier
       let spiega;
       if (!st.su) spiega = 'La bussola non era appoggiata sulla carta: premi «📌 Appoggia la bussola» e girala sul perno.';
       else if (eG > 2 && ghieraSbagliata) spiega = ghieraSbagliata(st.g);
-    else if (eG > 2 && D && scarto(st.g, mag) <= 2) spiega = `All'indice c'era l'azimut magnetico, ${tre(mag)}°. Sulla carta, con la declinazione di ${nomeD}, è ${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° = <b>${tre(m.az)}°</b>.`;
-      else if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° di declinazione)` : ''}: prima si imposta l'azimut sulla ghiera.`;
-      else if (eN > 3 && scarto(st.nordVero - st.B, -st.g) <= 8) spiega = `Hai messo l'ago nella casa: ma la carta non è orientata, e l'ago punta al nord vero, non al nord della carta. Qui l'ago non serve: le linee della capsula vanno parallele ai meridiani, con la N della ghiera in alto.`;
+    else if (eG > 2 && D && scarto(st.g, mag) <= 2) spiega = `All'indice c'era l'azimut magnetico, ${tre(mag)}°. Sulla carta, con l'angolo rete–magnetico di ${nomeD}, è ${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° = <b>${tre(m.az)}°</b>.`;
+      else if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° di angolo rete–magnetico)` : ''}: prima si imposta l'azimut sulla ghiera.`;
+      else if (eN > 3 && scarto(st.nordVero - st.B, -st.g) <= 8) spiega = `Hai messo l'ago nella casa: ma la carta non è orientata, e l'ago punta al nord magnetico, non al nord della carta. Qui l'ago non serve: le linee della capsula vanno parallele alle righe blu del reticolo, con la N della ghiera in alto.`;
       else if (eN > 150) spiega = 'La N della ghiera era in basso: le linee erano parallele, ma la freccia puntava dalla parte opposta. La N della ghiera va verso il nord della carta, in alto.';
-      else if (eN > 3) spiega = `Le linee della capsula non erano parallele ai meridiani (storte di ${Math.round(eN)}°): gira la bussola sul perno finché lo sono, con la N in alto.`;
+      else if (eN > 3) spiega = `Le linee della capsula non erano parallele alle righe blu (storte di ${Math.round(eN)}°): gira la bussola sul perno finché lo sono, con la N in alto.`;
       else if (scelta !== m) spiega = `Bussola a posto! Ma la freccia di direzione (e la riga arancione) arrivava su ${m.lettera}, ${m.nome}.`;
       else spiega = `Giusto: con ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}°)` : ''} ${da(st.perno.nome)} si arriva ${a(m.nome)}.`;
       corpo.querySelectorAll('[data-m]').forEach((x) => { x.disabled = true; x.classList.toggle('giusta', x.dataset.m === m.lettera); });
@@ -136,17 +140,23 @@ export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghier
     }));
 }
 
+// le domande: 1–3 niente da correggere; 4 l'angolo rete–magnetico scritto; 5 lo schemino
+export function nordDomanda(r, modo) {
+  if (!modo) return { C: 0, Dd: 0, G: 0 };
+  const C = convergenza(r), Dd = declinazione(r);
+  return { C, Dd, G: C + Dd };
+}
+
 function domanda(r, i) {
-  const st = prepara(r), m = st.meta;
-  // la declinazione nelle ultime due domande: l'azimut misurato con la bussola è magnetico
-  const D = i >= 3 ? (r() < 0.5 ? -1 : 1) * (6 + r.intero(7)) : 0, mag = norm(m.az - D);
-  const nomeD = `${Math.abs(D)}° ${D > 0 ? 'est' : 'ovest'}`;
-  const chiede = D
-    ? `${maiuscola(da(st.perno.nome))} 📌, sul posto, con la bussola hai misurato <b>${tre(mag)}°</b> (azimut magnetico). La declinazione è di <b>${nomeD}</b>: sulla carta si traccia l'azimut vero.${i === 3 ? ' Dalla bussola alla carta: con la declinazione est si <b>aggiunge</b>, con quella ovest si <b>toglie</b>.' : ''} Dove arrivi?`
+  const st = prepara(r), m = st.meta, modo = i < 3 ? 0 : i - 2;
+  // dalla 4ª domanda: l'azimut misurato con la bussola è magnetico
+  const { C, Dd, G } = nordDomanda(r, modo), D = G, mag = norm(m.az - D);
+  const chiede = modo
+    ? `${maiuscola(da(st.perno.nome))} 📌, sul posto, con la bussola hai misurato <b>${tre(mag)}°</b> (azimut magnetico). Sulla carta si traccia l'angolo sulla rete: correggilo per l'angolo rete–magnetico.${modo === 1 ? ' Dalla bussola alla carta: est si <b>aggiunge</b>, ovest si <b>toglie</b>.' : ''} Dove arrivi?`
     : `${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(m.az)}°</b>: dove arrivi?`;
   return {
-    testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele ai meridiani blu, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione.<br><b>⚠️ L\'ago qui non serve:</b> la carta non è orientata, è appoggiata come capita. <b>Non mettere l\'ago nella casa</b>: conta solo la N della ghiera verso il nord della carta. (L\'ago finisce nella casa da solo solo se prima hai orientato la carta.) ' : ''}${chiede}`,
-    disegna: (corpo, rispondi) => giocaCarta(corpo, st, { D, mag, rispondi }),
+    testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele alle righe blu del reticolo, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione.<br><b>⚠️ L\'ago qui non serve:</b> la carta non è orientata, è appoggiata come capita. <b>Non mettere l\'ago nella casa</b>: conta solo la N della ghiera verso il nord della carta. (L\'ago finisce nella casa da solo solo se prima hai orientato la carta.) ' : ''}${chiede}`,
+    disegna: (corpo, rispondi) => giocaCarta(corpo, st, { D, mag, rispondi, nota: modo ? notaNord(modo, C, Dd, { verso: 'carta' }) : '' }),
   };
 }
 

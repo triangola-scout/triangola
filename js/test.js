@@ -20,11 +20,18 @@ function leggi() {
 }
 // I risultati salvati prima della 0.15.0 (senza «v») hanno la vecchia numerazione: dalla 13 in poi le sezioni scalano
 // di uno, e chi doveva partire dalla 13 o dopo ora parte dalla 13 nuova (quella che il test di allora non chiedeva).
+// I risultati della 0.15.x (v: 2): la 13 è diventata la 11, la 11 la 12 e la 12 la 13; chi partiva da una di queste
+// ora parte dalla 11.
 function aggiorna(ris) {
-  if (!ris || ris.v >= 2) return ris;
-  const sezioni = {};
-  for (const [n, v] of Object.entries(ris.sezioni || {})) sezioni[Number(n) >= 13 ? Number(n) + 1 : n] = v;
-  return { ...ris, v: 2, partenza: Math.min(ris.partenza, 13), sezioni };
+  if (!ris || ris.v >= 3) return ris;
+  if (ris.v !== 2) {
+    const sezioni = {};
+    for (const [n, v] of Object.entries(ris.sezioni || {})) sezioni[Number(n) >= 13 ? Number(n) + 1 : n] = v;
+    ris = { ...ris, v: 2, partenza: Math.min(ris.partenza, 13), sezioni };
+  }
+  const sposta = (n) => ({ 11: 12, 12: 13, 13: 11 })[n] || n, sezioni = {};
+  for (const [n, v] of Object.entries(ris.sezioni || {})) sezioni[sposta(Number(n))] = v;
+  return { ...ris, v: 3, partenza: ris.partenza >= 11 && ris.partenza <= 13 ? 11 : ris.partenza, sezioni };
 }
 export const ultimoTest = () => leggi().at(-1) || null;
 export function proponiTest() {
@@ -103,24 +110,27 @@ export function domande(r) {
 
   // 11 · I tre nord
   { const Dg = 2 + r.intero(6), a = 40 + r.intero(250);
-    q(11, `La declinazione è di ${Dg}° est. Sulla carta (nord vero) misuri ${tre(a)}°. Che azimut metti sulla bussola?`, `${tre(a - Dg)}°`, [`${tre(a + Dg)}°`, `${tre(a)}°`, `${tre(a - 2 * Dg)}°`]); }
-  q(11, 'Che cos\'è la declinazione magnetica?', 'L\'angolo tra il nord geografico e il nord magnetico', ['Quanto l\'ago si inclina verso terra', 'L\'errore di una bussola rotta', 'L\'angolo tra il sentiero e il nord']);
+    q(12, `La declinazione è di ${Dg}° est. Sulla carta (nord vero) misuri ${tre(a)}°. Che azimut metti sulla bussola?`, `${tre(a - Dg)}°`, [`${tre(a + Dg)}°`, `${tre(a)}°`, `${tre(a - 2 * Dg)}°`]); }
+  { const C = 1 + r.intero(2), Dg = 3 + r.intero(4), stessa = r() < 0.5, G = stessa ? C + Dg : Dg - C;
+    q(12, `Nello schemino del margine il nord vero è ${C}° ${stessa ? 'est' : 'ovest'} del nord della rete, e il nord magnetico è ${Dg}° est del nord vero. Qual è l'angolo rete–magnetico?`, `${G}° est`, [`${stessa ? Dg - C : C + Dg}° est`, `${Dg}° est`, `${G}° ovest`]); }
+  q(12, 'Perché le righe del reticolo di una carta non puntano proprio al nord vero?', 'Sono tutte parallele, mentre i meridiani si stringono verso il Polo', ['Perché sono stampate storte', 'Perché seguono il nord magnetico', 'Perché la carta è vecchia']);
+  q(12, 'Che cos\'è la declinazione magnetica?', 'L\'angolo tra il nord geografico e il nord magnetico', ['Quanto l\'ago si inclina verso terra', 'L\'errore di una bussola rotta', 'L\'angolo tra il sentiero e il nord']);
 
   // 12 · Tecniche con bussola e carta
-  q(12, 'Al bivio appoggi la bussola con il bordo lungo il sentiero sulla carta, metti le linee parallele ai meridiani e giri la carta finché il rosso è nella casa. Adesso che cosa ti indica la strada?', 'La freccia di direzione della bussola', ['La punta rossa dell\'ago', 'Il lato alto della carta', 'La parte bianca dell\'ago']);
+  q(13, 'Al bivio appoggi la bussola con il bordo lungo il sentiero sulla carta, metti le linee parallele alle righe del reticolo e giri la carta finché il rosso è nella casa. Adesso che cosa ti indica la strada?', 'La freccia di direzione della bussola', ['La punta rossa dell\'ago', 'Il lato alto della carta', 'La parte bianca dell\'ago']);
   { const a = 10 + 5 * r.intero(30), b = (a + 60 + 5 * r.intero(6)) % 180, c = (b + 50) % 180;
-    q(12, `Sei su un sentiero dritto e misuri l'azimut della strada: ${tre(a + 180)}°. Sulla carta (nord in alto, niente declinazione) ci sono tre sentieri dritti. Quale può essere il tuo?`, `Quello che va a ${tre(a)}° (e dall'altra parte a ${tre(a + 180)}°)`, [`Quello che va a ${tre(b)}° (e dall'altra parte a ${tre(b + 180)}°)`, `Quello che va a ${tre(c)}° (e dall'altra parte a ${tre(c + 180)}°)`]); }
+    q(13, `Sei su un sentiero dritto e misuri l'azimut della strada: ${tre(a + 180)}°. Sulla carta (niente da correggere) ci sono tre sentieri dritti. Quale può essere il tuo?`, `Quello che va a ${tre(a)}° (e dall'altra parte a ${tre(a + 180)}°)`, [`Quello che va a ${tre(b)}° (e dall'altra parte a ${tre(b + 180)}°)`, `Quello che va a ${tre(c)}° (e dall'altra parte a ${tre(c + 180)}°)`]); }
 
-  { const Dg = 6 + r.intero(7), est = r() < 0.5, az = 40 + r.intero(250);
-    q(12, `Al bivio, con la bussola lungo il sentiero e le linee parallele ai meridiani, all'indice leggi ${tre(az)}°. La declinazione è di ${Dg}° ${est ? 'est' : 'ovest'}. Prima di girare la carta finché il rosso è nella casa, che cosa fai?`, `Porto l'indice a ${tre(est ? az - Dg : az + Dg)}°`, [`Porto l'indice a ${tre(est ? az + Dg : az - Dg)}°`, 'Niente: metto subito il rosso nella casa', `Porto l'indice a ${tre(az + 180)}°`]); }
-  q(12, 'Vuoi l\'azimut da A a B sulla carta, usando la bussola come goniometro. Appoggi il bordo da A a B, con la freccia di direzione verso B. E poi?', 'Giri la ghiera finché le linee sono parallele ai meridiani, con la N verso il nord della carta, e leggi all\'indice', ['Giri la carta finché il rosso è nella casa e leggi all\'indice', 'Leggi dove punta l\'ago', 'Giri la ghiera finché il rosso è nella casa']);
+  { const Dg = 4 + r.intero(7), est = r() < 0.5, az = 40 + r.intero(250);
+    q(13, `Al bivio, con la bussola lungo il sentiero e le linee parallele alle righe del reticolo, all'indice leggi ${tre(az)}°. L'angolo rete–magnetico è di ${Dg}° ${est ? 'est' : 'ovest'}. Prima di girare la carta finché il rosso è nella casa, che cosa fai?`, `Porto l'indice a ${tre(est ? az - Dg : az + Dg)}°`, [`Porto l'indice a ${tre(est ? az + Dg : az - Dg)}°`, 'Niente: metto subito il rosso nella casa', `Porto l'indice a ${tre(az + 180)}°`]); }
+  q(13, 'Vuoi l\'azimut da A a B sulla carta, usando la bussola come goniometro. Appoggi il bordo da A a B, con la freccia di direzione verso B. E poi?', 'Giri la ghiera finché le linee sono parallele alle righe del reticolo, con la N verso il nord della carta, e leggi all\'indice', ['Giri la carta finché il rosso è nella casa e leggi all\'indice', 'Leggi dove punta l\'ago', 'Giri la ghiera finché il rosso è nella casa']);
   { const Dg = 4 + r.intero(8), est = r() < 0.5, m = 30 + r.intero(280);
-    q(12, `Con la bussola hai misurato l'azimut di una cima: ${tre(m)}°. La declinazione è di ${Dg}° ${est ? 'est' : 'ovest'}. Che azimut tracci sulla carta per capire che cima è?`, `${tre(est ? m + Dg : m - Dg)}°`, [`${tre(est ? m - Dg : m + Dg)}°`, `${tre(m)}°`, `${tre(m + 180)}°`]); }
+    q(13, `Con la bussola hai misurato l'azimut di una cima: ${tre(m)}°. L'angolo rete–magnetico è di ${Dg}° ${est ? 'est' : 'ovest'}. Che angolo tracci sulla carta, rispetto alla rete, per capire che cima è?`, `${tre(est ? m + Dg : m - Dg)}°`, [`${tre(est ? m - Dg : m + Dg)}°`, `${tre(m)}°`, `${tre(m + 180)}°`]); }
 
   // 13 · Le conoscenze dell'escursionista saggio
-  q(13, 'Su un sasso lungo il sentiero c\'è il segno bianco e rosso con il numero 350. Che cosa ti dice?', 'Che sei sul sentiero numero 350: lo confronti con la carta', ['Che mancano 350 m alla meta', 'Che sei a 350 m di quota', 'Che il sentiero 350 è chiuso']);
-  q(13, 'Mentre cammini tieni il pollice sulla carta, nel punto dove sei. A che cosa serve?', 'A ritrovare subito dove sei quando guardi la carta', ['A tenere ferma la carta col vento', 'A misurare le distanze', 'A orientare la carta senza bussola']);
-  q(13, 'Cerchi una fontana piccola nel bosco. Quale scegli come «punto di arresto», per accorgerti se l\'hai superata?', 'Un torrente poco dopo la fontana, di traverso alla tua strada', ['Un grosso masso vicino alla fontana', 'Un sentiero che corre accanto alla tua strada', 'Il punto da cui sei partito']);
+  q(11, 'Su un sasso lungo il sentiero c\'è il segno bianco e rosso con il numero 350. Che cosa ti dice?', 'Che sei sul sentiero numero 350: lo confronti con la carta', ['Che mancano 350 m alla meta', 'Che sei a 350 m di quota', 'Che il sentiero 350 è chiuso']);
+  q(11, 'Mentre cammini tieni il pollice sulla carta, nel punto dove sei. A che cosa serve?', 'A ritrovare subito dove sei quando guardi la carta', ['A tenere ferma la carta col vento', 'A misurare le distanze', 'A orientare la carta senza bussola']);
+  q(11, 'Cerchi una fontana piccola nel bosco. Quale scegli come «punto di arresto», per accorgerti se l\'hai superata?', 'Un torrente poco dopo la fontana, di traverso alla tua strada', ['Un grosso masso vicino alla fontana', 'Un sentiero che corre accanto alla tua strada', 'Il punto da cui sei partito']);
 
   // 14 · Altimetria
   q(14, 'Sulla carta le curve di livello sono molto vicine tra loro. Che cosa vuol dire?', 'Che il terreno è molto ripido', ['Che il terreno è pianeggiante', 'Che c\'è un fiume', 'Che c\'è un sentiero']);
@@ -220,7 +230,7 @@ export function paginaTest(el) {
     const stato = (n) => (!s[n] ? 'nonvisto' : s[n].giuste === s[n].tot ? 'sai' : s[n].giuste ? 'ripassa' : 'scopri');
     let partenza = 1;
     while (partenza <= ultima && stato(partenza) === 'sai') partenza++;
-    const risultato = { v: 2, quando: new Date().toISOString().slice(0, 10), partenza, sezioni: s };
+    const risultato = { v: 3, quando: new Date().toISOString().slice(0, 10), partenza, sezioni: s };
     const prima = ultimoTest();
     try { const tutti = leggi(); tutti.push(risultato); localStorage.setItem(CHIAVE, JSON.stringify(tutti.slice(-10))); } catch (e) {}
 

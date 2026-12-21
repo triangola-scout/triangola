@@ -13,7 +13,7 @@ export const ripidiOk = (campo, min = 6, max = 22) => {
   return dritto.urto === "ripido";
 };
 
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.p", ruotata: true, densita: .05, passi: true, rilievo: {ripida: true}, prova: {tratti: 6, urti: 1}, titolo: "Prova finale",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.p", ruotata: "convergenza", densita: .05, passi: true, rilievo: {ripida: true}, prova: {tratti: 6, urti: 1}, titolo: "Prova finale",
   prepara: campo => ripidiOk(campo),
   esploratore: {altimetro: true, salita: true},
   istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>6 tratti al massimo</b> e con <b>1 urto al massimo</b>. Attento: dove le curve di livello sono <b>fittissime</b> il pendio è troppo ripido e non si passa, anche se sulla carta non è colorato. Giraci attorno, e ricorda che in salita il passo si accorcia.",

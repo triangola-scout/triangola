@@ -1,16 +1,18 @@
-// Sezione 12 · Missione «Che sentiero sto facendo?» (in coppia)
+// Sezione 13 · Missione «Che sentiero sto facendo?» (in coppia)
 // L'esploratore è su un sentiero dritto ma non sa quale. Misura con la bussola l'azimut del sentiero
 // (davanti o dietro, è uguale) e lo dice. Il navigatore ha la carta con quattro sentieri numerati:
-// trasforma l'azimut in angolo sulla griglia (+ D, + X) e trova il sentiero che ha quella direzione.
+// trasforma l'azimut in angolo sulla rete (+ G, l'angolo rete–magnetico) e trova il sentiero che ha quella direzione.
 // Tre volte. Il telefono del navigatore sa com'è andata e mostra il codice risultato.
 
 import {generatore} from "../motore/caso.js";
 import {norm} from "../motore/direzioni.js";
 import {scenaConBussola} from "../motore/bussola.js";
 import {creaRete, reteSvg, puntoCarta, tre} from "../motore/sentieri.js";
+import {notaNord, legendaNord} from "../motore/nord.js";
 
 const N = 3;
-const OPZ = [{ruotata: false, declinazione: false}, {ruotata: false, declinazione: true}, {ruotata: true, declinazione: true}];
+// dal più facile: niente da correggere; l'angolo rete–magnetico scritto; lo schemino
+const OPZ = [{modo: 0}, {modo: 1}, {modo: 2}];
 
 function giro(codice, k){
   const r = generatore(`12.m2-${codice}-${k}`);
@@ -27,9 +29,10 @@ export function avvia(el, api){
       let gon = {a: null, b: null}, fatto = false;
       el.innerHTML = `<div class="missione">
           <div class="quiz-testa"><span>Che sentiero sto facendo?</span><span>${k + 1} di ${N} · codice ${api.codice}</span></div>
-          <p class="domanda">L'esploratore è su uno di questi sentieri e ti dice l'azimut della sua strada. Trasformalo in angolo sulla griglia${rete.D ? " (declinazione: est si aggiunge, ovest si toglie)" : ""}${rete.X ? " e aggiungi X" : ""}, misura i sentieri con il goniometro (tocca due punti) e scegli quello giusto.</p>
+          <p class="domanda">L'esploratore è su uno di questi sentieri e ti dice l'azimut della sua strada. Trasformalo in angolo sulla rete${rete.modo ? " (dalla bussola alla carta: angolo rete–magnetico est si aggiunge, ovest si toglie)" : ""}, misura i sentieri con il goniometro (tocca due punti) e scegli quello giusto.</p>
           <p class="hint">Un sentiero ha due versi: un azimut e il suo reciproco (± 180°) sono lo stesso sentiero.</p>
           <div class="bivio-box"></div>
+          ${legendaNord({vero: !!rete.modo, magnetico: !!rete.modo})}${notaNord(rete.modo, rete.X, rete.D, {verso: "carta", promemoria: k === 1})}
           <div class="scelte">${rete.sentieri.map(t => `<button class="btn scelta" data-s="${t.id}">Sentiero ${t.nome}</button>`).join("")}</div>
           <div class="b-esito" aria-live="polite"></div>
         </div>`;
@@ -45,7 +48,7 @@ export function avvia(el, api){
         b.classList.add(ok ? "giusta" : "sbagliata");
         gon = {a: null, b: null}; disegna(s.id);
         const ultimo = k + 1 >= N;
-        el.querySelector(".b-esito").innerHTML = `<div class="msg ${ok ? "bene" : "avviso"}">${ok ? "✅ Giusto!" : "❌ No."} Era il sentiero <b>${s.nome}</b> (in verde): sulla griglia va a ${tre(s.angolo)}° o ${tre(s.angolo + 180)}°.</div>
+        el.querySelector(".b-esito").innerHTML = `<div class="msg ${ok ? "bene" : "avviso"}">${ok ? "✅ Giusto!" : "❌ No."} Era il sentiero <b>${s.nome}</b> (in verde): sulla rete va a ${tre(s.angolo)}° o ${tre(s.angolo + 180)}°.</div>
           <p class="centro"><button class="btn primario grande-btn" id="avanti">${ultimo ? "Vedi il risultato" : "Prossimo sentiero ▶"}</button></p>`;
         el.querySelector("#avanti").onclick = () => {
           if (!ultimo){ k++; return mostra(); }

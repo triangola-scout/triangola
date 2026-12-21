@@ -1,4 +1,4 @@
-// Sezione 13 · Allenamento «Il punto di arresto» (da soli)
+// Sezione 11 · Allenamento «Il punto di arresto» (da soli)
 // Quando la meta è piccola (una fonte nel bosco, una capanna) è facile passarle accanto senza vederla. Il punto
 // di arresto è una cosa grande, poco dopo la meta e di traverso alla strada (un torrente, una strada, il margine
 // del bosco): se ci arrivi, sei andato troppo avanti. Due tipi di domande:
@@ -81,7 +81,7 @@ function cartaSvg(sc, numeri) {
   return s;
 }
 
-function scegli(r) {
+export function scegli(r) {
   const sc = scena(r), ordine = r.mescola(sc.cose).map((c, i) => ({ c, n: NUMERI[i] }));
   const perche = {
     arresto: 'grande, poco dopo la meta e di traverso alla tua strada: se ci arrivi, hai passato la meta',
@@ -97,7 +97,7 @@ function scegli(r) {
   });
 }
 
-const CONCETTI = [
+export const CONCETTI = [
   { testo: 'A cosa serve il punto di arresto?', giusta: 'A capire che sei andato troppo avanti, prima di perderti',
     sbagliate: ['A trovare la strada più corta', 'A sapere quanto tempo manca'], spiega: 'Se arrivi al punto di arresto vuol dire che hai passato la meta: torni indietro di poco, invece di continuare chissà dove.' },
   { testo: 'Dove deve stare il punto di arresto?', giusta: 'Poco dopo la meta (100–200 m), di traverso alla tua strada',

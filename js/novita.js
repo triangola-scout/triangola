@@ -5,7 +5,7 @@
 //              del sito; se non c'è, il primo blocco dell'elenco.
 //   data       facoltativa, come vuoi tu (es. '21 dicembre 2026'); vuota = non si vede
 //   testo      facoltativo: due righe su cosa c'è di nuovo. Si può usare un po' di HTML (<b>, <i>, <br>)
-//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '12.m3', '20.4.m1').
+//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '13.m3', '20.4.m1').
 //              Nella pagina diventano schede con sezione, titolo e tipo: toccandole si va alla sezione,
 //              con il livello evidenziato. Un id che non esiste viene saltato (e segnalato nella console).
 //   rifatti    facoltativo: come livelli, ma per quelli che c'erano già e sono cambiati (badge «rifatto»)
@@ -15,17 +15,25 @@
 
 export const NOVITA = [
   {
+    versione: '0.16.0',
+    data: '',
+    testo: 'Le sezioni 11, 12 e 13 cambiano ordine: prima <b>«Le conoscenze dell\'escursionista saggio»</b> (11), poi <b>«I tre nord»</b> (12) e <b>«Tecniche con bussola e carta»</b> (13). Dalla sezione 11 le carte sono come quelle vere: nord in alto, reticolo girato di pochi gradi, e lo <b>schemino del margine</b> per trovare l\'angolo rete–magnetico. I tuoi progressi sono stati spostati da soli.',
+    livelli: ['12.a4', '11.p'],
+    rifatti: ['12.a1', '12.a2', '12.p', '13.a1', '13.a7', '13.a8', '13.a9', '13.a2', '13.m1', '13.m2', '13.p'],
+    altro: ['Colori uguali in tutti i disegni: blu il reticolo, rosso ★ il nord vero, viola tratteggiato il nord magnetico.', 'Nelle sezioni 6–10 le carte con la freccia girata si chiamano «cartine disegnate»: sulle carte topografiche vere il nord è in alto.'],
+  },
+  {
     versione: '0.15.0',
     data: '',
     testo: 'La sezione 12 era troppo piena: ora c\'è una <b>sezione 13 nuova</b>, «Le conoscenze dell\'escursionista saggio», con segnavia, pollice sulla carta, punti di controllo, punto di arresto e la carta in mano mentre cammini, più una missione in coppia e la prova finale. Le sezioni dalla 13 in poi hanno un numero in più (l\'Approfondimento è la 20, le carte vere la 21): i tuoi progressi sono stati spostati da soli.',
-    livelli: ['13.m1', '13.p'],
+    livelli: ['11.m1', '11.p'],
     altro: ['Il test «🧪 Da dove parto?» ha le domande della sezione nuova e quelle nuove della 12.', 'Nella teoria, i riferimenti alle altre sezioni sono link: toccali per andarci.'],
   },
   {
     versione: '0.14.2',
     data: '',
     testo: 'Un allenamento nuovo nella sezione 12, «Dalla carta al terreno»: misuri l\'azimut sulla carta con la bussola e poi lo trovi sul posto.',
-    livelli: ['12.a9'],
+    livelli: ['13.a9'],
   },
   {
     versione: '0.14.1',
@@ -37,6 +45,6 @@ export const NOVITA = [
     data: '',
     testo: 'Nell\'Approfondimento arriva la bussola con la vite della declinazione: la regoli una volta e poi niente più conti. E «Cammina con la carta in mano» ha sentieri in tutte le direzioni e si parte orientando la carta.',
     livelli: ['20.1.a3'],
-    rifatti: ['13.a5'],
+    rifatti: ['11.a5'],
   },
 ];

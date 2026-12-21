@@ -3,6 +3,23 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.16.0 — in preparazione
+
+- **Le sezioni 11, 12 e 13 cambiano ordine**: «Le conoscenze dell'escursionista saggio» passa dalla 13 alla **11**, «I tre nord» dalla 11 alla **12**, «Tecniche con bussola e carta» dalla 12 alla **13**. Così la sezione dei sentieri viene prima di quella dei tre nord, e non ha bisogno di spiegarli. Aggiornati id dei livelli, file della teoria e dei livelli, requisiti, testi che citano le sezioni, test d'ingresso, README e novità.
+- **I progressi salvati si spostano da soli** (dati versione 7), e anche l'ultimo risultato del test d'ingresso (risultati versione 3; chi partiva dalla 11, 12 o 13 ora parte dalla 11).
+- **Cartine disegnate e carte vere**. Teoria della sezione 6: la freccia indica il **nord vero**; sulle carte topografiche vere il nord è in alto, le carte girate sono le **cartine disegnate** (schizzi, mappe turistiche, pannelli dei sentieri). Lo stesso nella teoria della 10, e nelle missioni delle sezioni 6–10 la carta con la freccia girata si chiama «cartina disegnata».
+- **Dalla sezione 11 in poi carte vere**: nord in alto e reticolo girato di 1°–3° (la convergenza), con la declinazione (2°–4° est come in Italia, o più grande dove serve). Nelle missioni delle sezioni 12 e 14–20 sotto la carta c'è l'**angolo rete–magnetico** (e il pannello con lo schemino del margine); nella prova finale della 12 lo schemino va letto da soli. Nella tabella di marcia (18) l'azimut è quello da mettere sulla bussola.
+- **Colori uguali in tutti i disegni**: blu il reticolo (nord della rete), rosso ★ il nord vero, viola tratteggiato il nord magnetico (prima era blu). Legende sotto le carte delle sezioni 11–13.
+- **Sezione 12 «I tre nord: declinazione e convergenza»**:
+  - teoria riscritta: nord della rete, le carte vere, la **convergenza** (perché le righe del reticolo non sono meridiani), la declinazione, lo **schemino del margine** e l'**angolo rete–magnetico** (dalla stessa parte si sommano, da parti opposte si sottraggono), come si corregge;
+  - allenamento nuovo **«Lo schemino del margine»** (12.a4, da soli): riconoscere le frecce, trovare l'angolo rete–magnetico, usarlo dalla carta alla bussola e ritorno (6 domande, 5 giuste);
+  - «Quale nord?» con le domande su nord della rete, convergenza e carte vere; «Aggiungi o togli» con la convergenza al posto della freccia ruotata;
+  - prova finale su una carta vera, con lo schemino da leggere.
+- **Sezione 13 «Tecniche con bussola e carta»**: le righe blu sono il **reticolo** (non più meridiani girati) e ogni esercizio va dal più facile al più difficile: angolo rete–magnetico 0°, poi scritto, poi lo schemino del margine con convergenza e declinazione separate. Vale per «L'azimut del sentiero», «Traccia l'azimut sulla carta», «Che cima è quella?», «Dalla carta al terreno», «La bussola lungo il sentiero», le missioni dei bivi e la prova finale. Teoria aggiornata.
+- **Sezione 11**: in «Cammina con la carta in mano» le righe blu sono le linee del **nord magnetico**, come sulle carte da orienteering (niente correzioni), con la legenda e un riquadro nella teoria. **Prova finale nuova**: «La patente dell'escursionista saggio», un quiz su tutta la sezione (10 domande, 8 giuste), al posto di «Dal parcheggio alla meta senza sbagliare».
+- **Approfondimento, lezione 20.1**: la teoria su convergenza e angolo rete–magnetico è ora nella sezione 12; qui resta un ripasso, e la vite si regola sull'angolo rete–magnetico se si misura sul reticolo.
+- **Test d'ingresso**: due domande nuove sulla 12 (schemino, convergenza); nella 13 le domande parlano di reticolo e angolo rete–magnetico.
+
 ## 0.15.0 — 21 dicembre 2026
 
 - **Sezione 13 nuova, «Le conoscenze dell'escursionista saggio»**. La 12 era troppo piena: ora la **12 «Tecniche con bussola e carta»** ha solo quello che si fa con carta e bussola insieme (l'azimut del sentiero, traccia l'azimut sulla carta, che cima è quella, dalla carta al terreno, la bussola lungo il sentiero, le missioni dei bivi e la prova), e la **13** le abitudini di chi cammina con la testa:

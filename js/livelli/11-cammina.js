@@ -1,10 +1,11 @@
-// Sezione 13 · Allenamento «Cammina con la carta in mano» (simulazione, da soli)
+// Sezione 11 · Allenamento «Cammina con la carta in mano» (simulazione, da soli)
 // Un sentiero dal parcheggio a una meta, con due bivi e tre punti di riferimento. Il sentiero curva un po' dappertutto,
 // ma a ogni punto di riferimento e a ogni bivio cambia direzione di molto (55°–120°).
 // Sopra c'è la vista: il sentiero davanti a te. Sotto c'è la carta in mano, con il pollice 👍 e la bussola da pollice.
 // Lo schermo è come la carta in mano: in alto c'è «davanti a te», come nella vista. Mentre cammini la carta resta
 // ferma; quando a un punto o a un bivio prendi la nuova direzione, giri tu e la carta con te, e l'ago della bussola
-// da pollice (che punta sempre al nord) non è più parallelo ai meridiani: come nell'animazione della teoria.
+// da pollice (che punta sempre al nord magnetico) non è più parallelo alle righe blu (qui sono le linee del nord
+// magnetico, come sulle carte da orienteering: niente correzioni): come nell'animazione della teoria.
 //   - Si orienta girando la carta: con i tasti ↺ ↻ la carta gira sullo schermo. Con il telefono vero (sensore di
 //     rotazione) il telefono È la carta: la carta resta ferma sullo schermo e gira con la mano; la vista del
 //     sentiero (in un oblò rotondo) e l'ago girano al contrario, così restano fermi rispetto alla stanza come il
@@ -19,9 +20,10 @@
 // Angoli in senso orario, sullo schermo. hCorpo = direzione del tratto che stai facendo; hInizio = dove guardi alla
 // partenza (l'inizio del sentiero). psi = di quanto hai girato la carta (all'inizio hInizio: carta col nord in alto). La carta è girata di −hInizio + psi, il nord
 // del mondo (l'ago) è a −hCorpo: la carta è orientata quando hCorpo − hInizio + psi = 0.
+import { legendaNord } from '../motore/nord.js';
 import { casuale } from '../motore/caso.js';
-import { reteSvg, lungo, COSE, METE } from './13-rete.js';
-import { numeroSentiero } from './13-segni.js';
+import { reteSvg, lungo, COSE, METE } from './11-rete.js';
+import { numeroSentiero } from './11-segni.js';
 
 const POLLICE_OK = 70, CARTA_OK = 30, TICK = 100;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -76,7 +78,7 @@ export function creaSentiero(r) {
     };
     const E1 = laterale(2), E2 = E1 && laterale(4);
     if (!E2 || incrocia(V[2], E1, V[4], E2)) continue;
-    // i tratti come in 13-rete.js, così la carta si disegna con reteSvg
+    // i tratti come in 11-rete.js, così la carta si disegna con reteSvg
     const nums = new Set();
     const nuovo = () => { let n; do n = numeroSentiero(r); while (nums.has(n)); nums.add(n); return n; };
     const nP = nuovo(), cose = r.mescola(COSE);
@@ -106,7 +108,7 @@ export function creaSentiero(r) {
   throw new Error('sentiero non trovato');
 }
 
-// opz.prova (prova finale della sezione 13, 13-prova.js): si supera con almeno l'85% dei controlli e nessun bivio
+// opz.prova (era la prova finale della sezione 11 fino alla 0.15.x): si supera con almeno l'85% dei controlli e nessun bivio
 // sbagliato; 3 stelle solo con tutto giusto.
 export function avvia(el, api, opz = {}) {
   const prova = !!opz.prova;
@@ -140,7 +142,8 @@ export function avvia(el, api, opz = {}) {
         <button class="btn piccolo" data-g="5" aria-label="Gira la carta a destra di 5 gradi">↻ 5°</button><button class="btn piccolo" data-g="15" aria-label="Gira la carta a destra di 15 gradi">↻ 15°</button></p>
       <p class="centro"><button class="btn piccolo" id="cmSensore">📱 Gira il telefono vero</button></p>
       <p class="msg avviso cm-piano" hidden>📱 Tieni il telefono in piano, schermo verso il cielo: inclinato il sensore sbaglia.</p>
-      <p class="hint cm-aiuto">Mentre cammini la carta resta ferma in mano. Quando a un punto di riferimento o a un bivio prendi la nuova direzione, giri tu e la carta con te: l'ago della bussola da pollice non è più parallelo alle righe blu (i meridiani). Al punto successivo riorientala: girala (↺ ↻) finché l'ago è parallelo ai meridiani, con il rosso verso la N. Così il sentiero che fai va in alto e la carta è girata come quello che vedi.</p>
+      ${legendaNord({ vero: false, magnetico: false, righe: 'magnetico' })}
+      <p class="hint cm-aiuto">Mentre cammini la carta resta ferma in mano. Quando a un punto di riferimento o a un bivio prendi la nuova direzione, giri tu e la carta con te: l'ago della bussola da pollice non è più parallelo alle righe blu (le linee del nord magnetico, come sulle carte da orienteering). Al punto successivo riorientala: girala (↺ ↻) finché l'ago è parallelo alle righe blu, con il rosso verso la N. Così il sentiero che fai va in alto e la carta è girata come quello che vedi.</p>
     </div>`;
   const $ = (q) => el.querySelector(q), svg = $('.cm-carta'), gGiro = $('.cm-giro');
   const fogliaRete = reteSvg(rete).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
@@ -265,7 +268,7 @@ export function avvia(el, api, opz = {}) {
   const fraseCarta = (e) => {
     if (Math.abs(e) <= CARTA_OK) return '✅ carta orientata';
     const q = Math.abs(e) > 150 ? 'tutta girata (sottosopra)' : `storta di circa ${Math.round(Math.abs(e) / 5) * 5}°`;
-    return `❌ carta ${q}: guarda l'ago e i meridiani`;
+    return `❌ carta ${q}: guarda l'ago e le righe blu`;
   };
 
   // ---------------------------------------------------------------- il cammino
@@ -278,7 +281,7 @@ export function avvia(el, api, opz = {}) {
     if (!partito) {
       const err = errore(), ok = Math.abs(err) <= CARTA_OK;
       if (!controlli.length) controlli.push({ ...rete.nodi.P, pollice: null, carta: ok, cosa: 'la partenza' });
-      if (!ok) return msg(`${fraseCarta(err)}. Prima di partire orienta la carta: girala finché l'ago è parallelo ai meridiani, con il rosso verso la N. Il sentiero che vedi davanti deve andare in alto anche sulla carta. Poi premi di nuovo ▶ Cammina.`);
+      if (!ok) return msg(`${fraseCarta(err)}. Prima di partire orienta la carta: girala finché l'ago è parallelo alle righe blu, con il rosso verso la N. Il sentiero che vedi davanti deve andare in alto anche sulla carta. Poi premi di nuovo ▶ Cammina.`);
       partito = true;
     }
     segno = '';

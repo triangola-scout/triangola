@@ -1,4 +1,4 @@
-// Sezione 13 · I segni dei sentieri (CAI), disegnati in SVG, per gli allenamenti 12.a3 e seguenti.
+// Sezione 11 · I segni dei sentieri (CAI), disegnati in SVG, per gli allenamenti 12.a3 e seguenti.
 //   segnavia()                  bianco e rosso dipinto su un sasso: «sei sul sentiero»
 //   bandierina(numero)          rosso-bianco-rosso con il numero: «sei sul sentiero numero…»
 //   tabella(frecce)             il palo con le frecce: [{verso: 'dx'|'sx', numero, righe: [{meta, minuti}]}]

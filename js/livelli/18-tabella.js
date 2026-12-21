@@ -9,6 +9,8 @@ import {quota} from "../motore/rilievo.js";
 import {cartaNavigatore} from "../motore/missione.js";
 import {missioneCampo, scenaCampo} from "./campo-missione.js";
 import {tempo} from "./18-tempi.js";
+import {nomeAngolo} from "../motore/nord.js";
+import {norm} from "../motore/direzioni.js";
 
 const tre = g => String(((Math.round(g) % 360) + 360) % 360).padStart(3, "0");
 const MARCHE = ["⛺", "🪵", "🏕️", "🍃"];
@@ -45,12 +47,13 @@ export function tabella(el, api, {prefisso, n, ruotata, prova = null, titolo}){
   const giro = [campo.partenza, ...campo.tappe], ril = campo.rilievo;
   const vero = giro.slice(1).map((b, i) => {
     const a = giro[i], d = dist(a, b), dz = quota(ril, b) - quota(ril, a);
-    return {az: azimutTra(campo, a, b), d, dz, t: tempo(d / 1000, Math.max(0, dz), Math.max(0, -dz))};
+    // l'azimut della tabella è quello da mettere sulla bussola (sulle carte vere: angolo sulla rete − angolo rete–magnetico)
+    return {az: norm(azimutTra(campo, a, b) - campo.D), d, dz, t: tempo(d / 1000, Math.max(0, dz), Math.max(0, -dz))};
   });
   el.innerHTML = `<div class="missione">
       <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
       <p class="domanda"><b>1. Prepara la tabella di marcia.</b> Per ogni tappa misura sulla carta azimut e distanza, leggi il dislivello sulle curve di livello (+ se sali, − se scendi) e calcola il tempo: 15 min per km, 15 min ogni 100 m di salita, 5 min ogni 100 m di discesa.</p>
-      ${campo.X ? `<p class="hint">⚠️ Freccia del nord ruotata: azimut = angolo sulla griglia − X.</p>` : ""}
+      ${campo.conv ? `<p class="hint">🗺️ Carta vera. 🧭 Angolo rete–magnetico <b>${nomeAngolo(campo.X + campo.D)}</b>: nella tabella scrivi l'azimut da mettere sulla bussola (angolo sulla rete ${campo.X + campo.D > 0 ? "−" : "+"} ${Math.abs(campo.X + campo.D)}).</p>` : campo.X ? `<p class="hint">⚠️ Freccia del nord ruotata: azimut = angolo sulla griglia − X.</p>` : ""}
       <div class="nav-carta"></div>
       <div class="tabella-marcia"><table>
         <thead><tr><th>Tappa</th><th>Azimut</th><th>Metri</th><th>Dislivello</th><th>Minuti</th></tr></thead>

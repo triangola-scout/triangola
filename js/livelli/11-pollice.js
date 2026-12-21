@@ -1,11 +1,11 @@
-// Sezione 13 · Allenamento «Il pollice sulla carta» (da soli)
+// Sezione 11 · Allenamento «Il pollice sulla carta» (da soli)
 // Si cammina con la carta in mano e il pollice sul punto dove si è; a ogni cosa che si incontra (un bivio, un
 // ponte, una fontana) il pollice va avanti. Le domande raccontano un pezzo di cammino sulla rete di sentieri
 // («parti dal parcheggio sul 204, passi il ponte, al bivio giri a destra sul 211…») e chiedono dove si mette il
 // pollice, tra quattro punti segnati con una lettera. Ogni tanto: «sei alla croce: su che sentiero sei?».
 import { casuale } from '../motore/caso.js';
 import { eseguiQuiz, domandaScelta } from '../motore/quiz.js';
-import { creaRete, reteSvg, lungo, svolta, prep } from './13-rete.js';
+import { creaRete, reteSvg, lungo, svolta, prep } from './11-rete.js';
 
 const LETTERE = ['A', 'B', 'C', 'D'];
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -13,7 +13,7 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // i percorsi possibili dal parcheggio (indici dei tratti)
 const PERCORSI = [[0], [0, 1], [0, 3], [0, 1, 2], [0, 1, 4]];
 
-function pollice(r) {
+export function pollice(r) {
   const rete = creaRete(r), T = rete.tratti;
   const via = r.scegli(PERCORSI).map((i) => T[i]);
   const ultimo = via[via.length - 1];
@@ -53,7 +53,7 @@ function pollice(r) {
 }
 
 // «sei vicino alla croce: su che sentiero sei?»
-function cheSentiero(r) {
+export function cheSentiero(r) {
   const rete = creaRete(r), tr = r.scegli(rete.tratti), c = r.scegli(tr.cose);
   const numeri = [...new Set(rete.tratti.map((x) => x.numero))];
   return domandaScelta(r, {
