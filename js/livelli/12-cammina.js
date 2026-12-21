@@ -158,7 +158,14 @@ export function avvia(el, api) {
       </g>`;
   };
   // l'ago disegnato raggiunge un po' alla volta la direzione vera (al massimo 15° a passo)
-  const avvicina = () => { const d = rel(hCorpo() - vis); vis += Math.max(-15, Math.min(15, d)); };
+  // mentre cammini l'ago segue le curve del sentiero: la direzione degli ultimi 30 m (dove stai andando adesso,
+  // senza anticipare la svolta). Ai punti di riferimento e ai bivi si ferma sulla direzione del tratto (hCorpo),
+  // quella su cui si controlla la carta.
+  const direzioneQui = () => {
+    const L = via[k].lunghezza, s1 = Math.max(s, 30), p = lungo(via[k], (s1 - 30) / L), q = lungo(via[k], Math.min(L, s1) / L);
+    return dist(p, q) > 1 ? azimut(p, q) : hCorpo();
+  };
+  const avvicina = () => { const d = rel(direzioneQui() - vis); vis += Math.max(-15, Math.min(15, d)); };
   el.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { psi = rel(psi + Number(b.dataset.g)); disegnaCarta(); }));
 
   // ---------------------------------------------------------------- il polso con il telefono vero
