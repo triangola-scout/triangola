@@ -15,13 +15,17 @@
 //      diventano 13, 15, 16 e 18 (11.a1 → 13.a1, 12.m1 → 15.m1, 13.p → 16.p, 14.1 → 18.1).
 //   5  percorso a 19 sezioni: nuova sezione 14 «Pendenze e distanza reale». Le sezioni dalla 14 alla 18
 //      scalano di uno (14.a1 → 15.a1, 18.p → 19.p…).
+//   6  percorso a 19 sezioni normali più le 2 speciali: nuova sezione 13 «Le conoscenze dell'escursionista
+//      saggio», con cinque allenamenti presi dalla 12 (12.a3 → 13.a1, 12.a4 → 13.a2, 12.a5 → 13.a3,
+//      12.a6 → 13.a4, 12.m3 → 13.a5). Le sezioni dalla 13 alla 20 scalano di uno, anche le speciali
+//      (13.a1 → 14.a1, 18.p → 19.p, Approfondimento 19 → 20 con le lezioni 19.1 → 20.1, carte reali 20 → 21).
 //
 // Una sezione è "completata" quando la sua prova finale è fatta: è questo che dà il distintivo.
 
 import {SEZIONI, sezione, lezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
-const VERSIONE_DATI = 5;
+const VERSIONE_DATI = 6;
 const vuoto = () => ({versione: VERSIONE_DATI, teoria: {}, livelli: {}});
 
 // Porta i progressi salvati con una versione vecchia alla struttura attuale
@@ -70,6 +74,23 @@ function aggiorna(p){
     const teoria = {};
     for (const [n, v] of Object.entries(p.teoria || {})) teoria[sposta(Number(n))] = v;
     p = {...p, livelli, teoria, versione: 5};
+  }
+  if (p.versione < 6){
+    const sposta = n => (n >= 13 && n <= 20 ? n + 1 : n);
+    const presi = {"12.a3": "13.a1", "12.a4": "13.a2", "12.a5": "13.a3", "12.a6": "13.a4", "12.m3": "13.a5"};
+    const livelli = {};
+    for (const [id, v] of Object.entries(p.livelli || {})){
+      if (presi[id]){ livelli[presi[id]] = v; continue; }
+      const [n, resto] = id.split(/\.(.*)/);
+      livelli[`${sposta(Number(n))}.${resto}`] = v;
+    }
+    // la teoria: le sezioni («14») e le lezioni dell'Approfondimento («19.1» → «20.1»)
+    const teoria = {};
+    for (const [k, v] of Object.entries(p.teoria || {})){
+      const [n, resto] = String(k).split(/\.(.*)/);
+      teoria[resto !== undefined ? `${sposta(Number(n))}.${resto}` : sposta(Number(n))] = v;
+    }
+    p = {...p, livelli, teoria, versione: 6};
   }
   return p;
 }

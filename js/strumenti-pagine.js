@@ -73,7 +73,7 @@ export function paginaTabella(main) {
       <p class="hint">Fatta con Triangola! · regola: 15 min/km + 15 min ogni 100 m di salita + 5 min ogni 100 m di discesa.</p>`;
   };
   main.innerHTML = `${indietro}<h2>📋 Tabella di marcia</h2>
-    <p class="hint">Scrivi le tappe: tempi, doppi passi e orari si calcolano da soli (sezione 17). Tutto resta salvato sul telefono. Alla fine puoi stamparla o salvarla in PDF.</p>
+    <p class="hint">Scrivi le tappe: tempi, doppi passi e orari si calcolano da soli (sezione 18). Tutto resta salvato sul telefono. Alla fine puoi stamparla o salvarla in PDF.</p>
     <div class="tm-campi tm-generale">
       <label>Uscita <input id="nome" value="${esc(T.nome)}" placeholder="Monte Velino"></label>
       <label>Partenza alle <input id="partenza" type="time" value="${esc(T.partenza)}"></label>
@@ -172,7 +172,7 @@ export function paginaProfilo(main) {
       <button class="btn piccolo" data-via="${i}" aria-label="Togli il punto ${i + 1}">🗑️</button></div>`).join('');
   };
   main.innerHTML = `${indietro}<h2>⛰️ Profilo altimetrico</h2>
-    <p class="hint">Scrivi i punti del percorso: quanti metri dalla partenza (misurati sulla carta, in orizzontale) e a che quota sono. Come costruirlo a mano: teoria della sezione 13. Tutto resta salvato sul telefono.</p>
+    <p class="hint">Scrivi i punti del percorso: quanti metri dalla partenza (misurati sulla carta, in orizzontale) e a che quota sono. Come costruirlo a mano: teoria della sezione 14. Tutto resta salvato sul telefono.</p>
     <label>Percorso <input id="nome" value="${esc(P.nome)}" placeholder="Rifugio – Monte Velino"></label>
     <div class="pr-punti"></div>
     <p class="centro"><button class="btn" id="aggiungi">➕ Aggiungi un punto</button> <button class="btn" id="daTabella">📋 Prendi dalla tabella di marcia</button></p>
