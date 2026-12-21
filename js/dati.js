@@ -320,6 +320,7 @@ export const SEZIONI = [
     livelli: [
       { id: '12.a1', tipo: 'allenamento', titolo: "L'azimut del sentiero", durata: 10, gioco: '12-azimut' },
       { id: '12.a7', tipo: 'allenamento', titolo: "Traccia l'azimut sulla carta", durata: 10, gioco: '12-perno' },
+      { id: '12.a8', tipo: 'allenamento', titolo: 'Che cima è quella?', durata: 10, gioco: '12-cima' },
       { id: '12.a2', tipo: 'allenamento', titolo: 'La bussola lungo il sentiero', durata: 10, gioco: '12-lungo' },
       { id: '12.a3', tipo: 'allenamento', titolo: 'Segnavia e cartelli', durata: 10, gioco: '12-segnavia' },
       { id: '12.a4', tipo: 'allenamento', titolo: 'Il pollice sulla carta', durata: 10, gioco: '12-pollice' },

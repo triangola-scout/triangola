@@ -8,12 +8,15 @@
 //   nastro "nessuno": in alto non si vedono le direzioni (si usa la bussola)
 //   onGira(gradi): chiamata ogni volta che chi gioca si gira
 //   passi: i pulsanti per girarsi, in gradi (default [-45, -10, 10, 45])
-//   p.evidenzia(id, "giusto" | "sbagliato")    p.direzione()   p.distruggi()
+//   p.evidenzia(id, "giusto" | "sbagliato" | "domanda")    p.direzione()   p.distruggi()
 
 import {generatore} from "./caso.js";
 import {DIREZIONI, norm} from "./direzioni.js";
 
 const FOV = 100;   // gradi visibili
+
+// il segno sopra un oggetto evidenziato: giusto, sbagliato, o «che cos'è quello?»
+const SEGNO = {giusto: "✅", sbagliato: "❌", domanda: "❓"};
 
 export function creaPanorama(el, opz){
   const {oggetti, seme = "colline", nastro = "lettere", onTocca = () => {}, onGira = () => {}, passi = [-45, -10, 10, 45]} = opz;
@@ -47,7 +50,7 @@ export function creaPanorama(el, opz){
         if (Math.abs(rr) > 88) continue;
         const xo = x(rr), cls = segni[o.id] ? `ogg sentiero ${segni[o.id]}` : "ogg sentiero";
         s += `<g class="${cls}" data-id="${o.id}"><polygon points="${200 - 26},200 ${200 + 26},200 ${xo + 3},${H} ${xo - 3},${H}" fill="#cdb084" stroke="#a5875b" stroke-width="1.2"/></g>`;
-        if (segni[o.id]) s += `<text x="${Math.max(12, Math.min(388, xo))}" y="${H - 6}" font-size="22" text-anchor="middle">${segni[o.id] === "giusto" ? "✅" : "❌"}</text>`;
+        if (segni[o.id]) s += `<text x="${Math.max(12, Math.min(388, xo))}" y="${H - 6}" font-size="22" text-anchor="middle">${SEGNO[segni[o.id]] || "❌"}</text>`;
         continue;
       }
       if (o.da !== undefined){
@@ -63,7 +66,7 @@ export function creaPanorama(el, opz){
       const size = o.distanza ? Math.max(18, Math.min(56, 1400 / o.distanza)) : 44;
       const cls = segni[o.id] ? `ogg ${segni[o.id]}` : "ogg";
       s += `<g class="${cls}" data-id="${o.id}"><text x="${x(rr)}" y="${H + 14}" font-size="${size}" text-anchor="middle">${o.icona}</text></g>`;
-      if (segni[o.id]) s += `<text x="${x(rr)}" y="${H - size}" font-size="22" text-anchor="middle">${segni[o.id] === "giusto" ? "✅" : "❌"}</text>`;
+      if (segni[o.id]) s += `<text x="${x(rr)}" y="${H - size}" font-size="22" text-anchor="middle">${SEGNO[segni[o.id]] || "❌"}</text>`;
     }
     // nastro della bussola (non c'è con nastro "nessuno")
     if (nastro !== "nessuno") s += `<rect x="0" y="0" width="400" height="30" fill="#1d2a24" opacity=".88"/>`;

@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.11 — in preparazione
+
+- **Sezione 12**, allenamento nuovo **«Che cima è quella?»** (12.a8, da soli, dopo «Traccia l'azimut sulla carta»): tutta la catena dal panorama alla carta. Come esploratore, nel punto 📌, prendi l'azimut di una cosa lontana segnata con il ❓ (rosso nella casa, lente sull'indice; se vuoi lo scrivi nel 📒 taccuino). Poi **🗺️ Porta l'azimut sulla carta**: la stessa bussola, con la ghiera com'era, va sulla carta: correggi l'indice per la declinazione (**dalla bussola alla carta: est si aggiunge, ovest si toglie**), la appoggi sul perno, la giri con la N della ghiera in alto e tocchi la lettera dove arriva la freccia. Domande 1–2 senza declinazione, 3–5 con (il promemoria solo nella 3ª); si supera con 4 su 5. Se si sbaglia, la risposta dice dove: declinazione dimenticata, corretta al contrario, rilevamento sbagliato, bussola sulla carta.
+- **Sezione 12**, «La bussola lungo il sentiero» (12.a2): la declinazione ora **si corregge sulla ghiera**, non più a occhio con l'ago fuori dalla casa. Con le linee parallele ai meridiani all'indice c'è l'azimut della carta; lo si corregge come nella sezione 11 (**dalla carta alla bussola: est si toglie, ovest si aggiunge**) e poi il rosso va nella casa, come sempre. Tolta la tacca blu della 0.13.4. Il gioco controlla l'indice (entro 3°) e, se si dimentica la correzione o la si fa al contrario, mostra il conto giusto.
+- In tutte e due, e in «Traccia l'azimut sulla carta», c'è la **lente sull'indice** per leggere il grado esatto della ghiera.
+- Teoria della sezione 12: «E la declinazione?» rifatto (prima la ghiera, poi la vite o la tacca come alternative) e il paragrafo nuovo «Che cima è quella?».
+
 ## 0.13.10 — in preparazione
 
 - **Sezione 12**, «Traccia l'azimut sulla carta» (12.a7): l'ago ora **non serve davvero**. La carta è appoggiata come capita, **non orientata**: il nord vero, dove punta l'ago, è girato di almeno 40° rispetto al nord della carta, così con la bussola messa bene l'ago non è mai nella casa. Nella prima domanda c'è scritto chiaro: **non mettere l'ago nella casa**, conta solo la N della ghiera verso il nord della carta (l'ago finisce nella casa da solo solo se prima si è orientata la carta). Se lo si mette nella casa, la risposta spiega l'errore. Anche la teoria della sezione 12 lo dice.
