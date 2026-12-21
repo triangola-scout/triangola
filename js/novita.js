@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.14.1',
+    data: '',
+    altro: ['In «Cammina con la carta in mano» l\'ago della bussola da pollice si muove mentre cammini, seguendo le curve del sentiero.'],
+  },
+  {
     versione: '0.14.0',
     data: '',
     testo: 'Nell\'Approfondimento arriva la bussola con la vite della declinazione: la regoli una volta e poi niente più conti. E «Cammina con la carta in mano» ha sentieri in tutte le direzioni e si parte orientando la carta.',

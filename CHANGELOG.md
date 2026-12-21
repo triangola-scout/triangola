@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.14.1 — in preparazione
+
+- **Sezione 12**, «Cammina con la carta in mano» (12.m3): **l'ago si muove mentre cammini**. Prima girava solo ai punti di riferimento e ai bivi; ora segue le curve del sentiero (la direzione degli ultimi 30 m, senza anticipare le svolte), come la bussola da pollice vera mentre il sentiero gira un po' a destra e a sinistra. Ai punti di riferimento e ai bivi si ferma sulla direzione del tratto, quella su cui si controlla la carta.
+
 ## 0.14.0 — in preparazione
 
 - **Approfondimento, lezione 19.1** («La declinazione nel tempo e il nord del reticolo»): allenamento nuovo **«La bussola con la vite»** (19.1.a3, da soli). Una bussola con la **vite della declinazione**: la vite gira la casa rispetto alle linee meridiane, con una scala viola in fondo alla capsula (E da una parte, O dall'altra). Cinque domande: regolare la vite sulla declinazione del posto; prendere l'azimut nel panorama con la vite regolata e scrivere quello da tracciare sulla carta (è lo stesso dell'indice: **niente conti**); la trappola della doppia correzione; cosa fare cambiando zona; di nuovo il panorama con la declinazione dall'altra parte. Si supera con 4 su 5; se si corregge anche a mano, la risposta spiega che si sbaglia del doppio.
