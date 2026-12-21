@@ -15,6 +15,13 @@
 
 export const NOVITA = [
   {
+    versione: '0.18.2',
+    data: '21 dicembre 2026',
+    altro: [
+      "Navigatore: dopo aver misurato con il goniometro, «🧒 Segna qui l'esploratore» mette il segno proprio dove arriva il goniometro.",
+    ],
+  },
+  {
     versione: '0.18.1',
     data: '21 dicembre 2026',
     testo:

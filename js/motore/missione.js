@@ -70,6 +70,15 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
         ...puntiSegnati.map((q, i) => q && {...q, testo: segnaPunti[i].icona, grande: true}).filter(Boolean), ...(puntoRetta ? [{...puntoRetta, testo: "📍"}] : [])]});
     el.querySelectorAll("[data-m]").forEach(b => b.classList.toggle("primario", b.dataset.m === modo));
     if (modo === "goniometro" && gon.a && gon.b) lettura.innerHTML = `📐 Angolo sulla griglia: <b>${tre(angoloGriglia(gon.a, gon.b))}°</b> · ${scala ? `sulla carta: <b>${(dist(gon.a, gon.b) / (scala / 100)).toLocaleString("it-IT", {maximumFractionDigits: 1, minimumFractionDigits: 1})} cm</b> (scala 1:${scala.toLocaleString("it-IT")})` : `distanza: <b>${Math.round(dist(gon.a, gon.b) / 5) * 5} m</b>`}`;
+    // dove arriva il goniometro si può segnare l'esploratore (o la bandiera), senza doverlo centrare a mano
+    if (modo === "goniometro" && gon.a && gon.b){ if (esploratore || segnaBandiera){
+      lettura.innerHTML += `<div class="row centro-row segna-qui">${esploratore ? `<button class="btn piccolo" data-qui="esploratore">🧒 Segna qui l'esploratore</button>` : ""}${segnaBandiera ? `<button class="btn piccolo" data-qui="bandiera">🚩 Segna qui la bandiera</button>` : ""}</div>`;
+      lettura.querySelectorAll("[data-qui]").forEach(b => b.onclick = () => {
+        if (b.dataset.qui === "esploratore") marcatore = {x: gon.b.x, y: gon.b.y}; else bandieraSegnata = {x: gon.b.x, y: gon.b.y};
+        disegna();
+        lettura.insertAdjacentHTML("beforeend", `<p class="hint centro">${b.dataset.qui === "esploratore" ? "🧒 Esploratore segnato" : "🚩 Bandiera segnata"} dove arriva il goniometro.${utm ? ` Coordinate: ${coord(b.dataset.qui === "esploratore" ? marcatore : bandieraSegnata)}` : ""}</p>`);
+      });
+    } }
     else if (utm && modo === "esploratore" && marcatore) lettura.innerHTML = `🧒 Coordinate del segno: ${coord(marcatore)}`;
     else if (utm && modo === "bandiera" && bandieraSegnata) lettura.innerHTML = `🚩 Coordinate del segno: ${coord(bandieraSegnata)}`;
     else lettura.innerHTML = `<span class="hint">${spiega[modo]}</span>`;

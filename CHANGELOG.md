@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.18.2 — in preparazione
+
+- **Segna qui l'esploratore, dal goniometro.** Quando il navigatore ha misurato con il goniometro (dal punto di riferimento, con l'angolo e la distanza giusti), sotto la lettura compare «🧒 Segna qui l'esploratore»: il segno va proprio dove arriva il goniometro, senza doverlo centrare a mano. Dove si segna anche la bandiera c'è «🚩 Segna qui la bandiera». Con il reticolato UTM si vedono subito anche le coordinate del segno.
+
 ## 0.18.1 — in preparazione
 
 - **Fine missione: il cammino dell'esploratore.** Nelle missioni sul campo, quando l'esploratore arriva, sul suo telefono c'è la carta con il **cammino fatto davvero** (arancione, con il numero di ogni tratto; rosso dove ha sbattuto) e la **strada più corta** (verde, tratteggiata), più la tabella dei tratti: azimut, metri (e doppi passi), urti. Il navigatore non ce l'ha sul suo telefono: la si guarda insieme.
