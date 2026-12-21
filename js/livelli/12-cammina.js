@@ -13,8 +13,11 @@
 //     quello che è a destra sulla carta è a destra anche davanti a te.
 //   - Ai punti di riferimento: riorienti la carta e tocchi dove sei (il pollice). Risposta subito.
 //   - Ai bivi: riorienti la carta e tocchi nella vista il sentiero da prendere.
-// Angoli in senso orario, sullo schermo. hCorpo = direzione del tratto che stai facendo; hInizio = dove guardavi alla
-// partenza, con la carta orientata. psi = di quanto hai girato la carta. La carta è girata di −hInizio + psi, il nord
+// Alla partenza guardi l'inizio del sentiero (la vista) e la carta è con il nord in alto, NON orientata: prima di
+// camminare la si orienta (il primo controllo, «la partenza»); finché non è orientata non si parte.
+// Il sentiero parte in una direzione qualsiasi (almeno 40° lontano dal nord), da un punto qualsiasi della carta.
+// Angoli in senso orario, sullo schermo. hCorpo = direzione del tratto che stai facendo; hInizio = dove guardi alla
+// partenza (l'inizio del sentiero). psi = di quanto hai girato la carta (all'inizio hInizio: carta col nord in alto). La carta è girata di −hInizio + psi, il nord
 // del mondo (l'ago) è a −hCorpo: la carta è orientata quando hCorpo − hInizio + psi = 0.
 import { casuale } from '../motore/caso.js';
 import { reteSvg, lungo, COSE, METE } from './12-rete.js';
@@ -46,9 +49,10 @@ const lunghezza = (pts) => pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p),
 // («gamba») è lungo 160–240 m; tra una gamba e la successiva si gira di 55°–120°, a destra o a sinistra.
 export function creaSentiero(r) {
   for (let prova = 0; prova < 2000; prova++) {
-    const P = { x: 250 + r.intero(500), y: 100 + r.intero(150) };
+    const P = { x: 150 + r.intero(700), y: 150 + r.intero(700) };
     const V = [P], H = [];
-    let h = rel(-50 + r.intero(101)), ok = true;
+    // la prima direzione: qualsiasi, ma almeno 40° lontana dal nord (così la carta col nord in alto va girata)
+    let h = 40 + r.intero(281), ok = true;
     for (let i = 0; i < 6 && ok; i++) {
       if (i) h = (h + (r() < 0.5 ? -1 : 1) * (55 + r.intero(66)) + 360) % 360;
       const q = verso(V[i], h, 160 + r.intero(81));
@@ -117,8 +121,8 @@ export function avvia(el, api) {
   // la direzione del tratto che stai facendo: cambia solo quando lasci un punto di riferimento o un bivio
   const hCorpo = () => via[k].gambe.find((g) => s <= g.fino * via[k].lunghezza + 0.5).h;
   // alla partenza guardi dalla macchina, non verso il sentiero: appena parti giri, e la carta con te
-  const hInizio = (via[0].gambe[0].h + (r() < 0.5 ? -1 : 1) * (55 + r.intero(66)) + 360) % 360;
-  let psi = 0, sensore = false, zero = null, psiZero = 0, ultimoAlpha = null;
+  const hInizio = via[0].gambe[0].h; // alla partenza guardi l'inizio del sentiero
+  let psi = hInizio, sensore = false, zero = null, psiZero = 0, ultimoAlpha = null;
   let ramiOra = null, sceltaRamo = null; // al bivio: i sentieri nella vista e cosa fare quando se ne tocca uno
   let vis = hInizio; // la direzione disegnata per l'ago: va verso hCorpo un po' alla volta, così si vede girare
   const errore = () => rel(hCorpo() - hInizio + psi); // quanto è storta la carta
@@ -257,8 +261,16 @@ export function avvia(el, api) {
   // ---------------------------------------------------------------- il cammino
   const tasto = $('#cmVai');
   const ferma = () => { clearInterval(timer); timer = null; };
+  let partito = false;
   const parti = () => {
     if (timer) return;
+    // prima di partire: la carta va orientata (è il primo controllo)
+    if (!partito) {
+      const err = errore(), ok = Math.abs(err) <= CARTA_OK;
+      if (!controlli.length) controlli.push({ ...rete.nodi.P, pollice: null, carta: ok, cosa: 'la partenza' });
+      if (!ok) return msg(`${fraseCarta(err)}. Prima di partire orienta la carta: girala finché l'ago è parallelo ai meridiani, con il rosso verso la N. Il sentiero che vedi davanti deve andare in alto anche sulla carta. Poi premi di nuovo ▶ Cammina.`);
+      partito = true;
+    }
     segno = '';
     disegnaCarta();
     tasto.hidden = true;
@@ -387,5 +399,5 @@ export function avvia(el, api) {
   $('#cmVeloce').onclick = () => { veloce = !veloce; $('#cmVeloce').textContent = veloce ? '🐇 Svelto' : '🐢 Piano'; };
   disegnaCarta();
   disegnaVista();
-  msg(`Sei al parcheggio 🅿️, con la carta orientata (la N verso l'ago) e il pollice sul parcheggio. Vai ${a(meta.nome)} ${meta.icona}: premi ▶ Cammina. Ti fermi a ogni punto di riferimento e a ogni bivio: lì riorienta la carta.`);
+  msg(`Sei al parcheggio 🅿️, davanti all'inizio del sentiero (lo vedi qui sopra), con il pollice sul parcheggio. La carta ce l'hai con il nord in alto: <b>non è orientata</b>. Prima di partire <b>orientala</b> (↺ ↻ o il telefono vero) finché l'ago è parallelo ai meridiani: il sentiero davanti a te va in alto anche sulla carta. Vai ${a(meta.nome)} ${meta.icona}: quando la carta è orientata, premi ▶ Cammina. Ti fermi a ogni punto di riferimento e a ogni bivio: lì riorienta la carta.`);
 }
