@@ -5,7 +5,7 @@
 //                   #/info        progressi, contatti, licenze, privacy
 //                   #/test        test d'ingresso: da dove conviene partire?
 //                   #/novita      le novità della versione (si scrivono a mano in js/novita.js)
-//                   #/sezione/13/13.a5   la sezione con quel livello evidenziato
+//                   #/sezione/11/13.a5   la sezione con quel livello evidenziato
 
 import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';

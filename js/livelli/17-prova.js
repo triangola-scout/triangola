@@ -4,7 +4,7 @@
 // al traguardo (qui un punto di riferimento basso), da cui fare l'ultimo tratto corto.
 import {missioneCampo} from "./campo-missione.js";
 import {CELLA, dist, urtoIn, cammina, azimutTra} from "../motore/campo.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "17.p", ruotata: true, densita: .12, passi: true, prova: {tratti: 6}, titolo: "Prova finale",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "17.p", ruotata: "convergenza", densita: .12, passi: true, prova: {tratti: 6}, titolo: "Prova finale",
   arrivo: "Traguardo trovato",
   prepara: (campo, r) => {
     const b = campo.punti.find(p => !p.alto);

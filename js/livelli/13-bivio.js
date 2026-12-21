@@ -1,12 +1,13 @@
-// Sezione 12 · Missione «Al bivio» e prova «Una catena di bivi» (in coppia)
+// Sezione 13 · Missione «Al bivio» e prova «Una catena di bivi» (in coppia)
 // Il navigatore ha la carta del bivio e sa dove si deve andare: misura l'angolo del primo tratto
-// del sentiero giusto, lo corregge (X e declinazione) e detta l'azimut. L'esploratore è al bivio:
+// del sentiero giusto, lo corregge (angolo rete–magnetico) e detta l'azimut. L'esploratore è al bivio:
 // mette l'azimut sulla ghiera, si gira finché il rosso è nella casa e tocca il sentiero che ha davanti.
 // Il telefono dell'esploratore sa com'è andata e mostra il codice risultato.
 
 import {generatore} from "../motore/caso.js";
 import {scenaConBussola} from "../motore/bussola.js";
 import {creaBivio, bivioSvg, puntoCarta, tre} from "../motore/sentieri.js";
+import {notaNord, legendaNord} from "../motore/nord.js";
 
 const bivio = (codice, prefisso, k, opz) => {
   const r = generatore(`${prefisso}-${codice}-${k}`);
@@ -22,8 +23,8 @@ export function bivi(el, api, {prefisso, n, opz, prova = false, titolo}){
       el.innerHTML = `<div class="missione">
           <div class="quiz-testa"><span>${titolo}</span><span>Bivio ${k + 1} di ${n} · codice ${api.codice}</span></div>
           <p class="domanda">L'esploratore deve andare a <b>${s.meta.icona} ${s.meta.nome}</b>. Tocca la carta lungo il primo tratto di quel sentiero per misurarne l'angolo, correggilo e detta l'<b>azimut per la bussola</b>.</p>
-          <p class="hint">${b.X ? "⚠️ Freccia del nord ruotata: togli X. " : "Nord in alto. "}${b.D ? `🧭 Declinazione ${Math.abs(b.D)}° ${b.D > 0 ? "est: togli" : "ovest: aggiungi"} ${Math.abs(b.D)}.` : "Niente declinazione."}</p>
           <div class="bivio-box"></div>
+          ${legendaNord({vero: !!b.modo, magnetico: !!b.modo})}${notaNord(b.modo, b.X, b.D, {promemoria: !prova})}
           <p class="centro">${k + 1 < n ? `<button class="btn primario" id="prossimo">Bivio successivo ▶</button>` : ""}</p>
           <div id="risultato"></div>
         </div>`;
@@ -57,7 +58,7 @@ export function bivi(el, api, {prefisso, n, opz, prova = false, titolo}){
         if (!giusto) errori++;
         scena.pano.evidenzia(o.id, giusto ? "giusto" : "sbagliato");
         const ultimo = k + 1 >= n;
-        el.querySelector(".b-esito").innerHTML = `<div class="msg ${giusto ? "bene" : "avviso"}">${giusto ? "✅ Sentiero giusto!" : `❌ Non è questo. ${b.D ? "Il navigatore ha corretto la declinazione? " : ""}Ditevi l'azimut e controllate insieme.`}</div>
+        el.querySelector(".b-esito").innerHTML = `<div class="msg ${giusto ? "bene" : "avviso"}">${giusto ? "✅ Sentiero giusto!" : `❌ Non è questo. ${b.modo ? "Il navigatore ha corretto l'angolo rete–magnetico? " : ""}Ditevi l'azimut e controllate insieme.`}</div>
           <p class="centro"><button class="btn primario grande-btn" id="avanti">${ultimo ? "Vedi il risultato" : "Bivio successivo ▶"}</button></p>`;
         el.querySelector("#avanti").onclick = () => {
           if (!ultimo){ k++; return mostra(); }
@@ -70,6 +71,6 @@ export function bivi(el, api, {prefisso, n, opz, prova = false, titolo}){
   mostra();
 }
 
-// 12.m1: tre bivi, dal più semplice (nord in alto, niente declinazione) a quello con X e D
-export const avvia = (el, api) => bivi(el, api, {prefisso: "12.m1", n: 3, titolo: "Al bivio",
-  opz: k => [{ruotata: false, declinazione: false}, {ruotata: false, declinazione: true}, {ruotata: true, declinazione: true}][k]});
+// 12.m1: tre bivi, dal più semplice (niente da correggere) all'angolo rete–magnetico scritto, poi lo schemino
+export const avvia = (el, api) => bivi(el, api, {prefisso: "13.m1", n: 3, titolo: "Al bivio",
+  opz: k => ({modo: k})});

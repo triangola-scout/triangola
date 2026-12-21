@@ -5,7 +5,7 @@ import {missioneCampo} from "./campo-missione.js";
 import {quota} from "../motore/rilievo.js";
 import {urtoIn, dist} from "../motore/campo.js";
 
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.m2", ruotata: true, densita: .1, passi: true, rilievo: true, titolo: "In cima!",
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.m2", ruotata: "convergenza", densita: .1, passi: true, rilievo: true, titolo: "In cima!",
   arrivo: "Cima raggiunta",
   prepara: campo => {
     const c = campo.rilievo.colline.slice().sort((a, b) => b.h - a.h)[0];

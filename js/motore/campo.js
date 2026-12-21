@@ -17,6 +17,7 @@
 
 import {norm} from "./direzioni.js";
 import {creaRilievo, quota, pendenza, isoipseSvg} from "./rilievo.js";
+import {convergenza, declinazione as declinazioneA, VIOLA} from "./nord.js";
 
 export const CELLA = 100, N = 10, LATO = CELLA * N;
 export const LETTERE = "ABCDEFGHIJ";
@@ -49,7 +50,10 @@ export const centro = (c, r) => ({x: c * CELLA + CELLA / 2, y: r * CELLA + CELLA
 export const nomeCella = p => LETTERE[Math.floor(p.x / CELLA)] + (Math.floor(p.y / CELLA) + 1);
 
 // opzioni:
-//   ruotata    true: la griglia è ruotata rispetto al nord (X da 10° a 350°), false: nord in alto
+//   ruotata    true: la griglia è ruotata rispetto al nord (X da 10° a 350°: una cartina disegnata, sezioni 6–10),
+//              "convergenza": una carta vera, nord in alto e reticolo girato di pochi gradi (X = 1°–3°, dalla sezione 12);
+//              c'è sempre anche la declinazione (2°–4° est come in Italia, o più grande con declinazione: true)
+//              e campo.conv = true. L'angolo rete–magnetico è X + D (motore/nord.js). false: nord in alto
 //   densita    quanta parte del campo è occupata da ostacoli (0.12 – 0.3)
 //   minimo     distanza minima tra partenza e bandiera, in quadretti (somma di colonne e righe)
 //   bassi      quanti punti di riferimento bassi, oltre ai 3 alti
@@ -58,8 +62,9 @@ export const nomeCella = p => LETTERE[Math.floor(p.x / CELLA)] + (Math.floor(p.y
 //   rilievo    true o {ripida, soglia}: colline e curve di livello; i quadretti dove il pendio supera
 //              «soglia» (metri di salita per metro) diventano ostacoli «ripido», non colorati sulla carta
 export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi = 1, declinazione = false, rilievo = false} = {}){
-  const X = ruotata ? 10 + 5 * r.intero(69) : 0;
-  const D = declinazione ? [-1, 1][r.intero(2)] * (5 + r.intero(8)) : 0;
+  const conv = ruotata === "convergenza";
+  const X = conv ? convergenza(r) : ruotata ? 10 + 5 * r.intero(69) : 0;
+  const D = conv ? declinazioneA(r, {vera: !declinazione}) : declinazione ? [-1, 1][r.intero(2)] * (5 + r.intero(8)) : 0;
   for (let tentativo = 0; tentativo < 400; tentativo++){
     const griglia = Array.from({length: N}, () => Array(N).fill(null));
     // tre punti alti in tre angoli diversi (buoni per triangolare), più quelli bassi
@@ -115,7 +120,7 @@ export function creaCampo(r, {ruotata = true, densita = .22, minimo = 8, bassi =
     if (!raggiungibile(griglia, p, b)) continue;
     const scosta = v => v + r() * 40 - 20;
     const cp = centro(p.c, p.r), cb = centro(b.c, b.r);
-    return {X, D, griglia, punti, rilievo: ril, linee: [], partenza: {x: scosta(cp.x), y: scosta(cp.y)}, bandiera: {x: scosta(cb.x), y: scosta(cb.y)}};
+    return {X, D, conv, griglia, punti, rilievo: ril, linee: [], partenza: {x: scosta(cp.x), y: scosta(cp.y)}, bandiera: {x: scosta(cb.x), y: scosta(cb.y)}};
   }
   throw new Error("Campo non generato");
 }
@@ -283,8 +288,8 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
   s += `<g transform="translate(${LATO + 36} -34) rotate(${campo.X})"><line x1="0" y1="30" x2="0" y2="-18" stroke="#c62828" stroke-width="7"/><polygon points="0,-34 13,-12 -13,-12" fill="#c62828"/></g>`;
   // declinazione: la freccia del nord magnetico (NM), a D gradi dalla freccia del nord
   if (campo.D){
-    s += `<g transform="translate(${LATO + 36} -34) rotate(${campo.X + campo.D})"><line x1="0" y1="30" x2="0" y2="-24" stroke="#1f6fb3" stroke-width="6" stroke-dasharray="10 5"/><polygon points="0,-36 12,-14 0,-20" fill="#1f6fb3"/></g>`;
-    s += `<text x="0" y="${LATO + 100}" font-size="32" font-weight="700" fill="#1f6fb3">NM ┄ Declinazione ${Math.abs(campo.D)}° ${campo.D > 0 ? "E" : "O"}</text>`;
+    s += `<g transform="translate(${LATO + 36} -34) rotate(${campo.X + campo.D})"><line x1="0" y1="30" x2="0" y2="-24" stroke="${VIOLA}" stroke-width="6" stroke-dasharray="10 5"/><polygon points="0,-36 12,-14 0,-20" fill="${VIOLA}"/></g>`;
+    if (!campo.conv) s += `<text x="0" y="${LATO + 100}" font-size="32" font-weight="700" fill="${VIOLA}">NM ┄ Declinazione ${Math.abs(campo.D)}° ${campo.D > 0 ? "E" : "O"}</text>`;
   }
   // scala
   if (scala) s += `<text x="${LATO}" y="${LATO + 96}" font-size="30" font-weight="700" text-anchor="end" fill="#26241f">Scala 1:${scala.toLocaleString("it-IT")}</text>`;
@@ -308,7 +313,7 @@ function goniometroSvg(a, b, Y, campo = {X: 0, D: 0}){
     return `<line x1="${f(a.x)}" y1="${f(Y(a.y))}" x2="${f(a.x + w.x * (R + oltre - 20))}" y2="${f(Y(a.y + w.y * (R + oltre - 20)))}" stroke="${colore}" stroke-width="5" ${tratt ? `stroke-dasharray="12 6"` : ""}/><text x="${f(a.x + w.x * (R + oltre))}" y="${f(Y(a.y + w.y * (R + oltre)) + 10)}" font-size="30" font-weight="700" text-anchor="middle" fill="${colore}" stroke="#fff" stroke-width="6" paint-order="stroke">${nome}</text>`;
   };
   if (campo.X || campo.D) s += freccia(campo.X, "#c62828", false, "N", 30);
-  if (campo.D) s += freccia(campo.X + campo.D, "#1f6fb3", true, "NM", 75);
+  if (campo.D) s += freccia(campo.X + campo.D, VIOLA, true, "NM", 75);
   if (b && dist(a, b) > 1){
     const g = angoloGriglia(a, b), v0 = vettore(0), v1 = vettore(g), r = 60;
     s += `<path d="M${f(a.x + v0.x * r)} ${f(Y(a.y + v0.y * r))} A${r} ${r} 0 ${g > 180 ? 1 : 0} 1 ${f(a.x + v1.x * r)} ${f(Y(a.y + v1.y * r))}" fill="none" stroke="#c9581f" stroke-width="5"/>`;
@@ -401,7 +406,7 @@ export function frecciaSvg(X, D = 0){
   s += `<g transform="translate(${f(v.x * (R + 14))} ${f(-v.y * (R + 14))}) rotate(${X})"><polygon points="0,-8 5,2 -5,2" fill="#c62828"/><text x="0" y="-11" font-size="10" font-weight="700" text-anchor="middle" fill="#c62828">N</text></g>`;
   if (D){
     const w = vettore(X + D);
-    s += `<line x1="0" y1="0" x2="${f(w.x * (R - 4))}" y2="${f(-w.y * (R - 4))}" stroke="#1f6fb3" stroke-width="2.2" stroke-dasharray="5 3"/><text x="${f(w.x * (R - 30))}" y="${f(-w.y * (R - 30) + 4)}" font-size="9" font-weight="700" text-anchor="middle" fill="#1f6fb3" stroke="#fff" stroke-width="3" paint-order="stroke">NM</text>`;
+    s += `<line x1="0" y1="0" x2="${f(w.x * (R - 4))}" y2="${f(-w.y * (R - 4))}" stroke="${VIOLA}" stroke-width="2.2" stroke-dasharray="5 3"/><text x="${f(w.x * (R - 30))}" y="${f(-w.y * (R - 30) + 4)}" font-size="9" font-weight="700" text-anchor="middle" fill="${VIOLA}" stroke="#fff" stroke-width="3" paint-order="stroke">NM</text>`;
   }
   // la didascalia sotto la griglia, così non copre mai la freccia
   s += `<text x="0" y="114" font-size="8.5" text-anchor="middle" fill="#6d6a5f">0° = lato alto della griglia</text>`;

@@ -30,7 +30,7 @@ export function caccia(el, api, {prefisso, ruotata = false, prova = null, titolo
     el.innerHTML = `<div class="missione">
         <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
         <p class="domanda">L'esploratore vede la bandiera, tu no. Fatti dire il suo <b>azimut</b> dalla partenza 🔵 e traccia la retta (✏️). Poi mandalo di lato, segna 🧒 dove l'hai mandato, fatti dire il nuovo azimut e traccia la seconda retta da lì. Dove si incrociano, segna 🚩.</p>
-        <p class="hint">${campo.X ? "⚠️ La freccia del nord è ruotata: angolo sulla griglia = azimut + X." : "Il nord è in alto: l'angolo sulla griglia è l'azimut."} Spostalo di lato rispetto alla bandiera (circa 90°), così le rette si incrociano bene.${prova ? ` <b>Prova:</b> al massimo ${prova.rette} rette, errore sotto ${prova.errore} m.` : ""}</p>
+        <p class="hint">${campo.X ? "⚠️ Cartina disegnata, con la freccia del nord ruotata: angolo sulla griglia = azimut + X." : "Il nord è in alto: l'angolo sulla griglia è l'azimut."} Spostalo di lato rispetto alla bandiera (circa 90°), così le rette si incrociano bene.${prova ? ` <b>Prova:</b> al massimo ${prova.rette} rette, errore sotto ${prova.errore} m.` : ""}</p>
         <div class="nav-carta"></div>
         <p class="centro"><button class="btn primario grande-btn" id="ecco">🚩 La bandiera è qui</button></p>
         <div id="esito" aria-live="polite"></div>

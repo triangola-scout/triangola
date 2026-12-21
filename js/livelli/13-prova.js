@@ -1,6 +1,5 @@
-// Sezione 13 · Prova finale «Dal parcheggio alla meta senza sbagliare» (da soli)
-// È «Cammina con la carta in mano» (13-cammina.js) con la regola della prova: carta orientata e pollice giusto ad
-// almeno l'85% dei controlli (partenza, punti di riferimento, bivi) e nessun bivio sbagliato.
-import { avvia as cammina } from './13-cammina.js';
-
-export const avvia = (el, api) => cammina(el, api, { prova: true });
+// Sezione 13 · Prova finale «Una catena di bivi» (in coppia): quattro bivi su carte vere: lo schemino del
+// margine da leggere (convergenza e declinazione); si può sbagliare al massimo un bivio.
+import {bivi} from "./13-bivio.js";
+export const avvia = (el, api) => bivi(el, api, {prefisso: "13.p", n: 4, prova: true, titolo: "Prova finale",
+  opz: () => ({n: 4, modo: 2})});

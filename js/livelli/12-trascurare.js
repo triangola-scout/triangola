@@ -1,4 +1,4 @@
-// Sezione 11 · Allenamento «Quando si può trascurare?» (da soli)
+// Sezione 12 · Allenamento «Quando si può trascurare?» (da soli)
 // Regola pratica: 1° di errore su 1 km sposta di circa 17 m (3° su 1 km ≈ 50 m).
 
 import {casuale} from "../motore/caso.js";

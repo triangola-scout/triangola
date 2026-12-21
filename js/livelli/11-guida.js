@@ -1,5 +1,5 @@
-// Sezione 13 · Missione «Carta in mano, voce al compagno» (in coppia)
-// La rete di sentieri di «Il pollice sulla carta» (13-rete.js), uguale sui due telefoni (dal codice partita).
+// Sezione 11 · Missione «Carta in mano, voce al compagno» (in coppia)
+// La rete di sentieri di «Il pollice sulla carta» (11-rete.js), uguale sui due telefoni (dal codice partita).
 //   - Navigatore: ha la carta, con la meta. Non vede dove va l'esploratore: lo segue a voce con il pollice
 //     (tocca la carta dove l'esploratore dice di essere). Ai bivi gli dice quale sentiero prendere: «prendi il 258».
 //   - Esploratore: non ha la carta. Cammina (il cammino va da solo) e vede solo il sentiero, le cose che incontra
@@ -8,7 +8,7 @@
 // Se l'esploratore arriva a una meta sbagliata, torna al bivio (un errore). Alla meta giusta: 0 errori → 3 stelle,
 // 1 → 2, 2 → 1; con più di 2 errori la missione non è superata. Il risultato lo sa l'esploratore (codice risultato).
 import { generatore } from '../motore/caso.js';
-import { creaRete, reteSvg, lungo } from './13-rete.js';
+import { creaRete, reteSvg, lungo } from './11-rete.js';
 
 const PERCORSI = { F: [0, 1, 2], E1: [0, 3], E2: [0, 1, 4] };
 const a = (nome) => nome.replace(/^il /, 'al ').replace(/^la /, 'alla ').replace(/^l'/, "all'");

@@ -1,4 +1,4 @@
-// Sezione 13 · Allenamento «Spuntare i punti di controllo» (da soli)
+// Sezione 11 · Allenamento «Spuntare i punti di controllo» (da soli)
 // Prima di partire si legge sulla carta cosa si incontra lungo il sentiero, in ordine; camminando si «spunta»
 // ogni cosa. Se arriva una cosa che non è nella lista, qualcosa non torna. Tre tipi di domande:
 //   ordine     in che ordine incontri queste cose dal parcheggio alla meta?
@@ -7,7 +7,7 @@
 //   tempo      la cosa doveva arrivare dopo 15 minuti, ne sono passati 30: cosa fai?
 import { casuale } from '../motore/caso.js';
 import { eseguiQuiz, domandaScelta } from '../motore/quiz.js';
-import { creaRete, reteSvg, prep } from './13-rete.js';
+import { creaRete, reteSvg, prep } from './11-rete.js';
 
 // i percorsi dal parcheggio alle tre mete (indici dei tratti) e la meta d'arrivo
 const VERSO = [{ via: [0, 3], meta: 'E1' }, { via: [0, 1, 4], meta: 'E2' }, { via: [0, 1, 2], meta: 'F' }];
@@ -19,7 +19,7 @@ function percorso(r) {
   return { rete, via, meta: rete.mete[v.meta], cose: via.flatMap((t) => t.cose) };
 }
 
-function ordine(r) {
+export function ordine(r) {
   const { rete, meta, cose } = percorso(r);
   const giusta = lista(cose), altre = new Set();
   for (let k = 0; k < 40 && altre.size < 3; k++) { const l = lista(r.mescola(cose)); if (l !== giusta) altre.add(l); }
@@ -31,7 +31,7 @@ function ordine(r) {
   });
 }
 
-function torna(r) {
+export function torna(r) {
   const { rete, via, meta, cose } = percorso(r);
   const i = r.intero(Math.max(1, cose.length - 1)), passata = cose[i], prossima = cose[i + 1];
   const fuori = rete.tratti.filter((t) => !via.includes(t)).flatMap((t) => t.cose);
@@ -73,7 +73,7 @@ function tempo(r) {
   });
 }
 
-function conferma(r) {
+export function conferma(r) {
   const rete = creaRete(r), T = rete.tratti;
   // un bivio, il sentiero giusto e l'altro
   const bivio = r.scegli(['B1', 'B2']), usciti = T.filter((t) => t.da === bivio), giusto = r.scegli(usciti), altro = usciti.find((t) => t !== giusto);

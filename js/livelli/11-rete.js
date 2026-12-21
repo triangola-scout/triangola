@@ -1,4 +1,4 @@
-// Sezione 13 · Una piccola rete di sentieri, per gli allenamenti «Il pollice sulla carta» e «Spuntare i punti
+// Sezione 11 · Una piccola rete di sentieri, per gli allenamenti «Il pollice sulla carta» e «Spuntare i punti
 // di controllo». Dal parcheggio 🅿️ un sentiero principale sale verso nord passando per due bivi; a ogni bivio parte
 // un sentiero laterale verso una meta. Lungo ogni tratto ci sono cose da riconoscere (ponte, fontana, croce…).
 // Coordinate in metri: x verso est, y verso nord, da 0 a 1000. Nord in alto.
@@ -9,7 +9,7 @@
 //   reteSvg(rete, {segni})  la carta; segni: [{x, y, lettera}] cerchietti con una lettera
 //   svolta(arrivo, preso, altro)  'di destra' | 'di sinistra': il sentiero preso, rispetto all'altro del bivio
 
-import { numeroSentiero } from './13-segni.js';
+import { numeroSentiero } from './11-segni.js';
 
 // le cose lungo i sentieri: solo cose che sulle carte vere ci sono (simbolo, nome o forma) e che sul terreno
 // si riconoscono. frase: come si dice quando la passi

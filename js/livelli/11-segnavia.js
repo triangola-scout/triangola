@@ -1,4 +1,4 @@
-// Sezione 13 · Allenamento «Segnavia e cartelli» (da soli)
+// Sezione 11 · Allenamento «Segnavia e cartelli» (da soli)
 // Leggere i segni dei sentieri: il segnavia bianco-rosso (sei sul sentiero), la bandierina con il numero
 // (sei sul sentiero numero…), la tabella segnavia (mete, tempi, numero, direzione), la tabella località.
 // Quattro tipi di domande:
@@ -8,7 +8,7 @@
 //   cosa fai      niente segni da 20 minuti, cartello girato, bivio senza cartello…
 import { casuale } from '../motore/caso.js';
 import { eseguiQuiz, domandaScelta } from '../motore/quiz.js';
-import { segnavia, bandierina, tabella, localita, tempo, numeroSentiero, METE_CARTELLI } from './13-segni.js';
+import { segnavia, bandierina, tabella, localita, tempo, numeroSentiero, METE_CARTELLI } from './11-segni.js';
 
 // due frecce (sinistra e destra) con numeri diversi e mete diverse; tempi crescenti su ogni freccia
 function palo(r) {

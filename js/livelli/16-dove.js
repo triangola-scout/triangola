@@ -11,6 +11,7 @@ import {cartaNavigatore} from "../motore/missione.js";
 import {scenaConBussola} from "../motore/bussola.js";
 import {visibili} from "../motore/campo.js";
 import {lineaAttraverso, liberaSotto, lunghezza, puntoLungo, libero, sentieroInSalita} from "../motore/scene.js";
+import {nomeAngolo} from "../motore/nord.js";
 
 const angoloTra = (a, b) => { const d = Math.abs(((a - b) % 180 + 180) % 180); return Math.min(d, 180 - d); };
 
@@ -40,7 +41,8 @@ export function doveSono(el, api, {prefisso, tipo, ruotata = false, declinazione
   const {campo, pos, inizio} = scenaDove(api.codice, {prefisso, tipo, ruotata, declinazione});
 
   if (api.ruolo === "nav"){
-    const nota = [campo.X ? "⚠️ Freccia del nord ruotata: angolo sulla griglia = azimut + X." : "", campo.D ? `🧭 Declinazione ${Math.abs(campo.D)}° ${campo.D > 0 ? "est: aggiungila" : "ovest: toglila"} a quello che legge l'esploratore.` : ""].filter(Boolean).join(" ");
+    const G = campo.X + campo.D;
+    const nota = campo.conv ? `🗺️ Carta vera: reticolo girato di ${Math.abs(campo.X)}° (convergenza). 🧭 Angolo rete–magnetico <b>${nomeAngolo(G)}</b>${G ? `: ${G > 0 ? "aggiungilo" : "toglilo"} a quello che legge l'esploratore, per avere l'angolo sulla rete` : ""}.` : [campo.X ? "⚠️ Freccia del nord ruotata: angolo sulla griglia = azimut + X." : "", campo.D ? `🧭 Declinazione ${Math.abs(campo.D)}° ${campo.D > 0 ? "est: aggiungila" : "ovest: toglila"} a quello che legge l'esploratore.` : ""].filter(Boolean).join(" ");
     el.innerHTML = `<div class="missione">
         <div class="quiz-testa"><span>${titolo}</span><span>Codice ${api.codice}</span></div>
         <p class="domanda">${istruzioniNav}</p>
