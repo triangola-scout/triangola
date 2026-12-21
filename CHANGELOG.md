@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.13.12 — in preparazione
+
+- **La bussola è trasparente**, in tutti i livelli e nello strumento Bussola: la basetta e il fondo della capsula si vedono attraverso, come una bussola vera. Restano il bordo, la ghiera (ora un anello), le linee meridiane, la casa e l'ago. Quando la bussola è appoggiata sulla carta (orientare la carta, la bussola lungo il sentiero, tracciare l'azimut, «Che cima è quella?») si vedono sotto la carta e i meridiani.
+
 ## 0.13.11 — in preparazione
 
 - **Sezione 12**, allenamento nuovo **«Che cima è quella?»** (12.a8, da soli, dopo «Traccia l'azimut sulla carta»): tutta la catena dal panorama alla carta. Come esploratore, nel punto 📌, prendi l'azimut di una cosa lontana segnata con il ❓ (rosso nella casa, lente sull'indice; se vuoi lo scrivi nel 📒 taccuino). Poi **🗺️ Porta l'azimut sulla carta**: la stessa bussola, con la ghiera com'era, va sulla carta: correggi l'indice per la declinazione (**dalla bussola alla carta: est si aggiunge, ovest si toglie**), la appoggi sul perno, la giri con la N della ghiera in alto e tocchi la lettera dove arriva la freccia. Domande 1–2 senza declinazione, 3–5 con (il promemoria solo nella 3ª); si supera con 4 su 5. Se si sbaglia, la risposta dice dove: declinazione dimenticata, corretta al contrario, rilevamento sbagliato, bussola sulla carta.

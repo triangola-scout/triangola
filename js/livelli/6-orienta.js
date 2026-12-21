@@ -48,7 +48,7 @@ function scena(stato, mostraNord = false){
   // la bussola: basetta 144 × 222 (viewBox -72 -114), centro della capsula a y = 25
   const k = .78;
   s += `<g transform="rotate(${f(B)}) translate(0 ${f(-25 * k)})"><svg x="${f(-72 * k)}" y="${f(-114 * k)}" width="${f(144 * k)}" height="${f(222 * k)}" viewBox="-72 -114 144 222" overflow="visible">`;
-  s += bussolaSvg({ago: norm(nord - B), ghiera: g, gradi: true, colori: {meridiane: BLU}}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  s += bussolaSvg({ago: norm(nord - B), ghiera: g, gradi: true, colori: {meridiane: BLU}, trasparente: true}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
   s += `</svg></g>`;
   if (mostraNord) s += `<g transform="rotate(${f(nord)})"><line x1="0" y1="185" x2="0" y2="-170" stroke="#d32f2f" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/><polygon points="0,-192 10,-170 -10,-170" fill="#d32f2f"/></g>`;
   return s + `</svg>`;

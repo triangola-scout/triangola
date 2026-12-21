@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.13.12',
+    data: '',
+    altro: ['La bussola ora è trasparente, come una vera: appoggiata sulla carta, si vedono sotto la carta e i meridiani.'],
+  },
+  {
     versione: '0.13.11',
     data: '',
     testo: 'Un allenamento nuovo, «Che cima è quella?»: prendi l\'azimut nel panorama e lo porti sulla carta. E nella bussola lungo il sentiero la declinazione ora si corregge sulla ghiera.',
