@@ -1,11 +1,14 @@
 // Sezione 12 · Allenamento «Traccia l'azimut sulla carta» (da soli)
 // La bussola usata come goniometro sulla carta (nord in alto): il contrario della «bussola lungo il sentiero». Ti danno un azimut:
+// All'inizio la bussola non è sulla carta (si vede tutta la carta): ce l'hai in mano, nella lente.
 //   1. lo imposti all'indice, girando la ghiera;
-//   2. appoggi la bussola sulla carta con il bordo posteriore della linea di direzione sul punto dove sei (il perno 📌)
+//   2. «📌 Appoggia la bussola»: la appoggi sulla carta con il bordo posteriore della linea di direzione sul punto dove sei (il perno 📌)
 //      e giri TUTTA la bussola intorno al perno finché le linee della capsula sono parallele ai meridiani blu
 //      della carta, con la N della ghiera verso l'alto (il nord della carta);
 //   3. la freccia di direzione ora segue l'azimut: tocchi il luogo (A, B, C…) dove arriva.
 // L'ago non conta: qui la bussola fa da goniometro (sulla carta il nord è in alto, senza declinazione).
+// Nella 4ª e nella 5ª domanda c'è la declinazione: l'azimut l'hai misurato sul posto con la bussola (magnetico);
+// sulla carta si traccia quello vero: con la declinazione est si aggiunge, con quella ovest si toglie.
 // 5 domande, se ne superano con 4 giuste. Ogni domanda: ghiera entro 2°, linee parallele entro 3°, luogo giusto.
 //
 // Angoli in senso orario, 0 = in alto (nord della carta). g = lettura all'indice; B = dove punta la freccia di
@@ -41,22 +44,22 @@ function prepara(r) {
     for (const l of altri) if (scelti.every((s) => Math.abs(rel(azimut(perno, s) - azimut(perno, l))) >= 25)) scelti.push(l);
     if (scelti.length < 3) continue;
     const mete = scelti.slice(0, 4).map((l, i) => ({ ...l, lettera: LETTERE[i], az: azimut(perno, l) }));
-    return { terr, perno, mete, meta: r.scegli(mete), g: 5 * r.intero(72), B: 5 * r.intero(72) };
+    return { terr, perno, mete, meta: r.scegli(mete), g: 5 * r.intero(72), B: 5 * r.intero(72), su: false };
   }
   throw new Error('carta non trovata');
 }
 
 // la scena: la carta, i meridiani, le lettere, il perno e la bussola girata di B intorno al perno
 function scena(st, { finale = false } = {}) {
-  const { terr, perno, mete, g, B } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
+  const { terr, perno, mete, g, B, su } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
   let carta = cartaSvg(terr, { scala: 25000 }).replace(/<\/svg>$/, '');
   // i meridiani: righe blu verso il nord della carta
   for (let x = 5; x < 100; x += 10) carta += `<line x1="${x}" y1="0" x2="${x}" y2="100" stroke="#1f78c8" stroke-opacity=".5" stroke-width=".35"/>`;
-  // il bordo della linea di direzione che continua sulla carta (la riga a matita)
-  carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
+  // il bordo della linea di direzione che continua sulla carta (la riga a matita), e la bussola: solo se è appoggiata
+  if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
   // la bussola: il perno (in fondo alla linea di direzione) sta sul luogo dove sei
   const bus = bussolaSvg({ ago: rel(-B), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-  carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)}) scale(${S}) translate(0 ${-PERNO_Y})" opacity=".93">${bus}</g>`;
+  if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)}) scale(${S}) translate(0 ${-PERNO_Y})" opacity=".93">${bus}</g>`;
   // le lettere sopra la bussola, così non le copre mai
   let sopra = '';
   for (const m of mete) {
@@ -66,6 +69,8 @@ function scena(st, { finale = false } = {}) {
   carta += sopra;
   carta += `<circle cx="${f(P.x)}" cy="${f(P.y)}" r="1.3" fill="#26241f" stroke="#fff" stroke-width=".4"/><text x="${f(P.x)}" y="${f(P.y - 2)}" font-size="4" text-anchor="middle">📌</text>`;
   const svg = carta + '</svg>';
+  // la bussola in mano (non ancora appoggiata): nella lente, dritta, per impostare l'indice
+  if (!su) return { svg, lente: bussolaSvg({ ago: 0, ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/viewBox="[^"]*"/, 'viewBox="-68 -43 136 136"') };
   // la lente: la capsula ingrandita, con la bussola dritta (così si legge l'indice e si vedono le linee e i meridiani)
   const rad = (B * Math.PI) / 180, d = (25 - PERNO_Y) * S; // il centro della capsula, lungo la linea di direzione
   const cx = P.x - d * Math.sin(rad), cy = P.y + d * Math.cos(rad);
@@ -76,39 +81,56 @@ function scena(st, { finale = false } = {}) {
 
 function domanda(r, i) {
   const st = prepara(r), m = st.meta;
+  // la declinazione nelle ultime due domande: l'azimut misurato con la bussola è magnetico
+  const D = i >= 3 ? (r() < 0.5 ? -1 : 1) * (6 + r.intero(7)) : 0, mag = norm(m.az - D);
+  const nomeD = `${Math.abs(D)}° ${D > 0 ? 'est' : 'ovest'}`;
+  const chiede = D
+    ? `${maiuscola(da(st.perno.nome))} 📌, sul posto, con la bussola hai misurato <b>${tre(mag)}°</b> (azimut magnetico). La declinazione è di <b>${nomeD}</b>: sulla carta si traccia l'azimut vero.${i === 3 ? ' Dalla bussola alla carta: con la declinazione est si <b>aggiunge</b>, con quella ovest si <b>toglie</b>.' : ''} Dove arrivi?`
+    : `${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(m.az)}°</b>: dove arrivi?`;
   return {
-    testo: `${i === 0 ? '<b>1.</b> Gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> La bussola è appoggiata con il fondo della linea di direzione sul 📌: girala tutta intorno al perno finché le linee della capsula sono parallele ai meridiani blu, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione. ' : ''}${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(m.az)}°</b>: dove arrivi?`,
+    testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele ai meridiani blu, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione. ' : ''}${chiede}`,
     disegna(corpo, rispondi) {
       corpo.innerHTML = `<div class="orienta-box perno-box"></div>
         <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
         <div class="orienta-comandi">
           <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟳</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟳</button></div>
           <div><b>Bussola sul perno</b> <button class="btn piccolo" data-b="-45" aria-label="Bussola meno 45 gradi">⟲ 45°</button><button class="btn piccolo" data-b="-10" aria-label="Bussola meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-b="-1" aria-label="Bussola meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-b="1" aria-label="Bussola più 1 grado">1° ⟳</button><button class="btn piccolo" data-b="10" aria-label="Bussola più 10 gradi">10° ⟳</button><button class="btn piccolo" data-b="45" aria-label="Bussola più 45 gradi">45° ⟳</button></div>
+          <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
         </div></div>
         <p class="centro">Arrivi a: ${st.mete.map((x) => `<button class="btn" data-m="${x.lettera}">${x.lettera}</button>`).join(' ')}</p>
         <p class="hint centro">La 🔍 lente ingrandisce la capsula, con la bussola dritta.</p>`;
       const box = corpo.querySelector('.perno-box'), lenteBox = corpo.querySelector('.lente-lungo');
       const mostra = (sc) => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; };
-      const disegna = () => mostra(scena(st));
+      const appoggia = corpo.querySelector('#appoggia');
+      const disegna = () => {
+        mostra(scena(st));
+        appoggia.textContent = st.su ? '↩︎ Togli la bussola' : '📌 Appoggia la bussola';
+        appoggia.classList.toggle('primario', !st.su);
+        corpo.querySelectorAll('[data-b]').forEach((x) => (x.disabled = !st.su));
+      };
+      appoggia.onclick = () => { st.su = !st.su; disegna(); };
       corpo.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.g)); disegna(); }));
       corpo.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { st.B = norm(st.B + Number(b.dataset.b)); disegna(); }));
       disegna();
       // per i test automatici
-      if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.perno = { st, disegna };
+      if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.perno = { st, disegna, mag, D };
       corpo.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => {
         const scelta = st.mete.find((x) => x.lettera === b.dataset.m);
         const eG = scarto(st.g, m.az), eN = Math.abs(rel(st.B - st.g));
         let spiega;
-        if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°: prima si imposta l'azimut sulla ghiera.`;
+        if (!st.su) spiega = 'La bussola non era appoggiata sulla carta: premi «📌 Appoggia la bussola» e girala sul perno.';
+        else if (eG > 2 && D && scarto(st.g, mag) <= 2) spiega = `All'indice c'era l'azimut magnetico, ${tre(mag)}°. Sulla carta, con la declinazione di ${nomeD}, è ${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° = <b>${tre(m.az)}°</b>.`;
+        else if (eG > 2) spiega = `All'indice c'era ${tre(st.g)}°, non ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}° di declinazione)` : ''}: prima si imposta l'azimut sulla ghiera.`;
         else if (eN > 150) spiega = 'La N della ghiera era in basso: le linee erano parallele, ma la freccia puntava dalla parte opposta. La N della ghiera va verso il nord della carta, in alto.';
         else if (eN > 3) spiega = `Le linee della capsula non erano parallele ai meridiani (storte di ${Math.round(eN)}°): gira la bussola sul perno finché lo sono, con la N in alto.`;
         else if (scelta !== m) spiega = `Bussola a posto! Ma la freccia di direzione (e la riga arancione) arrivava su ${m.lettera}, ${m.nome}.`;
-        else spiega = `Giusto: con ${tre(m.az)}° ${da(st.perno.nome)} si arriva ${a(m.nome)}.`;
+        else spiega = `Giusto: con ${tre(m.az)}°${D ? ` (${tre(mag)}° ${D > 0 ? '+' : '−'} ${Math.abs(D)}°)` : ''} ${da(st.perno.nome)} si arriva ${a(m.nome)}.`;
         corpo.querySelectorAll('[data-m]').forEach((x) => { x.disabled = true; x.classList.toggle('giusta', x.dataset.m === m.lettera); });
         if (scelta !== m) b.classList.add('sbagliata');
         corpo.querySelectorAll('[data-g],[data-b]').forEach((x) => (x.disabled = true));
         mostra(scena(st, { finale: true }));
-        rispondi(eG <= 2 && eN <= 3 && scelta === m, spiega);
+        appoggia.disabled = true;
+        rispondi(st.su && eG <= 2 && eN <= 3 && scelta === m, spiega);
       }));
     },
   };
