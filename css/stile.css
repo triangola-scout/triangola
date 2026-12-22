@@ -2294,3 +2294,14 @@ pre.codice {
   margin: 4px 0;
   font-size: 0.9rem;
 }
+
+/* La quota di un punto tra due curve (17) */
+.interpola-box {
+  max-width: 420px;
+  margin: 0 auto;
+}
+.interpola-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

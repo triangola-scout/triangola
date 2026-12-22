@@ -12,17 +12,17 @@
 //     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 7)
 //     tratti      [min, max]: si tengono solo i campi in cui servono almeno min e al massimo max tratti dritti
 //     prova       {tratti, urti, minuti}: limiti per superare la prova finale
-//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 12)
+//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 14)
 //     schemino    true (con ruotata "convergenza"): l'angolo rete–magnetico non è scritto, va trovato nello schemino
 //     scala       true: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e il goniometro misura
 //                 in centimetri (sezione 10)
 //     lontana     distanza minima tra partenza e bandiera, in quadretti (default 8)
-//     rilievo     true o {ripida}: colline e curve di livello (sezioni 15–19)
+//     rilievo     true o {ripida}: colline e curve di livello (sezioni 17–21)
 //     prepara     (campo, r) → true/false: ritocchi della scena (sentieri, torrenti, tappe…); false = rifai
 //     esploratore {altimetro, salita, nebbia, errore, raggio, bandieraVista, bandieraIcona}: opzioni della marcia
 //     arrivo      la frase finale, es. «Rifugio raggiunto» (default «Bandiera raggiunta»)
 //     utm         true: la carta ha il reticolato con le coordinate UTM; scena.utm = {e0, n0, fuso}. Se non si dice,
-//                 c'è dalla sezione 14 in poi (dal prefisso)
+//                 c'è dalla sezione 16 in poi (dal prefisso)
 //     gps         true (con utm): l'esploratore ha il pulsante 📡 GPS con le sue coordinate
 //     cartaNav    opzioni in più per la carta del navigatore (per esempio {bandiera: false, segnaBandiera: true})
 
@@ -113,7 +113,7 @@ export function utmPer(prefisso, codice){
   const ru = generatore(`${prefisso}-${codice}-utm`);
   return {e0: (355 + ru.intero(30)) * 1000 + ru.intero(10) * 100, n0: (4640 + ru.intero(25)) * 1000 + ru.intero(10) * 100, fuso: "33T"};
 }
-// Dalla sezione 14 («Le coordinate») in poi tutte le carte hanno il reticolato con le coordinate UTM
+// Dalla sezione 16 («Le coordinate») in poi tutte le carte hanno il reticolato con le coordinate UTM
 export const conCoordinate = prefisso => parseInt(prefisso, 10) >= 14;
 
 export function missioneCampo(el, api, opz){
@@ -127,7 +127,7 @@ export function missioneCampo(el, api, opz){
       + (opz.schemino ? ` 🧭 Trova tu l'<b>angolo rete–magnetico</b> e correggi ogni angolo prima di dettarlo.`
         : ` 🧭 Angolo rete–magnetico <b>${nomeAngolo(G)}</b>${G ? `: azimut per la bussola = angolo sulla rete ${G > 0 ? `− ${G}` : `+ ${-G}`}; e al contrario, quello che legge l'esploratore ${G > 0 ? `+ ${G}` : `− ${-G}`}` : ": niente da correggere"}.`)
     : campo.X
-    ? `⚠️ È una cartina disegnata: la freccia del nord vero non punta verso il lato alto. Guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
+    ? `⚠️ È una cartina disegnata: la freccia del nord non punta verso il lato alto. Guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
     : `Su questa carta il nord è in alto: l'angolo sulla griglia è già l'azimut.`;
   const avvisoD = D && !campo.conv ? ` 🧭 Declinazione <b>${Math.abs(D)}° ${D > 0 ? "est" : "ovest"}</b>: la bussola segna il nord magnetico. Azimut per la bussola = azimut della carta ${D > 0 ? `− ${D}` : `+ ${-D}`}; e al contrario, quello che legge l'esploratore ${D > 0 ? `+ ${D}` : `− ${-D}`}.` : "";
   const avvisoScala = scala ? ` 📏 Scala <b>1:${scala.toLocaleString("it-IT")}</b>: 1 cm sulla carta = ${scala / 100} m sul terreno. Il goniometro misura in centimetri.` : "";

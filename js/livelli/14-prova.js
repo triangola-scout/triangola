@@ -1,17 +1,6 @@
-// Sezione 14 · Prova finale «La patente delle coordinate» (da soli)
-// Un po' di tutto, come le patenti delle sezioni 2, 5 e 11: coordinate polari, chilometriche e geografiche.
-// 10 domande, ne servono 8 giuste.
-
-import { casuale } from '../motore/caso.js';
-import { eseguiQuiz } from '../motore/quiz.js';
-import { domandePolari } from './14-polari.js';
-import { domandeChilometriche } from './14-chilometriche.js';
-import { domandeGeografiche } from './14-geografiche.js';
-
-export function avvia(el, api) {
-  const r = casuale();
-  const p = domandePolari(r), c = domandeChilometriche(r), g = domandeGeografiche(r);
-  // polari: tutte e tre; chilometriche: 6 cifre, tocca, romer, complete; geografiche: decimali, leggi, concetto
-  const domande = [...p, c[1], c[2], c[3], c[4], g[0], g[2], g[4]];
-  eseguiQuiz(el, api, { domande: r.mescola(domande), minimo: 8 });
-}
+// Sezione 14 · Prova finale «Carta, bussola e declinazione» (in coppia): carta vera: convergenza (X) e
+// declinazione (D) insieme; alla bandiera in al massimo 5 tratti e 1 urto.
+import {missioneCampo} from "./campo-missione.js";
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "14.p", ruotata: "convergenza", declinazione: true, schemino: true, densita: .18, prova: {tratti: 5, urti: 1}, titolo: "Prova finale",
+  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>5 tratti al massimo</b>, con <b>1 urto al massimo</b>. È una carta vera: leggi lo <b>schemino del margine</b>, trova l'angolo rete–magnetico (convergenza e declinazione insieme) e correggi ogni angolo sulla rete prima di dettarlo: est si toglie, ovest si aggiunge.",
+  istruzioniEsp: "Segui le indicazioni del navigatore: al massimo 5 tratti e 1 urto. Gira la ghiera con precisione!"});

@@ -89,8 +89,49 @@ export function spiegaG(C, D) {
 }
 
 export function legendaNord({ vero = true, magnetico = true, righe = 'rete' } = {}) {
+  // righe: 'rete' (di solito), 'magnetico' (carte da orienteering), 'base' (le sezioni di base: il reticolo verso il nord)
+  if (righe === 'base') return `<p class="legenda-nord"><span><i style="background:#8f8677"></i>righe grigie: la griglia della carta</span><span><i style="background:${ROSSO}"></i>freccia rossa: il nord</span></p>`;
   const v = [`<span><i style="background:${BLU}"></i>${righe === 'magnetico' ? 'righe blu: nord magnetico' : 'righe blu: il reticolo (nord della rete)'}</span>`];
   if (vero) v.push(`<span><i style="background:${ROSSO}"></i>★ nord vero</span>`);
   if (magnetico) v.push(`<span><i class="tratt" style="border-color:${VIOLA}"></i>nord magnetico</span>`);
   return `<p class="legenda-nord">${v.join('')}</p>`;
 }
+
+// Le sezioni di base (12 e 13, prima dei tre nord): niente declinazione né convergenza, ma la cartina può essere
+// disegnata con la freccia del nord ruotata di X (come nelle sezioni 6–10). La correzione è X al posto dell'angolo
+// rete–magnetico: dalla carta alla bussola si toglie X, dalla bussola alla carta si aggiunge X.
+const tre = (g) => String(((Math.round(g) % 360) + 360) % 360).padStart(3, '0');
+export const nomeCorr = (base, G) => (base ? `X = ${tre(G)}°` : nomeAngolo(G));
+export const cosaCorr = (base) => (base ? 'la freccia del nord ruotata (X)' : "l'angolo rete–magnetico");
+export function regola(base, verso) {
+  if (base) return verso === 'bussola' ? 'si <b>toglie</b> X' : 'si <b>aggiunge</b> X';
+  return verso === 'bussola' ? 'est si <b>toglie</b>, ovest si <b>aggiunge</b>' : 'est si <b>aggiunge</b>, ovest si <b>toglie</b>';
+}
+export const xBase = (r) => 10 + 5 * r.intero(69); // X da 10° a 350°, a passi di 5
+// la riga sopra la carta, nelle sezioni di base
+export function notaFreccia(X, verso = 'bussola') {
+  if (!X) return `<p class="nota-nord">🧭 La freccia del nord punta in alto: niente da correggere.</p>`;
+  return `<p class="nota-nord">⚠️ <b>Cartina disegnata</b>: la freccia del nord è ruotata, <b>X = ${tre(X)}°</b>. ${verso === 'bussola' ? 'Dalla carta alla bussola si <b>toglie</b> X' : 'Dalla bussola alla carta si <b>aggiunge</b> X'}.</p>`;
+}
+
+// I testi dei livelli della sezione 15 riusati nelle basi (13): le parole del clan diventano quelle delle sezioni 6–10.
+// (La correzione è X, la freccia del nord ruotata; le righe sono quelle della griglia.)
+const PAROLE_BASE = [
+  [/l'angolo rete–magnetico non era corretto/g, 'X non era stato tolto'],
+  [/est si <b>toglie<\/b>, ovest si <b>aggiunge<\/b>/g, 'si <b>toglie</b> X'],
+  [/est si <b>aggiunge<\/b>, ovest si <b>toglie<\/b>/g, 'si <b>aggiunge</b> X'],
+  [/est si toglie e ovest si aggiunge/g, 'X si toglie'],
+  [/est si aggiunge e ovest si toglie/g, 'X si aggiunge'],
+  [/(per|di) l'angolo rete–magnetico/g, '$1 X (la freccia del nord è ruotata)'],
+  [/con l'angolo rete–magnetico di/g, 'con'],
+  [/l'angolo rete–magnetico/g, 'X'],
+  [/[Aa]ngolo rete–magnetico/g, 'X'],
+  [/di angolo rete–magnetico/g, 'di X'],
+  [/righe blu del reticolo/g, 'righe della griglia'],
+  [/righe blu/g, 'righe della griglia'],
+  [/sulla rete/g, 'sulla griglia'],
+  [/rispetto al nord vero/g, 'rispetto al nord'],
+  [/azimut magnetico/g, 'azimut'],
+  [/nord magnetico/g, 'nord'],
+];
+export const perBase = (base, t) => (base ? PAROLE_BASE.reduce((s, [a, b]) => s.replace(a, b), t) : t);

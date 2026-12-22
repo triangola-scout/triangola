@@ -1,4 +1,4 @@
-// Sentieri e bivi (sezione 13): la carta di un bivio e la carta di una rete di sentieri.
+// Sentieri e bivi (sezione 15): la carta di un bivio e la carta di una rete di sentieri.
 // Coordinate in metri, con il bivio in (0, 0), x verso destra e y verso l'alto (sulla carta).
 // Carte vere (motore/nord.js): nord in alto, il reticolo (le righe blu) girato di X = convergenza rispetto al nord
 // vero, e la bussola che segna il nord magnetico, a D gradi dal nord vero (D > 0 = est).
@@ -13,11 +13,12 @@
 //   puntoCarta(svg, evento)                   → dove si è toccato, in metri sulla carta
 
 import {norm} from "./direzioni.js";
-import {convergenza, declinazione, BLU, VIOLA} from "./nord.js";
+import {convergenza, declinazione, BLU, VIOLA, xBase} from "./nord.js";
 
 const corto = g => `${Math.abs(g)}° ${g > 0 ? "E" : "O"}`;
 // la riga sotto la carta: cosa correggere
 function scrittaNord(b){
+  if (b.base) return b.X ? `<text x="-178" y="198" font-size="12" font-weight="700" fill="#c62828">Freccia del nord: X = ${String(b.X).padStart(3, "0")}°</text>` : "";
   if (!b.modo) return `<text x="-178" y="198" font-size="12" fill="#26241f">Angolo rete–magnetico 0°</text>`;
   if (b.modo === 1) return `<text x="-178" y="198" font-size="12" font-weight="700" fill="${VIOLA}">Angolo rete–magnetico ${corto(b.X + b.D)}</text>`;
   return `<text x="-178" y="198" font-size="11.5" font-weight="700"><tspan fill="#c62828">★ ${corto(b.X)} dalla rete</tspan><tspan fill="#26241f"> · </tspan><tspan fill="${VIOLA}">NM ${corto(b.D)} dal nord vero</tspan></text>`;
@@ -33,15 +34,17 @@ const v = g => ({x: Math.sin(g * Math.PI / 180), y: Math.cos(g * Math.PI / 180)}
 export const angoloGriglia = (a, b) => norm(Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI);
 export const tre = g => String(norm(Math.round(g))).padStart(3, "0");
 
-export function creaBivio(r, {n = 3 + r.intero(2), modo = 0} = {}){
-  const X = modo ? convergenza(r) : 0, D = modo ? declinazione(r) : 0;
+// base: true = sezione di base (13, prima dei tre nord): niente declinazione né convergenza; con modo la cartina è
+// disegnata con la freccia del nord ruotata di X (10°–350°, come nelle sezioni 6–10) e la griglia è grigia
+export function creaBivio(r, {n = 3 + r.intero(2), modo = 0, base = false} = {}){
+  const X = modo ? (base ? xBase(r) : convergenza(r)) : 0, D = modo && !base ? declinazione(r) : 0;
   for (let t = 0; t < 500; t++){
     const az = [...Array(n)].map(() => r.intero(360));
     const ok = az.every((a, i) => az.every((b, j) => j <= i || Math.abs(((a - b) % 360 + 540) % 360 - 180) >= 45));
     if (!ok) continue;
     const mete = r.mescola(METE);
     const sentieri = az.map((a, i) => ({id: i, az: a, curva: (r() < .5 ? -1 : 1) * (10 + r.intero(25)), meta: mete[i]}));
-    return {X, D, modo, sentieri, meta: r.intero(n)};
+    return {X, D, modo, base, sentieri, meta: r.intero(n)};
   }
 }
 
@@ -59,8 +62,9 @@ export function puntiSentiero(b, s, lungo = 175){
   return pts;
 }
 
-function frecceNord(X, D, cx, cy){
-  let s = `<g transform="translate(${cx} ${cy}) rotate(${X})"><line x1="0" y1="14" x2="0" y2="-10" stroke="#c62828" stroke-width="3.5"/><polygon points="0,-19 7,-7 -7,-7" fill="#c62828"/><text x="0" y="-23" font-size="11" font-weight="700" text-anchor="middle" fill="#c62828">★</text></g>`;
+// base: nelle basi (sezione 13) c'è un nord solo: la freccia si chiama N (non ★ nord vero)
+function frecceNord(X, D, cx, cy, base = false){
+  let s = `<g transform="translate(${cx} ${cy}) rotate(${X})"><line x1="0" y1="14" x2="0" y2="-10" stroke="#c62828" stroke-width="3.5"/><polygon points="0,-19 7,-7 -7,-7" fill="#c62828"/><text x="0" y="-23" font-size="11" font-weight="700" text-anchor="middle" fill="#c62828">${base ? "N" : "★"}</text></g>`;
   if (D) s += `<g transform="translate(${cx} ${cy}) rotate(${X + D})"><line x1="0" y1="14" x2="0" y2="-14" stroke="${VIOLA}" stroke-width="2" stroke-dasharray="4 3"/><polygon points="0,-19 5,-11 0,-13" fill="${VIOLA}"/></g>`;
   return s;
 }
@@ -68,7 +72,7 @@ function frecceNord(X, D, cx, cy){
 // Il goniometro trasparente centrato in c (coordinate della carta): tacche ogni 10°, numeri ogni 30°,
 // 0° = le righe blu del reticolo (il nord della rete). Sopra, la freccia rossa del nord vero (a X gradi) e, se c'è
 // declinazione, quella viola tratteggiata del nord magnetico (a X + D). verso: il punto toccato (linea arancione).
-function goniometroSvg(c, X, D, verso){
+function goniometroSvg(c, X, D, verso, base = false){
   const R = 78, cx = c.x, cy = -c.y;
   let s = `<g pointer-events="none"><circle cx="${f(cx)}" cy="${f(cy)}" r="${R}" fill="#fff" fill-opacity=".6" stroke="#26241f"/>`;
   for (let a = 0; a < 360; a += 10){
@@ -78,7 +82,7 @@ function goniometroSvg(c, X, D, verso){
   }
   s += `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx)}" y2="${f(cy - R)}" stroke="#26241f" stroke-dasharray="3 3"/>`;
   const freccia = (ang, colore, tratt, nome) => { const w = v(ang); return `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(cx + w.x * (R + 6))}" y2="${f(cy - w.y * (R + 6))}" stroke="${colore}" stroke-width="2.4" ${tratt ? `stroke-dasharray="5 3"` : ""}/><text x="${f(cx + w.x * (R + 16))}" y="${f(cy - w.y * (R + 16) + 4)}" font-size="11" font-weight="700" text-anchor="middle" fill="${colore}">${nome}</text>`; };
-  if (X) s += freccia(X, "#c62828", false, "★");
+  if (X) s += freccia(X, "#c62828", false, base ? "N" : "★");
   if (D) s += freccia(X + D, VIOLA, true, "NM");
   if (verso){
     s += `<line x1="${f(cx)}" y1="${f(cy)}" x2="${f(verso.x)}" y2="${f(-verso.y)}" stroke="#c9581f" stroke-width="2.5"/><circle cx="${f(verso.x)}" cy="${f(-verso.y)}" r="5" fill="#c9581f"/>`;
@@ -92,7 +96,7 @@ export function bivioSvg(b, {goniometro = null, evidenzia = null, meta = true} =
   const Y = y => -y;
   let s = `<svg viewBox="-190 -190 380 410" class="bivio-svg" role="img" aria-label="La carta del bivio" font-family="system-ui, sans-serif">`;
   s += `<rect x="-180" y="-180" width="360" height="360" fill="#f6f1e3" stroke="#26241f" stroke-width="2"/>`;
-  for (let k = -150; k <= 150; k += 50) s += `<line x1="${k}" y1="-180" x2="${k}" y2="180" stroke="${BLU}" stroke-opacity=".35"/><line x1="-180" y1="${k}" x2="180" y2="${k}" stroke="${BLU}" stroke-opacity=".35"/>`;
+  for (let k = -150; k <= 150; k += 50) s += `<line x1="${k}" y1="-180" x2="${k}" y2="180" stroke="${b.base ? "#8f8677" : BLU}" stroke-opacity=".35"/><line x1="-180" y1="${k}" x2="180" y2="${k}" stroke="${b.base ? "#8f8677" : BLU}" stroke-opacity=".35"/>`;
   s += `<clipPath id="taglio-bivio"><rect x="-180" y="-180" width="360" height="360"/></clipPath><g clip-path="url(#taglio-bivio)">`;
   // qualche bosco qua e là
   for (const [x, y] of [[-120, -110], [110, 120], [-130, 120], [125, -130]]) s += `<text x="${x}" y="${y}" font-size="18" opacity=".45">🌲</text>`;
@@ -107,23 +111,23 @@ export function bivioSvg(b, {goniometro = null, evidenzia = null, meta = true} =
   }
   s += `</g><circle cx="0" cy="0" r="6" fill="#26241f"/><text x="10" y="-8" font-size="11" font-weight="700" fill="#26241f">bivio</text>`;
   // il goniometro è sempre sul bivio, con la freccia del nord: si legge X senza indovinare
-  s += goniometroSvg({x: 0, y: 0}, b.X, b.D, goniometro);
-  if (goniometro) s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla rete ${tre(angoloGriglia({x: 0, y: 0}, goniometro))}°</text>`;
+  s += goniometroSvg({x: 0, y: 0}, b.X, b.D, goniometro, b.base);
+  if (goniometro) s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla ${b.base ? "griglia" : "rete"} ${tre(angoloGriglia({x: 0, y: 0}, goniometro))}°</text>`;
   else s += `<text x="180" y="214" font-size="12" text-anchor="end" fill="#26241f">Tocca lungo il sentiero per misurare</text>`;
-  s += frecceNord(b.X, b.D, 158, -138);
+  s += frecceNord(b.X, b.D, 158, -138, b.base);
   s += scrittaNord(b);
   return s + `</svg>`;
 }
 
 // Una rete di sentieri dritti che attraversano la carta, con angoli ben diversi (modulo 180°)
-export function creaRete(r, {modo = 0} = {}){
-  const X = modo ? convergenza(r) : 0, D = modo ? declinazione(r) : 0;
+export function creaRete(r, {modo = 0, base = false} = {}){
+  const X = modo ? (base ? xBase(r) : convergenza(r)) : 0, D = modo && !base ? declinazione(r) : 0;
   for (let t = 0; t < 500; t++){
     const angoli = [...Array(4)].map(() => r.intero(180));
     const ok = angoli.every((a, i) => angoli.every((b, j) => j <= i || Math.min(Math.abs(a - b), 180 - Math.abs(a - b)) >= 30));
     if (!ok) continue;
     const sentieri = angoli.map((a, i) => ({id: i, nome: String(101 + i), angolo: a, p: {x: -110 + r.intero(220), y: -110 + r.intero(220)}}));
-    return {X, D, modo, sentieri};
+    return {X, D, modo, base, sentieri};
   }
 }
 
@@ -177,7 +181,7 @@ export function postiNomi(rete, segni = []){
 export function reteSvg(rete, {goniometro = null, segni = [], evidenzia = null} = {}){
   let s = `<svg viewBox="-190 -190 380 410" class="bivio-svg" role="img" aria-label="La carta dei sentieri" font-family="system-ui, sans-serif">`;
   s += `<rect x="-180" y="-180" width="360" height="360" fill="#f6f1e3" stroke="#26241f" stroke-width="2"/>`;
-  for (let k = -150; k <= 150; k += 50) s += `<line x1="${k}" y1="-180" x2="${k}" y2="180" stroke="${BLU}" stroke-opacity=".35"/><line x1="-180" y1="${k}" x2="180" y2="${k}" stroke="${BLU}" stroke-opacity=".35"/>`;
+  for (let k = -150; k <= 150; k += 50) s += `<line x1="${k}" y1="-180" x2="${k}" y2="180" stroke="${rete.base ? "#8f8677" : BLU}" stroke-opacity=".35"/><line x1="-180" y1="${k}" x2="180" y2="${k}" stroke="${rete.base ? "#8f8677" : BLU}" stroke-opacity=".35"/>`;
   for (const t of rete.sentieri){
     const [a, b] = estremi(t), sel = evidenzia === t.id;
     s += `<line x1="${f(a.x)}" y1="${f(-a.y)}" x2="${f(b.x)}" y2="${f(-b.y)}" stroke="${sel ? "#2e7d32" : "#8a5a2b"}" stroke-width="${sel ? 5 : 3.5}" stroke-dasharray="10 5"/>`;
@@ -189,10 +193,10 @@ export function reteSvg(rete, {goniometro = null, segni = [], evidenzia = null} 
   }
   if (goniometro && goniometro.a){
     const a = goniometro.a, b = goniometro.b;
-    s += goniometroSvg(a, rete.X, rete.D, b);
-    if (b) s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla rete ${tre(angoloGriglia(a, b))}°</text>`;
+    s += goniometroSvg(a, rete.X, rete.D, b, rete.base);
+    if (b) s += `<text x="180" y="214" font-size="14" font-weight="700" text-anchor="end" fill="#c9581f">📐 angolo sulla ${rete.base ? "griglia" : "rete"} ${tre(angoloGriglia(a, b))}°</text>`;
   }
-  s += frecceNord(rete.X, rete.D, 158, -138);
+  s += frecceNord(rete.X, rete.D, 158, -138, rete.base);
   s += scrittaNord(rete);
   return s + `</svg>`;
 }

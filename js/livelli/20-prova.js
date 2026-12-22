@@ -1,10 +1,26 @@
-// Sezione 20 · Prova finale «Ritrova il sentiero e arriva al rifugio» (in coppia): l'esploratore si è
-// perso nella nebbia, la bussola sbaglia di qualche grado. Bisogna trovare il sentiero (corrimano),
-// capire dove si è dai segni che si vedono lì e seguirlo fino al rifugio 🏠. Al massimo 8 tratti e 2 urti.
+// Sezione 20 · Prova finale «Il traguardo nascosto» (in coppia): il traguardo è piccolo e si vede
+// solo da 15 m; bisogna arrivarci entro 12 m. Andando dritti da lontano, con qualche grado di errore,
+// si passa accanto senza vederlo. La tecnica è il PUNTO D'ATTACCO: un punto grande e facile vicino
+// al traguardo (qui un punto di riferimento basso), da cui fare l'ultimo tratto corto.
 import {missioneCampo} from "./campo-missione.js";
-import {scenaLinea} from "./20-corrimano.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "20.p", ruotata: "convergenza", densita: .14, nascosta: true, prova: {tratti: 8, urti: 2}, titolo: "Prova finale",
-  prepara: scenaLinea({tipo: "sentiero"}), arrivo: "Rifugio raggiunto",
-  esploratore: {nebbia: 70, errore: 5, raggio: 30, bandieraVista: 45, bandieraIcona: "🏠"},
-  istruzioniNav: campo => `L'esploratore si è perso nella nebbia, <b>a ${campo.lato}</b> del sentiero (rispetto al nord vero, la freccia rossa ★). Mandalo verso il sentiero, fatti dire cosa vede quando lo trova e guidalo lungo il sentiero fino al rifugio 🏠. Al massimo <b>8 tratti</b> e <b>2 urti</b>.`,
-  istruzioniEsp: "Ti sei perso nella nebbia. Fermati, ascolta il navigatore: trova il sentiero, racconta cosa vedi e seguilo fino al rifugio 🏠."});
+import {CELLA, dist, urtoIn, cammina, azimutTra} from "../motore/campo.js";
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "20.p", ruotata: "convergenza", densita: .12, passi: true, prova: {tratti: 6}, titolo: "Prova finale",
+  arrivo: "Traguardo trovato",
+  prepara: (campo, r) => {
+    const b = campo.punti.find(p => !p.alto);
+    if (!b) return false;
+    for (let k = 0; k < 40; k++){
+      const a = r() * Math.PI * 2, d = 70 + r() * 60, q = {x: b.x + Math.cos(a) * d, y: b.y + Math.sin(a) * d};
+      if (q.x < 60 || q.y < 60 || q.x > 940 || q.y > 940) continue;
+      if ([[0, 0], [15, 0], [-15, 0], [0, 15], [0, -15]].some(([dx, dy]) => urtoIn(campo, {x: q.x + dx, y: q.y + dy}))) continue;
+      if (dist(q, campo.partenza) < 500) continue;
+      // dal punto d'attacco al traguardo si va dritti
+      if (cammina(campo, b, azimutTra(campo, b, q), dist(b, q)).urto) continue;
+      campo.bandiera = q;
+      return true;
+    }
+    return false;
+  },
+  esploratore: {raggio: 12, bandieraVista: 15, errore: 3, bandieraIcona: "🏮"},
+  istruzioniNav: "Il traguardo 🚩 è una piccola lanterna 🏮: si vede solo da 15 m e bisogna arrivarci entro 12 m, in <b>6 tratti al massimo</b>. La bussola dell'esploratore sbaglia di qualche grado. Non mirare al traguardo da lontano: porta prima l'esploratore a un <b>punto d'attacco</b> grande e facile lì vicino, poi fai l'ultimo tratto corto.",
+  istruzioniEsp: "Il traguardo è una piccola lanterna 🏮 che si vede solo da vicino. Segui il navigatore e conta bene i doppi passi."});

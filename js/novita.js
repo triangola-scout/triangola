@@ -5,7 +5,7 @@
 //              del sito; se non c'è, il primo blocco dell'elenco.
 //   data       facoltativa, come vuoi tu (es. '21 dicembre 2026'); vuota = non si vede
 //   testo      facoltativo: due righe su cosa c'è di nuovo. Si può usare un po' di HTML (<b>, <i>, <br>)
-//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '13.m3', '21.4.m1').
+//   livelli    facoltativo: gli id dei livelli nuovi o rifatti, come in dati.js (es. '15.m3', '23.4.m1').
 //              Nella pagina diventano schede con sezione, titolo e tipo: toccandole si va alla sezione,
 //              con il livello evidenziato. Un id che non esiste viene saltato (e segnalato nella console).
 //   rifatti    facoltativo: come livelli, ma per quelli che c'erano già e sono cambiati (badge «rifatto»)
@@ -14,6 +14,12 @@
 // I blocchi più vecchi restano in fondo alla pagina, chiusi, sotto «Versioni precedenti».
 
 export const NOVITA = [
+  {
+    versione: '0.19.0',
+    data: '',
+    testo: 'Due <b>sezioni nuove per il reparto</b>: la 12 «L\'altimetria: le basi» e la 13 «Bussola e carta: le basi», senza correzioni. Le sezioni del clan hanno due numeri in più (l\'Approfondimento è la 23): i tuoi progressi sono stati spostati da soli. Nell\'Approfondimento c\'è una lezione nuova, <b>«Errori e interferenze»</b>: quanto sbagli, come gli errori si sommano, l\'ago disturbato da macchine, tralicci e telefono, la bussola guasta e il triangolo d\'errore.',
+    livelli: ['12.a1', '12.a2', '12.a3', '12.m1', '12.p', '17.a7', '13.a1', '13.a2', '13.a3', '13.a4', '13.a5', '13.m1', '13.p', '23.9.a1', '23.9.a2', '23.9.a3', '23.9.a4', '23.9.a5', '23.9.m1'],
+  },
   {
     versione: '0.18.2',
     data: '21 dicembre 2026',

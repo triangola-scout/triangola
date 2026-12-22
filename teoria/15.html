@@ -1,104 +1,73 @@
-<h2>Altimetria</h2>
+<h2>Tecniche con bussola e carta</h2>
 <p>
-  Una carta è piatta, ma il terreno no: ci sono colline, valli, pendii dolci e ripidi. Sulle carte topografiche il
-  rilievo si legge con le <b>curve di livello</b>.
+  Le tecniche sono quelle della <a href="#/sezione/13">sezione 13 «Bussola e carta: le basi»</a>: qui si fanno su carte
+  vere, dove tra le righe del reticolo e l'ago c'è l'<b>angolo rete–magnetico</b> (<a href="#/sezione/14">sezione 14</a>).
+  Il punto è sapere <b>dove</b>, in ogni tecnica, va fatta la correzione.
 </p>
 
-<h3>Le curve di livello</h3>
-<p>
-  Una curva di livello unisce tutti i punti che stanno alla <b>stessa quota</b> (la stessa altezza sul livello del
-  mare). Immagina di tagliare una collina a fette orizzontali, tutte della stessa altezza, e di guardarle dall'alto:
-  i bordi delle fette sono le curve di livello.
-</p>
-<figure>
-  <svg viewBox="0 0 240 120" role="img" aria-label="Una collina tagliata a fette e le sue curve di livello">
-    <g font-family="system-ui, sans-serif" fill="none" stroke="#a86b2d" stroke-width="1.6">
-      <path d="M10 100 Q60 20 110 100" stroke="#26241f" />
-      <line x1="22" y1="82" x2="98" y2="82" stroke-dasharray="4 3" /><line x1="36" y1="62" x2="84" y2="62" stroke-dasharray="4 3" /><line x1="52" y1="44" x2="68" y2="44" stroke-dasharray="4 3" />
-      <ellipse cx="180" cy="60" rx="50" ry="40" /><ellipse cx="178" cy="58" rx="32" ry="26" /><ellipse cx="176" cy="56" rx="12" ry="10" />
-      <text x="216" y="112" font-size="10" fill="#26241f" stroke="none">dall'alto</text><text x="40" y="114" font-size="10" fill="#26241f" stroke="none">di lato</text>
-    </g>
-  </svg>
-  <figcaption>La stessa collina vista di lato (a sinistra) e dall'alto, come sulla carta (a destra).</figcaption>
-</figure>
+<h3>Le tecniche in breve, con la correzione</h3>
+<div class="ricorda">
+  <b>Dalla carta alla bussola</b>: angolo rete–magnetico est si <b>toglie</b>, ovest si aggiunge.<br>
+  <b>Dalla bussola alla carta</b>: al contrario, est si aggiunge, ovest si toglie.
+</div>
 <ul>
-  <li>L'<b>equidistanza</b> è il dislivello tra una curva e la successiva: nel gioco 10 m. Ogni 50 m c'è una curva più
-    marcata, con la quota scritta (la <b>curva maestra</b>).</li>
-  <li><b>Curve vicine</b> = pendio <b>ripido</b>. <b>Curve lontane</b> = pendio dolce. Curve fittissime: una parete
-    o un pendio dove non si passa.</li>
-  <li>Curve chiuse una dentro l'altra, con le quote che salgono: una <b>cima</b>. Con le quote che scendono: una
-    conca.</li>
+  <li><b>L'azimut del sentiero</b> (carta → bussola): misuri sulla carta il primo tratto del sentiero giusto,
+    <b>correggi</b>, metti sulla ghiera e ti giri finché il rosso è nella casa.</li>
+  <li><b>Tracciare un azimut sulla carta</b> (bussola → carta): l'azimut misurato con la bussola si <b>corregge prima</b>,
+    poi si imposta all'indice; bussola sul perno, linee della capsula parallele alle righe del reticolo, N in alto.
+    L'ago qui non serve: <b>non metterlo nella casa</b> (la carta di solito non è orientata).</li>
+  <li><b>Che cima è quella?</b> (bussola → carta): rosso nella casa e leggi; <b>correggi</b> (est si aggiunge); traccia
+    l'angolo dal punto dove sei: dove arriva la riga, c'è la cosa che vedi.</li>
+  <li><b>Dalla carta al terreno</b> (carta → bussola): bussola dal punto alla meta, linee parallele al reticolo: all'indice
+    c'è l'angolo sulla rete; <b>correggi la ghiera</b> (est si toglie); sul posto, rosso nella casa e la freccia ti indica la
+    meta.</li>
+  <li><b>La bussola lungo il sentiero</b>: bordo sul primo tratto, linee parallele al reticolo, <b>correggi la
+    ghiera</b>, poi gira tutta la carta finché il rosso è nella casa: la freccia di direzione indica il sentiero.</li>
 </ul>
-
-<h3>Le forme del terreno</h3>
-<ul>
-  <li><b>Cima</b>: curve chiuse una dentro l'altra, la quota sale verso il centro.</li>
-  <li><b>Conca</b> (una buca, una dolina, il cratere di un vulcano): curve chiuse, ma la quota scende verso il
-    centro. Spesso ha i <b>trattini di pendenza</b> (vedi sotto).</li>
-  <li><b>Colle</b> (o sella): il punto basso tra due cime; le curve delle due cime si «guardano».</li>
-  <li><b>Cresta</b> (o dorsale): curve a forma di U con la punta verso il <b>basso</b>.</li>
-  <li><b>Valle</b> (o impluvio): curve a forma di V con la punta verso l'<b>alto</b>: lì scorre l'acqua.</li>
-  <li><b>Versante regolare</b>: curve dritte, parallele, alla stessa distanza.</li>
-</ul>
-
-<h3>I trattini di pendenza</h3>
-<p>
-  Curve chiuse una dentro l'altra possono essere una cima o una conca: senza quote scritte vicino non si capisce.
-  Allora, <b>solo dove non è chiaro</b>, sulla carta si aggiunge un piccolo <b>trattino</b>: parte dalla curva e
-  punta <b>verso il basso</b>, cioè verso dove il terreno scende. Ne basta <b>uno</b>, su una sola curva: le altre
-  si capiscono di conseguenza. Se invece intorno ci sono almeno due quote scritte diverse, il trattino non serve:
-  dai numeri si capisce già. Nei disegni del gioco senza nessuna quota c'è sempre almeno un trattino.
-</p>
-<div class="ricorda">
-  Trattini rivolti verso l'interno delle curve = si scende verso il centro: è una <b>conca</b>, non una cima.
-</div>
-
-<h3>Sali o scendi?</h3>
-<p>
-  Per sapere se un percorso sale o scende, parti da una curva maestra con la quota scritta e conta le curve che
-  attraversi: ognuna vale un'equidistanza. Se attraversi 4 curve salendo, sali di 40 m. Il <b>dislivello</b> è
-  la differenza di quota tra la partenza e l'arrivo.
+<p class="hint">
+  Gli errori tipici: correggere al contrario (si sbaglia del doppio), correggere due volte, o dimenticarlo. Un modo per
+  non sbagliare: chiediti «l'ago punta a destra o a sinistra delle righe blu?». Lo schemino del margine te lo dice.
 </p>
 
-<h3>Il profilo altimetrico</h3>
+<h3>E l'angolo rete–magnetico?</h3>
 <p>
-  Il <b>profilo altimetrico</b> è il disegno del percorso visto di lato: in orizzontale la strada (come sulla carta),
-  in verticale la quota. Ti fa vedere a colpo d'occhio dove sali, dove scendi e dove è ripido. Si usa per preparare
-  un'uscita (<a href="#/sezione/19">sezione 19</a>) e per capire quanta fatica ti aspetta.
+  Va corretta in <b>tutti e due</b> i modi. Nel primo si corregge il numero. Nel secondo è più nascosto: se metti il
+  rosso nella casa senza correggere niente, le righe della carta guardano il nord <b>magnetico</b>: la carta è girata
+  proprio di quell'angolo.
+  Il modo più semplice è correggere <b>la ghiera</b>, con la stessa regola della <a href="#/sezione/14">sezione 14</a>: quando le linee della
+  bussola sono parallele alle righe del reticolo, all'indice c'è l'angolo sulla rete; giralo come si fa <b>dalla carta
+  alla bussola</b>: angolo rete–magnetico <b>est si toglie</b>, ovest si aggiunge (120° con 6° est → 114°). Poi metti il rosso
+  nella casa, come sempre. Niente gradi da stimare a occhio.
 </p>
-<p><b>Come si fa</b>, con carta e matita:</p>
-<ol>
-  <li>Traccia sulla carta il percorso da A a B.</li>
-  <li>Appoggia il bordo di un foglio lungo il percorso e segna con una tacca ogni punto dove incrocia una curva di
-    livello, scrivendo accanto la sua quota. Segna anche A e B con la loro quota.</li>
-  <li>Sotto, disegna un grafico: in orizzontale riporta le tacche alla stessa distanza che hanno sul foglio; in
-    verticale metti una riga ogni 10 m (l'equidistanza).</li>
-  <li>Sopra ogni tacca metti un punto alla sua quota, poi unisci i punti con una linea morbida: è il profilo.</li>
-</ol>
-<div class="ricorda">
-  Dove le tacche sono vicine il profilo è ripido; dove sono lontane è dolce. Attenzione alle cime e ai colli lungo
-  il percorso: lì il profilo cambia verso (da salita a discesa o al contrario). Se la scala verticale è molto più
-  grande di quella orizzontale, il profilo sembra più ripido di com'è: è normale, serve a vederlo meglio.
-</div>
-
-<h3>In salita il passo si accorcia</h3>
-<div class="ricorda">
-  In salita i doppi passi diventano più corti: su un pendio ripido anche di un quinto o di un quarto. In discesa si
-  allungano un poco. Se conti i doppi passi calcolati in piano, in salita arrivi meno lontano. L'<b>altimetro</b>
-  (sul telefono o sull'orologio) ti dice la quota: confrontata con le curve di livello, ti aiuta a capire dove sei.
-</div>
-
 <p>
-  Quanto è ripido un pendio, in percentuale e in gradi, e perché la strada vera è sempre più lunga di quella misurata
-  sulla carta: lo vedi nella <a href="#/sezione/16">sezione 16</a>.
+  Altri modi: la <b>vite della declinazione</b>, se la tua bussola ce l'ha (la regoli una volta e la casa è già
+  spostata), oppure una <b>tacca</b> segnata sulla capsula con un pennarello sottile, girata dalla casa di quei gradi,
+  in cui mettere l'ago. Con pochi gradi e sentieri ben separati cambia poco; con sentieri vicini fa la differenza.
+</p>
+
+<h3>Che sentiero sto facendo?</h3>
+<p>
+  Se sei su un sentiero ma non sai quale, misura con la bussola l'<b>azimut della strada</b> davanti a te. Sulla carta
+  trasformalo (dalla bussola alla carta: angolo rete–magnetico est si aggiunge, ovest si toglie) e cerca il sentiero che va in quella direzione. Un sentiero ha due
+  versi: l'azimut e il suo reciproco indicano lo stesso sentiero.
 </p>
 
 <h3>Nel gioco</h3>
 <p>
-  Negli allenamenti leggi le curve (sali o scendi, dove è più ripido, che quota ha un punto), riconosci le forme del
-  terreno, costruisci un profilo punto per punto, scegli il profilo giusto di un percorso e abbini il profilo di una montagna
-  al suo simbolo con le curve di livello. Nelle missioni il campo
-  ha colline: l'esploratore ha l'altimetro e in salita il suo passo si accorcia; in una bisogna arrivare in cima.
-  Nella prova finale ci sono pendii troppo ripidi per passare: sulla carta <b>non sono colorati</b>, si capiscono
-  solo dalle curve fittissime.
+  Negli allenamenti misuri l'azimut del sentiero sulla carta; usi la bussola come goniometro per tracciare un azimut
+  sulla carta («Traccia l'azimut sulla carta»), per capire che cosa vedi («Che cima è quella?») e per trovare sul
+  posto la direzione di un punto della carta («Dalla carta al terreno»); e orienti la carta con la bussola lungo il
+  sentiero (vista dall'alto, come nella <a href="#/sezione/6">sezione 6</a>) per poi toccare il sentiero vero. Nelle
+  missioni il navigatore ha la carta del bivio e detta l'azimut; l'esploratore, nel paesaggio, tocca il sentiero che
+  ha davanti. Nella prova finale ci sono quattro bivi di fila, e si può sbagliare al massimo una volta.
+</p>
+<p>
+  Tutti gli esercizi vanno <b>dal più facile al più difficile</b>: prima niente da correggere (angolo rete–magnetico
+  0°), poi l'angolo rete–magnetico già scritto, infine lo <b>schemino del margine</b> da leggere, come sulle carte
+  vere. Sulle carte le righe blu sono il reticolo; la freccia rossa ★ è il nord vero, quella viola tratteggiata il
+  nord magnetico.
+</p>
+<p class="hint">
+  Segnavia, pollice sulla carta, punti di controllo e punto di arresto ora sono nella
+  <a href="#/sezione/11">sezione 11 «Le conoscenze dell'escursionista saggio»</a>.
 </p>

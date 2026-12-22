@@ -34,7 +34,7 @@
 // terrazze, valle.
 // Ognuna è {nome, f}. Per aggiungerne una: MONTAGNE.mia = {nome: "La mia montagna", f: p => BASE + gobba(p, {...})}.
 //
-// Esempio di allenamento (js/livelli/15-abbina.js):
+// Esempio di allenamento (js/livelli/17-abbina.js):
 //   import {MONTAGNE, sagomaSvg, simboloSvg, scalaComune} from "../motore/montagne.js";
 //   const scelte = [MONTAGNE.altopiano, MONTAGNE.treVette, MONTAGNE.vulcano];
 //   figura = sagomaSvg(scelte[0], scalaComune(scelte));    opzioni = scelte.map(m => simboloSvg(m))

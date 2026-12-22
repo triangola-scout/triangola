@@ -1,6 +1,6 @@
-# Le carte vere (sezione 22)
+# Le carte vere (sezione 24)
 
-Qui vanno le immagini delle carte vere della sezione 22 «Dal disegno alla carta reale».
+Qui vanno le immagini delle carte vere della sezione 24 «Dal disegno alla carta reale».
 
 - Le immagini **non** fanno parte del sito scaricato all'inizio: si scaricano solo quando si apre un livello che le
   usa. Chi gioca sceglie se tenerle sul telefono (offline) o usarle solo online.
@@ -23,7 +23,7 @@ Qui vanno le immagini delle carte vere della sezione 22 «Dal disegno alla carta
    la pagina scrive la riga da copiare in `punti`, con `x` e `y` già giusti. Aggiungi tu nome, `quota`, `tipo`, e:
    - `lontano: true` per le cose che si vedono da lontano (cime, campanili, antenne): servono alla triangolazione;
    - `stazione: true` per i posti da cui si guarda intorno (belvedere, colli, cime basse).
-5. **Prova.** Apri i livelli della sezione 22: se la carta ha abbastanza punti, i livelli la usano da soli.
+5. **Prova.** Apri i livelli della sezione 24: se la carta ha abbastanza punti, i livelli la usano da soli.
    - «Dal disegno alla carta»: almeno 4 punti;
    - «La scala vera»: almeno 2 punti e la scala;
    - «Le quote vere»: almeno 3 punti con la quota;
