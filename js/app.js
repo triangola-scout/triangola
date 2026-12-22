@@ -492,6 +492,16 @@ if ('serviceWorker' in navigator && inLocale) {
     };
     document.addEventListener('fullscreenchange', aggiorna);
     document.addEventListener('webkitfullscreenchange', aggiorna);
+    // anche in fondo alla pagina, nel piè di pagina
+    const piede = document.querySelector('.piede');
+    if (piede) {
+      piede.insertAdjacentHTML('beforeend', ` · <button type="button" class="link-piede" id="schermoPiede">⛶ schermo intero</button>`);
+      const bp = piede.querySelector('#schermoPiede');
+      bp.onclick = () => b.click();
+      const testo = () => (bp.textContent = attivo() ? '⛶ esci dallo schermo intero' : '⛶ schermo intero');
+      document.addEventListener('fullscreenchange', testo);
+      document.addEventListener('webkitfullscreenchange', testo);
+    }
     avvisoSchermo(b);
   }
 }

@@ -3,6 +3,16 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.20.2 — in preparazione
+
+- **8.a3 «I punti cardinali sulla carta girata»**, la rosa dei venti:
+  - parte sempre **al centro** della carta e **con la N in alto** (prima, nelle prime tre domande, partiva già allineata alla freccia del nord e sopra 🅰️): ad allinearla ci pensa il giocatore;
+  - **si trascina davvero**: prima si muoveva di pochi passi e poi si fermava, perché sul telefono la pagina «rubava» il gesto per scorrere. Ora nel modo «✋ Sposta la rosa» tutta la carta tiene il dito (la pagina non scorre) e la rosa va dove lo appoggi, e lo segue;
+  - nelle domande in cui si risponde toccando la carta ci sono **due modi**: «✋ Sposta la rosa» (si parte sempre da qui, così un trascinamento non diventa una risposta) e «👆 Tocca la carta»; un suggerimento ricorda di passare al secondo per rispondere;
+  - **«🙈 Nascondi la rosa» / «🧭 Mostra la rosa»**: la scelta resta per le domande dopo; con la rosa nascosta un tocco sulla carta è una risposta.
+- **Piè di pagina**: c'è anche «⛶ schermo intero» (diventa «esci dallo schermo intero»), dove il browser lo permette.
+- **1.m1 «Il castello è a est: trovalo»**, esploratore: «girati (trascinando il panorama o usando le frecce) e tocca…».
+
 ## 0.20.1 — 22 dicembre 2026
 
 - **Pulsante «schermo intero»** ⛶, discreto (trasparente, senza scritta), nella testata: mette tutta l'app a schermo intero con la Fullscreen API (`navigationUI: 'hide'`) e la toglie al secondo tocco; si esce anche con il gesto «indietro». Resta attivo cambiando pagina; non c'è dove il browser non lo permette (iPhone). Rimedio per i telefoni che disegnano l'app sotto la barra di stato senza dire quanto è alta (segnalato con Samsung Internet): a schermo intero la barra sparisce. Siccome lassù, piccolo, non si capirebbe a cosa serve, sotto il pulsante compare un **fumetto**: «La pagina si vede tagliata in alto? Mettila a schermo intero», con «⛶ Sì» e «No, grazie». Con l'uno o l'altro si chiude e resta solo l'icona; ricompare dopo un mese (`triangola.schermo.avviso`). Solo sugli schermi che si toccano.

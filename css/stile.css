@@ -1965,6 +1965,9 @@ pre.codice {
   flex-basis: 100%;
   text-align: center;
 }
+.rosa-comandi span:empty {
+  display: none;
+}
 
 /* Dalla carta al disegno: pennelli sul reticolo */
 .dp-pennelli {
@@ -2426,4 +2429,15 @@ pre.codice {
 }
 .fumetto-schermo .hint {
   margin: 8px 0 0;
+}
+
+/* il comando «schermo intero» nel piè di pagina: sembra un link */
+.link-piede {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--blu);
+  text-decoration: underline;
+  cursor: pointer;
 }

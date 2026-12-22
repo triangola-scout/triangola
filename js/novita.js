@@ -15,6 +15,13 @@
 
 export const NOVITA = [
   {
+    versione: '0.20.2',
+    data: '',
+    testo: 'Nei <b>punti cardinali sulla carta girata</b> la rosa dei venti parte al centro con la N in alto: allinearla tocca a te. Ora si trascina bene con il dito e si può nascondere.',
+    rifatti: ['8.a3'],
+    altro: ['«⛶ schermo intero» anche in fondo alla pagina.'],
+  },
+  {
     versione: '0.20.1',
     data: '22 dicembre 2026',
     testo:

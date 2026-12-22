@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.20.1**.
+Versione **0.20.2**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -47,6 +47,11 @@ Versione **0.20.1**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.20.2
+
+- «I punti cardinali sulla carta girata» (sezione 8): la rosa dei venti parte al centro con la N in alto (allinearla tocca a te), si trascina davvero con il dito, e si può nascondere. Nelle domande in cui si tocca la carta ci sono due modi: «✋ Sposta la rosa» e «👆 Tocca la carta».
+- «⛶ schermo intero» anche nel piè di pagina. Nella missione «Il castello è a est» l'esploratore legge come girarsi: trascinando il panorama o con le frecce.
 
 ### Novità della 0.20.1
 

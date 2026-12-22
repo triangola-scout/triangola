@@ -1,6 +1,6 @@
 // I punti cardinali sulla carta (da soli). Due allenamenti con le stesse domande:
-//   4.a3  sezione 6: il nord è sempre in alto
-//   6.a3  sezione 8: la carta è girata, il nord lo dice solo la sua freccia; per aiutarsi c'è la 🧭 rosa dei
+//   6.a3  sezione 6: il nord è sempre in alto
+//   8.a3  sezione 8: la carta è girata, il nord lo dice solo la sua freccia; per aiutarsi c'è la 🧭 rosa dei
 //         venti trasparente, che si sposta e si gira sopra la carta (solo dentro questo allenamento)
 // Quattro tipi di domande:
 //   lati        «Tocca il lato est della carta» (nord in alto) / «Tocca la carta dalla parte dell'est» (girata)
@@ -55,9 +55,14 @@ const vistaDritta = t => ({
 const punto = (svg, e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
 
 // carta girata di «giro» gradi (la freccia del nord punta a «giro» gradi, contati dall'alto in senso orario).
-// Il foglio da 100 mm, girato, sta in un riquadro da 142 mm. rosa: {giro} dove parte la rosa dei venti
+// Il foglio da 100 mm, girato, sta in un riquadro da 142 mm.
+// La rosa dei venti parte sempre al centro, con la N in alto: allinearla alla freccia del nord tocca al giocatore.
+// Due modi: «✋ Sposta la rosa» (il dito sulla carta trascina la rosa: tutta la carta non scorre) e, solo nelle
+// domande in cui si tocca la carta, «👆 Tocca la carta» (per rispondere). Si parte sempre con «Sposta la rosa». La rosa si può nascondere e riaccendere:
+// la scelta resta per le domande dopo.
 const L = 142, C = L / 2;
-function vistaGirata(t, giro, {rosaGiusta = false} = {}){
+let rosaAccesa = true;
+function vistaGirata(t, giro){
   const rad = giro * Math.PI / 180, cos = Math.cos(rad), sin = Math.sin(rad);
   const centro = {x: 1250, y: 1250};
   // metri sul terreno → mm nel riquadro
@@ -65,21 +70,24 @@ function vistaGirata(t, giro, {rosaGiusta = false} = {}){
   // un punto dello schermo sta sul foglio girato?
   const sulFoglio = q => { const dx = q.x - C, dy = q.y - C, fx = 50 + dx * cos + dy * sin, fy = 50 - dx * sin + dy * cos; return fx >= .5 && fx <= 99.5 && fy >= .5 && fy <= 99.5; };
   const foglio = cartaSvg(t, {scala: SCALA, scalaGrafica: false, scritta: false}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
-  let rosa = null;
+  let rosa = null, modo = "sposta";
   return {
     html(segni = []){
       const sg = segni.map(s => { const e = etichetta(aSchermo(s), sulFoglio); return `<text x="${e.x.toFixed(1)}" y="${e.y.toFixed(1)}" font-size="7" text-anchor="middle">${s.testo}</text>`; }).join("");
       return `<div class="carta-box carta-girata"><svg viewBox="0 0 ${L} ${L}" class="carta-svg" role="img" aria-label="Carta girata: il nord lo indica la freccia rossa">
         <g transform="translate(${C} ${C}) rotate(${giro}) translate(-50 -50)"><rect x="-1" y="-1" width="102" height="102" fill="#00000010"/>${foglio}</g>${sg}
-        <g class="rosa" style="cursor:grab;touch-action:none"></g></svg></div>
-        <div class="rosa-comandi"><span>🧭 Rosa dei venti: trascinala sulla carta e girala</span>
+        <g class="rosa" style="cursor:grab"></g></svg></div>
+        <div class="rosa-comandi"><span class="rosa-modi"></span><span class="rosa-gira">🧭 Rosa dei venti: trascinala sulla carta e girala</span>
           <button class="btn piccolo" data-g="-15" aria-label="Gira la rosa a sinistra di 15 gradi">↺ 15°</button><button class="btn piccolo" data-g="-1" aria-label="Gira la rosa a sinistra di 1 grado">↺ 1°</button>
-          <button class="btn piccolo" data-g="1" aria-label="Gira la rosa a destra di 1 grado">↻ 1°</button><button class="btn piccolo" data-g="15" aria-label="Gira la rosa a destra di 15 gradi">↻ 15°</button></div>`;
+          <button class="btn piccolo" data-g="1" aria-label="Gira la rosa a destra di 1 grado">↻ 1°</button><button class="btn piccolo" data-g="15" aria-label="Gira la rosa a destra di 15 gradi">↻ 15°</button>
+          <button class="btn piccolo" data-accendi></button><span class="hint rosa-nota" aria-live="polite"></span></div>`;
     },
-    dopo(corpo, primo){
+    // tocca: true nelle domande in cui si risponde toccando la carta (c'è anche il modo «Tocca la carta»)
+    dopo(corpo, primo, {tocca = false} = {}){
       const svg = corpo.querySelector(".carta-girata svg"), g = svg.querySelector(".rosa");
-      const p0 = primo ? aSchermo(primo) : {x: C, y: C};
-      rosa = {x: p0.x, y: p0.y, giro: rosaGiusta ? giro : 0};
+      rosa = {x: C, y: C, giro: 0};
+      modo = "sposta"; // si parte sempre spostando la rosa: un trascinamento non deve diventare una risposta
+      const modi = corpo.querySelector(".rosa-modi"), accendi = corpo.querySelector("[data-accendi]");
       const disegna = () => {
         let s = `<circle r="20" fill="#ffffffb0" stroke="#26241f" stroke-width=".5"/>`;
         for (let i = 0; i < 8; i++){
@@ -89,17 +97,39 @@ function vistaGirata(t, giro, {rosaGiusta = false} = {}){
         }
         g.setAttribute("transform", `translate(${rosa.x.toFixed(1)} ${rosa.y.toFixed(1)}) rotate(${rosa.giro})`);
         g.innerHTML = s + `<circle r="1.2" fill="#26241f"/>`;
+        g.style.display = rosaAccesa ? "" : "none";
+        // nel modo «sposta» il dito sulla carta muove la rosa e la pagina non scorre
+        const sposta = rosaAccesa && modo === "sposta";
+        svg.style.touchAction = sposta ? "none" : "";
+        svg.style.cursor = sposta ? "grab" : "";
+        corpo.querySelectorAll(".rosa-comandi [data-g]").forEach(b => b.hidden = !rosaAccesa);
+        corpo.querySelector(".rosa-gira").hidden = !rosaAccesa;
+        accendi.textContent = rosaAccesa ? "🙈 Nascondi la rosa" : "🧭 Mostra la rosa";
+        modi.hidden = !tocca || !rosaAccesa;
+        if (tocca) modi.innerHTML = `<button class="btn piccolo${modo === "sposta" ? " primario" : ""}" data-modo="sposta" aria-pressed="${modo === "sposta"}">✋ Sposta la rosa</button> <button class="btn piccolo${modo === "tocca" ? " primario" : ""}" data-modo="tocca" aria-pressed="${modo === "tocca"}">👆 Tocca la carta</button>`;
+        modi.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => { modo = b.dataset.modo; disegna(); });
+        const nota = corpo.querySelector(".rosa-nota");
+        if (nota) nota.textContent = tocca && rosaAccesa && modo === "sposta" ? "Quando la rosa è a posto, passa a «👆 Tocca la carta» per rispondere." : "";
       };
       disegna();
-      corpo.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { rosa.giro = (rosa.giro + Number(b.dataset.g) + 360) % 360; disegna(); });
-      // trascinare la rosa (con il dito o il mouse)
+      corpo.querySelectorAll(".rosa-comandi [data-g]").forEach(b => b.onclick = () => { rosa.giro = (rosa.giro + Number(b.dataset.g) + 360) % 360; disegna(); });
+      accendi.onclick = () => { rosaAccesa = !rosaAccesa; disegna(); };
+      // trascinare la rosa (con il dito o il mouse): dove si appoggia il dito sulla carta, lì va la rosa
       let presa = null;
-      g.addEventListener("pointerdown", e => { const p = punto(svg, e); presa = {dx: rosa.x - p.x, dy: rosa.y - p.y, id: e.pointerId}; g.setPointerCapture(e.pointerId); e.preventDefault(); });
-      g.addEventListener("pointermove", e => { if (!presa) return; const p = punto(svg, e); rosa.x = Math.max(0, Math.min(L, p.x + presa.dx)); rosa.y = Math.max(0, Math.min(L, p.y + presa.dy)); disegna(); });
+      svg.addEventListener("pointerdown", e => {
+        if (!rosaAccesa || modo !== "sposta") return;
+        const p = punto(svg, e), sopra = Math.hypot(p.x - rosa.x, p.y - rosa.y) <= 22;
+        presa = sopra ? {dx: rosa.x - p.x, dy: rosa.y - p.y} : {dx: 0, dy: 0};
+        if (!sopra){ rosa.x = p.x; rosa.y = p.y; disegna(); }
+        try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+      svg.addEventListener("pointermove", e => { if (!presa) return; const p = punto(svg, e); rosa.x = Math.max(0, Math.min(L, p.x + presa.dx)); rosa.y = Math.max(0, Math.min(L, p.y + presa.dy)); disegna(); });
       const lascia = () => { presa = null; };
-      g.addEventListener("pointerup", lascia); g.addEventListener("pointercancel", lascia);
+      svg.addEventListener("pointerup", lascia); svg.addEventListener("pointercancel", lascia);
     },
     tocco(svg, e){
+      if (rosaAccesa && modo === "sposta") return null; // nel modo «sposta» il tocco muove la rosa
       if (e.target.closest(".rosa")) return null;
       const p = punto(svg, e), schermo = ((Math.atan2(p.x - C, C - p.y) * 180 / Math.PI) + 360) % 360;
       return {az: (schermo - giro + 360) % 360, p, bordo: Math.hypot(p.x - C, p.y - C) > 25};
@@ -120,7 +150,7 @@ function toccaLato(r, vista, girata){
       : `Il nord è in alto. Tocca ${angolo ? "l'<b>angolo " : "il <b>lato "}${nome}</b> della carta.`,
     disegna(corpo, rispondi){
       corpo.innerHTML = vista.html();
-      vista.dopo(corpo, null);
+      vista.dopo(corpo, null, {tocca: true});
       const svg = corpo.querySelector("svg");
       const suTocco = e => {
         const t = vista.tocco(svg, e);
@@ -147,7 +177,7 @@ function rispettoA(r, vista, a, b, girata){
     testo: `Dove si trova 🅱️ (<b>${b.nome}</b>) rispetto ${ad(a.nome)} 🅰️ (<b>${a.nome}</b>)?`,
     figura: vista.html([{x: a.x, y: a.y, testo: "🅰️"}, {x: b.x, y: b.y, testo: "🅱️"}]),
     opzioni: [{t: `a ${d.nome}`, ok: true}, ...sbagliate.map(n => ({t: `a ${n}`}))],
-    spiega: `Da 🅰️ per arrivare a 🅱️ vai verso <b>${d.nome}</b>${spiegaDiagonale(d.nome)}.${girata ? " Metti la rosa su 🅰️ con la N parallela alla freccia del nord, e guarda in quale spicchio cade 🅱️." : ""}`,
+    spiega: `Da 🅰️ per arrivare a 🅱️ vai verso <b>${d.nome}</b>${spiegaDiagonale(d.nome)}.${girata ? " Porta la rosa su 🅰️ e girala con la N parallela alla freccia del nord, e guarda in quale spicchio cade 🅱️." : ""}`,
   }), vista, a);
 }
 
@@ -180,12 +210,11 @@ function piuA(r, vista, luoghi, girata){
 // girata: false (sezione 6, nord in alto) o true (sezione 8, carta girata con la rosa dei venti)
 export function domandeCardinali(r, {girata = false} = {}){
   const t = creaTerritorio(generatore(String(r())));
-  // ogni domanda con la carta girata in un altro modo (mai quasi dritta); nelle prime tre la rosa parte già allineata
-  let n = 0;
+  // ogni domanda con la carta girata in un altro modo (mai quasi dritta); la rosa parte sempre al centro, N in alto
   const vista = () => {
     if (!girata) return vistaDritta(t);
     const giro = (25 + r.intero(311)) % 360;
-    return vistaGirata(t, giro, {rosaGiusta: n++ < 3});
+    return vistaGirata(t, giro);
   };
   // i luoghi con un nome semplice (la vetta senza la quota)
   const Lu = t.luoghi.map(l => ({...l, nome: l.id === "vetta" ? "la vetta" : l.nome}));
@@ -205,8 +234,7 @@ export function domandeCardinali(r, {girata = false} = {}){
   }
   for (let i = 0; i < 6 && q.length < 8; i++){ const p = piuA(r, vista(), r.mescola(Lu).slice(0, 3), girata); if (p) q.push(p); }
   while (q.length < 10) q.push(toccaLato(r, vista(), girata));
-  // con la carta girata le prime domande (rosa già allineata) restano all'inizio
-  return girata ? [...q.slice(0, 3), ...r.mescola(q.slice(3, 10))] : r.mescola(q).slice(0, 10);
+  return r.mescola(q).slice(0, 10);
 }
 
 export function avvia(el, api){
