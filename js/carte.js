@@ -24,6 +24,8 @@
 //   disegni       (facoltativo) le soluzioni dell'allenamento «Dalla carta al disegno»: il reticolo e come vanno
 //                 dipinti i quadretti. Non si scrivono a mano: si dipingono nella pagina #/calibra/<id>/disegno,
 //                 che dà il codice da incollare. Spiegazione dei caratteri in js/motore/dipingi.js
+//   sentieri      (facoltativo) i sentieri veri, per «Misura il sentiero vero»: {numero, nome, punti: [[x, y], …]}
+//                 in pixel, dall'inizio alla fine. Si tracciano nella pagina #/calibra/<id> («🥾 Traccia un sentiero»)
 //   prova         true per una carta inventata, solo per provare i livelli
 
 export const CARTE = [

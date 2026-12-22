@@ -3,6 +3,23 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.21.0 — in preparazione
+
+Prima parte di «pianificare un'uscita come nella realtà» (sezione 23). La missione «Pianifica e percorri» e la prova
+nuova (in coppia) arrivano nella versione successiva.
+
+- **Motore nuovo `motore/escursione.js`**: un territorio di 3 × 3 km (1:25.000, curve ogni 25 m) con creste e valli, sei luoghi con il nome (paese, cima, rifugio, fonte, piano, colle, con la quota) e una **rete di sentieri** tracciati sul terreno con un cammino di costo minimo: evitano le pendenze forti, girano intorno ai pendii, fanno i tornanti; non si incrociano e non si corrono accanto. Ogni sentiero ha **numero** (come il CAI), **nome** («Sentiero dei Pastori», «Via della Fonte Fredda»…) e **tipo** (mulattiera, sentiero, traccia, dalla pendenza media), e si percorre nei due sensi. Funzioni per tratte, percorso più veloce, salita e discesa (vere e «contando le curve»), tempi con la regola del gioco.
+- **La carta** si trascina con un dito anche senza schermo intero, si ingrandisce (due dita, + −, doppio tocco), parte ingrandita sui punti che contano e va **a schermo intero** con ⛶ (con le scritte e i pulsanti sopra la carta). `zoomPan` ha `inquadra()` e la classe `zp-libero` per i pulsanti sopra la carta.
+- **Allenamenti nuovi** (da soli):
+  - 23.a2 **«Misura il sentiero»**: il curvimetro segna i cm mentre si tocca il sentiero punto per punto; si scrivono i metri (va bene il 10%).
+  - 23.a3 **«Salita e discesa»**: quanti metri si salgono e si scendono contando le curve (una curva o il 15%).
+  - 23.a4 **«Tappe e bivi»**: si toccano le tappe del percorso, poi a ogni bivio si sceglie il sentiero.
+  - 23.a5 **«Leggi il cartello»**: cartelli bianchi e rossi con numeri, mete e tempi; quale sentiero, a che ora si arriva, verso dove parte sulla carta, quanto ci mette un gruppo lento.
+  - 23.a6 **«Segui con il pollice»**: un racconto del cammino (minuti, metri, quota, bivi) e si sposta il pollice sulla carta (entro 200 m).
+  - 23.a7 **«Pianifica l'uscita»**: percorso scelto sentiero per sentiero, tabella di marcia (metri, salita, discesa, minuti) con il curvimetro sulla carta, vincolo sull'ora di arrivo e a volte la fonte per l'acqua; il gioco corregge casella per casella.
+- **Carte vere** (sezione 26): 26.a6 **«Misura il sentiero vero»**, che usa le carte con `sentieri` (in `js/carte.js`); finché non ce n'è una dice «in attesa della carta». Nella pagina dei punti (`#/calibra/<id>`) c'è **«🥾 Traccia un sentiero»** (numero, nome, punti) che scrive la riga da copiare. I segni delle carte vere accettano le spezzate.
+- Teoria 23: sentieri, numeri e cartelli; il curvimetro; salita e discesa; tappe e punti di controllo; il pollice; un esempio di pianificazione. Test d'ingresso: una domanda sul curvimetro (65 domande).
+
 ## 0.20.2 — 22 dicembre 2026
 
 - **8.a3 «I punti cardinali sulla carta girata»**, la rosa dei venti:

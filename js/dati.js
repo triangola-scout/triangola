@@ -609,12 +609,18 @@ export const SEZIONI = [
   {
     n: 23,
     titolo: "Preparare un'uscita",
-    breve: 'Tabella di marcia, tempi di percorrenza, velocità media, alternative',
+    breve: 'Sentieri e cartelli, curvimetro, salita e discesa, tappe, il pollice, tabella di marcia',
     eta: 'clan',
     prima: [12, 19, 21],
     teoria: '23.html',
     livelli: [
       { id: '23.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10, gioco: '23-tempi' },
+      { id: '23.a2', tipo: 'allenamento', titolo: 'Misura il sentiero', durata: 10, gioco: '23-misura' },
+      { id: '23.a3', tipo: 'allenamento', titolo: 'Salita e discesa', durata: 10, gioco: '23-salita' },
+      { id: '23.a4', tipo: 'allenamento', titolo: 'Tappe e bivi', durata: 10, gioco: '23-tappe' },
+      { id: '23.a5', tipo: 'allenamento', titolo: 'Leggi il cartello', durata: 10, gioco: '23-cartello' },
+      { id: '23.a6', tipo: 'allenamento', titolo: 'Segui con il pollice', durata: 10, gioco: '23-pollice' },
+      { id: '23.a7', tipo: 'allenamento', titolo: "Pianifica l'uscita", durata: 20, gioco: '23-pianifica' },
       {
         id: '23.m1',
         tipo: 'missione',
@@ -824,6 +830,7 @@ export const SEZIONI = [
       { id: '26.a5', tipo: 'allenamento', titolo: 'Dalla carta al disegno', durata: 15, gioco: '26-semplifica' },
       { id: '26.a3', tipo: 'allenamento', titolo: 'La scala vera', durata: 10, gioco: '26-scala' },
       { id: '26.a4', tipo: 'allenamento', titolo: 'Le quote vere', durata: 10, gioco: '26-quote' },
+      { id: '26.a6', tipo: 'allenamento', titolo: 'Misura il sentiero vero', durata: 10, gioco: '26-sentiero' },
       { id: '26.m1', tipo: 'missione', titolo: 'Orienta la carta reale', durata: 15, coppia: true },
       {
         id: '26.m2',

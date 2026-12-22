@@ -668,6 +668,11 @@ export function domande(r) {
     "Solo l'ora di partenza",
     'Il numero di persone',
   ]);
+  q(23, 'Su una carta 1:25.000 fai scorrere il curvimetro lungo un sentiero e leggi 6 cm. Quanto è lungo il sentiero?', 'Circa 1500 m', [
+    'Circa 600 m',
+    'Circa 6 km',
+    'Non si può sapere: il sentiero curva',
+  ]);
 
   {
     const km = r.scegli([1, 2, 3]),
