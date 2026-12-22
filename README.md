@@ -22,7 +22,7 @@ Il percorso è diviso in **22 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.19.2**.
+Versione **0.19.3**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -47,6 +47,10 @@ Versione **0.19.2**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.19.3
+
+- «La bussola lungo il sentiero» nelle basi (13): la carta ha i **meridiani magnetici** (blu, come nell'orienteering e come i meridiani della 6; che cosa vuol dire «magnetici» si scopre nella 14), niente da correggere e niente X: nelle ultime domande le linee non vanno verso il lato alto del foglio, e si seguono le linee, non i bordi. Nella 15 resta con reticolo, declinazione e convergenza.
 
 ### Novità della 0.19.2
 

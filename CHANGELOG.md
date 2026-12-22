@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.19.3 — in preparazione
+
+- **13.a5 «La bussola lungo il sentiero» (basi)**: sulla carta ci sono i **meridiani magnetici** (righe blu, come sulle carte da orienteering e come i meridiani blu di 6.a2), con la legenda «righe blu: meridiani magnetici». Non si spiega ancora che c'è un altro nord: la nota li chiama «i meridiani di questa carta» e rimanda alla sezione 14 per il «magnetici». Si mette la ghiera parallela a loro e **non c'è niente da correggere**: niente X. Le prime due domande hanno le linee verso il lato alto del foglio, le altre tre le hanno girate (con la freccia del nord): si seguono le linee, non i bordi. La luce «dritta» segue i meridiani. Teoria 13 aggiornata («Secondo modo»). La 15.a2 resta com'era (reticolo, angolo rete–magnetico).
+
 ## 0.19.2 — 22 dicembre 2026
 
 - **Corretto (dalla 0.18.0)**: in `sw.js` le teorie 1–9 erano `teoria/1.html`… invece di `teoria/01.html`…; un file che manca fa fallire tutta l'installazione del service worker, quindi i telefoni restavano con il service worker vecchio, che aggiornava i file uno alla volta in sottofondo (si vedeva il numero nuovo con pagine vecchie, e una pagina diventava nuova solo ricaricandola).
