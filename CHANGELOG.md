@@ -3,6 +3,30 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.21.0 — 23 dicembre 2026
+
+Prima parte di «pianificare un'uscita come nella realtà» (sezione 23). La missione «Pianifica e percorri» e la prova
+nuova (in coppia) arrivano nella versione successiva.
+
+- **Motore nuovo `motore/escursione.js`**: un territorio di 3 × 3 km (1:25.000, curve ogni 25 m) con creste e valli, sei luoghi con il nome (paese, cima, rifugio, fonte, piano, colle, con la quota) e una **rete di sentieri** tracciati sul terreno con un cammino di costo minimo: evitano le pendenze forti, girano intorno ai pendii, fanno i tornanti; non si incrociano e non si corrono accanto. Ogni sentiero ha **numero** (come il CAI), **nome** («Sentiero dei Pastori», «Via della Fonte Fredda»…) e **tipo** (mulattiera, sentiero, traccia, dalla pendenza media), e si percorre nei due sensi. Funzioni per tratte, percorso più veloce, salita e discesa (vere e «contando le curve»), tempi con la regola del gioco.
+- **La carta** si trascina con un dito anche senza schermo intero, si ingrandisce (due dita, + −, doppio tocco), parte ingrandita sui punti che contano e va **a schermo intero** con ⛶ (con le scritte e i pulsanti sopra la carta). `zoomPan` ha `inquadra()` e la classe `zp-libero` per i pulsanti sopra la carta.
+- **Allenamenti nuovi** (da soli):
+  - 23.a2 **«Misura il sentiero»**: il curvimetro segna i cm mentre si tocca il sentiero punto per punto; si scrivono i metri (va bene il 10%).
+  - 23.a3 **«Salita e discesa»**: quanti metri si salgono e si scendono contando le curve (una curva o il 15%).
+  - 23.a4 **«Tappe e bivi»**: si toccano le tappe del percorso, poi a ogni bivio si sceglie il sentiero.
+  - 23.a5 **«Leggi il cartello»**: cartelli bianchi e rossi con numeri, mete e tempi; quale sentiero, a che ora si arriva, verso dove parte sulla carta, quanto ci mette un gruppo lento.
+  - 23.a6 **«Segui con il pollice»**: un racconto del cammino (minuti, metri, quota, bivi) e si sposta il pollice sulla carta (entro 200 m).
+  - 23.a7 **«Pianifica l'uscita»**: percorso scelto sentiero per sentiero, tabella di marcia (metri, salita, discesa, minuti) con il curvimetro sulla carta, vincolo sull'ora di arrivo e a volte la fonte per l'acqua; il gioco corregge casella per casella.
+- **Carte vere** (sezione 26): 26.a6 **«Misura il sentiero vero»**, che usa le carte con `sentieri` (in `js/carte.js`); finché non ce n'è una dice «in attesa della carta». Nella pagina dei punti (`#/calibra/<id>`) c'è **«🥾 Traccia un sentiero»** (numero, nome, punti) che scrive la riga da copiare. I segni delle carte vere accettano le spezzate.
+- **Gli strumenti più visibili**: nella pagina iniziale un riquadro «🧰 Gli strumenti di Triangola!» dice cosa c'è (calcolatrice e conti pronti, bussola da carta, tabella di marcia, diario, profilo, GPS → UTM, altimetro, declinazione), che servono anche in uscita, e ha il pulsante «Apri gli strumenti». Nei livelli in cui si fanno dei conti (`calcoli: true` in `dati.js`: scala, angoli, passi, coordinate, pendenze, tempi, tabella di marcia…) sotto il titolo c'è «🧮 Puoi usare la calcolatrice: è in 🧰 Strumenti, in alto».
+- **Calcolatrice 🧮 con tan e tan⁻¹**, in gradi: tan(19) ≈ 0,34, tan⁻¹(0,35) ≈ 19°. Premuti subito dopo «=» si applicano al risultato; ⌫ toglie «tan(» tutto insieme; tan(90) dà «Impossibile». Tasti: una riga nuova (tan, tan⁻¹, √, x²) e «=» largo in fondo.
+- **Pendenze (sezione 20)**, sulla carta escursionistica della 23:
+  - 20.a4 **«Quanto è ripido questo tratto?»** (allenamento): un pezzo di sentiero da A a B, con A e B su due curve di livello; dislivello contando le curve, lunghezza con il curvimetro, pendenza in % e angolo con tan⁻¹ (pendenza con il 15% o 4 punti; angolo entro 2°, o giusto rispetto alla tua pendenza).
+  - 20.m2 **«Quanto è ripido qui?»** (missione in coppia): ognuno ha metà dei dati. Il navigatore ha la carta **senza curve di livello** (nuova opzione `curve: false`) e misura il tratto con il curvimetro; l'esploratore ha l'altimetro (±2 m) in A e in B; l'esploratore calcola la pendenza. Tre tratti su sentieri diversi.
+  - Teoria 20: «Con la calcolatrice: tan e tan⁻¹» e «La pendenza di un sentiero» (perché i tornanti).
+- **Corretto: il panorama dell'esploratore che sbordava a destra sul telefono** (dalla sezione 5 in poi, con la bussola e i gradi). Erano i pulsanti per girarsi: da lì sono sei (±45°, ±10°, ±1°) e su un telefono in verticale non ci stavano in una riga, quindi allargavano tutto. Ora sul telefono (fino a 480 px) stanno su **due file**: sopra si gira a sinistra, sotto a destra, in colonna a coppie (⟲ sopra ⟳, ◀ sopra ▶, ‹1° sopra 1°›); sugli schermi larghi restano in una riga. Anche la griglia panorama + bussola non si allarga più oltre lo schermo. Controllato su tutte le missioni e prove, lato esploratore, a 360 px.
+- Teoria 23: sentieri, numeri e cartelli; il curvimetro; salita e discesa; tappe e punti di controllo; il pollice; un esempio di pianificazione. Test d'ingresso: una domanda sul curvimetro (65 domande).
+
 ## 0.20.2 — 22 dicembre 2026
 
 - **8.a3 «I punti cardinali sulla carta girata»**, la rosa dei venti:

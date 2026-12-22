@@ -66,6 +66,12 @@ function paginaHome() {
         <div class="row"><a class="btn primario" href="#/test">Fai il test</a><button class="btn" id="saltaTest">Salta</button></div></section>`;
   else
     h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > SEZIONI.filter((x) => !x.bloccata).at(-1).n ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;
+  // gli strumenti: in alto c'è solo l'icona 🧰, qui si dice cosa c'è dentro e a cosa serve
+  h += `<section class="scheda strumenti-scheda"><h3>🧰 Gli strumenti di Triangola!</h3>
+      <p>La calcolatrice e i conti pronti (scala, tempi, il tuo passo, azimut, pendenza); la bussola da carta, la tabella
+      di marcia, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
+      magnetica. Servono per allenarti e anche <b>in uscita, quella vera</b>. Dentro i livelli c'è la calcolatrice.</p>
+      <p><button class="btn" id="apriStrumenti">🧰 Apri gli strumenti</button></p></section>`;
   for (const g of gruppi) {
     h += `<section class="fascia"><h3 class="fascia-titolo">${ETA[g].nome} <span class="hint">${ETA[g].breve}</span></h3><div class="percorso">`;
     for (const s of SEZIONI.filter((x) => x.eta === g && !x.bloccata)) {
@@ -90,6 +96,12 @@ function paginaHome() {
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
   montaRicerca($('#ricerca'));
+  const apri = $('#apriStrumenti');
+  if (apri)
+    apri.onclick = (e) => {
+      e.stopPropagation(); // il menu si chiude con un clic fuori: questo clic non deve chiuderlo subito
+      document.getElementById('strumentiBtn').click();
+    };
   const salta = $('#saltaTest');
   if (salta)
     salta.onclick = () => {
@@ -336,16 +348,24 @@ function paginaCalibra(id) {
   main().innerHTML = `<p><a href="#/" class="indietro">← Percorso</a></p><h2>Punti della carta «${c.nome}»</h2>
     <p class="hint">Tocca la carta: sotto compare la riga da copiare in <code>punti</code> (js/carte.js). Per <b>metriPerPixel</b>: «Misura», tocca due punti di cui sai la distanza e scrivi i metri.</p>
     <div class="row"><button class="btn" id="misura">📏 Misura</button><input id="metri" type="number" placeholder="metri veri" style="width:9em"></div>
+    <div class="row"><button class="btn" id="sentiero">🥾 Traccia un sentiero</button><input id="snum" placeholder="numero (es. 3)" style="width:8em"><input id="snome" placeholder="nome (facoltativo)" style="width:12em"><button class="btn" id="sfine" hidden>✓ Fine sentiero</button></div>
+    <p class="hint">🥾 Sentieri (per «Misura il sentiero vero»): «Traccia un sentiero», poi tocca il sentiero sulla carta dall'inizio alla fine, punto per punto, fitto nelle curve; «Fine sentiero» scrive la riga da copiare in <code>sentieri</code>.</p>
     <div class="carta-box"></div><pre id="righe" class="codice"></pre>
     <p class="centro"><a class="btn" href="#/calibra/${c.id}/disegno">✏️ Prepara il disegno semplificato (allenamento «Dalla carta al disegno»)</a></p>`;
   const righe = [],
     tocchi = [];
-  let misura = false;
+  let misura = false,
+    traccia = null; // i punti del sentiero che si sta tracciando
   const v = vistaCarta(main().querySelector('.carta-box'), c, {
     segni: (c.punti || []).map((p) => ({ ...p, testo: '•' })),
     onTocco: (p) => {
       const x = Math.round(p.x),
         y = Math.round(p.y);
+      if (traccia) {
+        traccia.push({ x, y });
+        v.disegna([...(c.punti || []).map((q) => ({ ...q, testo: '•' })), ...(traccia.length > 1 ? [{ linea: traccia, colore: '#ef6c00' }] : []), ...traccia.map((q) => ({ ...q, testo: '·' }))]);
+        return;
+      }
       if (misura) {
         tocchi.push({ x, y });
         if (tocchi.length === 2) {
@@ -367,6 +387,17 @@ function paginaCalibra(id) {
   $('#misura').onclick = () => {
     misura = true;
     tocchi.length = 0;
+  };
+  $('#sentiero').onclick = () => {
+    traccia = [];
+    $('#sfine').hidden = false;
+  };
+  $('#sfine').onclick = () => {
+    if (traccia && traccia.length >= 2)
+      righe.push(`{ numero: '${$('#snum').value.replace(/'/g, '')}', nome: '${$('#snome').value.replace(/'/g, "\\'")}', punti: [${traccia.map((q) => `[${q.x}, ${q.y}]`).join(', ')}] },   // in «sentieri»`);
+    $('#righe').textContent = righe.join('\n');
+    traccia = null;
+    $('#sfine').hidden = true;
   };
 }
 

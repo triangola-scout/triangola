@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.20.2**.
+Versione **0.21.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -47,6 +47,14 @@ Versione **0.20.2**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.21.0
+
+- **Preparare un'uscita sulla carta** (sezione 23): una carta escursionistica con i **sentieri numerati e con il nome**, i cartelli ai bivi, curve di livello ogni 25 m. Sei allenamenti nuovi: «Misura il sentiero» (curvimetro), «Salita e discesa», «Tappe e bivi», «Leggi il cartello», «Segui con il pollice» e «Pianifica l'uscita» (percorso, tabella di marcia e vincoli). Le carte si trascinano, si ingrandiscono e vanno a schermo intero.
+- **Gli strumenti più visibili**: un riquadro nella pagina iniziale dice cosa c'è nella cassetta 🧰, e nei livelli con dei conti c'è un promemoria della calcolatrice.
+- **Pendenze** (sezione 20): «Quanto è ripido questo tratto?» e la missione «Quanto è ripido qui?» (il navigatore con la carta, l'esploratore con l'altimetro). La calcolatrice ha **tan e tan⁻¹**.
+- Corretto il panorama dell'esploratore che sbordava a destra sul telefono (dalla sezione 5): i pulsanti per girarsi ora stanno su due file.
+- Sezione 26: «Misura il sentiero vero», pronto per quando una carta vera avrà i sentieri disegnati (nuovo strumento «🥾 Traccia un sentiero» nella pagina dei punti).
 
 ### Novità della 0.20.2
 

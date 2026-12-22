@@ -7,7 +7,8 @@
 // getScreenCTM() (per gli SVG) e resta giusto a qualsiasi zoom.
 //
 //   const zp = zoomPan(contenitore, contenuto, {onTocco(e), lasciaUnDito(e), onCambia(scala)});
-//   zp.scala, zp.pizzico (true mentre ci sono due dita), zp.adatta(), zp.centro() → {x, y} in pixel del contenitore
+//   zp.scala, zp.pizzico (true mentre ci sono due dita), zp.adatta(), zp.centro() → {x, y} in pixel del contenitore,
+//   zp.inquadra(cx, cy, scala). Gli elementi con la classe zp-libero (pulsanti sopra la carta) non muovono la carta.
 
 export function zoomPan(box, dentro, { onTocco = null, lasciaUnDito = () => false, onCambia = () => {}, max = 8 } = {}) {
   box.classList.add('zp-box');
@@ -40,7 +41,7 @@ export function zoomPan(box, dentro, { onTocco = null, lasciaUnDito = () => fals
   const dita = new Map();
   let pinch = null, uno = null, ultimoTocco = 0, primoTocco = null;
   box.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.zp-tasti')) return;
+    if (e.target.closest('.zp-tasti, .zp-libero')) return; // i pulsanti sopra la carta funzionano da soli
     dita.set(e.pointerId, locale(e));
     if (dita.size === 2) {
       const [a, b] = [...dita.values()];
@@ -111,6 +112,9 @@ export function zoomPan(box, dentro, { onTocco = null, lasciaUnDito = () => fals
     adatta: () => { s = 1; tx = 0; ty = 0; applica(); },
     // il centro di quello che si vede, in coordinate del contenuto non ingrandito (pixel del contenitore)
     centro: () => ({ x: (box.clientWidth / 2 - tx) / s, y: (box.clientHeight / 2 - ty) / s }),
+    // mette il punto (cx, cy) del contenuto non ingrandito al centro, con lo zoom «scala»
+    inquadra: (cx, cy, scala) => { s = Math.min(max, Math.max(1, scala)); tx = box.clientWidth / 2 - cx * s; ty = box.clientHeight / 2 - cy * s; applica(); },
+    applica: () => applica(),
   };
   applica();
   return zp;

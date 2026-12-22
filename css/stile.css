@@ -514,13 +514,43 @@ a.riga:hover {
 .pano-giro {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 6px;
 }
+/* i pulsanti per girarsi si stringono per stare nella riga: con sei pulsanti (bussola con i gradi, dalla sezione 5)
+   prima allargavano il panorama oltre lo schermo del telefono */
 .pano-giro .btn {
-  min-width: 56px;
+  flex: 0 1 56px;
+  min-width: 0;
+  padding-left: 2px;
+  padding-right: 2px;
   font-size: 1.1rem;
   background: #fffdf7;
+  white-space: nowrap;
+}
+/* tanti pulsanti (dalla sezione 5: ±45, ±10, ±1) sul telefono: due file, sopra si gira a sinistra, sotto a destra,
+   in colonna a coppie: ⟲ sopra ⟳, ◀ sopra ▶, ‹1° sopra 1°› */
+@media (max-width: 480px) {
+  .pano-giro.molti {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .pano-giro.molti .btn {
+    min-height: 40px;
+  }
+  .pano-giro.molti .btn:nth-child(4) {
+    order: 6;
+  }
+  .pano-giro.molti .btn:nth-child(6) {
+    order: 4;
+  }
+  .pano-giro.molti .btn:nth-child(5) {
+    order: 5;
+  }
+  .pano-giro.molti .btn:nth-child(-n + 3) {
+    order: 1;
+  }
 }
 .ogg.sbagliato text {
   opacity: 0.5;
@@ -691,6 +721,9 @@ button.link {
   display: grid;
   gap: 8px;
 }
+.con-bussola > * {
+  min-width: 0; /* senza, la griglia si allarga quanto il contenuto più largo */
+}
 .cb-bussola .bussola-box {
   max-width: 190px;
   margin: 0 auto;
@@ -723,7 +756,7 @@ button.link {
   text-align: left;
 }
 .scelte.lettere {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .scena-fidi {
   font-size: 3rem;
@@ -1340,7 +1373,7 @@ button.link {
 }
 .calc-tasti {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
 }
 .calc-tasti button {
@@ -1362,11 +1395,13 @@ button.link {
   background: var(--carta);
 }
 .calc-tasti .uguale {
-  grid-row: span 2;
-  height: auto;
+  grid-column: span 4;
   background: var(--accento);
   border-color: var(--accento);
   color: #fff;
+}
+.calc-tasti .trig {
+  font-size: 0.95em;
 }
 .calc-tasti .zero {
   grid-column: span 2;
@@ -1455,7 +1490,7 @@ button.link {
 }
 .abbina-vassoio {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   min-height: 96px;
   padding: 8px;
@@ -2440,4 +2475,155 @@ pre.codice {
   color: var(--blu);
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* La carta delle escursioni (sezione 23): quadrata, si trascina e si ingrandisce, e va a schermo intero */
+.esc-box {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--inchiostro);
+  border-radius: 10px;
+  background: #fbf7ea;
+  margin: 8px 0;
+}
+.esc-box:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.esc-box:fullscreen .esc-dentro svg {
+  width: 100%;
+  height: 100%;
+}
+.esc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.esc-schermo {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+}
+.esc-info {
+  position: absolute;
+  top: 44px;
+  right: 6px;
+  z-index: 3;
+  max-width: 70%;
+  font-size: 0.85rem;
+  text-align: right;
+  pointer-events: none;
+}
+.esc-info:empty {
+  display: none;
+}
+.esc-info > * {
+  display: inline-block;
+  background: #fffdf7e6;
+  border: 1px solid var(--inchiostro);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+.esc-comandi {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+.esc-comandi:empty {
+  display: none;
+}
+
+/* Sezione 23: cartelli, tabella di marcia, numeri dei sentieri */
+.cartello-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.numero-sentiero {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 4px;
+  border: 2px solid #c62828;
+  border-radius: 5px;
+  color: #c62828;
+  font-weight: 700;
+  text-align: center;
+  background: #fff;
+}
+.domanda.piccola {
+  font-size: 1rem;
+}
+.tabella-marcia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+.riga-marcia {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #d8cfb8;
+  border-radius: 10px;
+  background: #fffdf7;
+}
+.tratta-marcia {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+.casella-marcia {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: var(--tenue);
+}
+.casella-marcia input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--inchiostro);
+  padding: 5px 4px;
+  box-sizing: border-box;
+}
+.casella-marcia.giusta {
+  background: #dff3e2;
+}
+.casella-marcia.sbagliata {
+  background: #fde2df;
+}
+.casella-marcia .vero {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+/* lo schermo dell'altimetro (missione «Quanto è ripido qui?») */
+.altimetro-schermo {
+  margin: 8px auto;
+  max-width: 300px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #1d2a24;
+  color: #c8f7c5;
+  font-family: ui-monospace, monospace;
+  font-size: 1.15rem;
+  text-align: center;
 }

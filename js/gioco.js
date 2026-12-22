@@ -37,6 +37,8 @@ export async function paginaGioco(main, id, mio, attuale){
   const {s, l} = t;
   // disegno: true nei dati = qui la carta è ancora un disegno semplificato (senza reticolo e coordinate): si dice
   const testa = `<p><a href="#/sezione/${s.n}" class="indietro">← ${s.n} · ${s.titolo}</a></p><h2 class="gioco-titolo">${l.titolo}</h2>`
+    // calcoli: true nei dati = qui si fanno dei conti: si ricorda dov'è la calcolatrice
+    + (l.calcoli ? `<p class="hint calcoli-nota">🧮 Puoi usare la calcolatrice: è in 🧰 <b>Strumenti</b>, in alto.</p>` : '')
     + (l.disegno ? `<p class="hint disegno-nota">✏️ Qui la carta è un <b>disegno semplificato</b>, senza reticolo e coordinate: serve per allenarsi su una cosa sola. Nelle missioni e nella prova le carte sono vere.</p>` : '');
 
   const avvia = async (ruolo, codice) => {

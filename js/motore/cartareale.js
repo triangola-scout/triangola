@@ -119,7 +119,10 @@ export function vistaCarta(el, c, { segni = [], onTocco = null } = {}) {
     g.innerHTML = lista
       .map((s) =>
         s.linea
-          ? `<line x1="${s.linea[0].x}" y1="${s.linea[0].y}" x2="${s.linea[1].x}" y2="${s.linea[1].y}" stroke="${s.colore || '#c62828'}" stroke-width="${2.5 * k}" stroke-dasharray="${6 * k} ${4 * k}"/>`
+          ? s.linea.length > 2 || s.colore === '#ffd34d'
+            ? // una spezzata (un sentiero): piena, gialla larga se è un evidenziatore
+              `<polyline points="${s.linea.map((q) => `${q.x},${q.y}`).join(' ')}" fill="none" stroke="${s.colore || '#ef6c00'}" stroke-width="${(s.colore === '#ffd34d' ? 9 : 2.5) * k}" stroke-opacity="${s.colore === '#ffd34d' ? 0.6 : 1}" stroke-linecap="round" stroke-linejoin="round"/>`
+            : `<line x1="${s.linea[0].x}" y1="${s.linea[0].y}" x2="${s.linea[1].x}" y2="${s.linea[1].y}" stroke="${s.colore || '#c62828'}" stroke-width="${2.5 * k}" stroke-dasharray="${6 * k} ${4 * k}"/>`
           : `<circle cx="${s.x}" cy="${s.y}" r="${9 * k}" fill="#fff" fill-opacity=".9" stroke="${s.colore || '#26241f'}" stroke-width="${2 * k}"/><text x="${s.x}" y="${s.y + 5 * k}" font-size="${13 * k}" font-weight="700" text-anchor="middle">${s.testo || ''}</text>`,
       )
       .join('');
