@@ -5,7 +5,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.20.1 — in preparazione
 
-- **Pulsante «schermo intero»** ⛶, discreto (trasparente, senza scritta), nella testata: mette tutta l'app a schermo intero con la Fullscreen API (`navigationUI: 'hide'`) e la toglie al secondo tocco; si esce anche con il gesto «indietro». Resta attivo cambiando pagina; non c'è dove il browser non lo permette (iPhone). Rimedio per i telefoni che disegnano l'app sotto la barra di stato senza dire quanto è alta (segnalato con Samsung Internet): a schermo intero la barra sparisce.
+- **Pulsante «schermo intero»** ⛶, discreto (trasparente, senza scritta), nella testata: mette tutta l'app a schermo intero con la Fullscreen API (`navigationUI: 'hide'`) e la toglie al secondo tocco; si esce anche con il gesto «indietro». Resta attivo cambiando pagina; non c'è dove il browser non lo permette (iPhone). Rimedio per i telefoni che disegnano l'app sotto la barra di stato senza dire quanto è alta (segnalato con Samsung Internet): a schermo intero la barra sparisce. Siccome lassù, piccolo, non si capirebbe a cosa serve, sotto il pulsante compare un **fumetto**: «La pagina si vede tagliata in alto? Mettila a schermo intero», con «⛶ Sì» e «No, grazie». Con l'uno o l'altro si chiude e resta solo l'icona; ricompare dopo un mese (`triangola.schermo.avviso`). Solo sugli schermi che si toccano.
 - **3.a1 «Dov'è il nord? Il sole e l'ombra»**: le ore non sono più del tutto a caso (capitavano spesso tre mezzogiorni nelle domande con l'ombra). In ognuna delle due metà, sole e ombra, ci sono mattina, mezzogiorno e sera, più una quarta tra mattina e sera, in ordine mescolato.
 
 ## 0.20.0 — 22 dicembre 2026

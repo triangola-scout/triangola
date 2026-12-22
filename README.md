@@ -50,7 +50,7 @@ Versione **0.20.1**.
 
 ### Novità della 0.20.1
 
-- **Schermo intero**: un pulsante discreto ⛶ nella testata mette tutta l'app a schermo intero (e la toglie). Serve anche sui telefoni dove la barra di stato copre la parte alta dell'app.
+- **Schermo intero**: un pulsante discreto ⛶ nella testata mette tutta l'app a schermo intero (e la toglie). Serve anche sui telefoni dove la barra di stato copre la parte alta dell'app. La prima volta (e poi una volta al mese) un fumetto spiega a cosa serve, con «Sì» e «No, grazie».
 - «Dov'è il nord? Il sole e l'ombra»: sia nelle domande con il sole sia in quelle con l'ombra ci sono sempre mattina, mezzogiorno e sera.
 
 ### Novità della 0.20.0
