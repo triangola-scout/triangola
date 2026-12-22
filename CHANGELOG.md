@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.20.0 — in preparazione
+## 0.20.0 — 22 dicembre 2026
 
 - **Sezione 2 divisa in due.**
   - **2 «Conosci la bussola»** (lupetti, fermata consigliata): restano «Le parti della bussola» e «Ti fidi della bussola?». Missioni nuove in coppia: «Indovina la parte» (il navigatore descrive una parte senza dirne il nome, l'esploratore la tocca), «Mi fido o no?» (l'esploratore racconta la situazione, il navigatore decide con la lista di quello che inganna la bussola), «Montiamo la bussola» (al contrario: l'esploratore descrive i pezzi, il navigatore li riconosce dalle istruzioni; il risultato è sul telefono del navigatore). Prova nuova «Il patentino della bussola» (parti e fiducia, 7 su 9). Teoria ridotta a parti, a cosa servono e cosa inganna la bussola.

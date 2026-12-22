@@ -16,11 +16,12 @@
 export const NOVITA = [
   {
     versione: '0.20.0',
-    data: '',
-    testo: 'Le prime sezioni rivedute: la <b>2 «Conosci la bussola»</b> per i lupetti, la <b>3 «Il nord senza bussola»</b> nuova (sole, ombra, bastone, stella polare) e la <b>4 «Usare la bussola»</b>. Le sezioni dopo hanno due numeri in più: i tuoi progressi si spostano da soli.',
+    data: '22 dicembre 2026',
+    testo:
+      'Le prime sezioni rivedute: la <b>2 «Conosci la bussola»</b> per i lupetti, la <b>3 «Il nord senza bussola»</b> nuova (sole, ombra, bastone, stella polare) e la <b>4 «Usare la bussola»</b>. Le sezioni dopo hanno due numeri in più: i tuoi progressi si spostano da soli.',
     livelli: ['1.a1', '2.m1', '2.m2', '2.m3', '2.p', '3.a2', '3.a3', '3.m1', '3.p'],
     rifatti: ['3.a1', '4.a1', '4.a2', '4.m1', '4.m2', '4.p'],
-    altro: ['Test d\'ingresso aggiornato, con il pulsante «Azzera le risposte» per ricominciare da capo.'],
+    altro: ["Test d'ingresso aggiornato, con il pulsante «Azzera le risposte» per ricominciare da capo."],
   },
   {
     versione: '0.19.4',
