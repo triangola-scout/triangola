@@ -156,7 +156,7 @@ const FILE = [
   'js/livelli/11-prova.js',
   'js/livelli/11-controllo.js',
   'js/livelli/11-arresto.js',
-  'teoria/9.html',
+  'teoria/09.html',
   'teoria/10.html',
   'teoria/12.html',
   'teoria/13.html',
@@ -228,14 +228,14 @@ const FILE = [
   'js/livelli/5-battaglia.js',
   'js/livelli/5-percorso.js',
   'js/livelli/5-patente.js',
-  'teoria/1.html',
-  'teoria/2.html',
-  'teoria/3.html',
-  'teoria/4.html',
-  'teoria/5.html',
-  'teoria/6.html',
-  'teoria/7.html',
-  'teoria/8.html',
+  'teoria/01.html',
+  'teoria/02.html',
+  'teoria/03.html',
+  'teoria/04.html',
+  'teoria/05.html',
+  'teoria/06.html',
+  'teoria/07.html',
+  'teoria/08.html',
   'assets/icona.svg',
   'assets/icona-192.png',
   'assets/icona-512.png',
@@ -266,8 +266,19 @@ self.addEventListener('install', (e) => {
     caches
       .open(VERSIONE)
       // cache: 'reload' = sempre dalla rete, mai dalla cache HTTP del browser (GitHub Pages la tiene
-      // 10 minuti): altrimenti la versione nuova potrebbe salvare file vecchi
-      .then((c) => c.addAll(FILE.map((f) => new Request(f, { cache: 'reload' }))))
+      // 10 minuti). In più ?v=versione: subito dopo la pubblicazione la rete di GitHub (CDN) può dare ancora per
+      // qualche minuto i file vecchi, e la versione nuova li salverebbe (una teoria vecchia, per esempio). Con
+      // ?v=… ogni file arriva fresco; si salva con il suo nome normale.
+      .then((c) =>
+        Promise.all(
+          FILE.map((f) =>
+            fetch(new Request(`${f}${f.includes('?') ? '&' : '?'}v=${encodeURIComponent(self.TRIANGOLA_VERSIONE)}`, { cache: 'reload' })).then((r) => {
+              if (!r.ok) throw new Error(`${f}: ${r.status}`);
+              return c.put(new Request(f), r);
+            }),
+          ),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -282,8 +293,10 @@ self.addEventListener('activate', (e) => {
       .then(() => self.clients.claim()),
   );
 });
-// Prima la copia salvata (pagine istantanee, anche offline); intanto si scarica in sottofondo
-// la versione nuova, che si vedrà alla visita successiva.
+// Sempre e solo la copia salvata di QUESTA versione (pagine istantanee, anche offline): tutti i file vengono dallo
+// stesso momento, quindi il numero di versione che si vede è quello di tutte le pagine. Non si aggiornano più i file
+// uno alla volta in sottofondo (mescolava versioni diverse): una versione nuova arriva tutta insieme, con un service
+// worker nuovo. Dalla rete solo quello che non è nell'elenco FILE.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   // carte vere: dal telefono se sono state tenute offline, altrimenti dalla rete (senza salvarle)
@@ -294,15 +307,11 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     caches.open(VERSIONE).then(async (cache) => {
       const salvata = await cache.match(e.request, { ignoreSearch: true });
-      const dallaRete = fetch(e.request, { cache: 'no-cache' }).then((r) => {
+      if (salvata) return salvata;
+      return fetch(e.request, { cache: 'no-cache' }).then((r) => {
         if (r.ok) cache.put(e.request, r.clone());
         return r;
       });
-      if (salvata) {
-        e.waitUntil(dallaRete.catch(() => {}));
-        return salvata;
-      }
-      return dallaRete;
     }),
   );
 });

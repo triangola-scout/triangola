@@ -85,6 +85,10 @@ a {
   margin: 0 auto;
   padding: 20px 16px 40px;
 }
+.versione-piede {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
 .piede {
   text-align: center;
   color: var(--tenue);

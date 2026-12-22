@@ -453,9 +453,20 @@ if ('serviceWorker' in navigator && inLocale) {
       setInterval(controlla, 30 * 60 * 1000);
     })
     .catch(() => {});
+  // La versione nuova è arrivata, ma la pagina aperta ha ancora in memoria il codice vecchio: al primo cambio di
+  // pagina (aprire un livello, tornare alla sezione, la teoria…) si ricarica da sola, restando dove va. Dentro un
+  // livello non si ricarica mai, per non perdere una partita a metà; c'è anche l'avviso «Aggiorna» per farlo subito.
+  // Così il numero di versione che si vede è sempre quello del codice che gira, e non si mescolano file vecchi e nuovi.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (cera) avvisoAggiornamento();
+    if (!cera) return;
+    avvisoAggiornamento();
+    window.addEventListener('hashchange', () => location.reload());
   });
+}
+// il numero della versione che gira davvero, piccolo nel piè di pagina
+{
+  const piede = document.querySelector('.piede');
+  if (piede && self.TRIANGOLA_VERSIONE) piede.insertAdjacentHTML('afterbegin', `<span class="versione-piede">v${self.TRIANGOLA_VERSIONE}</span> · `);
 }
 function avvisoAggiornamento() {
   if (document.getElementById('aggiorna')) return;
@@ -463,7 +474,15 @@ function avvisoAggiornamento() {
   d.id = 'aggiorna';
   d.className = 'aggiorna';
   d.setAttribute('role', 'status');
-  d.innerHTML = `<span>✨ È disponibile una nuova versione di Triangola!</span><button class="btn primario piccolo">Aggiorna</button>`;
+  d.innerHTML = `<span>✨ È arrivata una nuova versione di Triangola! Questa pagina è ancora la v${self.TRIANGOLA_VERSIONE}: si aggiorna da sola quando cambi pagina, oppure subito con «Aggiorna».</span><button class="btn primario piccolo">Aggiorna</button>`;
   d.querySelector('button').onclick = () => location.reload();
   document.body.appendChild(d);
+  // il numero della versione nuova: versione.js ora arriva dalla versione nuova, già salvata sul telefono (anche offline)
+  fetch('versione.js')
+    .then((r) => r.text())
+    .then((t) => {
+      const v = (t.match(/TRIANGOLA_VERSIONE\s*=\s*'([^']+)'/) || [])[1];
+      if (v && v !== self.TRIANGOLA_VERSIONE) d.querySelector('span').innerHTML = `✨ È arrivata la versione <b>${v}</b> di Triangola! Questa pagina è ancora la v${self.TRIANGOLA_VERSIONE}: si aggiorna da sola quando cambi pagina, oppure subito con «Aggiorna».`;
+    })
+    .catch(() => {});
 }
