@@ -127,7 +127,7 @@ export function missioneCampo(el, api, opz){
       + (opz.schemino ? ` 🧭 Trova tu l'<b>angolo rete–magnetico</b> e correggi ogni angolo prima di dettarlo.`
         : ` 🧭 Angolo rete–magnetico <b>${nomeAngolo(G)}</b>${G ? `: azimut per la bussola = angolo sulla rete ${G > 0 ? `− ${G}` : `+ ${-G}`}; e al contrario, quello che legge l'esploratore ${G > 0 ? `+ ${G}` : `− ${-G}`}` : ": niente da correggere"}.`)
     : campo.X
-    ? `⚠️ È una cartina disegnata: la freccia del nord vero non punta verso il lato alto. Guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
+    ? `⚠️ È una cartina disegnata: la freccia del nord non punta verso il lato alto. Guardala! Angolo sulla griglia = azimut + X; azimut = angolo sulla griglia − X.`
     : `Su questa carta il nord è in alto: l'angolo sulla griglia è già l'azimut.`;
   const avvisoD = D && !campo.conv ? ` 🧭 Declinazione <b>${Math.abs(D)}° ${D > 0 ? "est" : "ovest"}</b>: la bussola segna il nord magnetico. Azimut per la bussola = azimut della carta ${D > 0 ? `− ${D}` : `+ ${-D}`}; e al contrario, quello che legge l'esploratore ${D > 0 ? `+ ${D}` : `− ${-D}`}.` : "";
   const avvisoScala = scala ? ` 📏 Scala <b>1:${scala.toLocaleString("it-IT")}</b>: 1 cm sulla carta = ${scala / 100} m sul terreno. Il goniometro misura in centimetri.` : "";

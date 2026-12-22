@@ -22,7 +22,7 @@ import { casuale } from '../motore/caso.js';
 import { creaTerritorio, cartaSvg } from '../motore/carta.js';
 import { bussolaSvg, scarto, lenteSvg } from '../motore/bussola.js';
 import { eseguiQuiz } from '../motore/quiz.js';
-import { convergenza, declinazione, notaNord, legendaNord, nomeAngolo } from '../motore/nord.js';
+import { convergenza, declinazione, notaNord, legendaNord, nomeAngolo, nomeCorr, perBase, notaFreccia, xBase } from '../motore/nord.js';
 
 const K = 1000 / 25000;          // mm di carta per metro (carta intera 1:25.000, 100 mm)
 const S = 0.21;                  // la bussola sulla carta: 208 unità × 0,21 ≈ 44 mm
@@ -60,8 +60,10 @@ export function prepara(r) {
 export function scena(st, { finale = false } = {}) {
   const { terr, perno, mete, g, B, su } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
   let carta = cartaSvg(terr, { scala: 25000 }).replace(/<\/svg>$/, '');
-  // il reticolo: righe blu verso il nord della carta
-  for (let x = 5; x < 100; x += 10) carta += `<line x1="${x}" y1="0" x2="${x}" y2="100" stroke="#1f78c8" stroke-opacity=".5" stroke-width=".35"/>`;
+  // nelle basi (sezione 13) la cartina può essere disegnata con la freccia del nord ruotata di st.R
+  if (st.R) carta = carta.replace('<g transform="translate(95 6)">', `<g transform="translate(95 6) rotate(${st.R})">`);
+  // il reticolo: righe blu verso il nord della carta (nelle basi: le righe grigie della griglia)
+  for (let x = 5; x < 100; x += 10) carta += `<line x1="${x}" y1="0" x2="${x}" y2="100" stroke="${st.base ? '#8f8677' : '#1f78c8'}" stroke-opacity=".5" stroke-width=".35"/>`;
   // il bordo della linea di direzione che continua sulla carta (la riga a matita), e la bussola: solo se è appoggiata
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
   // la bussola: il perno (in fondo alla linea di direzione) sta sul luogo dove sei
@@ -91,7 +93,7 @@ export function scena(st, { finale = false } = {}) {
 // ghieraSbagliata(g): se c'è, spiega l'errore quando all'indice non c'è l'azimut giusto.
 // D qui è l'angolo rete–magnetico (G). nota: l'HTML con l'angolo o lo schemino, sopra la carta.
 export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghieraSbagliata = null, nota = '', base = false }) {
-  const m = st.meta, nomeD = nomeAngolo(D);
+  const m = st.meta, nomeD = nomeCorr(base, D);
     corpo.innerHTML = `${nota}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
       <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
       <div class="orienta-comandi">
@@ -136,7 +138,7 @@ export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghier
       corpo.querySelectorAll('[data-g],[data-b]').forEach((x) => (x.disabled = true));
       mostra(scena(st, { finale: true }));
       appoggia.disabled = true;
-      rispondi(st.su && eG <= 2 && eN <= 3 && scelta === m, spiega);
+      rispondi(st.su && eG <= 2 && eN <= 3 && scelta === m, perBase(base, spiega));
     }));
 }
 
@@ -147,20 +149,33 @@ export function nordDomanda(r, modo) {
   return { C, Dd, G: C + Dd };
 }
 
+// nelle basi (sezione 13): domande 1–2 con il nord in alto; dalla 3ª la cartina ha la freccia del nord ruotata di X
+// (come nelle sezioni 6–10): l'azimut vero va portato sulla griglia aggiungendo X. Qui X fa la parte di D.
+export function nordBase(r, st, i) {
+  if (i < 2) return { X: 0, D: 0, mag: st.meta.az };
+  const X = xBase(r);
+  st.R = X; st.base = true;
+  return { X, D: X, mag: norm(st.meta.az - X) };
+}
+
 function domanda(r, i, base = false) {
   const st = prepara(r), m = st.meta, modo = base || i < 3 ? 0 : i - 2;
+  if (base) st.base = true;
+  const nb = base ? nordBase(r, st, i) : null;
   // dalla 4ª domanda: l'azimut misurato con la bussola è magnetico
-  const { C, Dd, G } = nordDomanda(r, modo), D = G, mag = norm(m.az - D);
-  const chiede = modo
+  const { C, Dd, G } = nordDomanda(r, modo), D = base ? nb.D : G, mag = base ? nb.mag : norm(m.az - D);
+  const chiede = base && nb.X
+    ? `${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(mag)}°</b>. La cartina è disegnata con la freccia del nord ruotata, <b>X = ${tre(nb.X)}°</b>: sulla griglia <b>aggiungi X</b> (${tre(mag)}° + ${nb.X}°). Dove arrivi?`
+    : modo
     ? `${maiuscola(da(st.perno.nome))} 📌, sul posto, con la bussola hai misurato <b>${tre(mag)}°</b> (azimut magnetico). Sulla carta si traccia l'angolo sulla rete: correggilo per l'angolo rete–magnetico.${modo === 1 ? ' Dalla bussola alla carta: est si <b>aggiunge</b>, ovest si <b>toglie</b>.' : ''} Dove arrivi?`
     : `${maiuscola(da(st.perno.nome))} 📌 vai con azimut <b>${tre(m.az)}°</b>: dove arrivi?`;
   return {
-    testo: `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele alle righe blu del reticolo, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione.<br><b>⚠️ L\'ago qui non serve:</b> la carta non è orientata, è appoggiata come capita. <b>Non mettere l\'ago nella casa</b>: conta solo la N della ghiera verso il nord della carta. (L\'ago finisce nella casa da solo solo se prima hai orientato la carta.) ' : ''}${chiede}`,
-    disegna: (corpo, rispondi) => giocaCarta(corpo, st, { D, mag, rispondi, base, nota: modo ? notaNord(modo, C, Dd, { verso: 'carta' }) : '' }),
+    testo: perBase(base, `${i === 0 ? '<b>1.</b> Con la bussola in mano (nella 🔍 lente) gira la ghiera finché all\'indice c\'è l\'azimut. <b>2.</b> Premi «📌 Appoggia la bussola»: si mette con il fondo della linea di direzione sul punto, fermata da un perno. Girala tutta intorno al perno finché le linee della capsula sono parallele alle righe blu del reticolo, con la <b>N della ghiera in alto</b>. <b>3.</b> Tocca la lettera dove arriva la freccia di direzione.<br><b>⚠️ L\'ago qui non serve:</b> la carta non è orientata, è appoggiata come capita. <b>Non mettere l\'ago nella casa</b>: conta solo la N della ghiera verso il nord della carta. (L\'ago finisce nella casa da solo solo se prima hai orientato la carta.) ' : ''}${chiede}`),
+    disegna: (corpo, rispondi) => giocaCarta(corpo, st, { D, mag, rispondi, base, nota: base ? notaFreccia(nb.X, 'carta') : modo ? notaNord(modo, C, Dd, { verso: 'carta' }) : '' }),
   };
 }
 
-// base: true = la sezione 13 (le basi): cinque domande senza correzioni
+// base: true = la sezione 13 (le basi): due domande con il nord in alto, tre con la freccia del nord ruotata di X
 export function avvia(el, api, { base = false } = {}) {
   const r = casuale();
   eseguiQuiz(el, api, { domande: Array.from({ length: 5 }, (_, i) => domanda(r, i, base)), minimo: 4 });

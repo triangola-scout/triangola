@@ -12,8 +12,9 @@
 import { casuale } from '../motore/caso.js';
 import { scenaConBussola, scarto, lenteSvg } from '../motore/bussola.js';
 import { eseguiQuiz } from '../motore/quiz.js';
-import { prepara, scena, nordDomanda } from './15-perno.js';
+import { prepara, scena, nordDomanda, nordBase } from './15-perno.js';
 import { notaNord, nomeAngolo, legendaNord } from '../motore/nord.js';
+import { nomeCorr, perBase, notaFreccia } from '../motore/nord.js';
 
 const norm = (g) => ((Math.round(g) % 360) + 360) % 360;
 const tre = (g) => String(norm(g)).padStart(3, '0');
@@ -24,17 +25,20 @@ const maiuscola = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function domanda(r, i, base = false) {
   const st = prepara(r), m = st.meta;
   // 1–2 niente da correggere, 3 l'angolo rete–magnetico scritto, 4–5 lo schemino (D qui è l'angolo rete–magnetico)
-  const modo = base || i < 2 ? 0 : i === 2 ? 1 : 2, { C, Dd, G } = nordDomanda(r, modo), D = G, mag = norm(m.az - D);
-  const nomeD = nomeAngolo(D), segno = D > 0 ? '−' : '+';
+  const modo = base || i < 2 ? 0 : i === 2 ? 1 : 2, { C, Dd, G } = nordDomanda(r, modo);
+  // nelle basi (sezione 13): dalla 3ª domanda la cartina ha la freccia del nord ruotata di X, che fa la parte di D
+  const nb = base ? nordBase(r, st, i) : null, D = base ? nb.D : G, mag = base ? nb.mag : norm(m.az - D);
+  const nomeD = nomeCorr(base, D), segno = D > 0 ? '−' : '+';
   // sul posto: una bandierina per ogni luogo segnato sulla carta, più lontana = più piccola
   const oggetti = st.mete.map((x, k) => ({ id: k, icona: '🚩', nome: `la bandierina ${x.lettera}`, gradi: x.az, distanza: Math.hypot(x.x - st.perno.x, x.y - st.perno.y) / 20 }));
   return {
-    testo: `${i === 0 ? '<b>1.</b> Sulla carta: appoggia la bussola sul 📌 e girala sul perno finché la freccia di direzione passa sulla meta; poi gira la ghiera finché le linee della capsula sono parallele alle righe blu del reticolo, con la <b>N in alto</b> (la carta non è orientata: l\'ago non serve). All\'indice c\'è l\'azimut. <b>2.</b> Premi «🏞️ Vai sul posto»: girati finché il rosso è nella casa e tocca la bandierina 🚩 che hai davanti. ' : ''}`
+    testo: perBase(base, `${i === 0 ? '<b>1.</b> Sulla carta: appoggia la bussola sul 📌 e girala sul perno finché la freccia di direzione passa sulla meta; poi gira la ghiera finché le linee della capsula sono parallele alle righe blu del reticolo, con la <b>N in alto</b> (la carta non è orientata: l\'ago non serve). All\'indice c\'è l\'azimut. <b>2.</b> Premi «🏞️ Vai sul posto»: girati finché il rosso è nella casa e tocca la bandierina 🚩 che hai davanti. ' : ''}`
       + `${maiuscola(da(st.perno.nome))} 📌 vuoi andare a <b>${m.lettera}</b>: sul posto, quale bandierina è?`
-      + (modo === 1 ? ` Angolo rete–magnetico <b>${nomeD}</b>: dalla carta alla bussola, est si <b>toglie</b>, ovest si <b>aggiunge</b>.` : modo === 2 ? ' Sotto la carta c\'è lo schemino del margine: trova tu l\'angolo rete–magnetico.' : ''),
-    disegna(corpo, rispondi) {
+      + (modo === 1 ? ` Angolo rete–magnetico <b>${nomeD}</b>: dalla carta alla bussola, est si <b>toglie</b>, ovest si <b>aggiunge</b>.` : modo === 2 ? ' Sotto la carta c\'è lo schemino del margine: trova tu l\'angolo rete–magnetico.' : '') + (base && nb.X ? ` La cartina è disegnata con la freccia del nord ruotata, <b>X = ${String(nb.X).padStart(3, '0')}°</b>.` : '')),
+    disegna(corpo, rispondi0) {
+      const rispondi = (ok, t) => rispondi0(ok, perBase(base, t));
       // fase 1: il navigatore, sulla carta
-      corpo.innerHTML = `${modo ? notaNord(modo, C, Dd) : ''}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
+      corpo.innerHTML = `${base ? notaFreccia(nb.X, 'bussola') : modo ? notaNord(modo, C, Dd) : ''}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
         <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
         <div class="orienta-comandi">
           <div><b>Ghiera</b> ${[-10, -1, 1, 10].map((p) => `<button class="btn piccolo" data-g="${p}" aria-label="Ghiera ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
@@ -92,7 +96,7 @@ function domanda(r, i, base = false) {
   };
 }
 
-// base: true = la sezione 13 (le basi): cinque domande senza correzioni
+// base: true = la sezione 13 (le basi): due domande con il nord in alto, tre con la freccia del nord ruotata di X
 export function avvia(el, api, { base = false } = {}) {
   const r = casuale();
   eseguiQuiz(el, api, { domande: Array.from({ length: 5 }, (_, i) => domanda(r, i, base)), minimo: 4 });

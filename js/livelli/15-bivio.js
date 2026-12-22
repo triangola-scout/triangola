@@ -7,7 +7,7 @@
 import {generatore} from "../motore/caso.js";
 import {scenaConBussola} from "../motore/bussola.js";
 import {creaBivio, bivioSvg, puntoCarta, tre} from "../motore/sentieri.js";
-import {notaNord, legendaNord} from "../motore/nord.js";
+import {notaNord, legendaNord, notaFreccia} from "../motore/nord.js";
 
 const bivio = (codice, prefisso, k, opz) => {
   const r = generatore(`${prefisso}-${codice}-${k}`);
@@ -22,9 +22,9 @@ export function bivi(el, api, {prefisso, n, opz, prova = false, titolo}){
       let gon = null;
       el.innerHTML = `<div class="missione">
           <div class="quiz-testa"><span>${titolo}</span><span>Bivio ${k + 1} di ${n} · codice ${api.codice}</span></div>
-          <p class="domanda">L'esploratore deve andare a <b>${s.meta.icona} ${s.meta.nome}</b>. Tocca la carta lungo il primo tratto di quel sentiero per misurarne l'angolo${b.base ? "" : ", correggilo"} e detta l'<b>azimut per la bussola</b>.</p>
+          <p class="domanda">L'esploratore deve andare a <b>${s.meta.icona} ${s.meta.nome}</b>. Tocca la carta lungo il primo tratto di quel sentiero per misurarne l'angolo${b.base ? (b.X ? ", togli X" : "") : ", correggilo"} e detta l'<b>azimut per la bussola</b>.</p>
           <div class="bivio-box"></div>
-          ${b.base ? legendaNord({vero: false, magnetico: false, righe: "base"}) : legendaNord({vero: !!b.modo, magnetico: !!b.modo}) + notaNord(b.modo, b.X, b.D, {promemoria: !prova})}
+          ${b.base ? legendaNord({vero: false, magnetico: false, righe: "base"}) + notaFreccia(b.X, "bussola") : legendaNord({vero: !!b.modo, magnetico: !!b.modo}) + notaNord(b.modo, b.X, b.D, {promemoria: !prova})}
           <p class="centro">${k + 1 < n ? `<button class="btn primario" id="prossimo">Bivio successivo ▶</button>` : ""}</p>
           <div id="risultato"></div>
         </div>`;
@@ -58,7 +58,7 @@ export function bivi(el, api, {prefisso, n, opz, prova = false, titolo}){
         if (!giusto) errori++;
         scena.pano.evidenzia(o.id, giusto ? "giusto" : "sbagliato");
         const ultimo = k + 1 >= n;
-        el.querySelector(".b-esito").innerHTML = `<div class="msg ${giusto ? "bene" : "avviso"}">${giusto ? "✅ Sentiero giusto!" : `❌ Non è questo. ${b.modo ? "Il navigatore ha corretto l'angolo rete–magnetico? " : ""}Ditevi l'azimut e controllate insieme.`}</div>
+        el.querySelector(".b-esito").innerHTML = `<div class="msg ${giusto ? "bene" : "avviso"}">${giusto ? "✅ Sentiero giusto!" : `❌ Non è questo. ${b.modo ? (b.base ? "Il navigatore ha tolto X (la freccia del nord è ruotata)? " : "Il navigatore ha corretto l'angolo rete–magnetico? ") : ""}Ditevi l'azimut e controllate insieme.`}</div>
           <p class="centro"><button class="btn primario grande-btn" id="avanti">${ultimo ? "Vedi il risultato" : "Bivio successivo ▶"}</button></p>`;
         el.querySelector("#avanti").onclick = () => {
           if (!ultimo){ k++; return mostra(); }

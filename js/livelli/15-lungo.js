@@ -26,7 +26,7 @@ import {norm} from "../motore/direzioni.js";
 import {bussolaSvg, scarto, lenteSvg} from "../motore/bussola.js";
 import {eseguiQuiz} from "../motore/quiz.js";
 import {creaBivio, puntiSentiero} from "../motore/sentieri.js";
-import {notaNord, legendaNord, nomeAngolo, VIOLA} from "../motore/nord.js";
+import {notaNord, legendaNord, nomeAngolo, VIOLA, nomeCorr, perBase, notaFreccia} from "../motore/nord.js";
 
 const f = v => Math.round(v * 10) / 10;
 const MODI = [0, 1, 1, 2, 2];
@@ -38,7 +38,8 @@ function cartaSvg(b){
   for (let k = -h + 25; k < h; k += 25) s += `<line x1="${k}" y1="${-h}" x2="${k}" y2="${h}" stroke="#26241f" stroke-opacity=".1"/><line x1="${-h}" y1="${k}" x2="${h}" y2="${k}" stroke="#26241f" stroke-opacity=".1"/>`;
   s += `<clipPath id="taglio-lungo"><rect x="${-h}" y="${-h}" width="${2 * h}" height="${2 * h}"/></clipPath><g clip-path="url(#taglio-lungo)">`;
   // le righe blu del reticolo, parallele ai lati della carta
-  for (let k = -h + 19; k < h; k += 38) s += `<line x1="${k}" y1="${-h}" x2="${k}" y2="${h}" stroke="#1f78c8" stroke-width="1.2" stroke-opacity=".6"/>`;
+  // (nelle basi, sezione 13, sono le righe grigie della griglia)
+  for (let k = -h + 19; k < h; k += 38) s += `<line x1="${k}" y1="${-h}" x2="${k}" y2="${h}" stroke="${b.base ? "#8f8677" : "#1f78c8"}" stroke-width="1.2" stroke-opacity=".6"/>`;
   for (const t of b.sentieri){
     const pts = puntiSentiero(b, t, 175).map(p => ({x: p.x * K, y: -p.y * K}));
     s += `<polyline points="${pts.map(p => `${f(p.x)},${f(p.y)}`).join(" ")}" fill="none" stroke="#8a5a2b" stroke-width="2.6" stroke-dasharray="7 4"/>`;
@@ -104,16 +105,16 @@ function domanda(r, modo, i, base = false){
   const b = creaBivio(r, {modo, base}), s0 = b.sentieri[b.meta], G = b.X + b.D;
   // la tacca della declinazione solo nella prima domanda con la declinazione
   const st = {b, R: 5 * r.intero(72), nord: 5 * r.intero(72), g: 5 * r.intero(72), tacca: false, su: null};
-  const primaD = modo && MODI.indexOf(modo) === i; // la prima domanda con l'angolo scritto, e la prima con lo schemino: con il promemoria
-  const tre = v => String(norm(Math.round(v))).padStart(3, "0"), nomeD = nomeAngolo(G);
+  const primaD = modo && (base ? i === 2 : MODI.indexOf(modo) === i); // la prima domanda con l'angolo scritto, e la prima con lo schemino: con il promemoria
+  const tre = v => String(norm(Math.round(v))).padStart(3, "0"), nomeD = nomeCorr(base, G);
   const reteSu = su => su.az + b.X; // l'angolo del sentiero sulla rete
   if (scarto(st.g, s0.az) < 25) st.g = norm(st.g + 100);
   if (scarto(st.R + b.X, st.nord) < 25) st.R = norm(st.R + 130);
   const dNota = modo && primaD ? ` Dopo il passo 1, <b>correggi la ghiera</b> per l'angolo rete–magnetico: dalla carta alla bussola, est si <b>toglie</b>, ovest si <b>aggiunge</b>. Poi il rosso nella casa, come sempre.` : "";
   return {
-    testo: `${i === 0 ? `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>. <b>0.</b> Tocca sulla carta il sentiero che ci porta: la bussola si appoggia con il bordo lungo quel sentiero (se sbagli, tocca un altro sentiero o «Togli la bussola»). <b>1.</b> Ghiera: linee della bussola parallele alle righe blu del reticolo, N verso il nord della carta. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero: è dove va la freccia di direzione, e il bordo della bussola continua sull'erba (tratteggio arancione).` : `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>: appoggia la bussola sul sentiero della carta, orienta la carta e tocca il sentiero vero.`}${dNota}`,
+    testo: perBase(base, `${i === 0 ? `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>. <b>0.</b> Tocca sulla carta il sentiero che ci porta: la bussola si appoggia con il bordo lungo quel sentiero (se sbagli, tocca un altro sentiero o «Togli la bussola»). <b>1.</b> Ghiera: linee della bussola parallele alle righe blu del reticolo, N verso il nord della carta. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero: è dove va la freccia di direzione, e il bordo della bussola continua sull'erba (tratteggio arancione).` : `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>: appoggia la bussola sul sentiero della carta, orienta la carta e tocca il sentiero vero.`}${dNota}`),
     disegna(corpo, rispondi){
-      corpo.innerHTML = `${base ? "" : notaNord(modo, b.X, b.D)}<div class="orienta-box"></div>${base ? legendaNord({vero: false, magnetico: false, righe: "base"}) : legendaNord({vero: true, magnetico: !!modo})}
+      corpo.innerHTML = `${base ? notaFreccia(b.X, "bussola") : notaNord(modo, b.X, b.D)}<div class="orienta-box"></div>${base ? legendaNord({vero: false, magnetico: false, righe: "base"}) : legendaNord({vero: true, magnetico: !!modo})}
         <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
         <div class="orienta-comandi">
           <div><span>Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
@@ -169,14 +170,14 @@ function domanda(r, modo, i, base = false){
         else spiega = `Carta orientata e sentiero giusto! Nota: la ghiera ora segna <b>${tre(st.g)}°</b>, cioè l'azimut del sentiero${G ? ` sulla bussola (sulla rete ${tre(reteSu(su))}°, corretto di ${nomeD})` : ""}: è lo stesso conto del primo metodo.`;
         togli.hidden = true;
         avviso.textContent = "";
-        rispondi(su.id === s0.id && scelto.id === s0.id && e1 <= 3 && e2 <= 5, spiega);
+        rispondi(su.id === s0.id && scelto.id === s0.id && e1 <= 3 && e2 <= 5, perBase(base, spiega));
       };
     },
   };
 }
 
-// base: true = la sezione 13 (le basi): cinque domande senza correzioni
+// base: true = la sezione 13 (le basi): due domande con il nord in alto, tre con la freccia del nord ruotata di X
 export function avvia(el, api, {base = false} = {}){
   const r = casuale();
-  eseguiQuiz(el, api, {domande: (base ? [0, 0, 0, 0, 0] : MODI).map((m, i) => domanda(r, m, i, base)), minimo: 3});
+  eseguiQuiz(el, api, {domande: (base ? [0, 0, 1, 1, 1] : MODI).map((m, i) => domanda(r, m, i, base)), minimo: 3});
 }
