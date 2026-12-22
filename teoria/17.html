@@ -1,37 +1,16 @@
 <h2>Altimetria</h2>
-<p class="hint">Le basi (curve di livello, forme del terreno, il profilo) sono anche nella <a href="#/sezione/12">sezione 12 «L'altimetria: le basi»</a>: qui si va più a fondo.</p>
 <p>
-  Una carta è piatta, ma il terreno no: ci sono colline, valli, pendii dolci e ripidi. Sulle carte topografiche il
-  rilievo si legge con le <b>curve di livello</b>.
+  Le basi sono nella <a href="#/sezione/12">sezione 12 «L'altimetria: le basi»</a>. Un ripasso in tre righe:
 </p>
+<div class="ricorda">
+  Una <b>curva di livello</b> unisce i punti alla stessa quota; l'<b>equidistanza</b> è il dislivello tra una curva e
+  l'altra (nel gioco 10 m, sulle carte 1:25 000 di solito 25 m), e la <b>curva maestra</b> ha la quota scritta.
+  <b>Curve vicine</b> = ripido, <b>curve lontane</b> = dolce. Contando le curve che attraversi sai quanto sali o scendi.
+</div>
+<p>Qui si va più a fondo: le forme difficili, i trattini di pendenza, la quota di un punto tra due curve, il profilo
+  costruito punto per punto e il passo in salita.</p>
 
-<h3>Le curve di livello</h3>
-<p>
-  Una curva di livello unisce tutti i punti che stanno alla <b>stessa quota</b> (la stessa altezza sul livello del
-  mare). Immagina di tagliare una collina a fette orizzontali, tutte della stessa altezza, e di guardarle dall'alto:
-  i bordi delle fette sono le curve di livello.
-</p>
-<figure>
-  <svg viewBox="0 0 240 120" role="img" aria-label="Una collina tagliata a fette e le sue curve di livello">
-    <g font-family="system-ui, sans-serif" fill="none" stroke="#a86b2d" stroke-width="1.6">
-      <path d="M10 100 Q60 20 110 100" stroke="#26241f" />
-      <line x1="22" y1="82" x2="98" y2="82" stroke-dasharray="4 3" /><line x1="36" y1="62" x2="84" y2="62" stroke-dasharray="4 3" /><line x1="52" y1="44" x2="68" y2="44" stroke-dasharray="4 3" />
-      <ellipse cx="180" cy="60" rx="50" ry="40" /><ellipse cx="178" cy="58" rx="32" ry="26" /><ellipse cx="176" cy="56" rx="12" ry="10" />
-      <text x="216" y="112" font-size="10" fill="#26241f" stroke="none">dall'alto</text><text x="40" y="114" font-size="10" fill="#26241f" stroke="none">di lato</text>
-    </g>
-  </svg>
-  <figcaption>La stessa collina vista di lato (a sinistra) e dall'alto, come sulla carta (a destra).</figcaption>
-</figure>
-<ul>
-  <li>L'<b>equidistanza</b> è il dislivello tra una curva e la successiva: nel gioco 10 m. Ogni 50 m c'è una curva più
-    marcata, con la quota scritta (la <b>curva maestra</b>).</li>
-  <li><b>Curve vicine</b> = pendio <b>ripido</b>. <b>Curve lontane</b> = pendio dolce. Curve fittissime: una parete
-    o un pendio dove non si passa.</li>
-  <li>Curve chiuse una dentro l'altra, con le quote che salgono: una <b>cima</b>. Con le quote che scendono: una
-    conca.</li>
-</ul>
-
-<h3>Le forme del terreno</h3>
+<h3>Le forme del terreno, anche quelle difficili</h3>
 <ul>
   <li><b>Cima</b>: curve chiuse una dentro l'altra, la quota sale verso il centro.</li>
   <li><b>Conca</b> (una buca, una dolina, il cratere di un vulcano): curve chiuse, ma la quota scende verso il
@@ -52,6 +31,32 @@
 </p>
 <div class="ricorda">
   Trattini rivolti verso l'interno delle curve = si scende verso il centro: è una <b>conca</b>, non una cima.
+</div>
+
+<h3>La quota di un punto tra due curve</h3>
+<p>
+  Un punto P sta quasi sempre <b>tra</b> due curve, non sopra una. Tra due curve vicine si fa un'ipotesi semplice: che
+  la <b>pendenza sia costante</b>, cioè che il terreno salga in modo regolare da una curva all'altra. Allora la quota
+  di P si trova con una proporzione, come in due <b>triangoli simili</b>: si guarda la linea più ripida che passa per
+  P, quella dritta da una curva all'altra (perpendicolare alle curve).
+</p>
+<figure>
+  <svg viewBox="0 0 240 130" role="img" aria-label="Il punto P tra le curve 850 e 860: a 3 decimi della distanza dalla curva più bassa" font-family="system-ui, sans-serif">
+    <rect x="1" y="1" width="238" height="128" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
+    <path d="M10 100 C 70 90, 150 110, 230 96" fill="none" stroke="#a86b2d" stroke-width="2" />
+    <path d="M10 30 C 70 20, 150 40, 230 26" fill="none" stroke="#a86b2d" stroke-width="2" />
+    <text x="18" y="94" font-size="11" font-weight="700" fill="#a86b2d">850</text>
+    <text x="18" y="24" font-size="11" font-weight="700" fill="#a86b2d">860</text>
+    <line x1="120" y1="99" x2="120" y2="30" stroke="#2e7d32" stroke-width="2" stroke-dasharray="4 3" />
+    <circle cx="120" cy="78" r="4.5" fill="#c62828" stroke="#fff" stroke-width="1.5" /><text x="128" y="76" font-size="13" font-weight="700" fill="#c62828">P</text>
+    <text x="128" y="94" font-size="10" fill="#2e7d32">0,6 cm</text><text x="128" y="55" font-size="10" fill="#2e7d32">2 cm in tutto</text>
+  </svg>
+  <figcaption>Da 850 a 860 ci sono 2 cm; da 850 a P 0,6 cm. Quota di P = 850 + 10 × 0,6 ÷ 2 = <b>853 m</b>.</figcaption>
+</figure>
+<div class="ricorda">
+  <b>Quota di P = quota della curva più bassa + equidistanza × (distanza dalla curva bassa a P) ÷ (distanza tra le
+  due curve)</b>. Con il righello: misura le due distanze sulla stessa linea, dritta da una curva all'altra passando
+  per P. A occhio basta dire «circa a un terzo»: 850 + 10 ÷ 3 ≈ 853.
 </div>
 
 <h3>Sali o scendi?</h3>
@@ -95,6 +100,11 @@
 </p>
 
 <h3>Nel gioco</h3>
+<p>
+  Nell'allenamento «La quota di un punto tra due curve» misuri con il righello (che si sposta come negli altri
+  livelli) e calcoli la quota di P, con curve ogni 10 m o ogni 25 m. In «Quale è il profilo giusto?» l'altro profilo è
+  di un percorso parallelo e vicino: si somigliano, bisogna guardare bene.
+</p>
 <p>
   Negli allenamenti leggi le curve (sali o scendi, dove è più ripido, che quota ha un punto), riconosci le forme del
   terreno, costruisci un profilo punto per punto, scegli il profilo giusto di un percorso e abbini il profilo di una montagna

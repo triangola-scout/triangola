@@ -18,7 +18,7 @@ export const NOVITA = [
     versione: '0.19.0',
     data: '',
     testo: 'Due <b>sezioni nuove per il reparto</b>: la 12 «L\'altimetria: le basi» e la 13 «Bussola e carta: le basi», senza correzioni. Le sezioni del clan hanno due numeri in più (l\'Approfondimento è la 23): i tuoi progressi sono stati spostati da soli. Nell\'Approfondimento c\'è una lezione nuova, <b>«Errori e interferenze»</b>: quanto sbagli, come gli errori si sommano, l\'ago disturbato da macchine, tralicci e telefono, la bussola guasta e il triangolo d\'errore.',
-    livelli: ['12.a1', '12.a2', '12.a3', '12.m1', '12.p', '13.a1', '13.a2', '13.a3', '13.a4', '13.a5', '13.m1', '13.p', '23.9.a1', '23.9.a2', '23.9.a3', '23.9.a4', '23.9.a5', '23.9.m1'],
+    livelli: ['12.a1', '12.a2', '12.a3', '12.m1', '12.p', '17.a7', '13.a1', '13.a2', '13.a3', '13.a4', '13.a5', '13.m1', '13.p', '23.9.a1', '23.9.a2', '23.9.a3', '23.9.a4', '23.9.a5', '23.9.m1'],
   },
   {
     versione: '0.18.2',

@@ -5,6 +5,12 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.19.0 — in preparazione
 
+- **Altimetria (17) senza doppioni con le basi (12)**:
+  - teoria: le basi diventano un ripasso con il link alla 12; in più c'è **la quota di un punto tra due curve** (si suppone la pendenza costante tra le due curve: proporzione, triangoli simili), con un disegno di esempio;
+  - allenamento nuovo **«La quota di un punto tra due curve»** (17.a7): con il righello che si sposta si misurano la distanza tra le curve e quella dalla curva bassa a P, lungo la linea più ripida, e si scrive la quota (curve ogni 10 m e ogni 25 m, e una domanda con tre curve; tolleranza ±2 m o ±4 m); nella risposta la linea giusta è disegnata in verde;
+  - «Sali o scendi?» insiste su ripido e quote; «Quale è il profilo giusto?» è più difficile: l'altro profilo è di un percorso parallelo e vicino. Nella 12 resta la versione facile (`12-profilo.js`).
+- **Tecniche con bussola e carta (15)**: la teoria non ripete più tutte le tecniche (sono nella 13): le ripassa in breve dicendo **dove** va fatta la correzione in ognuna (carta → bussola o bussola → carta), con gli errori tipici.
+
 - **Due sezioni nuove per il reparto**, perché anche chi è piccolo possa capire che cos'è l'altimetria e lavorare con bussola e carta senza le correzioni del clan:
   - **sezione 12 «L'altimetria: le basi»** (dopo le sezioni 4 e 7): teoria (curve di livello, forme del terreno, sali o scendi, il profilo); allenamenti «Le curve di livello» (che cosa sono, equidistanza, ripido, quote, sali o scendi), «Le forme del terreno» (cima, valle, cresta, colle) e «Quale è il profilo giusto?»; missione in coppia **«Su e giù»** (il navigatore guarda le curve e dice prima all'esploratore se salirà o scenderà; l'esploratore controlla con l'altimetro); prova finale «La patente dell'altimetria» (8 domande, 6 giuste);
   - **sezione 13 «Bussola e carta: le basi»** (dopo la sezione 6): teoria e gli stessi allenamenti della sezione 15 (l'azimut del sentiero, traccia l'azimut sulla carta, che cima è quella?, dalla carta al terreno, la bussola lungo il sentiero) **senza correzioni**: le righe blu del reticolo puntano al nord, niente scritte su angolo rete–magnetico o schemino; missione «Al bivio» e prova «Una catena di bivi», senza correzioni. I livelli della sezione 15 hanno un'opzione `base`.

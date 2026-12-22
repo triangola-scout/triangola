@@ -72,6 +72,7 @@ export function quale(r){
 
 export function avvia(el, api){
   const r = casuale();
-  const d = [saliScendi(r), saliScendi(r), ripido(r), ripido(r), quale(r), quale(r)];
+  // nella 17 si insiste su ripido e quote (le basi di sali o scendi sono nella 12)
+  const d = [saliScendi(r), ripido(r), ripido(r), quale(r), quale(r), quale(r)];
   eseguiQuiz(el, api, {domande: d.map(x => domandaScelta(r, x)), minimo: 4});
 }

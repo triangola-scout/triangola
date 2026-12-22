@@ -323,7 +323,7 @@ export const SEZIONI = [
     livelli: [
       { id: '12.a1', tipo: 'allenamento', titolo: 'Le curve di livello', durata: 10, gioco: '12-curve', disegno: true },
       { id: '12.a2', tipo: 'allenamento', titolo: 'Le forme del terreno', durata: 10, gioco: '12-forme', disegno: true },
-      { id: '12.a3', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '17-profilo', disegno: true },
+      { id: '12.a3', tipo: 'allenamento', titolo: 'Quale è il profilo giusto?', durata: 10, gioco: '12-profilo', disegno: true },
       { id: '12.m1', tipo: 'missione', titolo: 'Su e giù', durata: 15, coppia: true, gioco: '12-salita' },
       { id: '12.p', tipo: 'prova', titolo: "La patente dell'altimetria", durata: 10, gioco: '12-prova' },
     ],
@@ -470,6 +470,7 @@ export const SEZIONI = [
         gioco: '17-profilo',
         disegno: true,
       },
+      { id: '17.a7', tipo: 'allenamento', titolo: 'La quota di un punto tra due curve', durata: 10, gioco: '17-interpola', disegno: true },
       {
         id: '17.a5',
         tipo: 'allenamento',
