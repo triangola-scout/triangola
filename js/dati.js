@@ -539,7 +539,9 @@ export const SEZIONI = [
       },
       { id: '20.a2', tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '20-gradi' },
       { id: '20.a3', tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '20-reale' },
+      { id: '20.a4', tipo: 'allenamento', titolo: 'Quanto è ripido questo tratto?', durata: 10, gioco: '20-tratto' },
       { id: '20.m1', tipo: 'missione', titolo: 'Scegli il passaggio', durata: 15, coppia: true, gioco: '20-passaggio' },
+      { id: '20.m2', tipo: 'missione', titolo: 'Quanto è ripido qui?', durata: 15, coppia: true, gioco: '20-ripido' },
       {
         id: '20.p',
         tipo: 'prova',

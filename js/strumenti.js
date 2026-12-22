@@ -71,7 +71,8 @@ export function avviaStrumenti(btn) {
 }
 
 // ---------------------------------------------------------------- i conti
-// Un piccolo interprete (niente eval): + − × ÷, parentesi, √ e ² (quadrato), virgola decimale.
+// Un piccolo interprete (niente eval): + − × ÷, parentesi, √ e ² (quadrato), virgola decimale, tan e tan⁻¹ in gradi
+// (tan(19) = 0,344…; tan⁻¹(0,35) = 19,29…°: per passare dalla pendenza all'angolo e viceversa, sezione 20).
 // Le parentesi rimaste aperte si chiudono da sole alla fine.
 function calcola(testo) {
   // il meno si accetta in tutti e due i modi: «−» dei tasti e «-» (quello dei numeri scritti da toLocaleString)
@@ -86,13 +87,20 @@ function calcola(testo) {
   const primario = () => {
     if (vedi() === '(') { i++; const v = somma(); if (vedi() === ')') i++; return v; }
     if (vedi() === '√') { i++; const v = primario(); if (v < 0) throw new Error('impossibile'); return Math.sqrt(v); }
+    if (s.startsWith('tan⁻¹', i)) { i += 5; return (Math.atan(primario()) * 180) / Math.PI; }
+    if (s.startsWith('tan', i)) {
+      i += 3;
+      const g = primario();
+      if (Math.abs((((g % 180) + 180) % 180) - 90) < 1e-9) throw new Error('impossibile'); // tan(90°): infinito
+      return Math.tan((g * Math.PI) / 180);
+    }
     if (vedi() === '−') { i++; return -primario(); }
     return numero();
   };
   const potenza = () => { let v = primario(); while (vedi() === '²') { i++; v *= v; } return v; };
   const prodotto = () => {
     let v = potenza();
-    while (vedi() === '×' || vedi() === '÷' || vedi() === '(' || vedi() === '√') {
+    while (vedi() === '×' || vedi() === '÷' || vedi() === '(' || vedi() === '√' || vedi() === 't') {
       const op = vedi() === '÷' ? '÷' : '×';
       if (vedi() === '×' || vedi() === '÷') i++;   // «2(3)» e «2√9» valgono come moltiplicazioni
       const w = potenza();
@@ -124,14 +132,15 @@ function calcolatrice({ ridotta = false } = {}) {
   el.tabIndex = -1;
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-label', 'Calcolatrice');
-  const TASTI = ['C', '(', ')', '⌫', '√', 'x²', '÷', '×', '7', '8', '9', '−', '4', '5', '6', '+', '1', '2', '3', '=', '0', ','];
+  const TASTI = ['C', '(', ')', '⌫', 'tan', 'tan⁻¹', '√', 'x²', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '+', '='];
+  const AIUTO = { tan: 'Tangente, in gradi: dall\'angolo alla pendenza (tan 19 = 0,34)', 'tan⁻¹': 'Arcotangente: dalla pendenza all\'angolo in gradi (tan⁻¹ 0,35 = 19°)' };
   el.innerHTML = `
     <div class="calc-barra"><span class="calc-titolo">🧮 Calcolatrice</span>
       <button class="calc-mini" aria-label="Riduci a icona" title="Riduci a icona">—</button>
       <button class="calc-chiudi" aria-label="Chiudi" title="Chiudi">✕</button></div>
     <div class="calc-corpo">
       <div class="calc-schermo"><div class="calc-espr"></div><div class="calc-ris">0</div></div>
-      <div class="calc-tasti">${TASTI.map(t => `<button data-t="${t}" class="${t === '=' ? 'uguale' : /[\d,]/.test(t) ? 'cifra' : 'op'}${t === '0' ? ' zero' : ''}">${t}</button>`).join('')}</div>
+      <div class="calc-tasti">${TASTI.map(t => `<button data-t="${t}" class="${t === '=' ? 'uguale' : /^[\d,]$/.test(t) ? 'cifra' : 'op'}${t.startsWith('tan') ? ' trig' : ''}${t === '0' ? ' zero' : ''}"${AIUTO[t] ? ` title="${AIUTO[t]}" aria-label="${AIUTO[t]}"` : ''}>${t}</button>`).join('')}</div>
     </div>
     <button class="calc-icona" aria-label="Riapri la calcolatrice">🧮 <span></span></button>`;
   document.body.append(el);
@@ -147,7 +156,11 @@ function calcolatrice({ ridotta = false } = {}) {
   };
   const premi = t => {
     if (t === 'C') { testo = ''; fatto = false; ultimo = null; return aggiorna(); }
-    if (t === '⌫') { if (fatto) { fatto = false; } else testo = testo.slice(0, -1); return aggiorna(); }
+    if (t === '⌫') {
+      if (fatto) fatto = false;
+      else { const tok = ['tan⁻¹(', 'tan(', '√('].find(x => testo.endsWith(x)); testo = testo.slice(0, -(tok ? tok.length : 1)); }
+      return aggiorna();
+    }
     if (t === '=') {
       try {
         const v = calcola(testo); if (v === null) return;
@@ -159,10 +172,13 @@ function calcolatrice({ ridotta = false } = {}) {
     }
     if (t === 'x²') t = '²';
     if (t === '√') t = '√(';
+    if (t === 'tan' || t === 'tan⁻¹') t += '(';
     if (fatto) {
       // dopo «=»: un numero comincia un conto nuovo, un'operazione continua dal risultato
       // il risultato negativo si riscrive con il «−» dei tasti: così «−240 + 360» si può continuare
       testo = (/[+−×÷²]/.test(t[0]) && ultimo !== null) ? bello(ultimo).replace('-', '−') : '';
+      // «tan⁻¹» o «tan» subito dopo «=» si applicano al risultato: tan⁻¹(0,35)
+      if (t.startsWith('tan') && ultimo !== null) { testo = ''; t += bello(ultimo).replace('-', '−') + ')'; }
       fatto = false;
     }
     testo += t;

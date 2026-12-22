@@ -320,14 +320,14 @@ export function percorso(es, daId, aId, {senza = null} = {}){
 const ROSSO = "#c62828";
 const TRATTI = {mulattiera: "40 14", sentiero: "26 16", traccia: "6 14"};
 // evidenzia: [{punti, colore}] linee da mettere in risalto sotto i sentieri; segni: SVG in più (in metri, y già girata)
-export function cartaSvg(es, {evidenzia = [], segni = "", numeri = true, nomi = true, sopra = ""} = {}){
+export function cartaSvg(es, {evidenzia = [], segni = "", numeri = true, nomi = true, sopra = "", curve = true} = {}){
   const L = es.lato, Y = y => L - y, f = v => Math.round(v * 10) / 10;
   const linea = pts => pts.map((p, i) => `${i ? "L" : "M"}${f(p.x)} ${f(Y(p.y))}`).join("");
   let s = `<svg viewBox="0 0 ${L} ${L}" class="esc-svg" role="img" aria-label="Carta dei sentieri, scala 1:25.000, nord in alto">`;
   s += `<rect width="${L}" height="${L}" fill="#fbf7ea"/>`;
   // le curve di livello si calcolano una volta sola per territorio
-  if (!es._iso) Object.defineProperty(es, "_iso", {value: isoipseSvg(es.ril, {Y, equi: EQUI, lato: L, passo: 40, spessore: 3.2, maestre: 100})});
-  s += es._iso;
+  if (curve && !es._iso) Object.defineProperty(es, "_iso", {value: isoipseSvg(es.ril, {Y, equi: EQUI, lato: L, passo: 40, spessore: 3.2, maestre: 100})});
+  if (curve) s += es._iso; // curve: false → una carta senza curve di livello (solo sentieri e luoghi)
   for (const e of evidenzia) s += `<path d="${linea(e.punti)}" fill="none" stroke="${e.colore || "#ffd34d"}" stroke-width="${e.largo || 34}" stroke-opacity="${e.opacita ?? 0.6}" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (const t of es.sentieri) s += `<path d="${linea(t.punti)}" fill="none" stroke="${ROSSO}" stroke-width="${t.tipo === "mulattiera" ? 11 : 8}" stroke-dasharray="${TRATTI[t.tipo]}" stroke-linejoin="round"/>`;
   if (numeri) for (const t of es.sentieri){
@@ -346,7 +346,7 @@ export function cartaSvg(es, {evidenzia = [], segni = "", numeri = true, nomi = 
   s += `<g font-family="system-ui,sans-serif" fill="#26241f"><path d="M${L - 110} 230 L${L - 80} 130 L${L - 50} 230 L${L - 80} 205 Z" fill="${ROSSO}"/><text x="${L - 80}" y="110" font-size="56" font-weight="700" text-anchor="middle">N</text>
     <rect x="80" y="${L - 120}" width="250" height="22" fill="#26241f"/><rect x="330" y="${L - 120}" width="250" height="22" fill="#fff" stroke="#26241f" stroke-width="4"/>
     <text x="80" y="${L - 140}" font-size="44">0</text><text x="330" y="${L - 140}" font-size="44" text-anchor="middle">250</text><text x="580" y="${L - 140}" font-size="44" text-anchor="middle">500 m</text>
-    <text x="80" y="${L - 50}" font-size="44">1:25.000 · curve ogni ${EQUI} m</text></g>`;
+    <text x="80" y="${L - 50}" font-size="44">1:25.000${curve ? ` · curve ogni ${EQUI} m` : ""}</text></g>`;
   return s + sopra + `</svg>`;
 }
 

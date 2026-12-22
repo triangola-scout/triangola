@@ -195,6 +195,8 @@ const FILE = [
   'js/livelli/20-pendenza.js',
   'js/livelli/20-prova.js',
   'js/livelli/20-reale.js',
+  'js/livelli/20-tratto.js',
+  'js/livelli/20-ripido.js',
   'js/livelli/21-dove.js',
   'js/livelli/21-prova.js',
   'js/livelli/21-quota.js',

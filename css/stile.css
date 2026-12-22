@@ -1395,11 +1395,13 @@ button.link {
   background: var(--carta);
 }
 .calc-tasti .uguale {
-  grid-row: span 2;
-  height: auto;
+  grid-column: span 4;
   background: var(--accento);
   border-color: var(--accento);
   color: #fff;
+}
+.calc-tasti .trig {
+  font-size: 0.95em;
 }
 .calc-tasti .zero {
   grid-column: span 2;
@@ -2611,4 +2613,17 @@ pre.codice {
   font-size: 0.8rem;
   font-weight: 700;
   color: #2e7d32;
+}
+
+/* lo schermo dell'altimetro (missione «Quanto è ripido qui?») */
+.altimetro-schermo {
+  margin: 8px auto;
+  max-width: 300px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #1d2a24;
+  color: #c8f7c5;
+  font-family: ui-monospace, monospace;
+  font-size: 1.15rem;
+  text-align: center;
 }

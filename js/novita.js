@@ -18,8 +18,8 @@ export const NOVITA = [
     versione: '0.21.0',
     data: '',
     testo: '<b>Preparare un\'uscita sulla carta</b>: una carta escursionistica con i sentieri numerati e i cartelli ai bivi. Misura i sentieri con il curvimetro, conta salita e discesa, metti le tappe, leggi i cartelli, segui il percorso con il pollice e pianifica un\'uscita intera.',
-    livelli: ['23.a2', '23.a3', '23.a4', '23.a5', '23.a6', '23.a7', '26.a6'],
-    altro: ['Sul telefono il panorama dell\'esploratore non sborda più a destra: i pulsanti per girarsi stanno su due file.'],
+    livelli: ['23.a2', '23.a3', '23.a4', '23.a5', '23.a6', '23.a7', '20.a4', '20.m2', '26.a6'],
+    altro: ['La 🧮 calcolatrice ha i tasti <b>tan</b> e <b>tan⁻¹</b> (in gradi): dalla pendenza all\'angolo e viceversa.', 'Sul telefono il panorama dell\'esploratore non sborda più a destra: i pulsanti per girarsi stanno su due file.'],
   },
   {
     versione: '0.20.2',
