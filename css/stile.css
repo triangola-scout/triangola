@@ -1,5 +1,7 @@
 /* Triangola! – stile comune */
 :root {
+  /* solo tema chiaro, per ora: niente scurimento automatico del browser (vedi anche il meta color-scheme) */
+  color-scheme: only light;
   --carta: #f1ebdc;
   --scheda: #fffdf7;
   --inchiostro: #26241f;

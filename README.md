@@ -50,6 +50,7 @@ Versione **0.19.4**.
 
 ### Novità della 0.19.4
 
+- **Solo tema chiaro**: il tema scuro del browser non ricolora più l'app da solo (un tema scuro vero arriverà più avanti).
 - Sui telefoni che aprono l'app installata a **schermo intero** (alcuni Samsung) la barra di stato in alto non copre più la testata: l'app lascia libero lo spazio della barra di stato (e della barra in basso).
 
 ### Novità della 0.19.3

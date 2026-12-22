@@ -5,6 +5,8 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.19.4 — in preparazione
 
+- **Solo tema chiaro**: `<meta name="color-scheme" content="only light">` e `color-scheme: only light` in `:root`, così il «tema scuro per i siti» del browser non ricolora da solo l'app (Chrome lo rispetta; Samsung Internet non sempre: lì si può spegnere nelle impostazioni del browser). Un tema scuro vero, con le carte che restano chiare, è per più avanti.
+
 - **Barra di stato sopra l'app** (segnalato su un Samsung, app installata): alcuni telefoni aprono l'app a schermo intero, disegnandola anche sotto la barra di stato (edge-to-edge), che copriva la testata. Ora `index.html` ha `viewport-fit=cover` e il CSS lascia liberi i margini sicuri `env(safe-area-inset-*)`: sopra la testata, ai lati, sotto il piè di pagina, sotto l'avviso «Aggiorna», nelle finestre a tutto schermo (installazione, sviluppo). Dove la barra di stato è fuori dall'app i margini valgono 0 e non cambia niente.
 
 ## 0.19.3 — 21 dicembre 2026

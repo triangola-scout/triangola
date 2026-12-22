@@ -17,7 +17,7 @@ export const NOVITA = [
   {
     versione: '0.19.4',
     data: '',
-    testo: 'Sui telefoni che aprono Triangola! a schermo intero, la barra di stato in alto non copre più l\'app.',
+    testo: 'Sui telefoni che aprono Triangola! a schermo intero, la barra di stato in alto non copre più l\'app. E il tema scuro del browser non ricolora più l\'app da solo: per ora Triangola! è solo chiara.',
   },
   {
     versione: '0.19.3',
