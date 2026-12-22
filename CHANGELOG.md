@@ -3,13 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.19.4 — in preparazione
+## 0.19.4 — 22 dicembre 2026
 
 - **Solo tema chiaro**: `<meta name="color-scheme" content="only light">` e `color-scheme: only light` in `:root`, così il «tema scuro per i siti» del browser non ricolora da solo l'app (Chrome lo rispetta; Samsung Internet non sempre: lì si può spegnere nelle impostazioni del browser). Un tema scuro vero, con le carte che restano chiare, è per più avanti.
 
 - **Barra di stato sopra l'app** (segnalato su un Samsung, app installata): alcuni telefoni aprono l'app a schermo intero, disegnandola anche sotto la barra di stato (edge-to-edge), che copriva la testata. Ora `index.html` ha `viewport-fit=cover` e il CSS lascia liberi i margini sicuri `env(safe-area-inset-*)`: sopra la testata, ai lati, sotto il piè di pagina, sotto l'avviso «Aggiorna», nelle finestre a tutto schermo (installazione, sviluppo). Dove la barra di stato è fuori dall'app i margini valgono 0 e non cambia niente.
 
-## 0.19.3 — 21 dicembre 2026
+## 0.19.3 — 22 dicembre 2026
 
 - **13.a5 «La bussola lungo il sentiero» (basi)**: sulla carta ci sono i **meridiani magnetici** (righe blu, come sulle carte da orienteering e come i meridiani blu di 6.a2), con la legenda «righe blu: meridiani magnetici». Non si spiega ancora che c'è un altro nord: la nota li chiama «i meridiani di questa carta» e rimanda alla sezione 14 per il «magnetici». Si mette la ghiera parallela a loro e **non c'è niente da correggere**: niente X. Le prime due domande hanno le linee verso il lato alto del foglio, le altre tre le hanno girate (con la freccia del nord): si seguono le linee, non i bordi. La luce «dritta» segue i meridiani. Teoria 13 aggiornata («Secondo modo»). La 15.a2 resta com'era (reticolo, angolo rete–magnetico).
 

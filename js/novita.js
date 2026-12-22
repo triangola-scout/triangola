@@ -16,11 +16,6 @@
 export const NOVITA = [
   {
     versione: '0.19.4',
-    data: '',
-    testo: 'Sui telefoni che aprono Triangola! a schermo intero, la barra di stato in alto non copre più l\'app. E il tema scuro del browser non ricolora più l\'app da solo: per ora Triangola! è solo chiara.',
-  },
-  {
-    versione: '0.19.3',
     data: '22 dicembre 2026',
     testo:
       '<b>La bussola dritta si illumina</b>: quando appoggi la bussola sulla carta e le linee della capsula sono <b>esattamente</b> parallele alle righe della carta, con la N in alto, diventano verdi e compare «✓ dritta». Non si aggancia niente: allinearla resta compito tuo. Se non la vuoi, spegnila con «💡 Illumina la bussola quando è dritta».',
