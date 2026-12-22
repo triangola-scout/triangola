@@ -12,7 +12,8 @@ import { SEZIONI, sezione } from './dati.js';
 import { casuale } from './motore/caso.js';
 
 const CHIAVE = 'triangola.test',
-  RIMANDATO = 'triangola.test.rimandato';
+  RIMANDATO = 'triangola.test.rimandato',
+  AZZERATO = 'triangola.test.azzerato'; // dopo «Azzera le risposte»: si riparte come la prima volta
 const tre = (g) => String(((Math.round(g) % 360) + 360) % 360).padStart(3, '0');
 const num = (v) => v.toLocaleString('it-IT');
 
@@ -81,7 +82,17 @@ export function proponiTest() {
 export function rimandaTest() {
   try {
     localStorage.setItem(RIMANDATO, '1');
+    localStorage.removeItem(AZZERATO);
   } catch (e) {}
+}
+// true dopo «Azzera le risposte», finché non si fa un test o si sceglie «Più tardi»: la pagina iniziale ripropone il
+// test come la prima volta, anche a chi ha già fatto dei livelli
+export function testAzzerato() {
+  try {
+    return localStorage.getItem(AZZERATO) === '1';
+  } catch (e) {
+    return false;
+  }
 }
 
 // Le domande: {sez, testo, opzioni: [{t, ok}]}. Le opzioni sbagliate sono plausibili.
@@ -767,6 +778,7 @@ export function paginaTest(el) {
       const tutti = leggi();
       tutti.push(risultato);
       localStorage.setItem(CHIAVE, JSON.stringify(tutti.slice(-10)));
+      localStorage.removeItem(AZZERATO);
     } catch (e) {}
 
     const giocabile = (n) => sezione(n) && sezione(n).livelli.some((l) => l.gioco);
@@ -817,7 +829,7 @@ export function paginaTest(el) {
       ${
         ultimoTest()
           ? `<p class="centro"><button class="btn piccolo" id="azzera">🗑️ Azzera le risposte</button></p>
-      <p class="hint centro" id="azzera-nota">Cancella i risultati dei test fatti finora su questo telefono: si riparte da capo, come la prima volta. I progressi dei livelli restano.</p>`
+      <p class="hint centro" id="azzera-nota">Cancella i risultati dei test fatti finora su questo telefono: si riparte da capo, come la prima volta, anche con la proposta del test nella pagina iniziale. I progressi dei livelli restano.</p>`
           : ''
       }
     </div>`;
@@ -834,6 +846,7 @@ export function paginaTest(el) {
       try {
         localStorage.removeItem(CHIAVE);
         localStorage.removeItem(RIMANDATO);
+        localStorage.setItem(AZZERATO, '1');
       } catch (e) {}
       paginaTest(el);
       const n = el.querySelector('.test-ingresso');
