@@ -1787,6 +1787,7 @@ pre.codice {
 }
 .tm-campi input,
 .pr-punto input {
+  min-width: 0; /* senza, la regola generale (180 px) fa uscire i campi dalla loro colonna sul telefono */
   width: 100%;
   box-sizing: border-box;
   padding: 5px 7px;
@@ -2626,4 +2627,13 @@ pre.codice {
   font-family: ui-monospace, monospace;
   font-size: 1.15rem;
   text-align: center;
+}
+
+/* La nostra regola dei tempi: i campi stanno nella loro colonna */
+.regola-campi label {
+  min-width: 0;
+}
+.regola-campi input {
+  width: 100%;
+  box-sizing: border-box;
 }

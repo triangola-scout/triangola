@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.21.1',
+    data: '',
+    testo: '<b>La nostra regola dei tempi</b>: in 🧰 Strumenti ogni gruppo scrive la sua regola (o la calcola dai tempi di un\'uscita vera). La usano la tabella di marcia e il diario dei tratti.',
+  },
+  {
     versione: '0.21.0',
     data: '23 dicembre 2026',
     testo:

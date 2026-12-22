@@ -11,6 +11,7 @@ const FILE = [
   'js/app.js',
   'js/test.js',
   'js/strumenti.js',
+  'js/regola.js',
   'js/ricerca.js',
   'js/strumento-bussola.js',
   'js/strumenti-piccoli.js',

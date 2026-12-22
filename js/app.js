@@ -24,6 +24,7 @@ import { paginaNovita, riquadroNovita } from './pagina-novita.js';
 import { carta } from './carte.js';
 import { paginaDisegnoAutore } from './autore-disegno.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
+import { paginaRegola } from './regola.js';
 
 const $ = (s) => document.querySelector(s);
 const main = () => $('#pagina');
@@ -69,7 +70,7 @@ function paginaHome() {
   // gli strumenti: in alto c'è solo l'icona 🧰, qui si dice cosa c'è dentro e a cosa serve
   h += `<section class="scheda strumenti-scheda"><h3>🧰 Gli strumenti di Triangola!</h3>
       <p>La calcolatrice e i conti pronti (scala, tempi, il tuo passo, azimut, pendenza); la bussola da carta, la tabella
-      di marcia, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
+      di marcia con <b>la vostra regola dei tempi</b>, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
       magnetica. Servono per allenarti e anche <b>in uscita, quella vera</b>. Dentro i livelli c'è la calcolatrice.</p>
       <p><button class="btn" id="apriStrumenti">🧰 Apri gli strumenti</button></p></section>`;
   for (const g of gruppi) {
@@ -417,7 +418,7 @@ function vai() {
   } else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
   else if (
     parti[0] === 'strumenti' &&
-    ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro'].includes(parti[1])
+    ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro', 'regola'].includes(parti[1])
   ) {
     dove = `strumento ${parti[1]}`;
     ({
@@ -427,6 +428,7 @@ function vai() {
       declinazione: paginaDeclinazione,
       diario: paginaDiario,
       altimetro: paginaAltimetro,
+      regola: paginaRegola,
     })[parti[1]](main());
   } else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
     dove = 'bussola da carta';

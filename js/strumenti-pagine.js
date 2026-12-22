@@ -1,10 +1,11 @@
 // Strumenti a pagina intera:
-//   #/strumenti/tabella   Tabella di marcia: tappe, tempi con la regola del gioco, doppi passi, orari; si stampa
+//   #/strumenti/tabella   Tabella di marcia: tappe, tempi con la nostra regola (js/regola.js), doppi passi, orari; si stampa
 //   #/strumenti/profilo   Profilo altimetrico: punti (distanza, quota) → disegno, salite, discese, pendenza massima
 //   #/strumenti/gps       Dove sono: posizione del telefono in gradi e in coordinate UTM (resta sul telefono)
 //   #/strumenti/declinazione  Declinazione magnetica nel posto e nel giorno scelti (WMM2025)
 
 import { leggiPasso } from './strumenti-piccoli.js';
+import { minutiRegola, testoRegola } from './regola.js';
 import { tabellaInCsv, csvInTabella, scarica, nomeFile, scegliFile } from './csv.js';
 import { declinazione, annoDecimale, EPOCA, VALIDO_FINO } from './motore/wmm.js';
 
@@ -28,8 +29,8 @@ const indietro = `<p><a href="#/" class="indietro">← Percorso</a></p>`;
 
 // ---------------------------------------------------------------- Tabella di marcia
 const TAPPA = () => ({ da: '', a: '', az: '', m: '', su: '', giu: '', sosta: '', note: '' });
-// regola del gioco: 15 min/km + 15 min ogni 100 m di salita + 5 min ogni 100 m di discesa
-export const tempoTappa = (t) => ((num(t.m) || 0) / 1000) * 15 + ((num(t.su) || 0) * 15) / 100 + ((num(t.giu) || 0) * 5) / 100;
+// la nostra regola dei tempi (🚶 #/strumenti/regola; se non c'è, quella del gioco: 15 min/km + 15 ogni 100 m di salita + 5 ogni 100 m di discesa)
+export const tempoTappa = (t) => minutiRegola(num(t.m) || 0, num(t.su) || 0, num(t.giu) || 0);
 
 export function paginaTabella(main) {
   const T = leggiJ(TAB, { nome: '', partenza: '08:30', quota0: '', tappe: [TAPPA()] });
@@ -70,10 +71,11 @@ export function paginaTabella(main) {
       <table class="tm-tabella"><tr><th>#</th><th>Da</th><th>A</th><th>Azimut</th><th>m</th><th>Salita</th><th>Discesa</th><th>Tempo</th><th>Doppi passi</th><th>Orario</th><th>Note</th></tr>
       ${righe.map(({ t, i, min, part, arrivo, dp: d }) => `<tr><td>${i + 1}</td><td>${esc(t.da)}</td><td>${esc(t.a)}</td><td>${esc(t.az)}${t.az ? '°' : ''}</td><td>${esc(t.m)}</td><td>${esc(t.su)}</td><td>${esc(t.giu)}</td><td>${ore(min)}${num(t.sosta) ? ` + ${n0(num(t.sosta))}′ sosta` : ''}</td><td>${d ? n0(d) : ''}</td><td>${T.partenza ? `${orario(T.partenza, part)}–${orario(T.partenza, arrivo)}` : ''}</td><td>${esc(t.note)}</td></tr>`).join('')}
       <tr><th colspan="4">Totale</th><th>${n0(tot.m)}</th><th>${n0(tot.su)}</th><th>${n0(tot.giu)}</th><th>${ore(tot.min + tot.sosta)}</th><th></th><th>${T.partenza ? orario(T.partenza, tot.min + tot.sosta) : ''}</th><th></th></tr></table>
-      <p class="hint">Fatta con Triangola! · regola: 15 min/km + 15 min ogni 100 m di salita + 5 min ogni 100 m di discesa.</p>`;
+      <p class="hint">Fatta con Triangola! · regola dei tempi: ${testoRegola()}.</p>`;
   };
   main.innerHTML = `${indietro}<h2>📋 Tabella di marcia</h2>
     <p class="hint">Scrivi le tappe: tempi, doppi passi e orari si calcolano da soli (sezione 23). Tutto resta salvato sul telefono. Alla fine puoi stamparla o salvarla in PDF.</p>
+    <p class="hint">⏱️ Tempi con: <b>${testoRegola()}</b> · <a href="#/strumenti/regola">🚶 cambia la regola</a></p>
     <div class="tm-campi tm-generale">
       <label>Uscita <input id="nome" value="${esc(T.nome)}" placeholder="Monte Velino"></label>
       <label>Partenza alle <input id="partenza" type="time" value="${esc(T.partenza)}"></label>
