@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.21.0 — in preparazione
+## 0.21.0 — 23 dicembre 2026
 
 Prima parte di «pianificare un'uscita come nella realtà» (sezione 23). La missione «Pianifica e percorri» e la prova
 nuova (in coppia) arrivano nella versione successiva.
