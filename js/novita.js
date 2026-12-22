@@ -16,12 +16,6 @@
 export const NOVITA = [
   {
     versione: '0.19.3',
-    data: '',
-    testo: 'Nelle basi, <b>«La bussola lungo il sentiero»</b> si gioca con i <b>meridiani magnetici</b> sulla carta, come nell\'orienteering: ghiera parallela alle righe blu e niente da correggere, anche quando le righe non vanno verso il lato alto del foglio.',
-    rifatti: ['13.a5'],
-  },
-  {
-    versione: '0.19.2',
     data: '22 dicembre 2026',
     testo:
       '<b>La bussola dritta si illumina</b>: quando appoggi la bussola sulla carta e le linee della capsula sono <b>esattamente</b> parallele alle righe della carta, con la N in alto, diventano verdi e compare «✓ dritta». Non si aggancia niente: allinearla resta compito tuo. Se non la vuoi, spegnila con «💡 Illumina la bussola quando è dritta».',
