@@ -2381,3 +2381,17 @@ pre.codice {
   text-align: left;
   line-height: 1.3;
 }
+
+/* il pulsante discreto «schermo intero» nella testata */
+.btn.discreto {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0.55;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.btn.discreto:hover,
+.btn.discreto[aria-pressed='true'] {
+  opacity: 0.9;
+}

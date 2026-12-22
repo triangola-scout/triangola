@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.20.1',
+    data: '',
+    testo: 'Un pulsante discreto <b>⛶</b> in alto mette l\'app a <b>schermo intero</b>: utile anche se sul tuo telefono la barra in alto copre un pezzo di Triangola!.',
+    rifatti: ['3.a1'],
+  },
+  {
     versione: '0.20.0',
     data: '22 dicembre 2026',
     testo:

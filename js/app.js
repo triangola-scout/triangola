@@ -464,6 +464,36 @@ if ('serviceWorker' in navigator && inLocale) {
     window.addEventListener('hashchange', () => location.reload());
   });
 }
+// Schermo intero per tutta l'app, con un pulsante discreto nella testata. Utile anche sui telefoni che disegnano
+// l'app sotto la barra di stato senza dire quanto è alta (alcuni Samsung con Samsung Internet): a schermo intero la
+// barra di stato sparisce. Si esce toccando di nuovo il pulsante, o con il gesto «indietro». Dove il browser non lo
+// permette (iPhone) il pulsante non c'è.
+{
+  const b = document.getElementById('schermoBtn');
+  const el = document.documentElement;
+  const entra = el.requestFullscreen || el.webkitRequestFullscreen;
+  const attivo = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (b && entra && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    b.hidden = false;
+    const aggiorna = () => {
+      const si = !!attivo();
+      b.setAttribute('aria-pressed', si ? 'true' : 'false');
+      b.title = si ? 'Esci dallo schermo intero' : 'Schermo intero';
+      b.setAttribute('aria-label', b.title);
+    };
+    b.onclick = () => {
+      try {
+        if (attivo()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else {
+          const p = entra.call(el, { navigationUI: 'hide' });
+          if (p && p.catch) p.catch(() => {});
+        }
+      } catch (e) {}
+    };
+    document.addEventListener('fullscreenchange', aggiorna);
+    document.addEventListener('webkitfullscreenchange', aggiorna);
+  }
+}
 // il numero della versione che gira davvero, piccolo nel piè di pagina
 {
   const piede = document.querySelector('.piede');
