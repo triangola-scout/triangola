@@ -50,7 +50,7 @@ Versione **0.19.1**.
 
 ### Novità della 0.19.1
 
-- **La bussola dritta si illumina**: negli esercizi con la bussola appoggiata sulla carta (traccia l'azimut, che cima è quella?, dalla carta al terreno, la bussola lungo il sentiero; sezioni 13 e 15), quando le linee meridiane della capsula sono **esattamente** parallele alle righe della carta, con la N della ghiera verso l'alto, le linee diventano verdi, la lente rotonda si illumina e sotto compare in piccolo «✓ dritta». Non aggancia niente e non dice se l'azimut è giusto; si spegne con «💡 Illumina la bussola quando è dritta».
+- **La bussola dritta si illumina**: negli esercizi con la bussola appoggiata sulla carta (orienta la carta con la bussola nella sezione 6; traccia l'azimut, che cima è quella?, dalla carta al terreno, la bussola lungo il sentiero nelle sezioni 13 e 15), quando le linee meridiane della capsula sono **esattamente** parallele alle righe della carta, con la N della ghiera verso l'alto, le linee diventano verdi, la lente rotonda si illumina e sotto compare in piccolo «✓ dritta». Non aggancia niente e non dice se l'azimut è giusto; si spegne con «💡 Illumina la bussola quando è dritta».
 
 ### Novità della 0.19.0
 
