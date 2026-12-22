@@ -30,7 +30,7 @@ export function creaPanorama(el, opz){
 
   el.innerHTML = `<div class="pano">
       <svg viewBox="0 0 400 200" class="pano-svg" role="img" aria-label="Il paesaggio intorno a te"></svg>
-      <div class="pano-giro">
+      <div class="pano-giro${passi.length > 4 ? " molti" : ""}">
         ${passi.map(g => `<button class="btn" data-g="${g}" aria-label="Gira a ${g < 0 ? "sinistra" : "destra"} di ${Math.abs(g)} gradi">${nomePasso(g)}</button>`).join("")}
       </div>
     </div>`;

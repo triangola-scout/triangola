@@ -51,6 +51,7 @@ Versione **0.21.0**.
 ### Novità della 0.21.0
 
 - **Preparare un'uscita sulla carta** (sezione 23): una carta escursionistica con i **sentieri numerati e con il nome**, i cartelli ai bivi, curve di livello ogni 25 m. Sei allenamenti nuovi: «Misura il sentiero» (curvimetro), «Salita e discesa», «Tappe e bivi», «Leggi il cartello», «Segui con il pollice» e «Pianifica l'uscita» (percorso, tabella di marcia e vincoli). Le carte si trascinano, si ingrandiscono e vanno a schermo intero.
+- Corretto il panorama dell'esploratore che sbordava a destra sul telefono (dalla sezione 5): i pulsanti per girarsi ora stanno su due file.
 - Sezione 26: «Misura il sentiero vero», pronto per quando una carta vera avrà i sentieri disegnati (nuovo strumento «🥾 Traccia un sentiero» nella pagina dei punti).
 
 ### Novità della 0.20.2

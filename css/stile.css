@@ -514,13 +514,30 @@ a.riga:hover {
 .pano-giro {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 6px;
 }
+/* i pulsanti per girarsi si stringono per stare nella riga: con sei pulsanti (bussola con i gradi, dalla sezione 5)
+   prima allargavano il panorama oltre lo schermo del telefono */
 .pano-giro .btn {
-  min-width: 56px;
+  flex: 0 1 56px;
+  min-width: 0;
+  padding-left: 2px;
+  padding-right: 2px;
   font-size: 1.1rem;
   background: #fffdf7;
+  white-space: nowrap;
+}
+/* tanti pulsanti (dalla sezione 5: ±45, ±10, ±1) sul telefono: due file, sopra si gira a sinistra, sotto a destra */
+@media (max-width: 480px) {
+  .pano-giro.molti {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .pano-giro.molti .btn {
+    min-height: 40px;
+  }
 }
 .ogg.sbagliato text {
   opacity: 0.5;
@@ -690,6 +707,9 @@ button.link {
 .con-bussola {
   display: grid;
   gap: 8px;
+}
+.con-bussola > * {
+  min-width: 0; /* senza, la griglia si allarga quanto il contenuto più largo */
 }
 .cb-bussola .bussola-box {
   max-width: 190px;
