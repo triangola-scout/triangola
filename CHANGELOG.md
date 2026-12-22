@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.19.2 — in preparazione
+
+- **Corretto (dalla 0.18.0)**: in `sw.js` le teorie 1–9 erano `teoria/1.html`… invece di `teoria/01.html`…; un file che manca fa fallire tutta l'installazione del service worker, quindi i telefoni restavano con il service worker vecchio, che aggiornava i file uno alla volta in sottofondo (si vedeva il numero nuovo con pagine vecchie, e una pagina diventava nuova solo ricaricandola).
+- **Una versione è tutta insieme**: il service worker dà sempre e solo i file salvati della sua versione (niente più aggiornamenti in sottofondo file per file). All'installazione ogni file si scarica con `?v=versione`, così anche subito dopo la pubblicazione la rete di GitHub non può dare file vecchi.
+- Quando arriva la versione nuova la pagina aperta (che ha in memoria il codice vecchio) si ricarica da sola al **primo cambio di pagina**, restando dove va; dentro un livello mai. L'avviso dice quale versione è arrivata e quale è ancora la pagina, con «Aggiorna» per farlo subito. Funziona anche offline.
+- Il numero della versione che gira davvero è nel piè di pagina.
+
 ## 0.19.1 — 22 dicembre 2026
 
 - **La luce «dritta»** sulla bussola appoggiata sulla carta (6.a2, 13.a2–a5, 15.a2, 15.a7–a9): quando le linee meridiane della capsula sono parallele alle righe della carta **esattamente** (nessuna tolleranza: basta 1° di scarto e si spegne; il punteggio invece accetta ancora fino a 3°), con la N della ghiera verso l'alto della carta, le linee della capsula diventano verdi, la lente rotonda ha un alone verde e sotto la lente compare in piccolo «✓ dritta». Niente aggancio, come con una bussola vera: il gesto resta del giocatore. Con la N in basso (l'errore dei 180°) non si accende, e non dice se l'azimut all'indice è giusto. In «Orienta la carta con la bussola» (6.a2), che non ha la lente rotonda, la scritta è sotto la carta e contano i meridiani blu della carta, anche con la freccia del nord girata. Nelle basi conta la griglia (anche con la freccia del nord girata di X), dalla 15 il reticolo. Si spegne con la casella «💡 Illumina la bussola quando è dritta» (salvata sul telefono, `triangola.luceDritta`). Il codice è in `motore/bussola.js` (`dritta`, `segnaDritta`, `collegaLuce`).

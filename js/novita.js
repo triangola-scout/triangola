@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.19.2',
+    data: '',
+    testo: '<b>Aggiornamenti tutti insieme, anche offline</b>: la versione che vedi (ora anche in fondo alla pagina) è quella di tutte le pagine, teoria compresa. Quando ne arriva una nuova, la pagina si aggiorna da sola al primo cambio di pagina, mai a metà di un livello.',
+    altro: ['Corretto: dalla 0.18.0 la versione nuova non si installava bene sul telefono, e alcune pagine (per esempio la teoria) restavano vecchie finché non le ricaricavi.'],
+  },
+  {
     versione: '0.19.1',
     data: '22 dicembre 2026',
     testo:
