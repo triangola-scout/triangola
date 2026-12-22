@@ -1,5 +1,6 @@
-// Sezione 13 · Prova finale «Una catena di bivi» (in coppia): quattro bivi su carte vere: lo schemino del
-// margine da leggere (convergenza e declinazione); si può sbagliare al massimo un bivio.
-import {bivi} from "./13-bivio.js";
-export const avvia = (el, api) => bivi(el, api, {prefisso: "13.p", n: 4, prova: true, titolo: "Prova finale",
-  opz: () => ({n: 4, modo: 2})});
+// Sezione 13 · Prova finale «Una catena di bivi» (in coppia), le basi per il reparto: quattro bivi senza correzioni,
+// al massimo un errore. Lo stesso gioco della sezione 15 (15-bivio.js).
+
+import { bivi } from './15-bivio.js';
+
+export const avvia = (el, api) => bivi(el, api, { prefisso: '13.p', n: 4, prova: true, titolo: 'Prova finale', opz: () => ({ n: 4, modo: 0, base: true }) });

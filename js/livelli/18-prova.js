@@ -1,26 +1,9 @@
-// Sezione 18 · Prova finale «Il traguardo nascosto» (in coppia): il traguardo è piccolo e si vede
-// solo da 15 m; bisogna arrivarci entro 12 m. Andando dritti da lontano, con qualche grado di errore,
-// si passa accanto senza vederlo. La tecnica è il PUNTO D'ATTACCO: un punto grande e facile vicino
-// al traguardo (qui un punto di riferimento basso), da cui fare l'ultimo tratto corto.
+// Sezione 18 · Prova finale «Mai sopra il 30%» (in coppia): carta vera (reticolo girato per la convergenza), colline ripide;
+// nessun tratto sopra il 30% (al massimo 1 «urto»), in 7 tratti.
 import {missioneCampo} from "./campo-missione.js";
-import {CELLA, dist, urtoIn, cammina, azimutTra} from "../motore/campo.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "18.p", ruotata: "convergenza", densita: .12, passi: true, prova: {tratti: 6}, titolo: "Prova finale",
-  arrivo: "Traguardo trovato",
-  prepara: (campo, r) => {
-    const b = campo.punti.find(p => !p.alto);
-    if (!b) return false;
-    for (let k = 0; k < 40; k++){
-      const a = r() * Math.PI * 2, d = 70 + r() * 60, q = {x: b.x + Math.cos(a) * d, y: b.y + Math.sin(a) * d};
-      if (q.x < 60 || q.y < 60 || q.x > 940 || q.y > 940) continue;
-      if ([[0, 0], [15, 0], [-15, 0], [0, 15], [0, -15]].some(([dx, dy]) => urtoIn(campo, {x: q.x + dx, y: q.y + dy}))) continue;
-      if (dist(q, campo.partenza) < 500) continue;
-      // dal punto d'attacco al traguardo si va dritti
-      if (cammina(campo, b, azimutTra(campo, b, q), dist(b, q)).urto) continue;
-      campo.bandiera = q;
-      return true;
-    }
-    return false;
-  },
-  esploratore: {raggio: 12, bandieraVista: 15, errore: 3, bandieraIcona: "🏮"},
-  istruzioniNav: "Il traguardo 🚩 è una piccola lanterna 🏮: si vede solo da 15 m e bisogna arrivarci entro 12 m, in <b>6 tratti al massimo</b>. La bussola dell'esploratore sbaglia di qualche grado. Non mirare al traguardo da lontano: porta prima l'esploratore a un <b>punto d'attacco</b> grande e facile lì vicino, poi fai l'ultimo tratto corto.",
-  istruzioniEsp: "Il traguardo è una piccola lanterna 🏮 che si vede solo da vicino. Segui il navigatore e conta bene i doppi passi."});
+import {drittoRipido, percorribile} from "./18-passaggio.js";
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "18.p", ruotata: "convergenza", densita: .06, rilievo: {ripida: true, soglia: 99}, prova: {tratti: 7, urti: 1}, titolo: "Prova finale",
+  prepara: campo => drittoRipido(campo, 30) && percorribile(campo, 30),
+  esploratore: {altimetro: true, pendenzaMax: 30},
+  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>7 tratti al massimo</b>, senza passare su pendii più ripidi del <b>30%</b> (al massimo un errore). Con le curve ogni 10 m, il 30% vuol dire curve più vicine di circa 33 m.",
+  istruzioniEsp: "Segui il navigatore. Dopo ogni tratto vedi la pendenza più ripida che hai incontrato: sopra il 30% conta come un urto."});

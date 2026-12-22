@@ -21,7 +21,7 @@ const COLORI = ["#c62828", "#1f6fb3", "#2e7d32", "#7b1fa2"];
 // scala: es. 10000 → il goniometro dà la distanza in centimetri sulla carta, da trasformare in metri (sezione 10)
 // segnaBandiera: in più lo strumento «🚩 Segna la bandiera» (sezione 9)
 // fissi: segni sempre disegnati (per esempio le tappe); bandieraIcona: al posto di 🚩
-// utm: {e0, n0} la carta ha il reticolato con le coordinate UTM (sezione 21)
+// utm: {e0, n0} la carta ha il reticolato con le coordinate UTM (sezione 23)
 // segnaPunti: [{icona, nome}] in più uno strumento per segnare ciascuno di questi punti (per esempio le tappe
 //             date con le coordinate); il goniometro si aggancia anche a loro
 // l'aggancio ai simboli, acceso o spento, resta com'era (per tutte le missioni)
@@ -116,7 +116,7 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 //        l'esploratore sa, a parole, se è tornato sulla linea
 // bandieraSempre: la bandiera si vede da lontano (sezione 9); arrivo: false = arrivare alla bandiera non finisce il gioco
 // La bussola indica il nord magnetico (campo.D): le letture dell'esploratore sono azimut magnetici.
-// Opzioni delle sezioni 15–19:
+// Opzioni delle sezioni 17–21:
 //   altimetro   mostra la quota dove si trova l'esploratore
 //   salita      con i doppi passi: in salita il passo si accorcia, in discesa si allunga un poco
 //   nebbia      si vede solo entro tanti metri (niente punti alti lontani)
@@ -124,11 +124,11 @@ export function cartaNavigatore(el, campo, {partenza = true, bandiera = true, re
 //   raggio      quanto vicino bisogna arrivare alla bandiera (default 25 m); bandieraVista: da quanto lontano si vede
 //   tappe       [{x, y, nome, icona}] da raggiungere una dopo l'altra (l'ultima è la bandiera)
 //   bandieraIcona  per esempio 🏠 il rifugio
-//   pendenzaMax  (sezione 16) percentuale: un tratto che passa su un pendio più ripido conta come un urto
+//   pendenzaMax  (sezione 18) percentuale: un tratto che passa su un pendio più ripido conta come un urto
 //   maxMetri    tratto più lungo che si può scrivere (in metri), per esempio 100 nella missione speciale
 //   oggettiExtra  funzione(pos) → altre cose da vedere nel paesaggio ({id, icona, nome, gradi, distanza}),
 //               per esempio i lupi della missione speciale
-//   gps         {e0, n0, fuso, errore} (sezione 21): il pulsante 📡 GPS dà le coordinate UTM di dove sei,
+//   gps         {e0, n0, fuso, errore} (sezione 23): il pulsante 📡 GPS dà le coordinate UTM di dove sei,
 //               con qualche metro di errore come un GPS vero
 // Sentieri e torrenti (campo.linee) fermano il cammino quando li incontri: li hai trovati!
 export function marciaEsploratore(el, campo, {seme = "campo", passo = null, partenza = campo.partenza, inizio = 0, onArrivo, mostraPosizione = false, linea = null, bandieraSempre = false, arrivo = true,

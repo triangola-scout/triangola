@@ -1,6 +1,18 @@
-// Sezione 12 · Prova finale «Carta, bussola e declinazione» (in coppia): carta vera: convergenza (X) e
-// declinazione (D) insieme; alla bandiera in al massimo 5 tratti e 1 urto.
-import {missioneCampo} from "./campo-missione.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "12.p", ruotata: "convergenza", declinazione: true, schemino: true, densita: .18, prova: {tratti: 5, urti: 1}, titolo: "Prova finale",
-  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>5 tratti al massimo</b>, con <b>1 urto al massimo</b>. È una carta vera: leggi lo <b>schemino del margine</b>, trova l'angolo rete–magnetico (convergenza e declinazione insieme) e correggi ogni angolo sulla rete prima di dettarlo: est si toglie, ovest si aggiunge.",
-  istruzioniEsp: "Segui le indicazioni del navigatore: al massimo 5 tratti e 1 urto. Gira la ghiera con precisione!"});
+// Sezione 12 · Prova finale «La patente dell'altimetria» (da soli)
+// Le basi dell'altimetria, per il reparto: curve di livello, salire o scendere, ripido, quote, forme del terreno e
+// profili. 8 domande, ne servono 6 giuste.
+
+import { casuale } from '../motore/caso.js';
+import { eseguiQuiz, domandaScelta } from '../motore/quiz.js';
+import { saliScendi, ripido, quale } from './17-sali.js';
+import { domanda as forma } from './17-forme.js';
+import { domanda as profilo } from './17-profilo.js';
+import { CONCETTI } from './12-curve.js';
+import { FORME_BASE } from './12-forme.js';
+
+export function avvia(el, api) {
+  const r = casuale();
+  const f = r.mescola(FORME_BASE);
+  const d = [r.scegli(CONCETTI), saliScendi(r), ripido(r), quale(r), forma(r, f[0]), forma(r, f[1]), profilo(r), profilo(r)];
+  eseguiQuiz(el, api, { domande: r.mescola(d).map((x) => domandaScelta(r, x)), minimo: 6 });
+}

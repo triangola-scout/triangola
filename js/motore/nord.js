@@ -89,7 +89,8 @@ export function spiegaG(C, D) {
 }
 
 export function legendaNord({ vero = true, magnetico = true, righe = 'rete' } = {}) {
-  const v = [`<span><i style="background:${BLU}"></i>${righe === 'magnetico' ? 'righe blu: nord magnetico' : 'righe blu: il reticolo (nord della rete)'}</span>`];
+  // righe: 'rete' (di solito), 'magnetico' (carte da orienteering), 'base' (le sezioni di base: il reticolo verso il nord)
+  const v = [`<span><i style="background:${BLU}"></i>${righe === 'magnetico' ? 'righe blu: nord magnetico' : righe === 'base' ? 'righe blu: il reticolo, verso il nord' : 'righe blu: il reticolo (nord della rete)'}</span>`];
   if (vero) v.push(`<span><i style="background:${ROSSO}"></i>★ nord vero</span>`);
   if (magnetico) v.push(`<span><i class="tratt" style="border-color:${VIOLA}"></i>nord magnetico</span>`);
   return `<p class="legenda-nord">${v.join('')}</p>`;

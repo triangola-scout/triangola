@@ -1,121 +1,79 @@
-<h2>I tre nord: declinazione e convergenza</h2>
+<h2>L'altimetria: le basi</h2>
 <p>
-  Finora abbiamo fatto finta che il nord fosse uno solo. In realtà quando si usano carta e bussola insieme i nord
-  sono <b>tre</b>, quasi uguali ma non del tutto.
+  Una carta è piatta, ma il terreno no: ci sono colline, valli, pendii dolci e ripidi. Sulle carte il rilievo si legge
+  con le <b>curve di livello</b>. Qui impari le basi; i trattini di pendenza, le pendenze e la distanza reale sono nel
+  percorso del clan (<a href="#/sezione/17">sezione 17</a> e <a href="#/sezione/18">18</a>).
 </p>
 
-<h3>I tre nord</h3>
+<h3>Le curve di livello</h3>
+<p>
+  Una curva di livello unisce tutti i punti che stanno alla <b>stessa quota</b> (la stessa altezza sul livello del
+  mare). Immagina di tagliare una collina a fette orizzontali, tutte della stessa altezza, e di guardarle dall'alto:
+  i bordi delle fette sono le curve di livello.
+</p>
+<figure>
+  <svg viewBox="0 0 240 120" role="img" aria-label="Una collina tagliata a fette e le sue curve di livello">
+    <g font-family="system-ui, sans-serif" fill="none" stroke="#a86b2d" stroke-width="1.6">
+      <path d="M10 100 Q60 20 110 100" stroke="#26241f" />
+      <line x1="22" y1="82" x2="98" y2="82" stroke-dasharray="4 3" /><line x1="36" y1="62" x2="84" y2="62" stroke-dasharray="4 3" /><line x1="52" y1="44" x2="68" y2="44" stroke-dasharray="4 3" />
+      <ellipse cx="180" cy="60" rx="50" ry="40" /><ellipse cx="178" cy="58" rx="32" ry="26" /><ellipse cx="176" cy="56" rx="12" ry="10" />
+      <text x="216" y="112" font-size="10" fill="#26241f" stroke="none">dall'alto</text><text x="40" y="114" font-size="10" fill="#26241f" stroke="none">di lato</text>
+    </g>
+  </svg>
+  <figcaption>La stessa collina vista di lato (a sinistra) e dall'alto, come sulla carta (a destra).</figcaption>
+</figure>
 <ul>
-  <li><b>Nord geografico</b> (o nord vero, ★): la direzione del Polo Nord, il punto attorno a cui gira la Terra. Lì si
-    incontrano tutti i meridiani. La freccia rossa del nord, sulle nostre carte, indica sempre lui.</li>
-  <li><b>Nord magnetico</b>: la direzione in cui punta l'ago rosso. Il polo magnetico non è nello stesso posto del
-    Polo Nord, e si sposta piano piano ogni anno.</li>
-  <li><b>Nord della rete</b>: la direzione delle righe verticali del <b>reticolo</b> stampato sulla carta (le righe
-    blu). È lì che misuri gli angoli con il goniometro o con la bussola appoggiata sulla carta.</li>
+  <li>L'<b>equidistanza</b> è il dislivello tra una curva e la successiva: nel gioco 10 m. Ogni 50 m c'è una curva più
+    marcata, con la quota scritta (la <b>curva maestra</b>).</li>
+  <li><b>Curve vicine</b> = pendio <b>ripido</b>. <b>Curve lontane</b> = pendio dolce. Curve fittissime: una parete
+    o un pendio dove non si passa.</li>
+  <li>Curve chiuse una dentro l'altra, con le quote che salgono: una <b>cima</b>. Con le quote che scendono: una
+    conca.</li>
 </ul>
 
-<figure>
-  <svg viewBox="0 0 220 160" role="img" aria-label="I tre nord, con gli angoli esagerati">
-    <g font-family="system-ui, sans-serif">
-      <rect x="1" y="1" width="218" height="158" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
-      <g transform="translate(110 130) rotate(-14)"><line y2="-92" stroke="#1f78c8" stroke-width="3" /><polygon points="0,-108 8,-88 -8,-88" fill="#1f78c8" /><text y="-114" font-size="13" font-weight="700" text-anchor="middle" fill="#1f78c8" transform="rotate(14 0 -114)">rete</text></g>
-      <g transform="translate(110 130)"><line y2="-92" stroke="#c62828" stroke-width="4" /><polygon points="0,-108 8,-88 -8,-88" fill="#c62828" /><text y="-114" font-size="13" font-weight="700" text-anchor="middle" fill="#c62828">vero ★</text></g>
-      <g transform="translate(110 130) rotate(18)"><line y2="-92" stroke="#7b1fa2" stroke-width="3" stroke-dasharray="8 5" /><polygon points="0,-108 8,-88 -8,-88" fill="#7b1fa2" /><text y="-114" font-size="13" font-weight="700" text-anchor="middle" fill="#7b1fa2" transform="rotate(-18 0 -114)">magnetico</text></g>
-      <circle cx="110" cy="130" r="4" fill="#26241f" />
-    </g>
-  </svg>
-  <figcaption>I tre nord, con gli angoli esagerati per vederli. Da qui in poi i colori sono sempre questi: <b>blu</b> la rete, <b>rosso ★</b> il nord vero, <b>viola tratteggiato</b> il nord magnetico.</figcaption>
-</figure>
+<h3>Le forme del terreno</h3>
+<ul>
+  <li><b>Cima</b>: curve chiuse una dentro l'altra, la quota sale verso il centro.</li>
+  <li><b>Conca</b> (una buca, una dolina, il cratere di un vulcano): curve chiuse, ma la quota scende verso il
+    centro. Spesso ha i <b>trattini di pendenza</b> (vedi sotto).</li>
+  <li><b>Colle</b> (o sella): il punto basso tra due cime; le curve delle due cime si «guardano».</li>
+  <li><b>Cresta</b> (o dorsale): curve a forma di U con la punta verso il <b>basso</b>.</li>
+  <li><b>Valle</b> (o impluvio): curve a forma di V con la punta verso l'<b>alto</b>: lì scorre l'acqua.</li>
+  <li><b>Versante regolare</b>: curve dritte, parallele, alla stessa distanza.</li>
+</ul>
 
-<h3>Le carte vere</h3>
+<h3>Sali o scendi?</h3>
 <p>
-  Fino alla <a href="#/sezione/10">sezione 10</a> abbiamo usato anche <b>cartine disegnate</b>, con la freccia del nord
-  girata di molto. Dalla <a href="#/sezione/11">sezione 11</a> in poi le carte sono come quelle <b>vere</b> (IGM, CAI, Kompass): il nord è
-  <b>in alto</b>, e la freccia del nord vero è girata al massimo di pochi gradi rispetto alle righe del reticolo.
+  Per sapere se un percorso sale o scende, parti da una curva maestra con la quota scritta e conta le curve che
+  attraversi: ognuna vale un'equidistanza. Se attraversi 4 curve salendo, sali di 40 m. Il <b>dislivello</b> è
+  la differenza di quota tra la partenza e l'arrivo.
 </p>
 
-<h3>La convergenza</h3>
+<h3>Il profilo altimetrico</h3>
 <p>
-  Perché le righe del reticolo non puntano proprio al nord vero? I <b>meridiani</b> veri si stringono andando verso
-  il Polo, come gli spicchi di un'arancia; le righe del reticolo invece sono tutte <b>parallele</b>, perché così si
-  misura comodo. Quindi le righe della carta non sono meridiani: in quasi tutta la carta sono un poco girate. L'angolo
-  tra il nord della rete e il nord vero si chiama <b>convergenza</b>. In Italia è al massimo di un paio di gradi, verso
-  est o verso ovest secondo dove sei.
+  Il <b>profilo altimetrico</b> è il disegno del percorso visto di lato: in orizzontale la strada (come sulla carta),
+  in verticale la quota. Ti fa vedere a colpo d'occhio dove sali, dove scendi e dove è ripido. Si usa per preparare
+  un'uscita (<a href="#/sezione/21">sezione 21</a>) e per capire quanta fatica ti aspetta.
 </p>
-
-<figure class="larga">
-  <img src="assets/teoria/fuso-meridiani.svg" alt="Un fuso visto da lontano: le righe blu del reticolo sono tutte verticali e parallele; i meridiani rossi partono dal Polo, in alto, e si allargano verso il basso. Nel foglio B, vicino al meridiano centrale, blu e rosso sono parallele; nei fogli A e C, ai lati, sono girate." />
-  <figcaption>Un fuso visto da lontano. In <b>B</b>, sul meridiano centrale, la convergenza è zero; in <b>A</b> (a ovest) il nord vero è a est del nord della rete, in <b>C</b> (a est) è a ovest. Sul foglio di una carta vera l'angolo è piccolo, al massimo un paio di gradi.</figcaption>
-</figure>
-<p>
-  Nell'allenamento «Accendi e spegni le righe» puoi accendere e spegnere le tre famiglie di righe su una carta: il
-  <b>reticolo</b> (blu), i <b>meridiani e i paralleli</b> (rosso) e le <b>linee magnetiche</b> (viola). L'angolo tra
-  blu e rosso è la convergenza, tra rosso e viola la declinazione, tra blu e viola l'angolo rete–magnetico.
-</p>
-
-<h3>La declinazione magnetica</h3>
-<p>
-  La <b>declinazione</b> è l'angolo tra il nord vero e il nord magnetico. Si dice <b>est</b> se il nord magnetico è
-  a destra del nord vero, <b>ovest</b> se è a sinistra. In Italia oggi è di qualche grado est, e cambia un poco ogni
-  anno.
-</p>
-
-<h3>Lo schemino del margine e l'angolo rete–magnetico</h3>
-<p>
-  Con carta e bussola si passa dal <b>nord della rete</b> (dove misuri sulla carta) al <b>nord magnetico</b> (dove
-  punta l'ago). Serve l'angolo tra questi due, l'<b>angolo rete–magnetico</b>: mette insieme convergenza e
-  declinazione. Sulle carte IGM, a margine, c'è uno <b>schemino</b> con le tre frecce e i due angoli, con l'anno a cui
-  si riferisce la declinazione.
-</p>
-<figure>
-  <svg viewBox="0 0 220 160" role="img" aria-label="Lo schemino del margine: nord della rete, nord vero 2 gradi est, nord magnetico 4 gradi est del nord vero" font-family="system-ui, sans-serif">
-    <rect x="1" y="1" width="218" height="158" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
-    <g transform="translate(110 132)">
-      <line y2="-84" stroke="#1f78c8" stroke-width="3" /><polygon points="0,-93 6,-81 -6,-81" fill="#1f78c8" /><text y="-104" font-size="14" font-weight="700" text-anchor="middle" fill="#1f78c8">NR</text>
-      <g transform="rotate(8)"><line y2="-84" stroke="#c62828" stroke-width="3" /><polygon points="0,-93 6,-81 -6,-81" fill="#c62828" /><text y="-104" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" transform="rotate(-8 0 -104)">★ NV</text></g>
-      <g transform="rotate(23)"><line y2="-84" stroke="#7b1fa2" stroke-width="3" stroke-dasharray="7 4" /><polygon points="0,-93 6,-81 -6,-81" fill="#7b1fa2" /><text y="-104" font-size="14" font-weight="700" text-anchor="middle" fill="#7b1fa2" transform="rotate(-23 0 -104)">NM</text></g>
-      <text x="-2" y="-52" font-size="12" font-weight="700" fill="#c62828">2°</text>
-      <text x="22" y="-60" font-size="12" font-weight="700" fill="#7b1fa2">4°</text>
-      <circle r="3.5" fill="#26241f" />
-    </g>
-  </svg>
-  <figcaption>Un esempio: il nord vero è 2° a est della rete (convergenza), il nord magnetico 4° a est del nord vero (declinazione). Angolo rete–magnetico: 2° + 4° = <b>6° est</b>.</figcaption>
-</figure>
+<p><b>Come si fa</b>, con carta e matita:</p>
+<ol>
+  <li>Traccia sulla carta il percorso da A a B.</li>
+  <li>Appoggia il bordo di un foglio lungo il percorso e segna con una tacca ogni punto dove incrocia una curva di
+    livello, scrivendo accanto la sua quota. Segna anche A e B con la loro quota.</li>
+  <li>Sotto, disegna un grafico: in orizzontale riporta le tacche alla stessa distanza che hanno sul foglio; in
+    verticale metti una riga ogni 10 m (l'equidistanza).</li>
+  <li>Sopra ogni tacca metti un punto alla sua quota, poi unisci i punti con una linea morbida: è il profilo.</li>
+</ol>
 <div class="ricorda">
-  <b>Angolo rete–magnetico</b>: convergenza e declinazione <b>dalla stessa parte si sommano</b>, <b>da parti opposte si
-  sottraggono</b> (e vince la parte del più grande).<br>
-  Esempio: nord vero 2° ovest della rete, declinazione 5° est → 5 − 2 = <b>3° est</b>.
+  Dove le tacche sono vicine il profilo è ripido; dove sono lontane è dolce. Attenzione alle cime e ai colli lungo
+  il percorso: lì il profilo cambia verso (da salita a discesa o al contrario). Se la scala verticale è molto più
+  grande di quella orizzontale, il profilo sembra più ripido di com'è: è normale, serve a vederlo meglio.
 </div>
-
-<h3>Come si corregge</h3>
-<div class="ricorda">
-  <b>Dalla carta alla bussola</b>: angolo rete–magnetico est si <b>toglie</b>, ovest si <b>aggiunge</b>.<br>
-  <b>Dalla bussola alla carta</b>: al contrario, est si aggiunge, ovest si toglie.<br>
-  Esempio: sulla carta 120°, angolo rete–magnetico 6° est → sulla bussola 114°.
-</div>
-<p>
-  Se sulla carta non c'è il reticolo e misuri rispetto ai meridiani (i bordi del foglio), basta la sola
-  declinazione: è il caso più semplice, ed è quello della prima missione. Alcune bussole hanno una <b>vite</b> per
-  impostare la correzione una volta per tutte (lo vedi nell'Approfondimento).
-</p>
-
-<h3>Quando si può trascurare</h3>
-<div class="ricorda">
-  <b>Regola pratica: 1° di errore su 1 km sposta di circa 17 m.</b> 3° su 1 km sono circa 50 m.
-</div>
-<p>
-  In Italia oggi l'angolo rete–magnetico è di pochi gradi. Lungo un sentiero, o andando verso una cosa lunga e facile da
-  trovare (un torrente, una strada), si può trascurare. Marciando all'azimut nel bosco verso un punto piccolo, o su
-  distanze lunghe, conviene correggerlo. Nel gioco la declinazione è spesso più grande di quella italiana, apposta,
-  così si vede bene cosa succede se la si dimentica.
-</p>
 
 <h3>Nel gioco</h3>
 <p>
-  Nella prima missione la carta ha il nord in alto e non ha convergenza: c'è solo la declinazione, scritta sotto la
-  carta, e accanto alla freccia rossa del nord c'è la freccia tratteggiata viola del nord magnetico. Nella prova
-  finale la carta è vera: sotto c'è lo <b>schemino del margine</b>, e l'angolo rete–magnetico lo trovi tu. La bussola
-  dell'esploratore segna il nord magnetico: il navigatore deve correggere ogni azimut prima di dettarlo. Come cambia
-  la declinazione negli anni, e come si aggiorna su una carta vecchia, è nell'Approfondimento
-  (<a href="#/sezione/21">sezione 21</a>).
+  Negli allenamenti le cartine sono disegni semplificati, con le curve ogni 10 m: dici se si sale o si scende, dove è
+  più ripido, che quota ha un punto, che forma ha il terreno (cima, valle, cresta, colle) e qual è il profilo di un
+  percorso. Nella missione «Su e giù» il navigatore guarda le curve e dice prima all'esploratore se dovrà salire o
+  scendere: l'esploratore controlla con l'altimetro. La prova finale è una patente a quiz.
 </p>

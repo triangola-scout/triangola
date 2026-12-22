@@ -1,4 +1,4 @@
-// Le coordinate (sezione 14): polari, chilometriche (UTM) e geografiche.
+// Le coordinate (sezione 16): polari, chilometriche (UTM) e geografiche.
 //
 // Chilometriche: un pezzo di carta di 4 × 4 km con il reticolo ogni km e i numeri ai bordi (le due cifre che cambiano
 // in grande, come sulle carte vere). Le coordinate «a 6 cifre» sono le centinaia di metri: E 371 260 → 712, N 4 638 440

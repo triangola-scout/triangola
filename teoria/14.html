@@ -1,91 +1,121 @@
-<h2>Le coordinate</h2>
+<h2>I tre nord: declinazione e convergenza</h2>
 <p>
-  «Sono vicino al bosco, dopo il ponte» va bene tra amici, ma non basta per ritrovarsi con precisione, per scrivere un
-  punto nel quaderno di caccia o per chiamare i soccorsi. Le <b>coordinate</b> dicono dove sei con dei numeri. Ce ne
-  sono di tre tipi, e ognuno ha il suo momento.
+  Finora abbiamo fatto finta che il nord fosse uno solo. In realtà quando si usano carta e bussola insieme i nord
+  sono <b>tre</b>, quasi uguali ma non del tutto.
 </p>
 
-<h3>Le coordinate polari: un azimut e una distanza</h3>
+<h3>I tre nord</h3>
+<ul>
+  <li><b>Nord geografico</b> (o nord vero, ★): la direzione del Polo Nord, il punto attorno a cui gira la Terra. Lì si
+    incontrano tutti i meridiani. La freccia rossa del nord, sulle nostre carte, indica sempre lui.</li>
+  <li><b>Nord magnetico</b>: la direzione in cui punta l'ago rosso. Il polo magnetico non è nello stesso posto del
+    Polo Nord, e si sposta piano piano ogni anno.</li>
+  <li><b>Nord della rete</b>: la direzione delle righe verticali del <b>reticolo</b> stampato sulla carta (le righe
+    blu). È lì che misuri gli angoli con il goniometro o con la bussola appoggiata sulla carta.</li>
+</ul>
+
+<figure>
+  <svg viewBox="0 0 220 160" role="img" aria-label="I tre nord, con gli angoli esagerati">
+    <g font-family="system-ui, sans-serif">
+      <rect x="1" y="1" width="218" height="158" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
+      <g transform="translate(110 130) rotate(-14)"><line y2="-92" stroke="#1f78c8" stroke-width="3" /><polygon points="0,-108 8,-88 -8,-88" fill="#1f78c8" /><text y="-114" font-size="13" font-weight="700" text-anchor="middle" fill="#1f78c8" transform="rotate(14 0 -114)">rete</text></g>
+      <g transform="translate(110 130)"><line y2="-92" stroke="#c62828" stroke-width="4" /><polygon points="0,-108 8,-88 -8,-88" fill="#c62828" /><text y="-114" font-size="13" font-weight="700" text-anchor="middle" fill="#c62828">vero ★</text></g>
+      <g transform="translate(110 130) rotate(18)"><line y2="-92" stroke="#7b1fa2" stroke-width="3" stroke-dasharray="8 5" /><polygon points="0,-108 8,-88 -8,-88" fill="#7b1fa2" /><text y="-114" font-size="13" font-weight="700" text-anchor="middle" fill="#7b1fa2" transform="rotate(-18 0 -114)">magnetico</text></g>
+      <circle cx="110" cy="130" r="4" fill="#26241f" />
+    </g>
+  </svg>
+  <figcaption>I tre nord, con gli angoli esagerati per vederli. Da qui in poi i colori sono sempre questi: <b>blu</b> la rete, <b>rosso ★</b> il nord vero, <b>viola tratteggiato</b> il nord magnetico.</figcaption>
+</figure>
+
+<h3>Le carte vere</h3>
 <p>
-  Si parte da un <b>punto noto</b>, che si vede sulla carta e sul terreno, e si dice in che direzione e quanto lontano:
-  «dal campanile, <b>230°, 450 m</b>». Sono le coordinate che hai già usato marciando all'azimut: sono le più comode a
-  voce, tra compagni che hanno la stessa carta.
+  Fino alla <a href="#/sezione/10">sezione 10</a> abbiamo usato anche <b>cartine disegnate</b>, con la freccia del nord
+  girata di molto. Dalla <a href="#/sezione/11">sezione 11</a> in poi le carte sono come quelle <b>vere</b> (IGM, CAI, Kompass): il nord è
+  <b>in alto</b>, e la freccia del nord vero è girata al massimo di pochi gradi rispetto alle righe del reticolo.
+</p>
+
+<h3>La convergenza</h3>
+<p>
+  Perché le righe del reticolo non puntano proprio al nord vero? I <b>meridiani</b> veri si stringono andando verso
+  il Polo, come gli spicchi di un'arancia; le righe del reticolo invece sono tutte <b>parallele</b>, perché così si
+  misura comodo. Quindi le righe della carta non sono meridiani: in quasi tutta la carta sono un poco girate. L'angolo
+  tra il nord della rete e il nord vero si chiama <b>convergenza</b>. In Italia è al massimo di un paio di gradi, verso
+  est o verso ovest secondo dove sei.
+</p>
+
+<figure class="larga">
+  <img src="assets/teoria/fuso-meridiani.svg" alt="Un fuso visto da lontano: le righe blu del reticolo sono tutte verticali e parallele; i meridiani rossi partono dal Polo, in alto, e si allargano verso il basso. Nel foglio B, vicino al meridiano centrale, blu e rosso sono parallele; nei fogli A e C, ai lati, sono girate." />
+  <figcaption>Un fuso visto da lontano. In <b>B</b>, sul meridiano centrale, la convergenza è zero; in <b>A</b> (a ovest) il nord vero è a est del nord della rete, in <b>C</b> (a est) è a ovest. Sul foglio di una carta vera l'angolo è piccolo, al massimo un paio di gradi.</figcaption>
+</figure>
+<p>
+  Nell'allenamento «Accendi e spegni le righe» puoi accendere e spegnere le tre famiglie di righe su una carta: il
+  <b>reticolo</b> (blu), i <b>meridiani e i paralleli</b> (rosso) e le <b>linee magnetiche</b> (viola). L'angolo tra
+  blu e rosso è la convergenza, tra rosso e viola la declinazione, tra blu e viola l'angolo rete–magnetico.
+</p>
+
+<h3>La declinazione magnetica</h3>
+<p>
+  La <b>declinazione</b> è l'angolo tra il nord vero e il nord magnetico. Si dice <b>est</b> se il nord magnetico è
+  a destra del nord vero, <b>ovest</b> se è a sinistra. In Italia oggi è di qualche grado est, e cambia un poco ogni
+  anno.
+</p>
+
+<h3>Lo schemino del margine e l'angolo rete–magnetico</h3>
+<p>
+  Con carta e bussola si passa dal <b>nord della rete</b> (dove misuri sulla carta) al <b>nord magnetico</b> (dove
+  punta l'ago). Serve l'angolo tra questi due, l'<b>angolo rete–magnetico</b>: mette insieme convergenza e
+  declinazione. Sulle carte IGM, a margine, c'è uno <b>schemino</b> con le tre frecce e i due angoli, con l'anno a cui
+  si riferisce la declinazione.
 </p>
 <figure>
-  <svg viewBox="0 0 240 170" role="img" aria-label="Dal campanile, una freccia a 120 gradi lunga 400 metri arriva alla tenda" font-family="system-ui, sans-serif">
-    <rect x="1" y="1" width="238" height="168" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
-    <text x="70" y="66" font-size="22" text-anchor="middle">⛪</text>
-    <line x1="70" y1="58" x2="70" y2="18" stroke="#26241f" stroke-dasharray="3 3" />
-    <text x="70" y="14" font-size="10" text-anchor="middle">N</text>
-    <path d="M70 34 A24 24 0 0 1 90.8 70" fill="none" stroke="#c9581f" stroke-width="2" />
-    <text x="100" y="40" font-size="12" font-weight="700" fill="#c9581f">120°</text>
-    <line x1="70" y1="58" x2="180" y2="122" stroke="#c9581f" stroke-width="3" />
-    <text x="128" y="108" font-size="12" font-weight="700" fill="#c9581f" transform="rotate(30 128 108)">400 m</text>
-    <text x="190" y="132" font-size="22" text-anchor="middle">⛺</text>
+  <svg viewBox="0 0 220 160" role="img" aria-label="Lo schemino del margine: nord della rete, nord vero 2 gradi est, nord magnetico 4 gradi est del nord vero" font-family="system-ui, sans-serif">
+    <rect x="1" y="1" width="218" height="158" rx="10" fill="#fffdf7" stroke="#e0d6c2" />
+    <g transform="translate(110 132)">
+      <line y2="-84" stroke="#1f78c8" stroke-width="3" /><polygon points="0,-93 6,-81 -6,-81" fill="#1f78c8" /><text y="-104" font-size="14" font-weight="700" text-anchor="middle" fill="#1f78c8">NR</text>
+      <g transform="rotate(8)"><line y2="-84" stroke="#c62828" stroke-width="3" /><polygon points="0,-93 6,-81 -6,-81" fill="#c62828" /><text y="-104" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828" transform="rotate(-8 0 -104)">★ NV</text></g>
+      <g transform="rotate(23)"><line y2="-84" stroke="#7b1fa2" stroke-width="3" stroke-dasharray="7 4" /><polygon points="0,-93 6,-81 -6,-81" fill="#7b1fa2" /><text y="-104" font-size="14" font-weight="700" text-anchor="middle" fill="#7b1fa2" transform="rotate(-23 0 -104)">NM</text></g>
+      <text x="-2" y="-52" font-size="12" font-weight="700" fill="#c62828">2°</text>
+      <text x="22" y="-60" font-size="12" font-weight="700" fill="#7b1fa2">4°</text>
+      <circle r="3.5" fill="#26241f" />
+    </g>
   </svg>
-  <figcaption>«Dal campanile, 120°, 400 m»: la tenda.</figcaption>
+  <figcaption>Un esempio: il nord vero è 2° a est della rete (convergenza), il nord magnetico 4° a est del nord vero (declinazione). Angolo rete–magnetico: 2° + 4° = <b>6° est</b>.</figcaption>
 </figure>
 <div class="ricorda">
-  Le polari si danno <b>dal punto noto verso il punto da dire</b>. Se tu vedi il campanile a 300°, a 500 m, allora tu
-  sei «dal campanile, <b>120°</b>, 500 m»: si usa il <b>reciproco</b> (± 180°).
+  <b>Angolo rete–magnetico</b>: convergenza e declinazione <b>dalla stessa parte si sommano</b>, <b>da parti opposte si
+  sottraggono</b> (e vince la parte del più grande).<br>
+  Esempio: nord vero 2° ovest della rete, declinazione 5° est → 5 − 2 = <b>3° est</b>.
 </div>
 
-<h3>Le coordinate chilometriche (UTM)</h3>
-<p>
-  Sulle carte topografiche c'è un <b>reticolo</b> di righe blu, una ogni chilometro. Ogni riga ha un numero, scritto sul
-  bordo: in grande le due cifre che cambiano, in piccolo le altre. Le righe verticali danno la <b>Est</b> (crescono
-  verso destra), quelle orizzontali la <b>Nord</b> (crescono verso l'alto).
-</p>
+<h3>Come si corregge</h3>
 <div class="ricorda">
-  <b>Prima la Est, poi la Nord.</b> Un modo per ricordarlo: prima si cammina lungo il corridoio, poi si salgono le
-  scale.<br>
-  <b>4 cifre</b> (71 38): il quadretto di 1 km, chiamato con le righe del suo angolo in basso a sinistra.<br>
-  <b>6 cifre</b> (712 384): il quadratino di 100 m. Si aggiungono i <b>decimi</b> del quadretto, verso destra per la
-  Est e verso l'alto per la Nord.<br>
-  <b>8 cifre</b>: il quadratino di 10 m, con il romer e una carta ben stampata.
+  <b>Dalla carta alla bussola</b>: angolo rete–magnetico est si <b>toglie</b>, ovest si <b>aggiunge</b>.<br>
+  <b>Dalla bussola alla carta</b>: al contrario, est si aggiunge, ovest si toglie.<br>
+  Esempio: sulla carta 120°, angolo rete–magnetico 6° est → sulla bussola 114°.
 </div>
 <p>
-  Per misurare i decimi si usa il <b>romer</b>: una piccola squadra con le tacche, stampata su molte bussole da carta o
-  su un righello, fatta per la scala della carta (1:25 000 o 1:50 000). Si appoggia con l'angolo sul punto e si leggono
-  le tacche lungo le righe. Il GPS invece dà le coordinate complete, in metri: <b>E 371 260 · N 4 638 440</b>. Per
-  le 6 cifre si tengono le due cifre dei chilometri che si leggono sulla carta e la cifra delle centinaia: 712 384.
+  Se sulla carta non c'è il reticolo e misuri rispetto ai meridiani (i bordi del foglio), basta la sola
+  declinazione: è il caso più semplice, ed è quello della prima missione. Alcune bussole hanno una <b>vite</b> per
+  impostare la correzione una volta per tutte (lo vedi nell'Approfondimento).
 </p>
 
-<h3>Le coordinate geografiche: latitudine e longitudine</h3>
-<p>
-  Sono quelle di tutto il mondo, che usa il telefono. La <b>latitudine</b> dice quanto sei lontano dall'equatore,
-  verso nord o verso sud (da 0° a 90°): si legge sui <b>paralleli</b>. La <b>longitudine</b> dice quanto sei lontano
-  dal meridiano di Greenwich, verso est o verso ovest: si legge sui <b>meridiani</b>. In Italia sono sempre
-  latitudine <b>N</b> e longitudine <b>E</b>: Roma è circa 41°54' N, 12°30' E.
-</p>
+<h3>Quando si può trascurare</h3>
 <div class="ricorda">
-  Un grado ha <b>60 primi</b> (60'), un primo ha <b>60 secondi</b> (60"). Il telefono spesso scrive i gradi con la
-  virgola: <b>42°30' = 42,5°</b>; 13,25° = 13°15' (0,25 × 60 = 15).<br>
-  Un primo di latitudine è lungo circa <b>1,85 km</b> (un miglio marino); un secondo circa 31 m.
+  <b>Regola pratica: 1° di errore su 1 km sposta di circa 17 m.</b> 3° su 1 km sono circa 50 m.
 </div>
 <p>
-  Sulle carte topografiche italiane i bordi del foglio sono meridiani e paralleli, con le tacche dei primi: si
-  leggono come le chilometriche, contando dal parallelo sotto e dal meridiano a sinistra. Di solito si dice prima la
-  latitudine.
-</p>
-
-<h3>Quale usare?</h3>
-<ul>
-  <li><b>Polari</b>: a voce, tra compagni, quando c'è un punto noto che si vede.</li>
-  <li><b>Chilometriche</b>: sulla carta topografica, per scrivere un punto o dettarlo con precisione (sono in metri:
-    facili da misurare).</li>
-  <li><b>Geografiche</b>: con il GPS e il telefono, e per chiamare i <b>soccorsi</b> (112): leggi e detta le
-    coordinate che ti dà il telefono, con calma, ripetendole.</li>
-</ul>
-<p>
-  Il reticolo, i meridiani e i paralleli li hai già visti accesi e spenti nella <a href="#/sezione/12">sezione 12</a>.
-  Le proiezioni, i datum e i fusi UTM sono nell'Approfondimento (<a href="#/sezione/21">sezione 21</a>).
+  In Italia oggi l'angolo rete–magnetico è di pochi gradi. Lungo un sentiero, o andando verso una cosa lunga e facile da
+  trovare (un torrente, una strada), si può trascurare. Marciando all'azimut nel bosco verso un punto piccolo, o su
+  distanze lunghe, conviene correggerlo. Nel gioco la declinazione è spesso più grande di quella italiana, apposta,
+  così si vede bene cosa succede se la si dimentica.
 </p>
 
 <h3>Nel gioco</h3>
 <p>
-  Negli allenamenti trovi e leggi le coordinate polari, chilometriche e geografiche, e tocchi sulla carta il punto che
-  ti dicono. Nella missione «Tre punti a 6 cifre» il navigatore detta le coordinate di tre stelle e l'esploratore le
-  segna su una carta senza stelle; in «Sono qui: ti do le polari» l'esploratore misura le sue polari da un punto noto e
-  il navigatore lo ritrova. La prova finale è una patente a quiz su tutte e tre.
+  Nella prima missione la carta ha il nord in alto e non ha convergenza: c'è solo la declinazione, scritta sotto la
+  carta, e accanto alla freccia rossa del nord c'è la freccia tratteggiata viola del nord magnetico. Nella prova
+  finale la carta è vera: sotto c'è lo <b>schemino del margine</b>, e l'angolo rete–magnetico lo trovi tu. La bussola
+  dell'esploratore segna il nord magnetico: il navigatore deve correggere ogni azimut prima di dettarlo. Come cambia
+  la declinazione negli anni, e come si aggiorna su una carta vecchia, è nell'Approfondimento
+  (<a href="#/sezione/23">sezione 23</a>).
 </p>

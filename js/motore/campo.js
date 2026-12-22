@@ -26,10 +26,10 @@ export const OSTACOLI = {
   lago: {nome: "un lago", icona: "🌊", colore: "#a9d6f0", bordo: "#1f78c8"},
   roccia: {nome: "una parete di roccia", icona: "🪨", colore: "#d8d1c4", bordo: "#8f8677"},
   rovi: {nome: "un bosco di rovi", icona: "🌿", colore: "#b9d9a6", bordo: "#5c9a4a"},
-  // un pendio troppo ripido (sezioni 15–19): sulla carta NON è colorato, si capisce dalle curve di livello fitte
+  // un pendio troppo ripido (sezioni 17–21): sulla carta NON è colorato, si capisce dalle curve di livello fitte
   ripido: {nome: "un pendio troppo ripido", icona: "⛰️", colore: "#d9c3a0", bordo: "#8a6a3a", nascosto: true},
 };
-// Linee lunghe sulla carta (sezioni 16–19): sentieri e torrenti. campo.linee = [{tipo, punti, nome}]
+// Linee lunghe sulla carta (sezioni 18–21): sentieri e torrenti. campo.linee = [{tipo, punti, nome}]
 export const LINEE = {
   sentiero: {nome: "il sentiero", su: "sul sentiero", icona: "🥾", colore: "#8a5a2b", colorePano: "#cdb084"},
   torrente: {nome: "il torrente", su: "al torrente", icona: "🏞️", colore: "#1f78c8", colorePano: "#7fbfe6"},
@@ -51,7 +51,7 @@ export const nomeCella = p => LETTERE[Math.floor(p.x / CELLA)] + (Math.floor(p.y
 
 // opzioni:
 //   ruotata    true: la griglia è ruotata rispetto al nord (X da 10° a 350°: una cartina disegnata, sezioni 6–10),
-//              "convergenza": una carta vera, nord in alto e reticolo girato di pochi gradi (X = 1°–3°, dalla sezione 12);
+//              "convergenza": una carta vera, nord in alto e reticolo girato di pochi gradi (X = 1°–3°, dalla sezione 14);
 //              c'è sempre anche la declinazione (2°–4° est come in Italia, o più grande con declinazione: true)
 //              e campo.conv = true. L'angolo rete–magnetico è X + D (motore/nord.js). false: nord in alto
 //   densita    quanta parte del campo è occupata da ostacoli (0.12 – 0.3)
@@ -239,7 +239,7 @@ let contatore = 0;
 //   tratti     [[p1, p2, …]]           percorsi disegnati
 //   scala      es. 10000: al posto della barra in metri si scrive «Scala 1:10 000» (sezione 10)
 //   bandieraIcona  al posto di 🚩 (per esempio 🏠 il rifugio)
-//   utm        {e0, n0}: al posto di lettere e numeri, le coordinate UTM delle righe (ogni 100 m) ai bordi (sezione 21)
+//   utm        {e0, n0}: al posto di lettere e numeri, le coordinate UTM delle righe (ogni 100 m) ai bordi (sezione 23)
 //   percorsi  [{punti, colore, tratteggio, numeri}]  linee sopra la carta (la strada più corta, il cammino fatto);
 //              numeri: true = un cerchietto numerato dove finisce ogni tratto
 export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], rette = [], goniometro = null, tratti = [], scala = null, bandieraIcona = "🚩", utm = null, percorsi = []} = {}){
@@ -262,7 +262,7 @@ export function campoSvg(campo, {partenza = true, bandiera = true, segni = [], r
     for (const m of l.segni || []) s += `<text x="${f(m.x)}" y="${f(Y(m.y) + 18)}" font-size="${m.grande ? 56 : 44}" text-anchor="middle">${m.icona}</text>`;
   }
   for (let k = 0; k <= N; k++){
-    // sulle carte vere (dalla sezione 12) il reticolo è blu, come in tutti i disegni dei tre nord
+    // sulle carte vere (dalla sezione 14) il reticolo è blu, come in tutti i disegni dei tre nord
     const riga = campo.conv || utm ? `stroke="${BLU}" stroke-opacity=".45"` : `stroke="#26241f" stroke-opacity=".3"`;
     s += `<line x1="${k * CELLA}" y1="0" x2="${k * CELLA}" y2="${LATO}" ${riga} stroke-width="2"/>`;
     s += `<line x1="0" y1="${k * CELLA}" x2="${LATO}" y2="${k * CELLA}" ${riga} stroke-width="2"/>`;
@@ -351,7 +351,7 @@ export const VISTA = 100;
 
 // Che cosa vede l'esploratore da pos: punti di riferimento (alti sempre, bassi entro 350 m),
 // ostacoli entro VISTA metri come fasce larghe (da, a in gradi), la bandiera entro 150 m.
-// nebbia: si vede solo entro tanti metri (sezioni 17 e 19); bandieraVista: da quanto lontano si vede la bandiera
+// nebbia: si vede solo entro tanti metri (sezioni 19 e 21); bandieraVista: da quanto lontano si vede la bandiera
 export function visibili(campo, pos, {conBandiera = true, bandieraSempre = false, nebbia = null, bandieraVista = 150, bandieraIcona = "🚩"} = {}){
   const ogg = [], vista = nebbia ? Math.min(VISTA, nebbia) : VISTA;
   for (const p of campo.punti){

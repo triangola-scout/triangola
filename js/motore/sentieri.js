@@ -1,4 +1,4 @@
-// Sentieri e bivi (sezione 13): la carta di un bivio e la carta di una rete di sentieri.
+// Sentieri e bivi (sezione 15): la carta di un bivio e la carta di una rete di sentieri.
 // Coordinate in metri, con il bivio in (0, 0), x verso destra e y verso l'alto (sulla carta).
 // Carte vere (motore/nord.js): nord in alto, il reticolo (le righe blu) girato di X = convergenza rispetto al nord
 // vero, e la bussola che segna il nord magnetico, a D gradi dal nord vero (D > 0 = est).
@@ -18,6 +18,7 @@ import {convergenza, declinazione, BLU, VIOLA} from "./nord.js";
 const corto = g => `${Math.abs(g)}° ${g > 0 ? "E" : "O"}`;
 // la riga sotto la carta: cosa correggere
 function scrittaNord(b){
+  if (b.base) return "";
   if (!b.modo) return `<text x="-178" y="198" font-size="12" fill="#26241f">Angolo rete–magnetico 0°</text>`;
   if (b.modo === 1) return `<text x="-178" y="198" font-size="12" font-weight="700" fill="${VIOLA}">Angolo rete–magnetico ${corto(b.X + b.D)}</text>`;
   return `<text x="-178" y="198" font-size="11.5" font-weight="700"><tspan fill="#c62828">★ ${corto(b.X)} dalla rete</tspan><tspan fill="#26241f"> · </tspan><tspan fill="${VIOLA}">NM ${corto(b.D)} dal nord vero</tspan></text>`;
@@ -33,7 +34,8 @@ const v = g => ({x: Math.sin(g * Math.PI / 180), y: Math.cos(g * Math.PI / 180)}
 export const angoloGriglia = (a, b) => norm(Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI);
 export const tre = g => String(norm(Math.round(g))).padStart(3, "0");
 
-export function creaBivio(r, {n = 3 + r.intero(2), modo = 0} = {}){
+// base: true = sezione di base (13): niente correzioni e niente scritte sul nord
+export function creaBivio(r, {n = 3 + r.intero(2), modo = 0, base = false} = {}){
   const X = modo ? convergenza(r) : 0, D = modo ? declinazione(r) : 0;
   for (let t = 0; t < 500; t++){
     const az = [...Array(n)].map(() => r.intero(360));
@@ -41,7 +43,7 @@ export function creaBivio(r, {n = 3 + r.intero(2), modo = 0} = {}){
     if (!ok) continue;
     const mete = r.mescola(METE);
     const sentieri = az.map((a, i) => ({id: i, az: a, curva: (r() < .5 ? -1 : 1) * (10 + r.intero(25)), meta: mete[i]}));
-    return {X, D, modo, sentieri, meta: r.intero(n)};
+    return {X, D, modo, base, sentieri, meta: r.intero(n)};
   }
 }
 
@@ -116,14 +118,14 @@ export function bivioSvg(b, {goniometro = null, evidenzia = null, meta = true} =
 }
 
 // Una rete di sentieri dritti che attraversano la carta, con angoli ben diversi (modulo 180°)
-export function creaRete(r, {modo = 0} = {}){
+export function creaRete(r, {modo = 0, base = false} = {}){
   const X = modo ? convergenza(r) : 0, D = modo ? declinazione(r) : 0;
   for (let t = 0; t < 500; t++){
     const angoli = [...Array(4)].map(() => r.intero(180));
     const ok = angoli.every((a, i) => angoli.every((b, j) => j <= i || Math.min(Math.abs(a - b), 180 - Math.abs(a - b)) >= 30));
     if (!ok) continue;
     const sentieri = angoli.map((a, i) => ({id: i, nome: String(101 + i), angolo: a, p: {x: -110 + r.intero(220), y: -110 + r.intero(220)}}));
-    return {X, D, modo, sentieri};
+    return {X, D, modo, base, sentieri};
   }
 }
 
