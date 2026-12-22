@@ -3,12 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.19.1 — in preparazione
+## 0.19.1 — 22 dicembre 2026
 
 - **La luce «dritta»** sulla bussola appoggiata sulla carta (6.a2, 13.a2–a5, 15.a2, 15.a7–a9): quando le linee meridiane della capsula sono parallele alle righe della carta **esattamente** (nessuna tolleranza: basta 1° di scarto e si spegne; il punteggio invece accetta ancora fino a 3°), con la N della ghiera verso l'alto della carta, le linee della capsula diventano verdi, la lente rotonda ha un alone verde e sotto la lente compare in piccolo «✓ dritta». Niente aggancio, come con una bussola vera: il gesto resta del giocatore. Con la N in basso (l'errore dei 180°) non si accende, e non dice se l'azimut all'indice è giusto. In «Orienta la carta con la bussola» (6.a2), che non ha la lente rotonda, la scritta è sotto la carta e contano i meridiani blu della carta, anche con la freccia del nord girata. Nelle basi conta la griglia (anche con la freccia del nord girata di X), dalla 15 il reticolo. Si spegne con la casella «💡 Illumina la bussola quando è dritta» (salvata sul telefono, `triangola.luceDritta`). Il codice è in `motore/bussola.js` (`dritta`, `segnaDritta`, `collegaLuce`).
 - In programma: un suono (e su Android una vibrazione) quando la bussola diventa dritta, spento di base.
 
-## 0.19.0 — in preparazione
+## 0.19.0 — 22 dicembre 2026
 
 - **Pendenze (18): un po' di trigonometria.** Nella teoria il pendio visto di lato è un triangolo rettangolo: la pendenza è la **tangente** dell'angolo, l'angolo si ricava con l'**arcotangente** (tan⁻¹); 100% = 45°, a 60° si è già al 173%, e una parete verticale non ha una pendenza in percentuale (sarebbe infinita). Il riquadro sulla **pendenza costante** riprende la quota di un punto tra due curve della 17. Nell'allenamento «Percentuale o gradi?» ci sono domande nuove: dai gradi alla percentuale, la parete verticale, la tangente (7 domande, 5 giuste).
 - Nella 17 l'ipotesi tra due curve si chiama «il terreno sale in modo regolare», con il rimando alla 18 dove si scopre il nome preciso.
@@ -37,17 +37,17 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - missione in coppia **«Il triangolo d'errore»** (21.9.m1): l'esploratore è vicino a un traliccio senza saperlo e tutti i suoi azimut sono sbagliati; il navigatore vede un triangolo grande, lo fa allontanare e lo ritrova.
 - Nel percorso le missioni restano senza errori nascosti. In programma per il futuro: una **modalità «sfida»** con un po' di tutto, errori compresi, che si apre solo dopo aver completato tutto il percorso.
 
-## 0.18.2 — in preparazione
+## 0.18.2 — 21 dicembre 2026
 
 - **Segna qui l'esploratore, dal goniometro.** Quando il navigatore ha misurato con il goniometro (dal punto di riferimento, con l'angolo e la distanza giusti), sotto la lettura compare «🧒 Segna qui l'esploratore»: il segno va proprio dove arriva il goniometro, senza doverlo centrare a mano. Dove si segna anche la bandiera c'è «🚩 Segna qui la bandiera». Con il reticolato UTM si vedono subito anche le coordinate del segno.
 
-## 0.18.1 — in preparazione
+## 0.18.1 — 21 dicembre 2026
 
 - **Fine missione: il cammino dell'esploratore.** Nelle missioni sul campo, quando l'esploratore arriva, sul suo telefono c'è la carta con il **cammino fatto davvero** (arancione, con il numero di ogni tratto; rosso dove ha sbattuto) e la **strada più corta** (verde, tratteggiata), più la tabella dei tratti: azimut, metri (e doppi passi), urti. Il navigatore non ce l'ha sul suo telefono: la si guarda insieme.
 - **Aggancio ai simboli**, per il navigatore: sotto la carta c'è «🧲 Aggancia al centro dei simboli». Acceso (come prima), un tocco vicino a un simbolo (entro 40 m) mette il goniometro o la retta proprio al centro; ora vale anche per le tappe. Si può spegnere, e resta come lo lasci.
 - **Correzione: ostacoli invisibili sulla carta.** Nelle missioni sul campo (dalla sezione 6 in poi) tra gli ostacoli messi a caso poteva capitare anche il «pendio troppo ripido» (⛰️), che sulla carta non si colora perché si deve capire dalle curve di livello. Così l'esploratore vedeva ostacoli che sul foglio del navigatore non c'erano, anche nelle carte senza curve (per esempio nella sezione 10). Ora gli ostacoli a caso sono solo laghi, rocce e rovi; i pendii ripidi nascono solo dalle curve di livello, nelle sezioni che le hanno. C'era dalla 0.9.0.
 
-## 0.18.0 — in preparazione
+## 0.18.0 — 21 dicembre 2026
 
 - **Sezione 14 nuova, «Le coordinate»** (reparto avanzato, noviziato e clan), con un motore nuovo (`js/motore/coordinate.js`: carta con il reticolo chilometrico numerato ai bordi, carta con meridiani e paralleli ogni primo e tacche ogni 30"):
   - **teoria**: coordinate polari (dal punto noto, azimut e distanza; il reciproco), chilometriche UTM (prima la Est, poi la Nord; 4, 6 e 8 cifre; il romer; dalle coordinate del GPS alle 6 cifre), geografiche (latitudine e longitudine, gradi, primi e secondi o decimali, 1' ≈ 1,85 km), quale usare e quando (anche per chiamare il 112);
@@ -67,13 +67,13 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - Teoria 17 e 19 aggiornate (carte vere, azimut corretto per l'angolo rete–magnetico); 21.6 e la prova dell'Approfondimento parlano di angolo rete–magnetico.
 - **Nei livelli si torna su**: con «Avanti →», «Bivio successivo ▶», «Prossimo sentiero ▶» e simili la pagina torna in alto, all'inizio della domanda nuova.
 
-## 0.17.0 — in preparazione
+## 0.17.0 — 21 dicembre 2026
 
 - **Le righe si accendono e si spengono**: un motore nuovo (`js/motore/strati.js`) disegna una carta con tre famiglie di righe, da accendere e spegnere con tre tasti: il **reticolo** (blu), i **meridiani e i paralleli** (rosso) e le **linee magnetiche** (viola tratteggiato). Due viste: un **foglio** di carta topografica (angoli ingranditi per vederli) e un **fuso intero** visto da lontano, con i meridiani che si stringono verso il Polo e il reticolo dritto, parallelo al meridiano centrale.
 - **Sezione 12**, allenamento nuovo **«Accendi e spegni le righe»** (12.a5, da soli, dopo «Quale nord?»): accendere solo le righe su cui si misura, quelle che vanno al Polo, quelle che segue l'ago; accendere le due famiglie il cui angolo è la convergenza, la declinazione o l'angolo rete–magnetico; nel fuso, toccare dove la convergenza è zero, scegliere il foglio dove è più grande e dire se il nord vero è a est o a ovest della rete. 8 domande, 6 giuste.
 - Teoria della sezione 12: la figura del fuso (convergenza zero sul meridiano centrale, verso est e verso ovest il nord vero gira dalle due parti) e il paragrafo sulle righe da accendere.
 
-## 0.16.0 — in preparazione
+## 0.16.0 — 21 dicembre 2026
 
 - **Le sezioni 11, 12 e 13 cambiano ordine**: «Le conoscenze dell'escursionista saggio» passa dalla 13 alla **11**, «I tre nord» dalla 11 alla **12**, «Tecniche con bussola e carta» dalla 12 alla **13**. Così la sezione dei sentieri viene prima di quella dei tre nord, e non ha bisogno di spiegarli. Aggiornati id dei livelli, file della teoria e dei livelli, requisiti, testi che citano le sezioni, test d'ingresso, README e novità.
 - **I progressi salvati si spostano da soli** (dati versione 7), e anche l'ultimo risultato del test d'ingresso (risultati versione 3; chi partiva dalla 11, 12 o 13 ora parte dalla 11).
