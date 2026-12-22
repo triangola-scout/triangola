@@ -1,4 +1,4 @@
-// Carte reali (sezione 24): scaricare un'immagine solo quando serve, tenerla offline se si vuole, mostrarla
+// Carte reali (sezione 26): scaricare un'immagine solo quando serve, tenerla offline se si vuole, mostrarla
 // con lo zoom e dei segni sopra, e fare i conti (distanze e azimut) con i punti della carta.
 //
 //   await preparaCarta(el, carta)      chiede (la prima volta) se usarla online o tenerla sul telefono; poi la scarica

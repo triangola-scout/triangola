@@ -1,11 +1,11 @@
 // Triangola! – navigazione del sito e pagine.
 // Indirizzi (hash): #/            percorso delle sezioni
-//                   #/sezione/4   pagina di una sezione
-//                   #/teoria/4    teoria di una sezione
+//                   #/sezione/6   pagina di una sezione
+//                   #/teoria/6    teoria di una sezione
 //                   #/info        progressi, contatti, licenze, privacy
 //                   #/test        test d'ingresso: da dove conviene partire?
 //                   #/novita      le novità della versione (si scrivono a mano in js/novita.js)
-//                   #/sezione/11/13.a5   la sezione con quel livello evidenziato
+//                   #/sezione/13/13.a5   la sezione con quel livello evidenziato
 
 import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
@@ -13,7 +13,7 @@ import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
 import { paginaGioco } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
-import { paginaTest, proponiTest, rimandaTest, ultimoTest } from './test.js';
+import { paginaTest, proponiTest, rimandaTest, ultimoTest, testAzzerato } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
 import { montaRicerca } from './ricerca.js';
 import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
@@ -51,7 +51,7 @@ function paginaHome() {
   const gruppi = ['lupetti', 'reparto', 'clan'];
   let h = `<section class="intro">
       <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Ventiquattro sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
+      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Ventisei sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
     </section>
@@ -59,12 +59,13 @@ function paginaHome() {
     <div id="ricerca"></div>`;
   // test d'ingresso: proposto al primo avvio (si può saltare), poi sempre disponibile
   const ut = ultimoTest();
-  if (proponiTest() && !SEZIONI.some((s) => PR.avanzamento(s.n).fatti))
+  // la proposta del test: la prima volta (nessun livello fatto) o dopo «Azzera le risposte»
+  if (proponiTest() && (testAzzerato() || !SEZIONI.some((s) => PR.avanzamento(s.n).fatti)))
     h += `<section class="scheda test-proposta"><h3>🧪 Prima volta qui? Da dove parto?</h3>
         <p>Un piccolo test di una ventina di minuti ti dice da quale sezione conviene partire e cosa ripassare. Puoi rifarlo quando vuoi per vedere i progressi.</p>
         <div class="row"><a class="btn primario" href="#/test">Fai il test</a><button class="btn" id="saltaTest">Salta</button></div></section>`;
   else
-    h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > 18 ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;
+    h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > SEZIONI.filter((x) => !x.bloccata).at(-1).n ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;
   for (const g of gruppi) {
     h += `<section class="fascia"><h3 class="fascia-titolo">${ETA[g].nome} <span class="hint">${ETA[g].breve}</span></h3><div class="percorso">`;
     for (const s of SEZIONI.filter((x) => x.eta === g && !x.bloccata)) {
@@ -266,7 +267,7 @@ function paginaInfo() {
       <div class="row"><button class="btn pericolo" id="azBtn">Azzera i progressi</button></div>
       <div id="infoMsg"></div></section>
     <section class="scheda"><h3>Carte vere sul telefono</h3>
-      <p>Le carte della sezione 24 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
+      <p>Le carte della sezione 26 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
       <div id="carteSalvate"></div></section>
     <section class="scheda"><h3>Contatti</h3>
       <p>Per dubbi, errori o idee usa il modulo anonimo: <button class="btn" id="fbInfo">💬 Dicci la tua</button></p>
@@ -474,15 +475,7 @@ function avvisoAggiornamento() {
   d.id = 'aggiorna';
   d.className = 'aggiorna';
   d.setAttribute('role', 'status');
-  d.innerHTML = `<span>✨ È arrivata una nuova versione di Triangola! Questa pagina è ancora la v${self.TRIANGOLA_VERSIONE}: si aggiorna da sola quando cambi pagina, oppure subito con «Aggiorna».</span><button class="btn primario piccolo">Aggiorna</button>`;
+  d.innerHTML = `<span>✨ È disponibile una nuova versione di Triangola!</span><button class="btn primario piccolo">Aggiorna</button>`;
   d.querySelector('button').onclick = () => location.reload();
   document.body.appendChild(d);
-  // il numero della versione nuova: versione.js ora arriva dalla versione nuova, già salvata sul telefono (anche offline)
-  fetch('versione.js')
-    .then((r) => r.text())
-    .then((t) => {
-      const v = (t.match(/TRIANGOLA_VERSIONE\s*=\s*'([^']+)'/) || [])[1];
-      if (v && v !== self.TRIANGOLA_VERSIONE) d.querySelector('span').innerHTML = `✨ È arrivata la versione <b>${v}</b> di Triangola! Questa pagina è ancora la v${self.TRIANGOLA_VERSIONE}: si aggiorna da sola quando cambi pagina, oppure subito con «Aggiorna».`;
-    })
-    .catch(() => {});
 }

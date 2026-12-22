@@ -1,111 +1,104 @@
-<h2>Il reticolo</h2>
+<h2>L'azimut</h2>
 <p>
-  Se dici a un amico «la tenda è vicino al bosco», lui deve indovinare <em>quale</em> bosco e <em>dove</em>.
-  Per dirlo in modo preciso si disegnano sulla carta delle righe e delle colonne che la dividono in quadretti
-  tutti uguali: è il <b>reticolo</b>. Ogni quadretto ha un nome fatto da <b>una lettera e un numero</b>,
-  come nella battaglia navale.
+  Nella <a href="#/sezione/4">sezione 4</a> hai imparato a dire le direzioni con le lettere: N, NE, E… Sono solo otto, e tra una e l'altra
+  c'è tanto spazio. Per essere precisi si usano i <b>gradi</b>: è l'<b>azimut</b>.
 </p>
 
-<h3>Come si legge</h3>
-<ul>
-  <li>Le <b>colonne</b> hanno le <b>lettere</b>: A, B, C… da sinistra a destra, cioè da ovest verso est.</li>
-  <li>Le <b>righe</b> hanno i <b>numeri</b>: 1, 2, 3… dal <b>basso</b> verso l'alto, cioè da sud verso nord.</li>
-  <li>Il nome di un quadretto si dice <b>prima con la lettera, poi con il numero</b>: F4, mai 4F.</li>
-</ul>
-
-<figure class="larga">
-  <img src="assets/teoria/reticolo-esempio.svg" alt="Una carta divisa in quadretti, con le lettere sopra e sotto e i numeri ai lati. La cascina è nel quadretto colorato, F4." />
-  <figcaption>La cascina 🏡 è nella colonna F e nella riga 4: è in <b>F4</b>. La fontana ⛲ è in C1, il castello 🏰 in E2.</figcaption>
-</figure>
-
-<div class="ricorda">
-  <b>Prima entri in casa, poi sali le scale.</b> Prima vai verso destra fino alla lettera (entri in casa),
-  poi sali fino al numero (le scale). Così non sbagli mai l'ordine.
-</div>
-
-<p class="hint">
-  Nella battaglia navale i numeri vanno spesso dall'alto in basso. Sulle carte topografiche invece crescono andando
-  verso nord, cioè verso l'alto: è la stessa regola delle coordinate vere che troverai nell'Approfondimento (<a href="#/sezione/23">sezione 23</a>).
+<h3>Che cos'è l'azimut</h3>
+<p>
+  L'azimut è l'angolo tra il <b>nord</b> e la direzione in cui guardi, misurato <b>in senso orario</b>, come
+  girano le lancette dell'orologio. Si parte da 0° (nord) e si fa tutto il giro fino a 360°, che è di nuovo il nord.
 </p>
-
-<h3>Muoversi sul reticolo</h3>
-<p>Ogni passo verso un punto cardinale cambia la lettera o il numero di uno:</p>
-<ul>
-  <li>verso <b>nord</b> il numero cresce: da C3 vai in C4;</li>
-  <li>verso <b>sud</b> il numero cala: da C3 vai in C2;</li>
-  <li>verso <b>est</b> la lettera va avanti: da C3 vai in D3;</li>
-  <li>verso <b>ovest</b> la lettera torna indietro: da C3 vai in B3.</li>
-</ul>
 
 <figure>
-  <svg viewBox="0 0 220 220" role="img" aria-label="I quadretti intorno a C3 con le loro direzioni">
-    <g font-family="system-ui, sans-serif" text-anchor="middle">
-      <rect x="20" y="20" width="180" height="180" fill="#eef5e0" stroke="#26241f" stroke-width="1.5" />
-      <line x1="80" y1="20" x2="80" y2="200" stroke="#26241f" stroke-opacity=".45" />
-      <line x1="140" y1="20" x2="140" y2="200" stroke="#26241f" stroke-opacity=".45" />
-      <line x1="20" y1="80" x2="200" y2="80" stroke="#26241f" stroke-opacity=".45" />
-      <line x1="20" y1="140" x2="200" y2="140" stroke="#26241f" stroke-opacity=".45" />
-      <rect x="82" y="82" width="56" height="56" rx="4" fill="#ffb300" fill-opacity=".35" stroke="#ffb300" stroke-width="3" />
-      <text x="110" y="116" font-size="17" font-weight="700" fill="#26241f">C3</text>
-      <text x="50" y="50" font-size="10" fill="#6d6a5f">NO</text><text x="50" y="66" font-size="14" font-weight="700" fill="#26241f">B4</text>
-      <text x="110" y="50" font-size="10" fill="#c62828">N</text><text x="110" y="66" font-size="14" font-weight="700" fill="#26241f">C4</text>
-      <text x="170" y="50" font-size="10" fill="#6d6a5f">NE</text><text x="170" y="66" font-size="14" font-weight="700" fill="#26241f">D4</text>
-      <text x="50" y="106" font-size="10" fill="#6d6a5f">O</text><text x="50" y="122" font-size="14" font-weight="700" fill="#26241f">B3</text>
-      <text x="170" y="106" font-size="10" fill="#6d6a5f">E</text><text x="170" y="122" font-size="14" font-weight="700" fill="#26241f">D3</text>
-      <text x="50" y="166" font-size="10" fill="#6d6a5f">SO</text><text x="50" y="182" font-size="14" font-weight="700" fill="#26241f">B2</text>
-      <text x="110" y="166" font-size="10" fill="#6d6a5f">S</text><text x="110" y="182" font-size="14" font-weight="700" fill="#26241f">C2</text>
-      <text x="170" y="166" font-size="10" fill="#6d6a5f">SE</text><text x="170" y="182" font-size="14" font-weight="700" fill="#26241f">D2</text>
+  <svg viewBox="-110 -110 220 220" role="img" aria-label="L'azimut del castello è l'angolo dal nord alla direzione del castello, 060 gradi">
+    <g font-family="system-ui, sans-serif">
+      <circle r="92" fill="#fffdf7" stroke="#26241f" stroke-width="1.2" />
+      <line x1="0" y1="0" x2="0" y2="-86" stroke="#c62828" stroke-width="2" />
+      <text x="0" y="-96" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828">N 000°</text>
+      <text x="100" y="5" font-size="11" text-anchor="start" fill="#6d6a5f">090°</text>
+      <text x="0" y="106" font-size="11" text-anchor="middle" fill="#6d6a5f">180°</text>
+      <text x="-100" y="5" font-size="11" text-anchor="end" fill="#6d6a5f">270°</text>
+      <path d="M0 -50 A50 50 0 0 1 43.3 -25" fill="none" stroke="#c9581f" stroke-width="3" />
+      <polygon points="43.3,-25 34,-24 41,-34" fill="#c9581f" />
+      <line x1="0" y1="0" x2="74" y2="-42.7" stroke="#26241f" stroke-width="2" />
+      <text x="80" y="-44" font-size="22" text-anchor="middle">🏰</text>
+      <text x="22" y="-58" font-size="15" font-weight="700" fill="#c9581f">060°</text>
+      <circle r="4" fill="#26241f" />
     </g>
   </svg>
-  <figcaption>I quadretti intorno a C3, con la direzione in cui si trovano.</figcaption>
+  <figcaption>Il castello ha un azimut di 060°: dal nord giri di 60 gradi in senso orario.</figcaption>
 </figure>
 
-<div class="ricorda"><b>Lettera che va avanti = est. Numero che cresce = nord.</b></div>
-
-<h3>Dal reticolo alla bussola</h3>
-<p>
-  Il reticolo e la bussola parlano la stessa lingua. Se due quadretti sono nella stessa colonna, uno è a nord o a sud
-  dell'altro; se sono nella stessa riga, a est o a ovest. Se ti sposti di <b>tanti quadretti a destra quanti in su</b>,
-  vai in diagonale, verso nord-est.
-</p>
 <table>
-  <thead><tr><th>Direzione</th><th>Azimut</th><th>Lettera</th><th>Numero</th></tr></thead>
+  <thead><tr><th>Direzione</th><th>Lettere</th><th>Azimut</th></tr></thead>
   <tbody>
-    <tr><td>Nord (N)</td><td>000°</td><td>uguale</td><td>cresce</td></tr>
-    <tr><td>Nord-est (NE)</td><td>045°</td><td>avanti</td><td>cresce</td></tr>
-    <tr><td>Est (E)</td><td>090°</td><td>avanti</td><td>uguale</td></tr>
-    <tr><td>Sud-est (SE)</td><td>135°</td><td>avanti</td><td>cala</td></tr>
-    <tr><td>Sud (S)</td><td>180°</td><td>uguale</td><td>cala</td></tr>
-    <tr><td>Sud-ovest (SO)</td><td>225°</td><td>indietro</td><td>cala</td></tr>
-    <tr><td>Ovest (O)</td><td>270°</td><td>indietro</td><td>uguale</td></tr>
-    <tr><td>Nord-ovest (NO)</td><td>315°</td><td>indietro</td><td>cresce</td></tr>
+    <tr><td>nord</td><td>N</td><td>000°</td></tr>
+    <tr><td>nord-est</td><td>NE</td><td>045°</td></tr>
+    <tr><td>est</td><td>E</td><td>090°</td></tr>
+    <tr><td>sud-est</td><td>SE</td><td>135°</td></tr>
+    <tr><td>sud</td><td>S</td><td>180°</td></tr>
+    <tr><td>sud-ovest</td><td>SO</td><td>225°</td></tr>
+    <tr><td>ovest</td><td>O</td><td>270°</td></tr>
+    <tr><td>nord-ovest</td><td>NO</td><td>315°</td></tr>
   </tbody>
 </table>
+
+<div class="ricorda">
+  <b>L'azimut si dice sempre con tre cifre:</b> 007°, 045°, 120°. Si dice «zero zero sette», non «sette»: così
+  nessuno lo confonde con 070° o con 700°, che non esiste nemmeno.
+</div>
+
+<h3>La ghiera con i gradi</h3>
 <p>
-  <b>Esempio.</b> Dalla fontana in B2 al rifugio in E5: la lettera va avanti di 3 (B → E) e il numero cresce di 3
-  (2 → 5). Tanti a destra quanti in su: il rifugio è a <b>nord-est</b>, con un azimut di <b>045°</b>.
+  Sulla ghiera della bussola, oltre alle lettere, ci sono i gradi: un segno ogni 2 o 5 gradi e un numero ogni 20
+  o 30. Molte bussole hanno una piccola <b>lente</b> sopra l'indice, per leggere il numero esatto.
 </p>
+<div class="affiancate">
+  <figure>
+    <img src="assets/teoria/bussola-gradi.svg" alt="Bussola con la ghiera in gradi, girata su 62 gradi, con la punta rossa nella casa" />
+    <figcaption>La ghiera è girata e il rosso è nella casa.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/teoria/lente-062.svg" alt="La lente sull'indice mostra i gradi da vicino: si legge 062" />
+    <figcaption>Nella lente si legge il numero sotto l'indice: <b>062°</b>.</figcaption>
+  </figure>
+</div>
+
+<h3>Rilevare un azimut</h3>
+<p>«Rilevare» vuol dire misurare l'azimut di qualcosa che vedi. È il gesto della <a href="#/sezione/4">sezione 4</a>, solo che alla fine leggi un numero invece di una lettera:</p>
+<ol>
+  <li>tieni la bussola piatta e punta la <b>freccia di direzione</b> verso l'oggetto;</li>
+  <li>gira la ghiera finché la <b>punta rossa</b> dell'ago è dentro la <b>casa</b>;</li>
+  <li>leggi il numero sull'<b>indice</b> e dillo con tre cifre.</li>
+</ol>
 <p>
-  E al contrario: parti da C3 e cammini per 3 quadretti con azimut 090°, cioè verso est. La lettera va avanti di 3
-  (C → F) e il numero resta uguale: arrivi in <b>F3</b>.
+  E al contrario, per <b>andare</b> verso un azimut (lo farai sul serio nella <a href="#/sezione/9">sezione 9</a>): metti il numero
+  sull'indice, poi girati con tutto il corpo finché il rosso è nella casa. La freccia di direzione ti indica la strada.
 </p>
 
-<h3>Più preciso di un quadretto</h3>
-<p>
-  Un quadretto può essere grande: sulle carte vere spesso è un chilometro per un chilometro. Per essere più precisi
-  si può aggiungere un pezzetto: «la tenda è in C3, nell'angolo nord-est». Le coordinate vere, che vedrai
-  nell'Approfondimento, fanno la stessa cosa con numeri più lunghi.
+<h3>Gli errori più comuni</h3>
+<ul>
+  <li><b>Il bianco nella casa.</b> Se per sbaglio ci metti la parte bianca dell'ago, l'azimut è sbagliato di 180°: vai dalla parte opposta. (Nella <a href="#/sezione/9">sezione 9</a> vedrai che a volte lo si fa apposta, per tornare indietro.)</li>
+  <li><b>Leggere nel posto sbagliato.</b> Il numero si legge sull'indice, non vicino all'ago.</li>
+  <li><b>Cifre scambiate.</b> 045° e 054° sono due direzioni diverse: rileggilo prima di dirlo.</li>
+  <li><b>Bussola storta o vicino al ferro.</b> Valgono le regole delle sezioni <a href="#/sezione/2">2</a> e <a href="#/sezione/4">4</a>: piatta, ferma, lontana da auto e telefoni.</li>
+</ul>
+
+<p class="hint">
+  Perché serve la precisione? Un errore di 1° fa sbagliare di circa 17 metri ogni chilometro di cammino. Con 10° di
+  errore, dopo un chilometro sei a più di 170 metri dalla meta.
 </p>
 
 <h3>Nel gioco</h3>
 <p>
-  Le carte di questa sezione hanno un fiume con due ponti, un lago, dei boschi e delle pareti di roccia.
-  Acqua e roccia non si attraversano: per passare il fiume bisogna trovare un ponte. Per dire un quadretto usi i
-  tasti: prima la lettera, poi il numero, proprio come si dice a voce.
+  La bussola di questa sezione ha la ghiera con i gradi e la lente. Si gira con i pulsanti <b>1°</b> e <b>10°</b>.
+  Anche nel paesaggio ci sono i pulsanti da 1°, per mettere l'oggetto proprio sulla linea rossa. L'azimut si scrive
+  con il tastierino, che aggiunge da solo gli zeri davanti.
 </p>
 
 <div class="ricorda">
-  <b>Per i capi: fuori, con la carta vera.</b> Disegnate il reticolo sulla pianta del campo o della sede, con le
-  lettere in basso e i numeri a sinistra, e nascondete degli oggetti da ritrovare dando solo le coordinate.
-  La battaglia topografica si può giocare anche su un grande foglio, con le tende vere o con dei sassi.
+  <b>Per i capi: fuori, con la bussola vera.</b> Scegliete quattro o cinque punti ben visibili intorno alla sede
+  (un campanile, un albero, un palo) e misurate prima voi i loro azimut. Poi i ragazzi li rilevano, a coppie, e
+  confrontano: chi sbaglia di meno?
 </div>

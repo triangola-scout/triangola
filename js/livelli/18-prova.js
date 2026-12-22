@@ -1,9 +1,17 @@
-// Sezione 18 · Prova finale «Mai sopra il 30%» (in coppia): carta vera (reticolo girato per la convergenza), colline ripide;
-// nessun tratto sopra il 30% (al massimo 1 «urto»), in 7 tratti.
-import {missioneCampo} from "./campo-missione.js";
-import {drittoRipido, percorribile} from "./18-passaggio.js";
-export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "18.p", ruotata: "convergenza", densita: .06, rilievo: {ripida: true, soglia: 99}, prova: {tratti: 7, urti: 1}, titolo: "Prova finale",
-  prepara: campo => drittoRipido(campo, 30) && percorribile(campo, 30),
-  esploratore: {altimetro: true, pendenzaMax: 30},
-  istruzioniNav: "Guida l'esploratore alla bandiera 🚩 in <b>7 tratti al massimo</b>, senza passare su pendii più ripidi del <b>30%</b> (al massimo un errore). Con le curve ogni 10 m, il 30% vuol dire curve più vicine di circa 33 m.",
-  istruzioniEsp: "Segui il navigatore. Dopo ogni tratto vedi la pendenza più ripida che hai incontrato: sopra il 30% conta come un urto."});
+// Sezione 18 · Prova finale «La patente delle coordinate» (da soli)
+// Un po' di tutto, come le patenti delle sezioni 2, 7 e 13: coordinate polari, chilometriche e geografiche.
+// 10 domande, ne servono 8 giuste.
+
+import { casuale } from '../motore/caso.js';
+import { eseguiQuiz } from '../motore/quiz.js';
+import { domandePolari } from './18-polari.js';
+import { domandeChilometriche } from './18-chilometriche.js';
+import { domandeGeografiche } from './18-geografiche.js';
+
+export function avvia(el, api) {
+  const r = casuale();
+  const p = domandePolari(r), c = domandeChilometriche(r), g = domandeGeografiche(r);
+  // polari: tutte e tre; chilometriche: 6 cifre, tocca, romer, complete; geografiche: decimali, leggi, concetto
+  const domande = [...p, c[1], c[2], c[3], c[4], g[0], g[2], g[4]];
+  eseguiQuiz(el, api, { domande: r.mescola(domande), minimo: 8 });
+}

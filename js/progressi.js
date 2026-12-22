@@ -25,7 +25,7 @@
 import {SEZIONI, sezione, lezione} from "./dati.js";
 
 const CHIAVE = "triangola.progressi";
-const VERSIONE_DATI = 9;
+const VERSIONE_DATI = 10;
 const vuoto = () => ({versione: VERSIONE_DATI, teoria: {}, livelli: {}});
 
 // Porta i progressi salvati con una versione vecchia alla struttura attuale
@@ -136,6 +136,25 @@ function aggiorna(p){
       teoria[resto !== undefined ? `${sposta(Number(n))}.${resto}` : sposta(Number(n))] = v;
     }
     p = {...p, livelli, teoria, versione: 9};
+  }
+  if (p.versione < 10){
+    // 0.20.0: la 2 si divide in 2 «Conosci la bussola» e 4 «Usare la bussola», la 3 nuova «Il nord senza bussola»
+    // prende il sole e l'ombra della 1; dalla 3 alla 24 due numeri in più (lezioni 23.k → 25.k).
+    const sposta = n => (n >= 3 && n <= 24 ? n + 2 : n);
+    const presi = {"1.a1": "3.a1", "2.a3": "4.a1", "2.a4": "4.a2", "2.m1": "4.m1", "2.m2": "4.m2", "2.p": "4.p"};
+    const livelli = {};
+    for (const [id, v] of Object.entries(p.livelli || {})){
+      if (presi[id]){ livelli[presi[id]] = v; continue; }
+      const [n, resto] = id.split(/\.(.*)/);
+      livelli[`${sposta(Number(n))}.${resto}`] = v;
+    }
+    const teoria = {};
+    for (const [k, v] of Object.entries(p.teoria || {})){
+      const [n, resto] = String(k).split(/\.(.*)/);
+      teoria[resto !== undefined ? `${sposta(Number(n))}.${resto}` : sposta(Number(n))] = v;
+    }
+    if (teoria[2]) teoria[4] = teoria[2]; // la teoria della 2 di prima è ora divisa tra la 2 e la 4
+    p = {...p, livelli, teoria, versione: 10};
   }
   return p;
 }

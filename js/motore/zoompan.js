@@ -1,4 +1,4 @@
-// Zoom e spostamento di un'immagine con le dita (carte della sezione 24, Bussola da carta).
+// Zoom e spostamento di un'immagine con le dita (carte della sezione 26, Bussola da carta).
 //   - due dita: allargare/stringere per lo zoom, trascinare per spostare (sempre);
 //   - un dito: trascinare sposta la carta, toccare senza muoversi è un «tocco» (onTocco), doppio tocco ingrandisce;
 //     se lasciaUnDito(e) dice true, il dito è lasciato a chi sta sotto (per esempio la bussola in modo «Lavora»);

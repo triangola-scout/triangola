@@ -1,0 +1,5 @@
+// Sezione 9 · Missione «Aggirare l'ostacolo» (in coppia): la linea dritta passa in mezzo a un lago.
+import {missioneCampo} from "./campo-missione.js";
+export const avvia = (el, api) => missioneCampo(el, api, {prefisso: "9.m2", ruotata: true, densita: .08, passi: true, aggira: true, titolo: "Aggirare l'ostacolo",
+  istruzioniNav: "Misura e detta all'esploratore <b>un solo tratto dritto</b>: azimut e metri dalla partenza 🔵 alla bandiera 🚩. In mezzo c'è un lago: sarà lui ad aggirarlo, senza il tuo aiuto.",
+  istruzioniEsp: "Il navigatore ti dà azimut e metri dritti fino alla bandiera, ma in mezzo c'è un lago. Aggiralo con il <b>metodo dei 90°</b>: quando sbatti, gira di 90° <b>dalla parte dove c'è spazio</b> (a destra azimut + 90, a sinistra azimut − 90) e cammina contando i passi; girati ogni tanto verso l'azimut e guarda «👀 Davanti a te»: quando è libero, hai superato il lago. Riprendi l'azimut e vai oltre il lago; poi gira di 90° dalla parte opposta e rifai gli stessi passi. Infine finisci la distanza che mancava."});

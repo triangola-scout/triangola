@@ -1,5 +1,5 @@
 // Test d'ingresso (pre-valutazione): da dove conviene partire?
-// Domande su tutto il percorso (sezioni 1–22, non l'Approfondimento), in ordine di difficoltà.
+// Domande su tutto il percorso (sezioni 1–24, non l'Approfondimento), in ordine di difficoltà.
 // Non si dice mai quale risposta è giusta: così il test si può rifare per vedere i progressi.
 // Ogni domanda ha sempre «Non lo so». I numeri cambiano a ogni test.
 //
@@ -12,7 +12,8 @@ import { SEZIONI, sezione } from './dati.js';
 import { casuale } from './motore/caso.js';
 
 const CHIAVE = 'triangola.test',
-  RIMANDATO = 'triangola.test.rimandato';
+  RIMANDATO = 'triangola.test.rimandato',
+  AZZERATO = 'triangola.test.azzerato'; // dopo «Azzera le risposte»: si riparte come la prima volta
 const tre = (g) => String(((Math.round(g) % 360) + 360) % 360).padStart(3, '0');
 const num = (v) => v.toLocaleString('it-IT');
 
@@ -28,7 +29,8 @@ function leggi() {
 // I risultati della 0.15.x (v: 2): la 13 è diventata la 11, la 11 la 12 e la 12 la 13; chi partiva da una di queste
 // ora parte dalla 11.
 function aggiorna(ris) {
-  if (!ris || ris.v >= 5) return ris;
+  if (!ris || ris.v >= 6) return ris;
+  if (ris.v === 5) return aggiorna6(ris);
   if (ris.v === 4) return aggiorna5(ris);
   if (ris.v === 3) return aggiorna4(ris);
   if (ris.v !== 2) {
@@ -54,7 +56,20 @@ function aggiorna4(ris) {
 function aggiorna5(ris) {
   const sezioni = {};
   for (const [n, v] of Object.entries(ris.sezioni || {})) sezioni[Number(n) >= 12 ? Number(n) + 2 : n] = v;
-  return { ...ris, v: 5, partenza: Math.min(ris.partenza, 12), sezioni };
+  return aggiorna6({ ...ris, v: 5, partenza: Math.min(ris.partenza, 12), sezioni });
+}
+// I risultati v: 5 (0.19): dalla 0.20.0 la 2 si divide in 2 (conoscere la bussola) e 4 (usarla), e c'è la 3 nuova (il
+// nord senza bussola, con il sole e l'ombra che prima erano nella 1); dalla 3 in poi le sezioni scalano di due. La 1 di
+// prima vale anche per la 3, la 2 di prima anche per la 4.
+function aggiorna6(ris) {
+  const sezioni = {};
+  for (const [n, v] of Object.entries(ris.sezioni || {})) {
+    const k = Number(n);
+    sezioni[k >= 3 ? k + 2 : k] = v;
+    if (k === 1) sezioni[3] = v;
+    if (k === 2) sezioni[4] = v;
+  }
+  return { ...ris, v: 6, partenza: ris.partenza >= 3 ? ris.partenza + 2 : ris.partenza, sezioni };
 }
 export const ultimoTest = () => leggi().at(-1) || null;
 export function proponiTest() {
@@ -67,7 +82,17 @@ export function proponiTest() {
 export function rimandaTest() {
   try {
     localStorage.setItem(RIMANDATO, '1');
+    localStorage.removeItem(AZZERATO);
   } catch (e) {}
+}
+// true dopo «Azzera le risposte», finché non si fa un test o si sceglie «Più tardi»: la pagina iniziale ripropone il
+// test come la prima volta, anche a chi ha già fatto dei livelli
+export function testAzzerato() {
+  try {
+    return localStorage.getItem(AZZERATO) === '1';
+  } catch (e) {
+    return false;
+  }
 }
 
 // Le domande: {sez, testo, opzioni: [{t, ok}]}. Le opzioni sbagliate sono plausibili.
@@ -105,24 +130,49 @@ export function domande(r) {
     q(1, `Come si chiama la direzione che sta a metà tra ${a} e ${b}?`, M(giusta), altre.map(M));
   }
 
-  // 2 · La bussola
+  // 2 · Conosci la bussola
   q(2, 'Quale parte della bussola indica il nord?', "La punta rossa dell'ago", [
     'La freccia di direzione sulla basetta',
     "L'indice sulla ghiera",
     'Il righello',
   ]);
+  q(2, 'Appoggi la bussola sul cofano della macchina per leggerla meglio. Ti fidi di quello che dice?', 'No: il ferro della macchina sposta l\'ago', [
+    'Sì: più è in alto, meglio funziona',
+    'Sì, se la macchina è spenta',
+    'Sì, se la tieni piatta',
+  ]);
+
+  // 3 · Il nord senza bussola
+  q(3, 'Verso mezzogiorno, in Italia, da che parte è il sole?', 'A sud', ['A nord', 'A est', 'Proprio sopra la testa, in ogni stagione']);
+  q(3, 'Di notte, come trovi la stella polare?', 'Prolungando di circa cinque volte le due stelle in fondo al Grande Carro', [
+    'È la stella più luminosa del cielo',
+    'È sempre la stella più bassa, sull\'orizzonte',
+    'Sta proprio al centro del Grande Carro',
+  ]);
+  q(3, 'Pianti un bastone, segni la punta dell\'ombra, aspetti un quarto d\'ora e la segni di nuovo. Il primo segno è…', 'A ovest del secondo', [
+    'A est del secondo',
+    'A nord del secondo',
+    'Nello stesso punto: l\'ombra non si muove',
+  ]);
+
+  // 4 · Usare la bussola
+  q(4, 'Come si tiene la bussola per leggerla?', 'Piatta sul palmo, davanti al petto, ferma', [
+    'In verticale, davanti agli occhi',
+    'Inclinata verso di te, così vedi meglio l\'ago',
+    'Appesa al collo mentre cammini',
+  ]);
   q(
-    2,
+    4,
     "Per andare in una direzione con la bussola, dove deve stare la punta rossa dell'ago?",
     'Dentro la freccia di orientamento (la «casa»)',
     ['Sulla freccia di direzione', "Sull'indice", 'Sulla lettera S della ghiera'],
   );
 
-  // 3 · L'azimut
+  // 5 · L'azimut
   {
     const [nome, g] = r.scegli(DIR.slice(1));
     q(
-      3,
+      5,
       `Che azimut ha la direzione ${nome}?`,
       `${tre(g)}°`,
       r
@@ -138,21 +188,21 @@ export function domande(r) {
       .slice(0, 3)
       .map((d) => d[0]);
     q(
-      3,
+      5,
       `Un compagno ti dice: «vai a ${tre(g)}°». Più o meno, verso dove vai?`,
       nome.charAt(0).toUpperCase() + nome.slice(1),
       altre.map((x) => x.charAt(0).toUpperCase() + x.slice(1)),
     );
   }
 
-  // 4 · La carta
+  // 6 · La carta
   {
     const scala = r.scegli([10000, 25000, 50000]),
       cm = r.scegli([2, 3, 4, 6]),
       m = (cm * scala) / 100;
     const f = (x) => (x >= 1000 ? `${num(x / 1000)} km` : `${num(x)} m`);
     q(
-      4,
+      6,
       `Su una carta in scala 1:${num(scala)}, ${cm} cm corrispondono sul terreno a…`,
       f(m),
       [f(m / 10), f(m * 10), f(cm * 100)].filter((x) => x !== f(m)),
@@ -173,19 +223,19 @@ export function domande(r) {
       )
       .slice(0, 3);
     q(
-      4,
+      6,
       `Su una carta con il nord in alto, la fontana è disegnata ${dove} rispetto al rifugio. La fontana, rispetto al rifugio, è a…`,
       giusta,
       altre,
     );
   }
-  q(4, "Che cos'è la legenda di una carta?", 'Lo specchietto che spiega cosa vuole dire ogni simbolo', [
+  q(6, "Che cos'è la legenda di una carta?", 'Lo specchietto che spiega cosa vuole dire ogni simbolo', [
     'Il titolo della carta',
     'La freccia del nord',
     "Il nome di chi l'ha disegnata",
   ]);
 
-  // 5 · Il reticolo
+  // 7 · Il reticolo
   {
     const L = 'ABCDEFGH',
       c = 1 + r.intero(4),
@@ -197,24 +247,24 @@ export function domande(r) {
       (x, i, a) => x !== giusta && a.indexOf(x) === i,
     );
     q(
-      5,
+      7,
       `Sul reticolo le lettere vanno da ovest a est e i numeri dal basso verso l'alto. Sei in ${L[c]}${rr + 1}: fai ${dc} ${dc === 1 ? 'quadretto' : 'quadretti'} verso est e ${dr} verso nord. Dove arrivi?`,
       giusta,
       altre,
     );
   }
-  q(5, 'Su una carta a reticolo, il quadretto B3 è…', 'Nella seconda colonna da ovest e nella terza riga dal basso', [
+  q(7, 'Su una carta a reticolo, il quadretto B3 è…', 'Nella seconda colonna da ovest e nella terza riga dal basso', [
     "Nella seconda riga dall'alto e nella terza colonna",
     'Nella terza colonna da est e nella seconda riga',
     'Nel centro della carta',
   ]);
 
-  // 6 · Orientare la carta
+  // 8 · Orientare la carta
   {
     const X = 10 + 5 * r.intero(8),
       a = 60 + 5 * r.intero(40);
     q(
-      6,
+      8,
       `Su una cartina disegnata la freccia del nord è ruotata: è a ${tre(X)}° sul goniometro. Sulla griglia misuri ${tre(a)}°. Che azimut detti?`,
       `${tre(a - X)}°`,
       [`${tre(a + X)}°`, `${tre(a)}°`, `${tre(a - X + 180)}°`],
@@ -228,14 +278,14 @@ export function domande(r) {
     ]);
     const altre = ['Nord', 'Est', 'Ovest', 'Sud'].filter((x) => x !== giusta);
     q(
-      6,
+      8,
       `Su una cartina disegnata la freccia del nord punta ${verso}. Che punto cardinale sta in alto sulla carta?`,
       giusta,
       altre,
     );
   }
   q(
-    6,
+    8,
     'Per orientare la carta con la bussola metti le linee della bussola parallele ai meridiani della carta. E poi?',
     'Giri tutta la carta, con la bussola sopra, finché il rosso entra nella casa',
     [
@@ -245,19 +295,19 @@ export function domande(r) {
     ],
   );
 
-  // 7 · Marciare all'azimut
+  // 9 · Marciare all'azimut
   {
     const p = r.scegli([1.2, 1.5, 1.6]),
       n = r.scegli([100, 150, 200]),
       m = Math.round(n * p);
-    q(7, `Il tuo doppio passo è di ${num(p)} m. Quanti doppi passi fai per ${m} m?`, String(n), [
+    q(9, `Il tuo doppio passo è di ${num(p)} m. Quanti doppi passi fai per ${m} m?`, String(n), [
       String(Math.round(m * p)),
       String(m),
       String(Math.round(n / 2)),
     ]);
   }
   q(
-    7,
+    9,
     'Sei arrivato in un posto e vuoi tornare indietro per la stessa strada, senza fare conti. Come usi la bussola?',
     "Lasci la ghiera com'è e ti giri finché il bianco dell'ago è nella casa",
     [
@@ -267,18 +317,18 @@ export function domande(r) {
     ],
   );
 
-  // 8 · Triangolazione
+  // 10 · Triangolazione
   {
     const a = 20 + r.intero(140);
     q(
-      8,
+      10,
       `Dal punto dove sei vedi una torre con azimut ${tre(a)}°. Per trovarti sulla carta, da quella torre tracci una retta con quale azimut?`,
       `${tre(a + 180)}°`,
       [`${tre(a)}°`, `${tre(a + 90)}°`, `${tre(a + 270)}°`],
     );
   }
   q(
-    8,
+    10,
     "Con tre rilievi le rette formano un triangolo d'errore molto grande. Che cosa fai?",
     'Rifai i rilievi: probabilmente una misura è sbagliata',
     [
@@ -288,9 +338,9 @@ export function domande(r) {
     ],
   );
 
-  // 9 · Intersezione in avanti
+  // 11 · Intersezione in avanti
   q(
-    9,
+    11,
     "Hai rilevato l'azimut di una bandiera lontana. Per il secondo rilievo, dove ti sposti?",
     'Di lato, così le due rette si incrociano quasi ad angolo retto',
     [
@@ -300,26 +350,26 @@ export function domande(r) {
     ],
   );
   q(
-    9,
+    11,
     "Sai dove sei e vedi una bandiera che sulla carta non c'è. Sulla carta la retta…",
     "Parte da te, con l'azimut della bandiera",
     ['Parte dalla bandiera, con il reciproco', 'Parte dal campanile più vicino', 'Non si può tracciare'],
   );
 
-  // 10 · Missione completa
+  // 12 · Missione completa
   {
     const scala = r.scegli([5000, 10000, 20000]),
       cm = r.scegli([2.5, 3.5, 4.5]),
       m = (cm * scala) / 100;
     q(
-      10,
+      12,
       `Su una carta 1:${num(scala)} misuri ${num(cm)} cm. Quanti metri sono sul terreno?`,
       `${num(m)} m`,
       [`${num(m / 10)} m`, `${num(m * 10)} m`, `${num(cm * 100)} m`].filter((x) => x !== `${num(m)} m`),
     );
   }
   q(
-    10,
+    12,
     "Il navigatore non sa dove si trova l'esploratore. Che cosa gli conviene fare per prima cosa?",
     'Farsi dire gli azimut di due o tre punti alti e triangolare',
     [
@@ -329,21 +379,21 @@ export function domande(r) {
     ],
   );
 
-  // 11 · Le conoscenze dell'escursionista saggio
+  // 13 · Le conoscenze dell'escursionista saggio
   q(
-    11,
+    13,
     "Su un sasso lungo il sentiero c'è il segno bianco e rosso con il numero 350. Che cosa ti dice?",
     'Che sei sul sentiero numero 350: lo confronti con la carta',
     ['Che mancano 350 m alla meta', 'Che sei a 350 m di quota', 'Che il sentiero 350 è chiuso'],
   );
   q(
-    11,
+    13,
     'Mentre cammini tieni il pollice sulla carta, nel punto dove sei. A che cosa serve?',
     'A ritrovare subito dove sei quando guardi la carta',
     ['A tenere ferma la carta col vento', 'A misurare le distanze', 'A orientare la carta senza bussola'],
   );
   q(
-    11,
+    13,
     'Cammini con la carta orientata in mano. Il sentiero gira a destra e tu giri con lui. Che cosa fai con la carta?',
     "Giro il polso finché l'ago è di nuovo parallelo alle righe, con il rosso verso il nord",
     [
@@ -353,7 +403,7 @@ export function domande(r) {
     ],
   );
   q(
-    11,
+    13,
     "Cerchi una fontana piccola nel bosco. Quale scegli come «punto di arresto», per accorgerti se l'hai superata?",
     'Un torrente poco dopo la fontana, di traverso alla tua strada',
     [
@@ -363,20 +413,20 @@ export function domande(r) {
     ],
   );
 
-  // 12 · L'altimetria: le basi
-  q(12, 'Che cos\'è una curva di livello?', 'Una linea che unisce i punti alla stessa quota', ['Il disegno di un sentiero che sale', 'Il confine di un bosco', 'Una strada di montagna']);
-  q(12, 'Sulla carta le curve di livello sono molto vicine tra loro. Che cosa vuol dire?', 'Che lì il terreno è ripido', ['Che lì è pianeggiante', 'Che lì c\'è un lago', 'Niente: è solo un disegno']);
+  // 14 · L'altimetria: le basi
+  q(14, 'Che cos\'è una curva di livello?', 'Una linea che unisce i punti alla stessa quota', ['Il disegno di un sentiero che sale', 'Il confine di un bosco', 'Una strada di montagna']);
+  q(14, 'Sulla carta le curve di livello sono molto vicine tra loro. Che cosa vuol dire?', 'Che lì il terreno è ripido', ['Che lì è pianeggiante', 'Che lì c\'è un lago', 'Niente: è solo un disegno']);
   { const base = 700 + 50 * r.intero(6), k = 2 + r.intero(3);
-    q(12, `Le curve sono ogni 10 m. Parti dalla curva dei ${base} m e sali di ${k} curve. A che quota sei?`, `${base + 10 * k} m`, [`${base + k} m`, `${base + 100 * k} m`, `${base - 10 * k} m`]); }
-  // 13 · Bussola e carta: le basi
-  q(13, 'Sei a un bivio. Come trovi il sentiero giusto con carta e bussola?', 'Misuro sulla carta l\'azimut del primo tratto del sentiero, lo metto sulla bussola e mi giro finché il rosso è nella casa', ['Prendo sempre il sentiero più largo', 'Seguo il sentiero che va verso nord', 'Metto il rosso nella casa e prendo il sentiero a destra']);
-  q(13, 'Usi la bussola per tracciare un azimut sulla carta. Come la metti?', 'Con l\'azimut all\'indice, le linee della capsula parallele alle righe del reticolo e la N della ghiera in alto', ['Con l\'ago nella casa, sempre', 'Con la freccia di direzione verso l\'alto della carta', 'Come capita: conta solo la ghiera']);
-  // 14 · I tre nord
+    q(14, `Le curve sono ogni 10 m. Parti dalla curva dei ${base} m e sali di ${k} curve. A che quota sei?`, `${base + 10 * k} m`, [`${base + k} m`, `${base + 100 * k} m`, `${base - 10 * k} m`]); }
+  // 15 · Bussola e carta: le basi
+  q(15, 'Sei a un bivio. Come trovi il sentiero giusto con carta e bussola?', 'Misuro sulla carta l\'azimut del primo tratto del sentiero, lo metto sulla bussola e mi giro finché il rosso è nella casa', ['Prendo sempre il sentiero più largo', 'Seguo il sentiero che va verso nord', 'Metto il rosso nella casa e prendo il sentiero a destra']);
+  q(15, 'Usi la bussola per tracciare un azimut sulla carta. Come la metti?', 'Con l\'azimut all\'indice, le linee della capsula parallele alle righe del reticolo e la N della ghiera in alto', ['Con l\'ago nella casa, sempre', 'Con la freccia di direzione verso l\'alto della carta', 'Come capita: conta solo la ghiera']);
+  // 16 · I tre nord
   {
     const Dg = 2 + r.intero(6),
       a = 40 + r.intero(250);
     q(
-      14,
+      16,
       `La declinazione è di ${Dg}° est. Su una carta senza reticolo misuri ${tre(a)}° rispetto ai meridiani (il nord vero). Che azimut metti sulla bussola?`,
       `${tre(a - Dg)}°`,
       [`${tre(a + Dg)}°`, `${tre(a)}°`, `${tre(a - 2 * Dg)}°`],
@@ -388,14 +438,14 @@ export function domande(r) {
       stessa = r() < 0.5,
       G = stessa ? C + Dg : Dg - C;
     q(
-      14,
+      16,
       `Nello schemino del margine il nord vero è ${C}° ${stessa ? 'est' : 'ovest'} del nord della rete, e il nord magnetico è ${Dg}° est del nord vero. Qual è l'angolo rete–magnetico?`,
       `${G}° est`,
       [`${stessa ? Dg - C : C + Dg}° est`, `${Dg}° est`, `${G}° ovest`],
     );
   }
   q(
-    14,
+    16,
     'Perché le righe del reticolo di una carta non puntano proprio al nord vero?',
     'Sono tutte parallele, mentre i meridiani si stringono verso il Polo',
     ['Perché sono stampate storte', 'Perché seguono il nord magnetico', 'Perché la carta è vecchia'],
@@ -407,16 +457,16 @@ export function domande(r) {
       ['il reticolo e le linee magnetiche', "L'angolo rete–magnetico"],
     ]);
     q(
-      14,
+      16,
       `Su una carta accendi solo ${righe}. Come si chiama l'angolo tra queste due famiglie di righe?`,
       giusta,
       ['La convergenza', 'La declinazione', "L'angolo rete–magnetico", "L'azimut"].filter((x) => x !== giusta),
     );
   }
 
-  // 15 · Tecniche con bussola e carta
+  // 17 · Tecniche con bussola e carta
   q(
-    15,
+    17,
     'Al bivio appoggi la bussola con il bordo lungo il sentiero sulla carta, metti le linee parallele alle righe del reticolo e giri la carta finché il rosso è nella casa. Adesso che cosa ti indica la strada?',
     'La freccia di direzione della bussola',
     ["La punta rossa dell'ago", 'Il lato alto della carta', "La parte bianca dell'ago"],
@@ -426,7 +476,7 @@ export function domande(r) {
       b = (a + 60 + 5 * r.intero(6)) % 180,
       c = (b + 50) % 180;
     q(
-      15,
+      17,
       `Sei su un sentiero dritto e misuri l'azimut della strada: ${tre(a + 180)}°. Sulla carta (niente da correggere) ci sono tre sentieri dritti. Quale può essere il tuo?`,
       `Quello che va a ${tre(a)}° (e dall'altra parte a ${tre(a + 180)}°)`,
       [
@@ -441,7 +491,7 @@ export function domande(r) {
       est = r() < 0.5,
       az = 40 + r.intero(250);
     q(
-      15,
+      17,
       `Al bivio, con la bussola lungo il sentiero e le linee parallele alle righe del reticolo, all'indice leggi ${tre(az)}°. L'angolo rete–magnetico è di ${Dg}° ${est ? 'est' : 'ovest'}. Prima di girare la carta finché il rosso è nella casa, che cosa fai?`,
       `Porto l'indice a ${tre(est ? az - Dg : az + Dg)}°`,
       [
@@ -452,7 +502,7 @@ export function domande(r) {
     );
   }
   q(
-    15,
+    17,
     "Vuoi l'azimut da A a B sulla carta, usando la bussola come goniometro. Appoggi il bordo da A a B, con la freccia di direzione verso B. E poi?",
     "Giri la ghiera finché le linee sono parallele alle righe del reticolo, con la N verso il nord della carta, e leggi all'indice",
     [
@@ -466,26 +516,26 @@ export function domande(r) {
       est = r() < 0.5,
       m = 30 + r.intero(280);
     q(
-      15,
+      17,
       `Con la bussola hai misurato l'azimut di una cima: ${tre(m)}°. L'angolo rete–magnetico è di ${Dg}° ${est ? 'est' : 'ovest'}. Che angolo tracci sulla carta, rispetto alla rete, per capire che cima è?`,
       `${tre(est ? m + Dg : m - Dg)}°`,
       [`${tre(est ? m - Dg : m + Dg)}°`, `${tre(m)}°`, `${tre(m + 180)}°`],
     );
   }
 
-  // 16 · Le coordinate
+  // 18 · Le coordinate
   {
     const az = 20 + 5 * r.intero(30),
       m = 300 + 100 * r.intero(8);
     q(
-      16,
+      18,
       `Dal campanile vedi la tua tenda a ${tre(az)}°, a ${m} m. Che coordinate polari ha la tenda, partendo dal campanile?`,
       `${tre(az)}°, ${m} m`,
       [`${tre(az + 180)}°, ${m} m`, `${m}°, ${az} m`, `${tre(az)}°, ${m * 10} m`],
     );
   }
   q(
-    16,
+    18,
     'Con le coordinate chilometriche (UTM) che cosa si legge per primo?',
     'La Est: la riga verticale, da sinistra a destra; poi la Nord',
     ['La Nord: la riga orizzontale, dal basso in alto', 'Si può leggere in tutti e due i modi', 'Il numero del foglio'],
@@ -497,7 +547,7 @@ export function domande(r) {
       dn = 1 + r.intero(9),
       sei = `${String(e % 100).padStart(2, '0')}${de} ${String(n % 100).padStart(2, '0')}${dn}`;
     q(
-      16,
+      18,
       `Il GPS dice E ${e} ${de}00 · N ${String(n).replace(/^(\d)(\d{3})$/, '$1 $2')} ${dn}00. Che coordinate a 6 cifre detti al compagno?`,
       sei,
       [
@@ -510,14 +560,14 @@ export function domande(r) {
         .slice(0, 3),
     );
   }
-  q(16, 'Mezzo grado di latitudine (0,5°) quanti primi sono?', "30 primi (30'): circa 55 km", [
+  q(18, 'Mezzo grado di latitudine (0,5°) quanti primi sono?', "30 primi (30'): circa 55 km", [
     "50 primi (50')",
     "5 primi (5')",
     '0,5 primi',
   ]);
-  // 17 · Altimetria
+  // 19 · Altimetria
   q(
-    17,
+    19,
     'Sulla carta le curve di livello sono molto vicine tra loro. Che cosa vuol dire?',
     'Che il terreno è molto ripido',
     ['Che il terreno è pianeggiante', "Che c'è un fiume", "Che c'è un sentiero"],
@@ -526,7 +576,7 @@ export function domande(r) {
     const eq = r.scegli([10, 20, 25]),
       n = 3 + r.intero(4);
     q(
-      17,
+      19,
       `L'equidistanza è di ${eq} m. Salendo da un punto all'altro attraversi ${n} curve di livello. Di quanto sei salito, più o meno?`,
       `${eq * n} m`,
       [`${n} m`, `${eq} m`, `${eq * n * 10} m`],
@@ -534,13 +584,13 @@ export function domande(r) {
   }
 
   q(
-    17,
+    19,
     'Sulla carta le curve di livello formano tante V con la punta rivolta verso monte (verso le quote più alte). Che forma del terreno è?',
     'Una valle',
     ['Una cresta', 'Una cima', 'Un colle'],
   );
   q(
-    17,
+    19,
     "Che cos'è il profilo altimetrico di un percorso?",
     'Il percorso visto di lato: in orizzontale la strada, in verticale la quota',
     [
@@ -550,8 +600,8 @@ export function domande(r) {
     ],
   );
 
-  q(17, 'Sulla carta ci sono le curve di livello. Si può sapere la quota di <b>ogni</b> punto, o solo di quelli che stanno sopra una curva?', 'Di ogni punto: tra due curve la quota si stima, con una proporzione', ['Solo dei punti sopra una curva', 'Solo delle cime con la quota scritta', 'Di nessun punto: le curve dicono solo dove è ripido']);
-  // 18 · Pendenze e distanza reale
+  q(19, 'Sulla carta ci sono le curve di livello. Si può sapere la quota di <b>ogni</b> punto, o solo di quelli che stanno sopra una curva?', 'Di ogni punto: tra due curve la quota si stima, con una proporzione', ['Solo dei punti sopra una curva', 'Solo delle cime con la quota scritta', 'Di nessun punto: le curve dicono solo dove è ripido']);
+  // 20 · Pendenze e distanza reale
   {
     const d = r.scegli([100, 200, 400]),
       pc = r.scegli([10, 15, 20, 25]),
@@ -559,25 +609,25 @@ export function domande(r) {
     const altre = [`${pc / 2}%`, `${pc * 2}%`, `${pc * 4}%`, `${dz + 5}%`]
       .filter((x, i, a) => x !== `${pc}%` && a.indexOf(x) === i)
       .slice(0, 3);
-    q(18, `Sulla carta un tratto è lungo ${d} m e sale di ${dz} m. Qual è la sua pendenza?`, `${pc}%`, altre);
+    q(20, `Sulla carta un tratto è lungo ${d} m e sale di ${dz} m. Qual è la sua pendenza?`, `${pc}%`, altre);
   }
   q(
-    18,
+    20,
     'Sulla carta un sentiero misura 400 m, ma sale e scende parecchio. Camminandolo, la strada vera è…',
     'Più lunga di 400 m',
     ['Esattamente 400 m', 'Più corta di 400 m', 'Dipende dalla scala della carta'],
   );
 
-  q(18, 'Un pendio ha una pendenza del 100%. Di quanti gradi è inclinato?', '45°', ['90°', '100°', '10°']);
+  q(20, 'Un pendio ha una pendenza del 100%. Di quanti gradi è inclinato?', '45°', ['90°', '100°', '10°']);
 
-  // 19 · Sapere sempre dove sei
+  // 21 · Sapere sempre dove sei
   {
     const dp = r.scegli([50, 60, 70]),
       p = 1.5,
       min = r.scegli([10, 15, 20]),
       m = dp * p * min;
     q(
-      19,
+      21,
       `In un minuto fai ${dp} doppi passi da 1,5 m. Dopo ${min} minuti di cammino in piano, senza soste, quanta strada hai fatto?`,
       `circa ${num(m)} m`,
       [`circa ${num(dp * min)} m`, `circa ${num(m / 10)} m`, `circa ${num(m * 2)} m`],
@@ -593,16 +643,16 @@ export function domande(r) {
       .filter((x, i, a) => x !== f(cm) && a.indexOf(x) === i)
       .slice(0, 3);
     q(
-      19,
+      21,
       `Lungo il sentiero hai fatto ${num(m)} m. La carta è in scala 1:${num(sc)}. Quanto misura quel tratto sulla carta, con il righello lungo il sentiero?`,
       f(cm),
       altre,
     );
   }
 
-  // 20 · Tecniche da esperti
+  // 22 · Tecniche da esperti
   q(
-    20,
+    22,
     "Che cos'è il punto d'attacco?",
     "Un punto grande e facile da trovare vicino alla meta, da cui fai l'ultimo tratto all'azimut",
     [
@@ -612,8 +662,8 @@ export function domande(r) {
     ],
   );
 
-  // 21 · Preparare un'uscita
-  q(21, 'In una tabella di marcia, per ogni tappa si scrivono…', 'Azimut, distanza, dislivello e tempo previsto', [
+  // 23 · Preparare un'uscita
+  q(23, 'In una tabella di marcia, per ogni tappa si scrivono…', 'Azimut, distanza, dislivello e tempo previsto', [
     'Solo il nome della tappa',
     "Solo l'ora di partenza",
     'Il numero di persone',
@@ -627,16 +677,16 @@ export function domande(r) {
       .filter((x, i, a) => x !== t && a.indexOf(x) === i)
       .slice(0, 3);
     q(
-      21,
+      23,
       `Una tappa è lunga ${km} km e sale di ${su} m. Con la regola del gioco (15 minuti ogni km, più 15 minuti ogni 100 m di salita), quanto tempo prevedi?`,
       `${t} minuti`,
       altre.map((x) => `${x} minuti`),
     );
   }
 
-  // 22 · Ritrovare il sentiero
+  // 24 · Ritrovare il sentiero
   q(
-    22,
+    24,
     'Ti accorgi di esserti perso. Qual è la prima cosa da fare?',
     'Fermarsi, stare calmi e pensare a dove si è passati',
     [
@@ -646,7 +696,7 @@ export function domande(r) {
     ],
   );
   q(
-    22,
+    24,
     "Devi raggiungere un bivio lungo un sentiero che corre davanti a te. Perché miri apposta un po' a destra del bivio?",
     'Così, arrivato sul sentiero, sai che il bivio è a sinistra',
     [
@@ -722,19 +772,20 @@ export function paginaTest(el) {
     const stato = (n) => (!s[n] ? 'nonvisto' : s[n].giuste === s[n].tot ? 'sai' : s[n].giuste ? 'ripassa' : 'scopri');
     let partenza = 1;
     while (partenza <= ultima && stato(partenza) === 'sai') partenza++;
-    const risultato = { v: 5, quando: new Date().toISOString().slice(0, 10), partenza, sezioni: s };
+    const risultato = { v: 6, quando: new Date().toISOString().slice(0, 10), partenza, sezioni: s };
     const prima = ultimoTest();
     try {
       const tutti = leggi();
       tutti.push(risultato);
       localStorage.setItem(CHIAVE, JSON.stringify(tutti.slice(-10)));
+      localStorage.removeItem(AZZERATO);
     } catch (e) {}
 
     const giocabile = (n) => sezione(n) && sezione(n).livelli.some((l) => l.gioco);
     const livello =
       partenza <= 2
         ? 'Si parte dalle basi: perfetto per i lupetti e per chi comincia.'
-        : partenza <= 13
+        : partenza <= 15
           ? 'Hai già delle basi: il tuo posto è nel percorso del reparto.'
           : 'Sai già molto: sei pronto per le sezioni del reparto avanzato e del clan.';
     const ripassa = Object.keys(s)
@@ -744,7 +795,7 @@ export function paginaTest(el) {
     const nome = (n) => `${n} · ${sezione(n).titolo}`;
     let consiglio;
     if (partenza > ultima)
-      consiglio = `<p>Hai risposto bene a tutto! Prova le <b>prove finali</b> per conquistare i distintivi, e l'<a href="#/sezione/23">Approfondimento</a> quando si sblocca.</p>`;
+      consiglio = `<p>Hai risposto bene a tutto! Prova le <b>prove finali</b> per conquistare i distintivi, e l'<a href="#/sezione/25">Approfondimento</a> quando si sblocca.</p>`;
     else if (!giocabile(partenza))
       consiglio = `<p>Ti consiglio di partire dalla sezione <b>${nome(partenza)}</b>, che è ancora in preparazione. Intanto prova le <b>prove finali</b> delle sezioni che sai già, per conquistare i distintivi.</p>`;
     else
@@ -775,8 +826,32 @@ export function paginaTest(el) {
       </ul>
       <div class="row centro-row"><button class="btn primario grande-btn" id="via">Inizia il test</button><button class="btn" id="salta">Salta il test</button></div>
       <p class="hint centro">Puoi farlo quando vuoi dal pulsante «🧪 Da dove parto?» nella pagina iniziale.</p>
+      ${
+        ultimoTest()
+          ? `<p class="centro"><button class="btn piccolo" id="azzera">🗑️ Azzera le risposte</button></p>
+      <p class="hint centro" id="azzera-nota">Cancella i risultati dei test fatti finora su questo telefono: si riparte da capo, come la prima volta, anche con la proposta del test nella pagina iniziale. I progressi dei livelli restano.</p>`
+          : ''
+      }
     </div>`;
   el.querySelector('#via').onclick = () => mostra();
+  const azzera = el.querySelector('#azzera');
+  if (azzera)
+    azzera.onclick = () => {
+      // due tocchi: il primo chiede conferma (niente finestre del browser)
+      if (!azzera.dataset.sicuro) {
+        azzera.dataset.sicuro = '1';
+        azzera.textContent = '⚠️ Sicuro? Tocca di nuovo per azzerare';
+        return;
+      }
+      try {
+        localStorage.removeItem(CHIAVE);
+        localStorage.removeItem(RIMANDATO);
+        localStorage.setItem(AZZERATO, '1');
+      } catch (e) {}
+      paginaTest(el);
+      const n = el.querySelector('.test-ingresso');
+      if (n) n.insertAdjacentHTML('afterbegin', '<div class="msg bene">✅ Risposte azzerate: il test riparte da capo.</div>');
+    };
   el.querySelector('#salta').onclick = () => {
     rimandaTest();
     location.hash = '#/';

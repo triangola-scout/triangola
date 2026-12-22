@@ -1,4 +1,4 @@
-// I tre nord delle carte vere (dalla sezione 11 in poi; spiegati nella 12).
+// I tre nord delle carte vere (dalla sezione 13 in poi; spiegati nella 12).
 // Sulle carte vere il nord è in alto e il reticolo (le righe blu, il «nord della rete») è girato di pochi gradi
 // rispetto al nord vero: è la CONVERGENZA. La bussola segna il nord magnetico: la DECLINAZIONE.
 //   C  convergenza: dov'è il nord vero ★ rispetto al nord della rete (gradi, + = est, in senso orario)
@@ -98,7 +98,7 @@ export function legendaNord({ vero = true, magnetico = true, righe = 'rete' } = 
 }
 
 // Le sezioni di base (12 e 13, prima dei tre nord): niente declinazione né convergenza, ma la cartina può essere
-// disegnata con la freccia del nord ruotata di X (come nelle sezioni 6–10). La correzione è X al posto dell'angolo
+// disegnata con la freccia del nord ruotata di X (come nelle sezioni 8–12). La correzione è X al posto dell'angolo
 // rete–magnetico: dalla carta alla bussola si toglie X, dalla bussola alla carta si aggiunge X.
 const tre = (g) => String(((Math.round(g) % 360) + 360) % 360).padStart(3, '0');
 export const nomeCorr = (base, G) => (base ? `X = ${tre(G)}°` : nomeAngolo(G));
@@ -114,7 +114,7 @@ export function notaFreccia(X, verso = 'bussola') {
   return `<p class="nota-nord">⚠️ <b>Cartina disegnata</b>: la freccia del nord è ruotata, <b>X = ${tre(X)}°</b>. ${verso === 'bussola' ? 'Dalla carta alla bussola si <b>toglie</b> X' : 'Dalla bussola alla carta si <b>aggiunge</b> X'}.</p>`;
 }
 
-// I testi dei livelli della sezione 15 riusati nelle basi (13): le parole del clan diventano quelle delle sezioni 6–10.
+// I testi dei livelli della sezione 17 riusati nelle basi (13): le parole del clan diventano quelle delle sezioni 8–12.
 // (La correzione è X, la freccia del nord ruotata; le righe sono quelle della griglia.)
 const PAROLE_BASE = [
   [/l'angolo rete–magnetico non era corretto/g, 'X non era stato tolto'],

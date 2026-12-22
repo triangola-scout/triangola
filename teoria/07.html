@@ -1,82 +1,111 @@
-<h2>Marciare all'azimut</h2>
+<h2>Il reticolo</h2>
 <p>
-  Con un azimut e una distanza si va da un punto all'altro anche senza vedere la meta: nel bosco, nella nebbia, di
-  notte. È la tecnica della <b>marcia all'azimut</b>: si cammina dritti seguendo la bussola e si contano i passi.
+  Se dici a un amico «la tenda è vicino al bosco», lui deve indovinare <em>quale</em> bosco e <em>dove</em>.
+  Per dirlo in modo preciso si disegnano sulla carta delle righe e delle colonne che la dividono in quadretti
+  tutti uguali: è il <b>reticolo</b>. Ogni quadretto ha un nome fatto da <b>una lettera e un numero</b>,
+  come nella battaglia navale.
 </p>
 
-<h3>Il doppio passo</h3>
-<p>
-  Contare tutti i passi è faticoso e si sbaglia. Si conta invece il <b>doppio passo</b>: un numero ogni volta che
-  appoggi lo <b>stesso piede</b> (per esempio il sinistro). Un doppio passo è lungo più o meno 1,5 m, ma ognuno ha il
-  suo.
+<h3>Come si legge</h3>
+<ul>
+  <li>Le <b>colonne</b> hanno le <b>lettere</b>: A, B, C… da sinistra a destra, cioè da ovest verso est.</li>
+  <li>Le <b>righe</b> hanno i <b>numeri</b>: 1, 2, 3… dal <b>basso</b> verso l'alto, cioè da sud verso nord.</li>
+  <li>Il nome di un quadretto si dice <b>prima con la lettera, poi con il numero</b>: F4, mai 4F.</li>
+</ul>
+
+<figure class="larga">
+  <img src="assets/teoria/reticolo-esempio.svg" alt="Una carta divisa in quadretti, con le lettere sopra e sotto e i numeri ai lati. La cascina è nel quadretto colorato, F4." />
+  <figcaption>La cascina 🏡 è nella colonna F e nella riga 4: è in <b>F4</b>. La fontana ⛲ è in C1, il castello 🏰 in E2.</figcaption>
+</figure>
+
+<div class="ricorda">
+  <b>Prima entri in casa, poi sali le scale.</b> Prima vai verso destra fino alla lettera (entri in casa),
+  poi sali fino al numero (le scale). Così non sbagli mai l'ordine.
+</div>
+
+<p class="hint">
+  Nella battaglia navale i numeri vanno spesso dall'alto in basso. Sulle carte topografiche invece crescono andando
+  verso nord, cioè verso l'alto: è la stessa regola delle coordinate vere che troverai nell'Approfondimento (<a href="#/sezione/25">sezione 25</a>).
 </p>
-<div class="ricorda">
-  <b>Misura il tuo doppio passo:</b> cammina normalmente per 100 m in piano e conta i doppi passi. Se sono 66, il tuo
-  doppio passo è 100 ÷ 66 = <b>1,5 m</b>. Poi: doppi passi = metri ÷ doppio passo, e metri = doppi passi × doppio passo.
-</div>
-<p class="hint">In salita, sull'erba alta o con lo zaino pesante il passo si accorcia; in discesa spesso si allunga.</p>
-<div class="ricorda">
-  <b>Per essere ancora più preciso:</b> misura il tuo doppio passo su <b>terreni diversi</b> (prato, bosco, sentiero
-  sassoso) e su <b>pendenze diverse</b> (in piano, in salita, in discesa). Poi, mentre cammini, usa il valore adatto al
-  terreno in cui ti trovi.
-</div>
 
-<h3>Camminare dritti</h3>
-<ol>
-  <li>Metti l'azimut sulla ghiera e girati finché il rosso è nella casa.</li>
-  <li>Guarda lontano nella direzione della freccia di direzione e scegli un <b>punto di mira</b>: un albero, un masso.</li>
-  <li>Raggiungi il punto di mira contando i doppi passi, poi ricontrolla la bussola e scegline un altro.</li>
-</ol>
-<p>Così non devi tenere gli occhi sulla bussola mentre cammini, e non ti sposti di lato senza accorgertene.</p>
+<h3>Muoversi sul reticolo</h3>
+<p>Ogni passo verso un punto cardinale cambia la lettera o il numero di uno:</p>
+<ul>
+  <li>verso <b>nord</b> il numero cresce: da C3 vai in C4;</li>
+  <li>verso <b>sud</b> il numero cala: da C3 vai in C2;</li>
+  <li>verso <b>est</b> la lettera va avanti: da C3 vai in D3;</li>
+  <li>verso <b>ovest</b> la lettera torna indietro: da C3 vai in B3.</li>
+</ul>
 
-<h3>Aggirare un ostacolo: il metodo dei 90°</h3>
-<p>Se in mezzo c'è un lago o una parete, non si va dritti, ma non si perde la rotta:</p>
 <figure>
-  <svg viewBox="0 0 240 150" role="img" aria-label="Il metodo dei 90 gradi per aggirare un lago">
-    <g font-family="system-ui, sans-serif">
-      <ellipse cx="120" cy="80" rx="42" ry="26" fill="#a9d6f0" stroke="#1f78c8" />
-      <line x1="20" y1="80" x2="220" y2="80" stroke="#26241f" stroke-dasharray="4 4" />
-      <polyline points="20,80 70,80 70,130 170,130 170,80 220,80" fill="none" stroke="#c9581f" stroke-width="3" stroke-linejoin="round" />
-      <circle cx="20" cy="80" r="5" fill="#1f6fb3" /><text x="226" y="86" font-size="16">🚩</text>
-      <text x="74" y="108" font-size="10" fill="#c9581f">1 · 90° a destra</text>
-      <text x="96" y="144" font-size="10" fill="#c9581f">2 · l'azimut di prima</text>
-      <text x="174" y="108" font-size="10" fill="#c9581f">3 · 90° a sinistra</text>
+  <svg viewBox="0 0 220 220" role="img" aria-label="I quadretti intorno a C3 con le loro direzioni">
+    <g font-family="system-ui, sans-serif" text-anchor="middle">
+      <rect x="20" y="20" width="180" height="180" fill="#eef5e0" stroke="#26241f" stroke-width="1.5" />
+      <line x1="80" y1="20" x2="80" y2="200" stroke="#26241f" stroke-opacity=".45" />
+      <line x1="140" y1="20" x2="140" y2="200" stroke="#26241f" stroke-opacity=".45" />
+      <line x1="20" y1="80" x2="200" y2="80" stroke="#26241f" stroke-opacity=".45" />
+      <line x1="20" y1="140" x2="200" y2="140" stroke="#26241f" stroke-opacity=".45" />
+      <rect x="82" y="82" width="56" height="56" rx="4" fill="#ffb300" fill-opacity=".35" stroke="#ffb300" stroke-width="3" />
+      <text x="110" y="116" font-size="17" font-weight="700" fill="#26241f">C3</text>
+      <text x="50" y="50" font-size="10" fill="#6d6a5f">NO</text><text x="50" y="66" font-size="14" font-weight="700" fill="#26241f">B4</text>
+      <text x="110" y="50" font-size="10" fill="#c62828">N</text><text x="110" y="66" font-size="14" font-weight="700" fill="#26241f">C4</text>
+      <text x="170" y="50" font-size="10" fill="#6d6a5f">NE</text><text x="170" y="66" font-size="14" font-weight="700" fill="#26241f">D4</text>
+      <text x="50" y="106" font-size="10" fill="#6d6a5f">O</text><text x="50" y="122" font-size="14" font-weight="700" fill="#26241f">B3</text>
+      <text x="170" y="106" font-size="10" fill="#6d6a5f">E</text><text x="170" y="122" font-size="14" font-weight="700" fill="#26241f">D3</text>
+      <text x="50" y="166" font-size="10" fill="#6d6a5f">SO</text><text x="50" y="182" font-size="14" font-weight="700" fill="#26241f">B2</text>
+      <text x="110" y="166" font-size="10" fill="#6d6a5f">S</text><text x="110" y="182" font-size="14" font-weight="700" fill="#26241f">C2</text>
+      <text x="170" y="166" font-size="10" fill="#6d6a5f">SE</text><text x="170" y="182" font-size="14" font-weight="700" fill="#26241f">D2</text>
     </g>
   </svg>
-  <figcaption>Si scansa il lago con tre tratti ad angolo retto e si torna sulla linea dritta. Qui si gira prima a
-    destra; se a destra non c'è spazio si fa lo stesso a sinistra, al contrario.</figcaption>
+  <figcaption>I quadretti intorno a C3, con la direzione in cui si trovano.</figcaption>
 </figure>
-<ol>
-  <li>Quando arrivi all'ostacolo, gira di <b>90° dalla parte dove c'è spazio</b>, o dove l'ostacolo finisce prima:
-    a destra è azimut + 90, a sinistra è azimut − 90. Cammina finché puoi passare, e conta i passi!</li>
-  <li>Riprendi l'<b>azimut di prima</b> e supera l'ostacolo. Questi passi contano per la distanza. Se l'ostacolo è
-    più lungo di quanto pensavi e ci sbatti ancora, fai altri passi di lato (e contali insieme ai primi).</li>
-  <li>Gira di <b>90° dalla parte opposta</b> (se prima eri andato a destra, ora vai a sinistra, e al contrario) e
-    rifai <b>gli stessi passi</b> del punto 1: sei di nuovo sulla linea.</li>
-  <li>Riprendi l'azimut di prima e finisci la distanza che mancava.</li>
-</ol>
 
-<h3>Tornare indietro: il bianco nella casa</h3>
+<div class="ricorda"><b>Lettera che va avanti = est. Numero che cresce = nord.</b></div>
+
+<h3>Dal reticolo alla bussola</h3>
 <p>
-  Per tornare da dove sei venuto non serve fare conti: lascia la ghiera com'era e girati finché è la parte
-  <b>bianca</b> dell'ago a entrare nella casa. Ora la freccia di direzione punta indietro, verso la partenza.
+  Il reticolo e la bussola parlano la stessa lingua. Se due quadretti sono nella stessa colonna, uno è a nord o a sud
+  dell'altro; se sono nella stessa riga, a est o a ovest. Se ti sposti di <b>tanti quadretti a destra quanti in su</b>,
+  vai in diagonale, verso nord-est.
 </p>
-<div class="ricorda">
-  <b>Il bianco nella casa = tornare indietro.</b> Nella <a href="#/sezione/8">sezione 8</a> vedrai che questa direzione ha anche un nome e un
-  numero: il reciproco.
-</div>
+<table>
+  <thead><tr><th>Direzione</th><th>Azimut</th><th>Lettera</th><th>Numero</th></tr></thead>
+  <tbody>
+    <tr><td>Nord (N)</td><td>000°</td><td>uguale</td><td>cresce</td></tr>
+    <tr><td>Nord-est (NE)</td><td>045°</td><td>avanti</td><td>cresce</td></tr>
+    <tr><td>Est (E)</td><td>090°</td><td>avanti</td><td>uguale</td></tr>
+    <tr><td>Sud-est (SE)</td><td>135°</td><td>avanti</td><td>cala</td></tr>
+    <tr><td>Sud (S)</td><td>180°</td><td>uguale</td><td>cala</td></tr>
+    <tr><td>Sud-ovest (SO)</td><td>225°</td><td>indietro</td><td>cala</td></tr>
+    <tr><td>Ovest (O)</td><td>270°</td><td>indietro</td><td>uguale</td></tr>
+    <tr><td>Nord-ovest (NO)</td><td>315°</td><td>indietro</td><td>cresce</td></tr>
+  </tbody>
+</table>
+<p>
+  <b>Esempio.</b> Dalla fontana in B2 al rifugio in E5: la lettera va avanti di 3 (B → E) e il numero cresce di 3
+  (2 → 5). Tanti a destra quanti in su: il rifugio è a <b>nord-est</b>, con un azimut di <b>045°</b>.
+</p>
+<p>
+  E al contrario: parti da C3 e cammini per 3 quadretti con azimut 090°, cioè verso est. La lettera va avanti di 3
+  (C → F) e il numero resta uguale: arrivi in <b>F3</b>.
+</p>
+
+<h3>Più preciso di un quadretto</h3>
+<p>
+  Un quadretto può essere grande: sulle carte vere spesso è un chilometro per un chilometro. Per essere più precisi
+  si può aggiungere un pezzetto: «la tenda è in C3, nell'angolo nord-est». Le coordinate vere, che vedrai
+  nell'Approfondimento, fanno la stessa cosa con numeri più lunghi.
+</p>
 
 <h3>Nel gioco</h3>
 <p>
-  L'esploratore conosce la lunghezza del suo doppio passo (scritta sullo schermo). Il navigatore detta l'azimut e
-  i <b>metri</b>; l'esploratore li trasforma in doppi passi e li scrive. Se sbatte contro un ostacolo si ferma, e il
-  telefono gli dice quanti metri ha fatto. Sotto la bussola, <b>👀 Davanti a te</b> dice che cosa c'è nella direzione
-  in cui guarda, fino a un centinaio di metri: un ostacolo <i>proprio davanti</i>, <i>vicino</i>, <i>più avanti</i>,
-  oppure <i>libero</i>. Gli ostacoli più lontani non si vedono, come sul campo vero.
+  Le carte di questa sezione hanno un fiume con due ponti, un lago, dei boschi e delle pareti di roccia.
+  Acqua e roccia non si attraversano: per passare il fiume bisogna trovare un ponte. Per dire un quadretto usi i
+  tasti: prima la lettera, poi il numero, proprio come si dice a voce.
 </p>
 
 <div class="ricorda">
-  <b>Per i capi: fuori, con la bussola vera.</b> Segnate a terra un tratto di 50 o 100 m e fate misurare a tutti il
-  proprio doppio passo. Poi un percorso a triangolo: tre tratti con azimut e passi, che riportano al punto di
-  partenza. Chi torna più vicino al via?
+  <b>Per i capi: fuori, con la carta vera.</b> Disegnate il reticolo sulla pianta del campo o della sede, con le
+  lettere in basso e i numeri a sinistra, e nascondete degli oggetti da ritrovare dando solo le coordinate.
+  La battaglia topografica si può giocare anche su un grande foglio, con le tende vere o con dei sassi.
 </div>

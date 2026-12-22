@@ -1,47 +1,62 @@
-<h2>Missione completa</h2>
+<h2>Dove sono? La triangolazione</h2>
 <p>
-  Hai tutti gli attrezzi: azimut, carta, reticolo, freccia del nord, doppio passo, triangolazione. In questa sezione
-  li usi tutti insieme, come in una vera uscita. Qui sotto c'è una missione raccontata passo per passo.
+  Sei sul terreno, hai la carta, ma non sai in che punto ti trovi. Se vedi almeno due o tre punti di riferimento che
+  sono anche sulla carta (un campanile, una torre, un'antenna), con la bussola puoi trovare la tua posizione.
+  Si chiama <b>intersezione inversa</b>, o triangolazione.
 </p>
 
-<h3>Le carte hanno una scala</h3>
+<h3>Il reciproco</h3>
 <p>
-  Sulle carte vere la distanza non è scritta in metri: c'è la <b>scala</b>. Il goniometro del navigatore, in questa
-  sezione, misura in <b>centimetri sulla carta</b>, e i metri vanno calcolati.
+  Nella <a href="#/sezione/9">sezione 9</a> hai imparato a tornare indietro con il bianco nella casa. Detto con i numeri, quella direzione è
+  il <b>reciproco</b>: l'azimut opposto, girato di 180°.
 </p>
 <div class="ricorda">
-  <b>Scala 1:10 000</b> → 1 cm sulla carta = 10 000 cm = <b>100 m</b>.<br>
-  <b>Scala 1:5 000</b> → 1 cm = 50 m. <b>Scala 1:20 000</b> → 1 cm = 200 m.<br>
-  Trucco: togli due zeri al numero della scala e hai i metri per centimetro.
+  <b>Reciproco:</b> se l'azimut è <b>meno di 180°</b>, aggiungi 180. Se è <b>180° o più</b>, togli 180.<br>
+  070° → 250°. 300° → 120°. Il reciproco del reciproco è l'azimut di partenza.
 </div>
+<p>
+  Perché serve? Se tu vedi la torre con azimut 070°, allora <b>la torre vede te</b> con azimut 250°. Sulla carta tu
+  non sai dove sei, ma sai dov'è la torre: dalla torre tracci la retta a 250°, e tu sei da qualche parte su quella retta.
+</p>
 
-<h3>Una missione, passo per passo</h3>
+<h3>Trovare la propria posizione</h3>
 <ol>
-  <li><b>Dove sono?</b> Il navigatore non sa dove si trova l'esploratore. L'esploratore rileva l'azimut del campanile
-    (062°) e della torre (151°). Il navigatore calcola i reciproci (242° e 331°), aggiunge X (la freccia è a 020°:
-    262° e 351°) e traccia le rette dai due punti. Si incrociano in D4: l'esploratore è lì.</li>
-  <li><b>Dove vado?</b> Il navigatore misura dalla posizione dell'esploratore alla bandiera: angolo sulla griglia
-    105°, 3,2 cm su una carta 1:10 000. Toglie X: 105 − 20 = <b>085°</b>. Calcola i metri: 3,2 × 100 = <b>320 m</b>.</li>
-  <li><b>C'è un ostacolo?</b> Sulla linea c'è un lago. Il navigatore spezza il percorso in due tratti, o lascia
-    all'esploratore il metodo dei 90°.</li>
-  <li><b>Cammina!</b> L'esploratore ha un doppio passo di 1,5 m: 320 m sono circa <b>213 doppi passi</b>. Mette 085°
-    sulla ghiera, si gira finché il rosso è nella casa e conta.</li>
-  <li><b>Controlla.</b> Dopo ogni tratto l'esploratore dice cosa vede; se sbatte, dice dopo quanti metri. Il
-    navigatore aggiorna 🧒 sulla carta e detta il tratto successivo.</li>
+  <li>Scegli due o tre punti di riferimento che vedi e che trovi sulla carta. Meglio se sono <b>lontani tra loro
+  come direzione</b>: almeno 60° di differenza, così le rette si incrociano bene.</li>
+  <li>Rileva con la bussola l'azimut di ognuno, con tre cifre.</li>
+  <li>Calcola il reciproco di ogni azimut. Se la griglia della carta è ruotata, aggiungi X (<a href="#/sezione/8">sezione 8</a>).</li>
+  <li>Da ogni punto di riferimento traccia sulla carta la retta con quell'angolo.</li>
+  <li>Dove le rette si incrociano, lì sei tu.</li>
 </ol>
+<figure>
+  <svg viewBox="0 0 220 180" role="img" aria-label="Tre rette tracciate dai punti di riferimento si incrociano formando un piccolo triangolo">
+    <g font-family="system-ui, sans-serif">
+      <rect x="2" y="2" width="216" height="176" fill="#f6f1e3" stroke="#26241f" />
+      <line x1="30" y1="30" x2="150" y2="140" stroke="#c62828" stroke-width="2" />
+      <line x1="195" y1="35" x2="95" y2="140" stroke="#1f6fb3" stroke-width="2" />
+      <line x1="20" y1="120" x2="200" y2="103" stroke="#2e7d32" stroke-width="2" />
+      <polygon points="117,110 131,112 124,103" fill="#ffb300" fill-opacity=".6" stroke="#26241f" stroke-width=".8" />
+      <text x="22" y="30" font-size="18">⛪</text><text x="186" y="34" font-size="18">🗼</text><text x="10" y="128" font-size="18">📡</text>
+      <text x="136" y="96" font-size="10" fill="#26241f">triangolo d'errore</text>
+    </g>
+  </svg>
+  <figcaption>Le tre rette quasi mai si incrociano in un punto solo: formano un piccolo triangolo. Tu sei lì dentro.</figcaption>
+</figure>
+<p>
+  Il <b>triangolo d'errore</b> nasce dai piccoli sbagli di ogni misura. Se è piccolo, le misure sono buone e ti metti
+  al suo centro. Se è grande, rifai il rilevamento: probabilmente una delle misure è sbagliata.
+</p>
 
 <h3>Nel gioco</h3>
 <p>
-  Le tre missioni usano tutto questo: partenza sconosciuta, cartina disegnata con la freccia del nord ruotata, carta con la scala e doppi
-  passi. La missione lunga ha partenza e bandiera più lontane e più ostacoli. La prova finale si fa <b>entro 30
-  minuti</b> e con al massimo 2 urti: l'esploratore vede il tempo che passa.
-</p>
-<p class="hint">
-  Ricorda: la freccia indica il <b>nord vero</b>. Le cartine così girate sono disegni (schizzi, mappe turistiche,
-  pannelli); dalla <a href="#/sezione/11">sezione 11</a> in poi le carte sono come quelle vere, con il nord in alto.
+  Nelle missioni di questa sezione il navigatore non sa da dove parte l'esploratore. L'esploratore rileva gli
+  azimut dei punti alti che vede e li detta. Il navigatore usa <b>✏️ Traccia una retta</b>: tocca il punto di
+  riferimento, scrive l'angolo sulla griglia (reciproco + X) e la retta compare. Poi segna 🧒 dove si incrociano e
+  guida l'esploratore alla bandiera.
 </p>
 
 <div class="ricorda">
-  <b>Per i capi.</b> È la fine del percorso del reparto: una buona occasione per un'uscita vera a coppie, con una
-  carta del vostro territorio, due o tre tappe e una bandiera nascosta.
+  <b>Per i capi: fuori, con la carta vera.</b> Da un punto panoramico che conoscete, fate rilevare tre punti
+  ben visibili che sono anche sulla carta e tracciare le rette a matita. Poi confrontate: di quanti metri è grande il
+  triangolo d'errore di ognuno?
 </div>
