@@ -10,7 +10,7 @@
 // Se si sbaglia, la risposta dice dove: bussola non sulla meta, linee storte o N in basso, correzione, scelta sul posto.
 
 import { casuale } from '../motore/caso.js';
-import { scenaConBussola, scarto, lenteSvg } from '../motore/bussola.js';
+import { scenaConBussola, scarto, lenteSvg, lenteConScritta, rigaLuce, segnaDritta, collegaLuce } from '../motore/bussola.js';
 import { eseguiQuiz } from '../motore/quiz.js';
 import { prepara, scena, nordDomanda, nordBase } from './15-perno.js';
 import { notaNord, nomeAngolo, legendaNord } from '../motore/nord.js';
@@ -39,13 +39,14 @@ function domanda(r, i, base = false) {
       const rispondi = (ok, t) => rispondi0(ok, perBase(base, t));
       // fase 1: il navigatore, sulla carta
       corpo.innerHTML = `${base ? notaFreccia(nb.X, 'bussola') : modo ? notaNord(modo, C, Dd) : ''}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
-        <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
+        <div class="lungo-sotto">${lenteConScritta()}
         <div class="orienta-comandi">
           <div><b>Ghiera</b> ${[-10, -1, 1, 10].map((p) => `<button class="btn piccolo" data-g="${p}" aria-label="Ghiera ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
           <div><b>Bussola sul perno</b> ${[-45, -10, -1, 1, 10, 45].map((p) => `<button class="btn piccolo" data-b="${p}" aria-label="Bussola ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
           <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
         </div></div>
         <div class="lente-box" aria-hidden="true"></div>
+        ${rigaLuce()}
         <p class="centro"><button class="btn primario" id="sulPosto">🏞️ Vai sul posto</button></p>
         <p class="hint centro avviso-terreno" aria-live="polite"></p>`;
       const box = corpo.querySelector('.perno-box'), appoggia = corpo.querySelector('#appoggia');
@@ -53,6 +54,7 @@ function domanda(r, i, base = false) {
         const sc = scena(st);
         box.innerHTML = sc.svg;
         corpo.querySelector('.lente-lungo').innerHTML = sc.lente;
+        segnaDritta(corpo, sc.dritta);
         corpo.querySelector('.lente-box').innerHTML = lenteSvg(st.g);
         appoggia.textContent = st.su ? '↩︎ Togli la bussola' : '📌 Appoggia la bussola';
         appoggia.classList.toggle('primario', !st.su);
@@ -61,6 +63,7 @@ function domanda(r, i, base = false) {
       corpo.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.g)); disegna(); }));
       corpo.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { st.B = norm(st.B + Number(b.dataset.b)); disegna(); }));
       appoggia.onclick = () => { st.su = !st.su; disegna(); };
+      collegaLuce(corpo, disegna);
       disegna();
       if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.terreno = { st, D, mag, fase: 1 };
       corpo.querySelector('#sulPosto').onclick = () => {

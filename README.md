@@ -22,7 +22,7 @@ Il percorso è diviso in **22 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.19.0**.
+Versione **0.19.1**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -47,6 +47,10 @@ Versione **0.19.0**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.19.1
+
+- **La bussola dritta si illumina**: negli esercizi con la bussola appoggiata sulla carta (orienta la carta con la bussola nella sezione 6; traccia l'azimut, che cima è quella?, dalla carta al terreno, la bussola lungo il sentiero nelle sezioni 13 e 15), quando le linee meridiane della capsula sono **esattamente** parallele alle righe della carta, con la N della ghiera verso l'alto, le linee diventano verdi, la lente rotonda si illumina e sotto compare in piccolo «✓ dritta». Non aggancia niente e non dice se l'azimut è giusto; si spegne con «💡 Illumina la bussola quando è dritta».
 
 ### Novità della 0.19.0
 

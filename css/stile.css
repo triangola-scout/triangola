@@ -2152,6 +2152,36 @@ pre.codice {
   border-radius: 6px;
   padding: 0 5px;
 }
+/* la luce «dritta»: la lente rotonda con la scritta piccola sotto */
+.lente-col {
+  flex: none;
+  width: 38%;
+  max-width: 220px;
+}
+.lente-col .lente-lungo {
+  width: 100%;
+  max-width: none;
+}
+.lente-lungo {
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lente-lungo.dritta {
+  border-color: #2e9d4a;
+  box-shadow: 0 0 0 3px #2e9d4a55, 0 0 16px #2e9d4acc;
+}
+.scritta-dritta {
+  min-height: 1.2em;
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2e7d32;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lente-lungo {
+    transition: none;
+  }
+}
 .lente-vuota {
   display: flex;
   align-items: center;

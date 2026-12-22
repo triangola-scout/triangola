@@ -20,7 +20,7 @@
 
 import { casuale } from '../motore/caso.js';
 import { creaTerritorio, cartaSvg } from '../motore/carta.js';
-import { bussolaSvg, scarto, lenteSvg } from '../motore/bussola.js';
+import { bussolaSvg, scarto, lenteSvg, dritta, VERDE_DRITTA, lenteConScritta, rigaLuce, segnaDritta, collegaLuce } from '../motore/bussola.js';
 import { eseguiQuiz } from '../motore/quiz.js';
 import { convergenza, declinazione, notaNord, legendaNord, nomeAngolo, nomeCorr, perBase, notaFreccia, xBase } from '../motore/nord.js';
 
@@ -59,6 +59,8 @@ export function prepara(r) {
 // la scena: la carta, i meridiani, le lettere, il perno e la bussola girata di B intorno al perno
 export function scena(st, { finale = false } = {}) {
   const { terr, perno, mete, g, B, su } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
+  // dritta: la N della ghiera (B − g) verso l'alto della carta (0°), esattamente
+  const ok = !!su && !finale && dritta(B - g, 0);
   let carta = cartaSvg(terr, { scala: 25000 }).replace(/<\/svg>$/, '');
   // nelle basi (sezione 13) la cartina può essere disegnata con la freccia del nord ruotata di st.R
   if (st.R) carta = carta.replace('<g transform="translate(95 6)">', `<g transform="translate(95 6) rotate(${st.R})">`);
@@ -67,7 +69,7 @@ export function scena(st, { finale = false } = {}) {
   // il bordo della linea di direzione che continua sulla carta (la riga a matita), e la bussola: solo se è appoggiata
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#c9581f" stroke-width=".6" stroke-dasharray="2 1.4"/></g>`;
   // la bussola: il perno (in fondo alla linea di direzione) sta sul luogo dove sei
-  const bus = bussolaSvg({ ago: rel(st.nordVero - B), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' }, trasparente: true }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const bus = bussolaSvg({ ago: rel(st.nordVero - B), ghiera: g, gradi: true, colori: { meridiane: ok ? VERDE_DRITTA : '#1f78c8' }, trasparente: true }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   if (su) carta += `<g transform="translate(${f(P.x)} ${f(P.y)}) rotate(${f(B)}) scale(${S}) translate(0 ${-PERNO_Y})">${bus}</g>`;
   // le lettere sopra la bussola, così non le copre mai
   let sopra = '';
@@ -79,13 +81,13 @@ export function scena(st, { finale = false } = {}) {
   carta += `<circle cx="${f(P.x)}" cy="${f(P.y)}" r="1.3" fill="#26241f" stroke="#fff" stroke-width=".4"/><text x="${f(P.x)}" y="${f(P.y - 2)}" font-size="4" text-anchor="middle">📌</text>`;
   const svg = carta + '</svg>';
   // la bussola in mano (non ancora appoggiata): nella lente, dritta, per impostare l'indice
-  if (!su) return { svg, lente: bussolaSvg({ ago: rel(st.nordVero), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/viewBox="[^"]*"/, 'viewBox="-68 -43 136 136"') };
+  if (!su) return { svg, dritta: false, lente: bussolaSvg({ ago: rel(st.nordVero), ghiera: g, gradi: true, colori: { meridiane: '#1f78c8' } }).replace(/viewBox="[^"]*"/, 'viewBox="-68 -43 136 136"') };
   // la lente: la capsula ingrandita, con la bussola dritta (così si legge l'indice e si vedono le linee e i meridiani)
   const rad = (B * Math.PI) / 180, d = (25 - PERNO_Y) * S; // il centro della capsula, lungo la linea di direzione
   const cx = P.x - d * Math.sin(rad), cy = P.y + d * Math.cos(rad);
   const dentro = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   const lente = `<svg viewBox="-14 -14 28 28" aria-hidden="true"><g transform="rotate(${f(-B)}) translate(${f(-cx)} ${f(-cy)})">${dentro}</g></svg>`;
-  return { svg, lente };
+  return { svg, lente, dritta: ok };
 }
 
 // La carta con la bussola sul perno: la usano «Traccia l'azimut sulla carta» e «Che cima è quella?».
@@ -95,7 +97,7 @@ export function scena(st, { finale = false } = {}) {
 export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghieraSbagliata = null, nota = '', base = false }) {
   const m = st.meta, nomeD = nomeCorr(base, D);
     corpo.innerHTML = `${nota}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
-      <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
+      <div class="lungo-sotto">${lenteConScritta()}
       <div class="orienta-comandi">
         <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟳</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟳</button></div>
         <div><b>Bussola sul perno</b> <button class="btn piccolo" data-b="-45" aria-label="Bussola meno 45 gradi">⟲ 45°</button><button class="btn piccolo" data-b="-10" aria-label="Bussola meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-b="-1" aria-label="Bussola meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-b="1" aria-label="Bussola più 1 grado">1° ⟳</button><button class="btn piccolo" data-b="10" aria-label="Bussola più 10 gradi">10° ⟳</button><button class="btn piccolo" data-b="45" aria-label="Bussola più 45 gradi">45° ⟳</button></div>
@@ -103,9 +105,10 @@ export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghier
       </div></div>
       <div class="lente-box" aria-hidden="true"></div>
       <p class="centro">Arrivi a: ${st.mete.map((x) => `<button class="btn" data-m="${x.lettera}">${x.lettera}</button>`).join(' ')}</p>
+      ${rigaLuce()}
       <p class="hint centro">La 🔍 lente rotonda ingrandisce la capsula, con la bussola dritta; quella lunga è sopra l'indice e fa leggere il grado esatto della ghiera.</p>`;
     const box = corpo.querySelector('.perno-box'), lenteBox = corpo.querySelector('.lente-lungo');
-    const mostra = (sc) => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; };
+    const mostra = (sc) => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; segnaDritta(corpo, sc.dritta); };
     const appoggia = corpo.querySelector('#appoggia');
     const disegna = () => {
       mostra(scena(st));
@@ -115,6 +118,7 @@ export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghier
       corpo.querySelectorAll('[data-b]').forEach((x) => (x.disabled = !st.su));
     };
     appoggia.onclick = () => { st.su = !st.su; disegna(); };
+    collegaLuce(corpo, disegna);
     corpo.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => { st.g = norm(st.g + Number(b.dataset.g)); disegna(); }));
     corpo.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { st.B = norm(st.B + Number(b.dataset.b)); disegna(); }));
     disegna();

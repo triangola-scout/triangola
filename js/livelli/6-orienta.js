@@ -15,7 +15,7 @@
 
 import {casuale} from "../motore/caso.js";
 import {norm} from "../motore/direzioni.js";
-import {bussolaSvg, scarto} from "../motore/bussola.js";
+import {bussolaSvg, scarto, dritta, VERDE_DRITTA, rigaLuce, segnaDritta, collegaLuce} from "../motore/bussola.js";
 import {eseguiQuiz} from "../motore/quiz.js";
 
 const TOLLERANZA = 4;
@@ -41,6 +41,8 @@ function cartaSvg(X, r){
 function scena(stato, mostraNord = false){
   const {R, X, b, nord, g, simboli} = stato;
   const B = R + b;   // dove guarda la freccia di direzione della bussola, sullo schermo
+  // dritta: la N della ghiera (R + b − g) esattamente verso il nord della carta (R + X)
+  const ok = !mostraNord && dritta(b - g, X);
   let s = `<svg viewBox="-200 -200 400 400" class="orienta-svg" role="img" aria-label="La carta sul tavolo con la bussola appoggiata sopra">`;
   s += `<rect x="-200" y="-200" width="400" height="400" fill="#c8a679"/>`;
   for (let y = -190; y < 200; y += 28) s += `<line x1="-200" y1="${y}" x2="200" y2="${y + 6}" stroke="#a8865a" stroke-opacity=".35"/>`;
@@ -48,10 +50,10 @@ function scena(stato, mostraNord = false){
   // la bussola: basetta 144 × 222 (viewBox -72 -114), centro della capsula a y = 25
   const k = .78;
   s += `<g transform="rotate(${f(B)}) translate(0 ${f(-25 * k)})"><svg x="${f(-72 * k)}" y="${f(-114 * k)}" width="${f(144 * k)}" height="${f(222 * k)}" viewBox="-72 -114 144 222" overflow="visible">`;
-  s += bussolaSvg({ago: norm(nord - B), ghiera: g, gradi: true, colori: {meridiane: BLU}, trasparente: true}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  s += bussolaSvg({ago: norm(nord - B), ghiera: g, gradi: true, colori: {meridiane: ok ? VERDE_DRITTA : BLU}, trasparente: true}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
   s += `</svg></g>`;
   if (mostraNord) s += `<g transform="rotate(${f(nord)})"><line x1="0" y1="185" x2="0" y2="-170" stroke="#d32f2f" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/><polygon points="0,-192 10,-170 -10,-170" fill="#d32f2f"/></g>`;
-  return s + `</svg>`;
+  return {svg: s + `</svg>`, dritta: ok};
 }
 
 const domanda = (r, i) => {
@@ -72,14 +74,17 @@ const domanda = (r, i) => {
       ? "Orienta la carta con la bussola. <b>1.</b> Gira la <b>ghiera</b> finché le linee meridiane della bussola sono parallele ai <b>meridiani blu</b> della carta, con la N della ghiera verso il nord della carta. <b>2.</b> Gira tutta la <b>carta</b>, con la bussola sopra, finché l'ago rosso entra nella casa."
       : `Orienta la carta con la bussola.${X ? " Attento: su questa carta il nord <b>non</b> è verso il lato alto. Segui i meridiani blu e la freccia del nord, non i bordi!" : ""}`,
     disegna(corpo, rispondi){
-      corpo.innerHTML = `<div class="orienta-box"></div>
+      corpo.innerHTML = `<div class="orienta-box"></div><p class="scritta-dritta" aria-live="polite"></p>
         <div class="orienta-comandi">
           <div><span>1 · Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a sinistra" : "a destra"} di ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
           <div><span>2 · Carta</span>${[-45, -10, -1, 1, 10, 45].map(p => `<button class="btn piccolo" data-carta="${p}" aria-label="Gira la carta ${p < 0 ? "a sinistra" : "a destra"} di ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
         </div>
-        <p class="centro"><button class="btn primario" id="orientata">✓ La carta è orientata</button></p>`;
+        <p class="centro"><button class="btn primario" id="orientata">✓ La carta è orientata</button></p>
+        ${rigaLuce()}`;
       const box = corpo.querySelector(".orienta-box");
-      const disegna = (nord = false) => { box.innerHTML = scena(stato, nord); };
+      const disegna = (nord = false) => { const sc = scena(stato, nord); box.innerHTML = sc.svg; segnaDritta(corpo, sc.dritta); };
+      collegaLuce(corpo, () => disegna());
+      if (window.__TRIANGOLA_TEST) window.__TRIANGOLA_TEST.orienta = {stato, disegna};
       // la ghiera gira sulla bussola: la N della ghiera va dalla parte opposta alla lettura
       corpo.querySelectorAll("[data-ghiera]").forEach(el => el.onclick = () => { stato.g = norm(stato.g + Number(el.dataset.ghiera)); disegna(); });
       corpo.querySelectorAll("[data-carta]").forEach(el => el.onclick = () => { stato.R = norm(stato.R + Number(el.dataset.carta)); disegna(); });
