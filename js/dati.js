@@ -136,10 +136,10 @@ export const SEZIONI = [
     livelli: [
       { id: '6.a1', tipo: 'allenamento', titolo: 'Riconosci i simboli', durata: 5, gioco: '6-simboli' },
       { id: '6.a3', tipo: 'allenamento', titolo: 'I punti cardinali sulla carta', durata: 5, gioco: '6-cardinali' },
-      { id: '6.a2', tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '6-scala' },
-      { id: '6.m1', tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '6-dettato' },
+      { id: '6.a2', calcoli: true, tipo: 'allenamento', titolo: 'Misura con la scala', durata: 10, gioco: '6-scala' },
+      { id: '6.m1', calcoli: true, tipo: 'missione', titolo: 'Dettato di carta', durata: 10, coppia: true, gioco: '6-dettato' },
       {
-        id: '6.p',
+        id: '6.p', calcoli: true,
         tipo: 'prova',
         titolo: 'Dettato con scala variabile',
         durata: 15,
@@ -173,7 +173,7 @@ export const SEZIONI = [
     teoria: '08.html',
     livelli: [
       {
-        id: '8.a1',
+        id: '8.a1', calcoli: true,
         tipo: 'allenamento',
         titolo: "Leggi la freccia e correggi l'angolo",
         durata: 5,
@@ -215,9 +215,9 @@ export const SEZIONI = [
     prima: [8],
     teoria: '09.html',
     livelli: [
-      { id: '9.a1', tipo: 'allenamento', titolo: 'Passi e metri', durata: 5, gioco: '9-passi' },
+      { id: '9.a1', calcoli: true, tipo: 'allenamento', titolo: 'Passi e metri', durata: 5, gioco: '9-passi' },
       {
-        id: '9.a2',
+        id: '9.a2', calcoli: true,
         tipo: 'allenamento',
         titolo: 'Torna indietro: il bianco nella casa',
         durata: 5,
@@ -251,7 +251,7 @@ export const SEZIONI = [
     teoria: '10.html',
     livelli: [
       {
-        id: '10.a1',
+        id: '10.a1', calcoli: true,
         tipo: 'allenamento',
         titolo: 'Il reciproco: dal bianco nella casa ai numeri',
         durata: 5,
@@ -278,7 +278,7 @@ export const SEZIONI = [
     prima: [10],
     teoria: '11.html',
     livelli: [
-      { id: '11.a1', tipo: 'allenamento', titolo: 'Quanto spostarsi?', durata: 5, gioco: '11-spostarsi' },
+      { id: '11.a1', calcoli: true, tipo: 'allenamento', titolo: 'Quanto spostarsi?', durata: 5, gioco: '11-spostarsi' },
       { id: '11.m1', tipo: 'missione', titolo: 'Caccia alla bandiera', durata: 15, coppia: true, gioco: '11-caccia' },
       {
         id: '11.p',
@@ -385,7 +385,7 @@ export const SEZIONI = [
       { id: '16.a1', tipo: 'allenamento', titolo: 'Quale nord?', durata: 5, gioco: '16-quale' },
       { id: '16.a5', tipo: 'allenamento', titolo: 'Accendi e spegni le righe', durata: 10, gioco: '16-accendi' },
       {
-        id: '16.a2',
+        id: '16.a2', calcoli: true,
         tipo: 'allenamento',
         titolo: 'Aggiungi o togli: dalla carta alla bussola e ritorno',
         durata: 10,
@@ -394,7 +394,7 @@ export const SEZIONI = [
       { id: '16.a4', tipo: 'allenamento', titolo: 'Lo schemino del margine', durata: 10, gioco: '16-schemino' },
       { id: '16.a3', tipo: 'allenamento', titolo: 'Quando si può trascurare?', durata: 5, gioco: '16-trascurare' },
       {
-        id: '16.m1',
+        id: '16.m1', calcoli: true,
         tipo: 'missione',
         titolo: 'Alla bandiera con la declinazione',
         durata: 15,
@@ -402,7 +402,7 @@ export const SEZIONI = [
         gioco: '16-missione',
       },
       {
-        id: '16.p',
+        id: '16.p', calcoli: true,
         tipo: 'prova',
         titolo: 'Carta, bussola e declinazione: in 5 tratti',
         durata: 15,
@@ -452,25 +452,25 @@ export const SEZIONI = [
     prima: [7, 16],
     teoria: '18.html',
     livelli: [
-      { id: '18.a1', tipo: 'allenamento', titolo: 'Le coordinate polari', durata: 10, gioco: '18-polari' },
+      { id: '18.a1', calcoli: true, tipo: 'allenamento', titolo: 'Le coordinate polari', durata: 10, gioco: '18-polari' },
       {
-        id: '18.a2',
+        id: '18.a2', calcoli: true,
         tipo: 'allenamento',
         titolo: 'Le coordinate chilometriche',
         durata: 10,
         gioco: '18-chilometriche',
       },
       { id: '18.a3', tipo: 'allenamento', titolo: 'Le coordinate geografiche', durata: 10, gioco: '18-geografiche' },
-      { id: '18.m1', tipo: 'missione', titolo: 'Tre punti a 6 cifre', durata: 15, coppia: true, gioco: '18-messaggio' },
+      { id: '18.m1', calcoli: true, tipo: 'missione', titolo: 'Tre punti a 6 cifre', durata: 15, coppia: true, gioco: '18-messaggio' },
       {
-        id: '18.m2',
+        id: '18.m2', calcoli: true,
         tipo: 'missione',
         titolo: 'Sono qui: ti do le polari',
         durata: 15,
         coppia: true,
         gioco: '18-sonoqui',
       },
-      { id: '18.p', tipo: 'prova', titolo: 'La patente delle coordinate', durata: 15, gioco: '18-prova' },
+      { id: '18.p', calcoli: true, tipo: 'prova', titolo: 'La patente delle coordinate', durata: 15, gioco: '18-prova' },
     ],
   },
   {
@@ -499,7 +499,7 @@ export const SEZIONI = [
         gioco: '19-profilo',
         disegno: true,
       },
-      { id: '19.a7', tipo: 'allenamento', titolo: 'La quota di un punto tra due curve', durata: 10, gioco: '19-interpola', disegno: true },
+      { id: '19.a7', calcoli: true, tipo: 'allenamento', titolo: 'La quota di un punto tra due curve', durata: 10, gioco: '19-interpola', disegno: true },
       {
         id: '19.a5',
         tipo: 'allenamento',
@@ -530,20 +530,20 @@ export const SEZIONI = [
     teoria: '20.html',
     livelli: [
       {
-        id: '20.a1',
+        id: '20.a1', calcoli: true,
         tipo: 'allenamento',
         titolo: 'Calcola la pendenza',
         durata: 10,
         gioco: '20-pendenza',
         disegno: true,
       },
-      { id: '20.a2', tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '20-gradi' },
-      { id: '20.a3', tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '20-reale' },
-      { id: '20.a4', tipo: 'allenamento', titolo: 'Quanto è ripido questo tratto?', durata: 10, gioco: '20-tratto' },
+      { id: '20.a2', calcoli: true, tipo: 'allenamento', titolo: 'Percentuale o gradi?', durata: 5, gioco: '20-gradi' },
+      { id: '20.a3', calcoli: true, tipo: 'allenamento', titolo: 'Quanto è più lunga?', durata: 10, gioco: '20-reale' },
+      { id: '20.a4', calcoli: true, tipo: 'allenamento', titolo: 'Quanto è ripido questo tratto?', durata: 10, gioco: '20-tratto' },
       { id: '20.m1', tipo: 'missione', titolo: 'Scegli il passaggio', durata: 15, coppia: true, gioco: '20-passaggio' },
-      { id: '20.m2', tipo: 'missione', titolo: 'Quanto è ripido qui?', durata: 15, coppia: true, gioco: '20-ripido' },
+      { id: '20.m2', calcoli: true, tipo: 'missione', titolo: 'Quanto è ripido qui?', durata: 15, coppia: true, gioco: '20-ripido' },
       {
-        id: '20.p',
+        id: '20.p', calcoli: true,
         tipo: 'prova',
         titolo: 'Mai sopra il 30%: in 7 tratti',
         durata: 20,
@@ -560,8 +560,8 @@ export const SEZIONI = [
     prima: [9, 10, 19],
     teoria: '21.html',
     livelli: [
-      { id: '21.a1', tipo: 'allenamento', titolo: 'La mia velocità', durata: 10, gioco: '21-velocita' },
-      { id: '21.a2', tipo: 'allenamento', titolo: 'Quanta strada ho fatto?', durata: 10, gioco: '21-strada' },
+      { id: '21.a1', calcoli: true, tipo: 'allenamento', titolo: 'La mia velocità', durata: 10, gioco: '21-velocita' },
+      { id: '21.a2', calcoli: true, tipo: 'allenamento', titolo: 'Quanta strada ho fatto?', durata: 10, gioco: '21-strada' },
       { id: '21.m1', tipo: 'missione', titolo: 'Una retta e un sentiero', durata: 15, coppia: true, gioco: '21-dove' },
       {
         id: '21.m2',
@@ -616,15 +616,15 @@ export const SEZIONI = [
     prima: [12, 19, 21],
     teoria: '23.html',
     livelli: [
-      { id: '23.a1', tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10, gioco: '23-tempi' },
-      { id: '23.a2', tipo: 'allenamento', titolo: 'Misura il sentiero', durata: 10, gioco: '23-misura' },
-      { id: '23.a3', tipo: 'allenamento', titolo: 'Salita e discesa', durata: 10, gioco: '23-salita' },
+      { id: '23.a1', calcoli: true, tipo: 'allenamento', titolo: 'Calcola i tempi', durata: 10, gioco: '23-tempi' },
+      { id: '23.a2', calcoli: true, tipo: 'allenamento', titolo: 'Misura il sentiero', durata: 10, gioco: '23-misura' },
+      { id: '23.a3', calcoli: true, tipo: 'allenamento', titolo: 'Salita e discesa', durata: 10, gioco: '23-salita' },
       { id: '23.a4', tipo: 'allenamento', titolo: 'Tappe e bivi', durata: 10, gioco: '23-tappe' },
       { id: '23.a5', tipo: 'allenamento', titolo: 'Leggi il cartello', durata: 10, gioco: '23-cartello' },
       { id: '23.a6', tipo: 'allenamento', titolo: 'Segui con il pollice', durata: 10, gioco: '23-pollice' },
-      { id: '23.a7', tipo: 'allenamento', titolo: "Pianifica l'uscita", durata: 20, gioco: '23-pianifica' },
+      { id: '23.a7', calcoli: true, tipo: 'allenamento', titolo: "Pianifica l'uscita", durata: 20, gioco: '23-pianifica' },
       {
-        id: '23.m1',
+        id: '23.m1', calcoli: true,
         tipo: 'missione',
         titolo: 'Prepara e percorri la tabella di marcia',
         durata: 30,
@@ -632,7 +632,7 @@ export const SEZIONI = [
         gioco: '23-tabella',
       },
       {
-        id: '23.p',
+        id: '23.p', calcoli: true,
         tipo: 'prova',
         titolo: 'Uscita a più tappe: al massimo 2 urti',
         durata: 30,
@@ -691,7 +691,7 @@ export const SEZIONI = [
         richiede: ['s12', 's16'],
         livelli: [
           {
-            id: '25.1.a1',
+            id: '25.1.a1', calcoli: true,
             tipo: 'allenamento',
             titolo: 'La declinazione di oggi',
             durata: 10,
@@ -707,7 +707,7 @@ export const SEZIONI = [
         teoria: '25-2.html',
         richiede: ['s7', '25.1'],
         livelli: [
-          { id: '25.2.a1', tipo: 'allenamento', titolo: 'Gradi, primi e secondi', durata: 10, gioco: '25-gradi-primi' },
+          { id: '25.2.a1', calcoli: true, tipo: 'allenamento', titolo: 'Gradi, primi e secondi', durata: 10, gioco: '25-gradi-primi' },
           { id: '25.2.a2', tipo: 'allenamento', titolo: 'Latitudine e longitudine', durata: 10, gioco: '25-latlon' },
         ],
       },
@@ -726,7 +726,7 @@ export const SEZIONI = [
         teoria: '25-4.html',
         richiede: ['25.3'],
         livelli: [
-          { id: '25.4.a1', tipo: 'allenamento', titolo: 'Leggi le coordinate UTM', durata: 10, gioco: '25-utm-leggi' },
+          { id: '25.4.a1', calcoli: true, tipo: 'allenamento', titolo: 'Leggi le coordinate UTM', durata: 10, gioco: '25-utm-leggi' },
           {
             id: '25.4.m1',
             tipo: 'missione',
@@ -830,9 +830,9 @@ export const SEZIONI = [
       { id: '26.a1', tipo: 'allenamento', titolo: 'La legenda della carta reale', durata: 10, gioco: '26-legenda' },
       { id: '26.a2', tipo: 'allenamento', titolo: 'Dal disegno alla carta', durata: 10, gioco: '26-disegno' },
       { id: '26.a5', tipo: 'allenamento', titolo: 'Dalla carta al disegno', durata: 15, gioco: '26-semplifica' },
-      { id: '26.a3', tipo: 'allenamento', titolo: 'La scala vera', durata: 10, gioco: '26-scala' },
+      { id: '26.a3', calcoli: true, tipo: 'allenamento', titolo: 'La scala vera', durata: 10, gioco: '26-scala' },
       { id: '26.a4', tipo: 'allenamento', titolo: 'Le quote vere', durata: 10, gioco: '26-quote' },
-      { id: '26.a6', tipo: 'allenamento', titolo: 'Misura il sentiero vero', durata: 10, gioco: '26-sentiero' },
+      { id: '26.a6', calcoli: true, tipo: 'allenamento', titolo: 'Misura il sentiero vero', durata: 10, gioco: '26-sentiero' },
       { id: '26.m1', tipo: 'missione', titolo: 'Orienta la carta reale', durata: 15, coppia: true },
       {
         id: '26.m2',

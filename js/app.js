@@ -66,6 +66,12 @@ function paginaHome() {
         <div class="row"><a class="btn primario" href="#/test">Fai il test</a><button class="btn" id="saltaTest">Salta</button></div></section>`;
   else
     h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > SEZIONI.filter((x) => !x.bloccata).at(-1).n ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;
+  // gli strumenti: in alto c'è solo l'icona 🧰, qui si dice cosa c'è dentro e a cosa serve
+  h += `<section class="scheda strumenti-scheda"><h3>🧰 Gli strumenti di Triangola!</h3>
+      <p>La calcolatrice e i conti pronti (scala, tempi, il tuo passo, azimut, pendenza); la bussola da carta, la tabella
+      di marcia, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
+      magnetica. Servono per allenarti e anche <b>in uscita, quella vera</b>. Dentro i livelli c'è la calcolatrice.</p>
+      <p><button class="btn" id="apriStrumenti">🧰 Apri gli strumenti</button></p></section>`;
   for (const g of gruppi) {
     h += `<section class="fascia"><h3 class="fascia-titolo">${ETA[g].nome} <span class="hint">${ETA[g].breve}</span></h3><div class="percorso">`;
     for (const s of SEZIONI.filter((x) => x.eta === g && !x.bloccata)) {
@@ -90,6 +96,12 @@ function paginaHome() {
   h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
   montaRicerca($('#ricerca'));
+  const apri = $('#apriStrumenti');
+  if (apri)
+    apri.onclick = (e) => {
+      e.stopPropagation(); // il menu si chiude con un clic fuori: questo clic non deve chiuderlo subito
+      document.getElementById('strumentiBtn').click();
+    };
   const salta = $('#saltaTest');
   if (salta)
     salta.onclick = () => {
