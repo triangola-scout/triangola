@@ -22,7 +22,7 @@ Il percorso è diviso in **22 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.19.1**.
+Versione **0.19.2**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -47,6 +47,11 @@ Versione **0.19.1**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.19.2
+
+- **Aggiornamenti tutti insieme, anche offline**: quando il telefono dice che sei su una versione, tutte le pagine (teoria, livelli, strumenti) sono di quella versione. La versione nuova si scarica tutta in sottofondo; la pagina aperta si aggiorna da sola al primo cambio di pagina (mai a metà di un livello), oppure subito con «Aggiorna». Il numero della versione che gira è nel piè di pagina.
+- Corretto: dalla 0.18.0 nell'elenco dei file da salvare sul telefono le teorie 1–9 avevano il nome sbagliato, e la versione nuova non si installava: le pagine si aggiornavano una alla volta, ricaricandole.
 
 ### Novità della 0.19.1
 

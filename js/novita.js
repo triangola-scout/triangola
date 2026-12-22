@@ -15,11 +15,14 @@
 
 export const NOVITA = [
   {
-    versione: '0.19.1',
+    versione: '0.19.2',
     data: '22 dicembre 2026',
     testo:
       '<b>La bussola dritta si illumina</b>: quando appoggi la bussola sulla carta e le linee della capsula sono <b>esattamente</b> parallele alle righe della carta, con la N in alto, diventano verdi e compare «✓ dritta». Non si aggancia niente: allinearla resta compito tuo. Se non la vuoi, spegnila con «💡 Illumina la bussola quando è dritta».',
     rifatti: ['6.a2', '13.a2', '13.a3', '13.a4', '13.a5', '15.a2', '15.a7', '15.a8', '15.a9'],
+    altro: [
+      'Corretto: dalla 0.18.0 la versione nuova non si installava bene sul telefono, e alcune pagine (per esempio la teoria) restavano vecchie finché non le ricaricavi.',
+    ],
   },
   {
     versione: '0.19.0',
