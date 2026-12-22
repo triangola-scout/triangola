@@ -49,7 +49,7 @@ export function avvia(el, api){
   // esploratore
   el.innerHTML = `<div class="missione">
       <div class="quiz-testa"><span id="conta">Compito 1 di ${compiti.length}</span><span>Codice ${api.codice}</span></div>
-      <p class="domanda">Ascolta il navigatore, <b>girati</b> e <b>tocca</b> l'oggetto che ti dice.</p>
+      <p class="domanda">Ascolta il navigatore, <b>girati</b> (trascinando il panorama o usando le frecce) e <b>tocca</b> l'oggetto che ti dice.</p>
       <div id="pano"></div>
       <div id="esito" aria-live="polite"></div>
     </div>`;
