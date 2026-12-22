@@ -59,11 +59,19 @@ a {
   justify-content: flex-end;
 }
 
+/* Telefoni che disegnano l'app anche sotto la barra di stato (schermo intero, «edge-to-edge»: alcuni Samsung, Android
+   15): con viewport-fit=cover il browser dà i margini sicuri in env(safe-area-inset-*), e li lasciamo liberi. Dove la
+   barra di stato è fuori dall'app valgono 0 e non cambia niente. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
 .testata {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
+  padding-top: calc(10px + env(safe-area-inset-top));
   background: var(--scheda);
   border-bottom: 2px solid var(--inchiostro);
   position: sticky;
@@ -94,6 +102,7 @@ a {
   color: var(--tenue);
   font-size: 0.85rem;
   padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
 }
 
 .btn {
@@ -586,7 +595,7 @@ input.codice {
 .aggiorna {
   position: fixed;
   left: 50%;
-  bottom: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: flex;
   gap: 12px;
@@ -609,6 +618,8 @@ input.codice {
   align-items: center;
   justify-content: center;
   padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 50;
 }
 .modale-box {
@@ -2022,6 +2033,7 @@ pre.codice {
   z-index: 50;
   overflow: auto;
   padding: 12px;
+  padding-top: calc(12px + env(safe-area-inset-top));
   background: #26241fcc;
 }
 

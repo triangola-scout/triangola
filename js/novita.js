@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.19.4',
+    data: '',
+    testo: 'Sui telefoni che aprono Triangola! a schermo intero, la barra di stato in alto non copre più l\'app.',
+  },
+  {
     versione: '0.19.3',
     data: '22 dicembre 2026',
     testo:
