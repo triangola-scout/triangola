@@ -38,8 +38,13 @@ function cartaSvg(b){
   for (let k = -h + 25; k < h; k += 25) s += `<line x1="${k}" y1="${-h}" x2="${k}" y2="${h}" stroke="#26241f" stroke-opacity=".1"/><line x1="${-h}" y1="${k}" x2="${h}" y2="${k}" stroke="#26241f" stroke-opacity=".1"/>`;
   s += `<clipPath id="taglio-lungo"><rect x="${-h}" y="${-h}" width="${2 * h}" height="${2 * h}"/></clipPath><g clip-path="url(#taglio-lungo)">`;
   // le righe blu del reticolo, parallele ai lati della carta
-  // (nelle basi, sezione 13, sono le righe grigie della griglia)
-  for (let k = -h + 19; k < h; k += 38) s += `<line x1="${k}" y1="${-h}" x2="${k}" y2="${h}" stroke="${b.base ? "#8f8677" : "#1f78c8"}" stroke-width="1.2" stroke-opacity=".6"/>`;
+  // (nelle basi, sezione 13, sono le linee del nord magnetico, come sulle carte da orienteering: seguono la freccia
+  // del nord, girata di X, e non i lati del foglio; l'ago punta lungo di loro, quindi non c'è niente da correggere)
+  if (b.base){
+    s += `<g transform="rotate(${b.X})">`;
+    for (let k = -2 * h + 19; k < 2 * h; k += 38) s += `<line x1="${k}" y1="${-2 * h}" x2="${k}" y2="${2 * h}" stroke="#1f78c8" stroke-width="1.2" stroke-opacity=".6"/>`;
+    s += `</g>`;
+  } else for (let k = -h + 19; k < h; k += 38) s += `<line x1="${k}" y1="${-h}" x2="${k}" y2="${h}" stroke="#1f78c8" stroke-width="1.2" stroke-opacity=".6"/>`;
   for (const t of b.sentieri){
     const pts = puntiSentiero(b, t, 175).map(p => ({x: p.x * K, y: -p.y * K}));
     s += `<polyline points="${pts.map(p => `${f(p.x)},${f(p.y)}`).join(" ")}" fill="none" stroke="#8a5a2b" stroke-width="2.6" stroke-dasharray="7 4"/>`;
@@ -68,7 +73,7 @@ function scena(st, finale = null){
   const {b, R, nord, g, tacca} = st, s0 = b.sentieri[b.meta], su = b.sentieri.find(t => t.id === st.su);
   const B = su ? R + su.az + b.X : 0;
   // dritta: la N della ghiera (B − g) verso l'alto della carta, che è girata di R; esattamente
-  const ok = !!su && !finale && dritta(B - g, R);
+  const ok = !!su && !finale && dritta(B - g, R + (b.base ? b.X : 0)); // nelle basi: lungo le linee magnetiche
   let s = `<svg viewBox="-200 -200 400 400" class="orienta-svg" role="img" aria-label="Il bivio visto dall'alto, con la carta e la bussola">`;
   s += `<rect x="-200" y="-200" width="400" height="400" fill="#8fb36a"/>`;
   for (const t of b.sentieri){
@@ -103,8 +108,22 @@ function scena(st, finale = null){
   return {svg: s, lente: `${lente}<span>🔍 ×3</span>`, dritta: ok};
 }
 
+// Nelle basi (sezione 13) la carta ha i meridiani magnetici (blu), come nell'orienteering e come i meridiani blu di
+// «Orienta la carta con la bussola» (6.a2). Non si spiega ancora che c'è un altro nord: la legenda li chiama
+// «meridiani magnetici» e la nota rimanda alla sezione 14. si mette la ghiera parallela a loro e non c'è niente da correggere, anche
+// quando non vanno verso il lato alto del foglio (girate di X: qui X non si toglie, si seguono le linee).
+const LEGENDA_BASE = `<p class="legenda-nord"><span><i style="background:#1f78c8"></i>righe blu: meridiani magnetici</span><span><i style="background:#c62828"></i>freccia rossa: il nord</span></p>`;
+function notaMagnetica(X){
+  return `<p class="nota-nord">🧭 Le righe blu sono i <b>meridiani</b> di questa carta: linee della bussola parallele a loro, e <b>niente da correggere</b>.${X ? " Su questa carta <b>non</b> vanno verso il lato alto del foglio: segui le righe blu, non i bordi!" : ""} <span class="hint">(Perché nella legenda si chiamano «magnetici» lo scopri nella sezione 14.)</span></p>`;
+}
+function testoBase(s0, X, i){
+  const vai = `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>`;
+  if (i === 0) return `${vai}. <b>0.</b> Tocca sulla carta il sentiero che ci porta: la bussola si appoggia con il bordo lungo quel sentiero (se sbagli, tocca un altro sentiero o «Togli la bussola»). <b>1.</b> Ghiera: linee della bussola parallele alle <b>righe blu</b>, i meridiani della carta, con la N dalla parte della freccia rossa. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero: è dove va la freccia di direzione, e il bordo della bussola continua sull'erba (tratteggio arancione).`;
+  return `${vai}: appoggia la bussola sul sentiero della carta, linee della bussola parallele alle righe blu, orienta la carta e tocca il sentiero vero.${X ? " Attento: qui le righe blu non vanno verso il lato alto del foglio." : ""}`;
+}
+
 function domanda(r, modo, i, base = false){
-  const b = creaBivio(r, {modo, base}), s0 = b.sentieri[b.meta], G = b.X + b.D;
+  const b = creaBivio(r, {modo, base}), s0 = b.sentieri[b.meta], G = base ? 0 : b.X + b.D; // nelle basi niente da correggere
   // la tacca della declinazione solo nella prima domanda con la declinazione
   const st = {b, R: 5 * r.intero(72), nord: 5 * r.intero(72), g: 5 * r.intero(72), tacca: false, su: null};
   const primaD = modo && (base ? i === 2 : MODI.indexOf(modo) === i); // la prima domanda con l'angolo scritto, e la prima con lo schemino: con il promemoria
@@ -112,11 +131,11 @@ function domanda(r, modo, i, base = false){
   const reteSu = su => su.az + b.X; // l'angolo del sentiero sulla rete
   if (scarto(st.g, s0.az) < 25) st.g = norm(st.g + 100);
   if (scarto(st.R + b.X, st.nord) < 25) st.R = norm(st.R + 130);
-  const dNota = modo && primaD ? ` Dopo il passo 1, <b>correggi la ghiera</b> per l'angolo rete–magnetico: dalla carta alla bussola, est si <b>toglie</b>, ovest si <b>aggiunge</b>. Poi il rosso nella casa, come sempre.` : "";
+  const dNota = modo && primaD && !base ? ` Dopo il passo 1, <b>correggi la ghiera</b> per l'angolo rete–magnetico: dalla carta alla bussola, est si <b>toglie</b>, ovest si <b>aggiunge</b>. Poi il rosso nella casa, come sempre.` : "";
   return {
-    testo: perBase(base, `${i === 0 ? `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>. <b>0.</b> Tocca sulla carta il sentiero che ci porta: la bussola si appoggia con il bordo lungo quel sentiero (se sbagli, tocca un altro sentiero o «Togli la bussola»). <b>1.</b> Ghiera: linee della bussola parallele alle righe blu del reticolo, N verso il nord della carta. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero: è dove va la freccia di direzione, e il bordo della bussola continua sull'erba (tratteggio arancione).` : `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>: appoggia la bussola sul sentiero della carta, orienta la carta e tocca il sentiero vero.`}${dNota}`),
+    testo: base ? testoBase(s0, b.X, i) : perBase(base, `${i === 0 ? `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>. <b>0.</b> Tocca sulla carta il sentiero che ci porta: la bussola si appoggia con il bordo lungo quel sentiero (se sbagli, tocca un altro sentiero o «Togli la bussola»). <b>1.</b> Ghiera: linee della bussola parallele alle righe blu del reticolo, N verso il nord della carta. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero: è dove va la freccia di direzione, e il bordo della bussola continua sull'erba (tratteggio arancione).` : `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>: appoggia la bussola sul sentiero della carta, orienta la carta e tocca il sentiero vero.`}${dNota}`),
     disegna(corpo, rispondi){
-      corpo.innerHTML = `${base ? notaFreccia(b.X, "bussola") : notaNord(modo, b.X, b.D)}<div class="orienta-box"></div>${base ? legendaNord({vero: false, magnetico: false, righe: "base"}) : legendaNord({vero: true, magnetico: !!modo})}
+      corpo.innerHTML = `${base ? notaMagnetica(b.X) : notaNord(modo, b.X, b.D)}<div class="orienta-box"></div>${base ? LEGENDA_BASE : legendaNord({vero: true, magnetico: !!modo})}
         <div class="lungo-sotto">${lenteConScritta()}
         <div class="orienta-comandi">
           <div><span>Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
@@ -170,17 +189,18 @@ function domanda(r, modo, i, base = false){
         else if (e1 > 3 && G && scarto(st.g, reteSu(su)) <= 3) spiega = `Sentiero ${scelto.id === s0.id ? "giusto" : "sbagliato"}, ma all'indice c'era l'angolo sulla rete, ${tre(reteSu(su))}°: l'angolo rete–magnetico non era corretto. Dalla carta alla bussola, con ${nomeD}, si ${G > 0 ? "toglie" : "aggiunge"}: ${tre(reteSu(su))}° ${G > 0 ? "−" : "+"} ${Math.abs(G)}° = <b>${tre(giusta)}°</b>. Su un bivio con sentieri vicini avresti potuto sbagliare.`;
         else if (e1 > 3 && G && scarto(st.g, reteSu(su) + G) <= 3) spiega = `Hai corretto al contrario: dalla carta alla bussola, est si toglie e ovest si aggiunge. Era ${tre(reteSu(su))}° ${G > 0 ? "−" : "+"} ${Math.abs(G)}° = <b>${tre(giusta)}°</b>.`;
         else if (e1 > 3) spiega = `Sentiero giusto, ma la ghiera non era a posto: all'indice c'era ${tre(st.g)}°, doveva esserci ${tre(giusta)}°${G ? ` (l'angolo sulla rete ${tre(reteSu(su))}° corretto di ${nomeD})` : ` (con le linee parallele alle righe blu)`}.`;
-        else if (e2 > 5) spiega = `Sentiero giusto, ma la carta era girata di ${Math.round(e2)}° rispetto al nord vero (la freccia rossa tratteggiata).`;
+        else if (e2 > 5) spiega = `Sentiero giusto, ma la carta era girata di ${Math.round(e2)}° rispetto al nord${base ? "" : " vero"} (la freccia rossa tratteggiata).`;
         else spiega = `Carta orientata e sentiero giusto! Nota: la ghiera ora segna <b>${tre(st.g)}°</b>, cioè l'azimut del sentiero${G ? ` sulla bussola (sulla rete ${tre(reteSu(su))}°, corretto di ${nomeD})` : ""}: è lo stesso conto del primo metodo.`;
         togli.hidden = true;
         avviso.textContent = "";
-        rispondi(su.id === s0.id && scelto.id === s0.id && e1 <= 3 && e2 <= 5, perBase(base, spiega));
+        rispondi(su.id === s0.id && scelto.id === s0.id && e1 <= 3 && e2 <= 5, base ? spiega.replace("alle righe blu)", "alle righe blu, i meridiani della carta)") : spiega);
       };
     },
   };
 }
 
-// base: true = la sezione 13 (le basi): due domande con il nord in alto, tre con la freccia del nord ruotata di X
+// base: true = la sezione 13 (le basi): linee del nord magnetico sulla carta, niente da correggere; due domande con
+// le linee verso il lato alto del foglio, tre con le linee (e la freccia del nord) girate di X
 export function avvia(el, api, {base = false} = {}){
   const r = casuale();
   eseguiQuiz(el, api, {domande: (base ? [0, 0, 1, 1, 1] : MODI).map((m, i) => domanda(r, m, i, base)), minimo: 3});
