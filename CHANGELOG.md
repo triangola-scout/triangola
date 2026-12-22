@@ -3,6 +3,11 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.19.1 — in preparazione
+
+- **La luce «dritta»** sulla bussola appoggiata sulla carta (13.a2–a5, 15.a2, 15.a7–a9): quando le linee meridiane della capsula sono parallele alle righe della carta entro 1°, con la N della ghiera verso l'alto della carta, le linee della capsula diventano verdi, la lente rotonda ha un alone verde e sotto la lente compare in piccolo «✓ dritta». Niente aggancio, come con una bussola vera: il gesto resta del giocatore. Con la N in basso (l'errore dei 180°) non si accende, e non dice se l'azimut all'indice è giusto. Nelle basi conta la griglia (anche con la freccia del nord girata di X), dalla 15 il reticolo. Si spegne con la casella «💡 Illumina la bussola quando è dritta» (salvata sul telefono, `triangola.luceDritta`). Il codice è in `motore/bussola.js` (`dritta`, `segnaDritta`, `collegaLuce`).
+- In programma: un suono (e su Android una vibrazione) quando la bussola diventa dritta, spento di base.
+
 ## 0.19.0 — in preparazione
 
 - **Pendenze (18): un po' di trigonometria.** Nella teoria il pendio visto di lato è un triangolo rettangolo: la pendenza è la **tangente** dell'angolo, l'angolo si ricava con l'**arcotangente** (tan⁻¹); 100% = 45°, a 60° si è già al 173%, e una parete verticale non ha una pendenza in percentuale (sarebbe infinita). Il riquadro sulla **pendenza costante** riprende la quota di un punto tra due curve della 17. Nell'allenamento «Percentuale o gradi?» ci sono domande nuove: dai gradi alla percentuale, la parete verticale, la tangente (7 domande, 5 giuste).

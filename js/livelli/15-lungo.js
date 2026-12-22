@@ -23,7 +23,7 @@
 
 import {casuale} from "../motore/caso.js";
 import {norm} from "../motore/direzioni.js";
-import {bussolaSvg, scarto, lenteSvg} from "../motore/bussola.js";
+import {bussolaSvg, scarto, lenteSvg, dritta, VERDE_DRITTA, lenteConScritta, rigaLuce, segnaDritta, collegaLuce} from "../motore/bussola.js";
 import {eseguiQuiz} from "../motore/quiz.js";
 import {creaBivio, puntiSentiero} from "../motore/sentieri.js";
 import {notaNord, legendaNord, nomeAngolo, VIOLA, nomeCorr, perBase, notaFreccia} from "../motore/nord.js";
@@ -67,6 +67,8 @@ const LATO = 38;
 function scena(st, finale = null){
   const {b, R, nord, g, tacca} = st, s0 = b.sentieri[b.meta], su = b.sentieri.find(t => t.id === st.su);
   const B = su ? R + su.az + b.X : 0;
+  // dritta: la N della ghiera (B − g) verso l'alto della carta, che è girata di R; entro 1°
+  const ok = !!su && !finale && dritta(B - g, R);
   let s = `<svg viewBox="-200 -200 400 400" class="orienta-svg" role="img" aria-label="Il bivio visto dall'alto, con la carta e la bussola">`;
   s += `<rect x="-200" y="-200" width="400" height="400" fill="#8fb36a"/>`;
   for (const t of b.sentieri){
@@ -77,12 +79,12 @@ function scena(st, finale = null){
   const k = .5;
   if (!su){
     s += `<g transform="rotate(${f(R)})">${meteSvg(b)}</g></svg>`;
-    return {svg: s, lente: `<p class="lente-vuota">Tocca sulla carta il sentiero della meta: ci appoggi la bussola.</p>`};
+    return {svg: s, dritta: false, lente: `<p class="lente-vuota">Tocca sulla carta il sentiero della meta: ci appoggi la bussola.</p>`};
   }
   // il bordo della bussola che continua sull'erba
   s += `<g transform="rotate(${f(B)})"><line x1="0" y1="-100" x2="0" y2="-290" stroke="#c9581f" stroke-width="2.5" stroke-dasharray="9 6" opacity=".9"/></g>`;
   s += `<g transform="rotate(${f(B)}) translate(${LATO} -50)"><svg x="${-72 * k}" y="${-114 * k}" width="${144 * k}" height="${222 * k}" viewBox="-72 -114 144 222" overflow="visible">`;
-  let bus = bussolaSvg({ago: norm(nord + b.D - B), ghiera: g, gradi: true, colori: {meridiane: "#1f78c8"}, trasparente: true}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  let bus = bussolaSvg({ago: norm(nord + b.D - B), ghiera: g, gradi: true, colori: {meridiane: ok ? VERDE_DRITTA : "#1f78c8"}, trasparente: true}).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
   // la tacca della declinazione: sotto l'ago (che è l'ultima cosa disegnata), D gradi dalla casa
   if (b.D && tacca){
     const segno = `<g transform="rotate(${f(b.D - g)} 0 25)" pointer-events="none"><line x1="0" y1="-12" x2="0" y2="19" stroke="#1f6fb3" stroke-width="2.2" stroke-dasharray="4 2.5"/><polygon points="0,-14 4,-7 -4,-7" fill="#1f6fb3"/></g>`;
@@ -98,7 +100,7 @@ function scena(st, finale = null){
   const rad = B * Math.PI / 180, cx = LATO * Math.cos(rad) + 37.5 * Math.sin(rad), cy = LATO * Math.sin(rad) - 37.5 * Math.cos(rad);
   const dentro = s.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
   const lente = `<svg viewBox="-34 -34 68 68" aria-hidden="true"><g transform="rotate(${f(-B)}) translate(${f(-cx)} ${f(-cy)})">${dentro}</g></svg>`;
-  return {svg: s, lente: `${lente}<span>🔍 ×3</span>`};
+  return {svg: s, lente: `${lente}<span>🔍 ×3</span>`, dritta: ok};
 }
 
 function domanda(r, modo, i, base = false){
@@ -115,7 +117,7 @@ function domanda(r, modo, i, base = false){
     testo: perBase(base, `${i === 0 ? `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>. <b>0.</b> Tocca sulla carta il sentiero che ci porta: la bussola si appoggia con il bordo lungo quel sentiero (se sbagli, tocca un altro sentiero o «Togli la bussola»). <b>1.</b> Ghiera: linee della bussola parallele alle righe blu del reticolo, N verso il nord della carta. <b>2.</b> Gira la carta finché il rosso entra nella casa. <b>3.</b> Tocca, fuori dalla carta, il sentiero vero: è dove va la freccia di direzione, e il bordo della bussola continua sull'erba (tratteggio arancione).` : `Vai verso <b>${s0.meta.icona} ${s0.meta.nome}</b>: appoggia la bussola sul sentiero della carta, orienta la carta e tocca il sentiero vero.`}${dNota}`),
     disegna(corpo, rispondi){
       corpo.innerHTML = `${base ? notaFreccia(b.X, "bussola") : notaNord(modo, b.X, b.D)}<div class="orienta-box"></div>${base ? legendaNord({vero: false, magnetico: false, righe: "base"}) : legendaNord({vero: true, magnetico: !!modo})}
-        <div class="lungo-sotto"><div class="lente-lungo" aria-hidden="true"></div>
+        <div class="lungo-sotto">${lenteConScritta()}
         <div class="orienta-comandi">
           <div><span>Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
           <div><span>Carta</span>${[-45, -10, -1, 1, 10, 45].map(p => `<button class="btn piccolo" data-carta="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
@@ -124,13 +126,15 @@ function domanda(r, modo, i, base = false){
         </div>
         <div class="lente-box" aria-hidden="true"></div>
         <p class="hint centro avviso-lungo" aria-live="polite"></p>
+        ${rigaLuce()}
         <p class="hint centro">La 🔍 lente rotonda ingrandisce la bussola; quella lunga è sull'indice, per il grado esatto della ghiera. Quando la carta è orientata, tocca il sentiero vero (sull'erba, fuori dalla carta).</p>`;
       const box = corpo.querySelector(".orienta-box");
       const lenteBox = corpo.querySelector(".lente-lungo");
-      const mostra = sc => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; };
+      const mostra = sc => { box.innerHTML = sc.svg; lenteBox.innerHTML = sc.lente; segnaDritta(corpo, sc.dritta); };
       const togli = corpo.querySelector("#togli"), avviso = corpo.querySelector(".avviso-lungo");
       const lenteIndice = corpo.querySelector(".lente-box");
       const disegna = () => { mostra(scena(st)); lenteIndice.innerHTML = lenteSvg(norm(st.g)); togli.hidden = st.su == null; };
+      collegaLuce(corpo, () => disegna());
       togli.onclick = () => { st.su = null; avviso.textContent = ""; disegna(); };
       corpo.querySelectorAll("[data-ghiera]").forEach(el => el.onclick = () => { st.g = norm(st.g + Number(el.dataset.ghiera)); disegna(); });
       corpo.querySelectorAll("[data-carta]").forEach(el => el.onclick = () => { st.R = norm(st.R + Number(el.dataset.carta)); disegna(); });

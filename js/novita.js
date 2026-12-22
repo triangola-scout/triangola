@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.19.1',
+    data: '',
+    testo: '<b>La bussola dritta si illumina</b>: quando appoggi la bussola sulla carta e le linee della capsula sono parallele alle righe della carta, con la N in alto, diventano verdi e sotto la lente compare «✓ dritta». Non si aggancia niente: allinearla resta compito tuo. Se non la vuoi, spegnila con «💡 Illumina la bussola quando è dritta».',
+    rifatti: ['13.a2', '13.a3', '13.a4', '13.a5', '15.a2', '15.a7', '15.a8', '15.a9'],
+  },
+  {
     versione: '0.19.0',
     data: '',
     testo: 'Due <b>sezioni nuove per il reparto</b>: la 12 «L\'altimetria: le basi» e la 13 «Bussola e carta: le basi», senza correzioni. Le sezioni del clan hanno due numeri in più (l\'Approfondimento è la 23): i tuoi progressi sono stati spostati da soli. Nell\'Approfondimento c\'è una lezione nuova, <b>«Errori e interferenze»</b>: quanto sbagli, come gli errori si sommano, l\'ago disturbato da macchine, tralicci e telefono, la bussola guasta e il triangolo d\'errore.',
