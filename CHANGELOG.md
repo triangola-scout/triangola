@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.19.2 — in preparazione
+## 0.19.2 — 22 dicembre 2026
 
 - **Corretto (dalla 0.18.0)**: in `sw.js` le teorie 1–9 erano `teoria/1.html`… invece di `teoria/01.html`…; un file che manca fa fallire tutta l'installazione del service worker, quindi i telefoni restavano con il service worker vecchio, che aggiornava i file uno alla volta in sottofondo (si vedeva il numero nuovo con pagine vecchie, e una pagina diventava nuova solo ricaricandola).
 - **Una versione è tutta insieme**: il service worker dà sempre e solo i file salvati della sua versione (niente più aggiornamenti in sottofondo file per file). All'installazione ogni file si scarica con `?v=versione`, così anche subito dopo la pubblicazione la rete di GitHub non può dare file vecchi.
