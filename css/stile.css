@@ -528,7 +528,8 @@ a.riga:hover {
   background: #fffdf7;
   white-space: nowrap;
 }
-/* tanti pulsanti (dalla sezione 5: ±45, ±10, ±1) sul telefono: due file, sopra si gira a sinistra, sotto a destra */
+/* tanti pulsanti (dalla sezione 5: ±45, ±10, ±1) sul telefono: due file, sopra si gira a sinistra, sotto a destra,
+   in colonna a coppie: ⟲ sopra ⟳, ◀ sopra ▶, ‹1° sopra 1°› */
 @media (max-width: 480px) {
   .pano-giro.molti {
     display: grid;
@@ -537,6 +538,18 @@ a.riga:hover {
   }
   .pano-giro.molti .btn {
     min-height: 40px;
+  }
+  .pano-giro.molti .btn:nth-child(4) {
+    order: 6;
+  }
+  .pano-giro.molti .btn:nth-child(6) {
+    order: 4;
+  }
+  .pano-giro.molti .btn:nth-child(5) {
+    order: 5;
+  }
+  .pano-giro.molti .btn:nth-child(-n + 3) {
+    order: 1;
   }
 }
 .ogg.sbagliato text {
