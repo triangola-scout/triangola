@@ -8,7 +8,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **8.a3 «I punti cardinali sulla carta girata»**, la rosa dei venti:
   - parte sempre **al centro** della carta e **con la N in alto** (prima, nelle prime tre domande, partiva già allineata alla freccia del nord e sopra 🅰️): ad allinearla ci pensa il giocatore;
   - **si trascina davvero**: prima si muoveva di pochi passi e poi si fermava, perché sul telefono la pagina «rubava» il gesto per scorrere. Ora nel modo «✋ Sposta la rosa» tutta la carta tiene il dito (la pagina non scorre) e la rosa va dove lo appoggi, e lo segue;
-  - nelle domande in cui si risponde toccando la carta ci sono **due modi**: «✋ Sposta la rosa» (si parte sempre da qui, così un trascinamento non diventa una risposta) e «👆 Tocca la carta»; un suggerimento ricorda di passare al secondo per rispondere;
+  - nelle domande in cui si risponde toccando la carta ci sono **due modi**: «✋ Sposta la rosa» (si parte sempre da qui, così un trascinamento non diventa una risposta) e «👆 Tocca la carta», in cui la rosa (e i pulsanti per girarla) si nasconde, per ricomparire dov'era tornando a «Sposta la rosa»; un suggerimento ricorda di passare al secondo per rispondere;
   - **«🙈 Nascondi la rosa» / «🧭 Mostra la rosa»**: la scelta resta per le domande dopo; con la rosa nascosta un tocco sulla carta è una risposta.
 - **Piè di pagina**: c'è anche «⛶ schermo intero» (diventa «esci dallo schermo intero»), dove il browser lo permette.
 - **1.m1 «Il castello è a est: trovalo»**, esploratore: «girati (trascinando il panorama o usando le frecce) e tocca…».

@@ -58,7 +58,8 @@ const punto = (svg, e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; p
 // Il foglio da 100 mm, girato, sta in un riquadro da 142 mm.
 // La rosa dei venti parte sempre al centro, con la N in alto: allinearla alla freccia del nord tocca al giocatore.
 // Due modi: «✋ Sposta la rosa» (il dito sulla carta trascina la rosa: tutta la carta non scorre) e, solo nelle
-// domande in cui si tocca la carta, «👆 Tocca la carta» (per rispondere). Si parte sempre con «Sposta la rosa». La rosa si può nascondere e riaccendere:
+// domande in cui si tocca la carta, «👆 Tocca la carta» (per rispondere: la rosa si nasconde, e ricompare dov'era
+// tornando a «Sposta la rosa»). Si parte sempre con «Sposta la rosa». La rosa si può nascondere e riaccendere:
 // la scelta resta per le domande dopo.
 const L = 142, C = L / 2;
 let rosaAccesa = true;
@@ -97,13 +98,15 @@ function vistaGirata(t, giro){
         }
         g.setAttribute("transform", `translate(${rosa.x.toFixed(1)} ${rosa.y.toFixed(1)}) rotate(${rosa.giro})`);
         g.innerHTML = s + `<circle r="1.2" fill="#26241f"/>`;
-        g.style.display = rosaAccesa ? "" : "none";
+        // nel modo «Tocca la carta» la rosa si nasconde (resta dov'era e ricompare tornando a «Sposta la rosa»)
+        g.style.display = rosaAccesa && modo === "sposta" ? "" : "none";
         // nel modo «sposta» il dito sulla carta muove la rosa e la pagina non scorre
         const sposta = rosaAccesa && modo === "sposta";
         svg.style.touchAction = sposta ? "none" : "";
         svg.style.cursor = sposta ? "grab" : "";
-        corpo.querySelectorAll(".rosa-comandi [data-g]").forEach(b => b.hidden = !rosaAccesa);
-        corpo.querySelector(".rosa-gira").hidden = !rosaAccesa;
+        const visibile = rosaAccesa && modo === "sposta";
+        corpo.querySelectorAll(".rosa-comandi [data-g]").forEach(b => b.hidden = !visibile);
+        corpo.querySelector(".rosa-gira").hidden = !visibile;
         accendi.textContent = rosaAccesa ? "🙈 Nascondi la rosa" : "🧭 Mostra la rosa";
         modi.hidden = !tocca || !rosaAccesa;
         if (tocca) modi.innerHTML = `<button class="btn piccolo${modo === "sposta" ? " primario" : ""}" data-modo="sposta" aria-pressed="${modo === "sposta"}">✋ Sposta la rosa</button> <button class="btn piccolo${modo === "tocca" ? " primario" : ""}" data-modo="tocca" aria-pressed="${modo === "tocca"}">👆 Tocca la carta</button>`;
@@ -130,7 +133,6 @@ function vistaGirata(t, giro){
     },
     tocco(svg, e){
       if (rosaAccesa && modo === "sposta") return null; // nel modo «sposta» il tocco muove la rosa
-      if (e.target.closest(".rosa")) return null;
       const p = punto(svg, e), schermo = ((Math.atan2(p.x - C, C - p.y) * 180 / Math.PI) + 360) % 360;
       return {az: (schermo - giro + 360) % 360, p, bordo: Math.hypot(p.x - C, p.y - C) > 25};
     },
