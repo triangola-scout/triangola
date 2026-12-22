@@ -125,7 +125,7 @@ const tempi = () => finestra({
 // ---------------------------------------------------------------- 👣 Il mio passo
 const passo = () => finestra({
   id: 'passo', icona: '👣', titolo: 'Il mio passo',
-  html: `<p class="hint">Conta i tuoi doppi passi su 100 m misurati (sezione 7): in piano, in salita e in discesa. Li scrivi una volta e restano salvati su questo telefono: la prossima volta che apri lo strumento sono già qui, e la Tabella di marcia li usa per i doppi passi di ogni tappa.</p>
+  html: `<p class="hint">Conta i tuoi doppi passi su 100 m misurati (sezione 9): in piano, in salita e in discesa. Li scrivi una volta e restano salvati su questo telefono: la prossima volta che apri lo strumento sono già qui, e la Tabella di marcia li usa per i doppi passi di ogni tappa.</p>
     <label><input id="piano" inputmode="numeric" placeholder="65"> doppi passi in 100 m, in piano</label>
     <label><input id="salita" inputmode="numeric" placeholder="80"> doppi passi in 100 m, in salita</label>
     <label><input id="discesa" inputmode="numeric" placeholder="72"> doppi passi in 100 m, in discesa</label>

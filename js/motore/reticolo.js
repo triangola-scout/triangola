@@ -1,4 +1,4 @@
-// La carta a quadretti della sezione 5 «Il reticolo».
+// La carta a quadretti della sezione 7 «Il reticolo».
 //
 // Colonne con le lettere (A, B, C… da ovest a est), righe con i numeri
 // (1, 2, 3… dal basso verso l'alto, cioè da sud a nord), come sulle carte topografiche:

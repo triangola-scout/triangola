@@ -1,104 +1,111 @@
-<h2>L'azimut</h2>
+<!-- Teoria della sezione 3. Testo CC BY-SA 4.0. Solo il contenuto: titolo e cornice li aggiunge il sito. -->
+<h2>Il nord senza bussola</h2>
 <p>
-  Nella <a href="#/sezione/2">sezione 2</a> hai imparato a dire le direzioni con le lettere: N, NE, E… Sono solo otto, e tra una e l'altra
-  c'è tanto spazio. Per essere precisi si usano i <b>gradi</b>: è l'<b>azimut</b>.
+  Nella <a href="#/sezione/1">sezione 1</a> hai visto che il sole sorge a est e tramonta a ovest. Ora andiamo più a
+  fondo: come si trova il nord con il sole a ogni ora, con la propria ombra, con un bastone e, di notte, con le stelle.
+  Sono metodi <b>approssimati</b>, ma utilissimi per farsi un'idea, per controllare che la bussola non sia impazzita e
+  per cavarsela se la bussola non c'è.
 </p>
 
-<h3>Che cos'è l'azimut</h3>
+<h3>Il sole durante il giorno</h3>
 <p>
-  L'azimut è l'angolo tra il <b>nord</b> e la direzione in cui guardi, misurato <b>in senso orario</b>, come
-  girano le lancette dell'orologio. Si parte da 0° (nord) e si fa tutto il giro fino a 360°, che è di nuovo il nord.
+  Il sole fa un grande arco nel cielo: <b>sorge più o meno a est</b>, a <b>mezzogiorno è verso sud</b> (ed è nel punto
+  più alto) e <b>tramonta più o meno a ovest</b>. Allora, se sai che ore sono:
+</p>
+<ul>
+  <li><b>al mattino</b> il sole è a est: guardandolo, il nord è alla tua <b>sinistra</b>;</li>
+  <li><b>a mezzogiorno</b> il sole è a sud: il nord è <b>alle tue spalle</b>;</li>
+  <li><b>la sera</b> il sole è a ovest: guardandolo, il nord è alla tua <b>destra</b>.</li>
+</ul>
+<p class="hint">
+  Attenzione all'ora: in Italia il sole è proprio a sud poco dopo mezzogiorno d'inverno e verso l'una d'estate, per via
+  dell'ora legale. E d'estate sorge e tramonta molto più a nord (a nord-est e a nord-ovest), d'inverno più a sud.
 </p>
 
+<h3>L'ombra</h3>
+<p>
+  L'ombra sta sempre dalla parte <b>opposta</b> al sole. Al mattino punta verso ovest, la sera verso est, e a
+  mezzogiorno punta proprio verso <b>nord</b>: è anche la più corta della giornata.
+</p>
+
+<h3>Il metodo del bastone</h3>
+<p>Quando non sai bene che ore sono, l'ombra di un bastone ti dà la linea ovest–est.</p>
+<ol>
+  <li>Pianta un bastone ben dritto su un terreno piatto, al sole.</li>
+  <li>Segna con un sassolino la punta dell'ombra: è il segno <b>1</b>.</li>
+  <li>Aspetta un quarto d'ora, venti minuti, e segna di nuovo la punta dell'ombra: è il segno <b>2</b>.</li>
+  <li>La riga dal segno 1 al segno 2 va da <b>ovest a est</b>: il sole si sposta da est a ovest, e l'ombra, dall'altra
+    parte, fa il contrario.</li>
+  <li>Mettiti con il segno 1 a sinistra e il 2 a destra: guardi verso <b>nord</b>.</li>
+</ol>
 <figure>
-  <svg viewBox="-110 -110 220 220" role="img" aria-label="L'azimut del castello è l'angolo dal nord alla direzione del castello, 060 gradi">
-    <g font-family="system-ui, sans-serif">
-      <circle r="92" fill="#fffdf7" stroke="#26241f" stroke-width="1.2" />
-      <line x1="0" y1="0" x2="0" y2="-86" stroke="#c62828" stroke-width="2" />
-      <text x="0" y="-96" font-size="14" font-weight="700" text-anchor="middle" fill="#c62828">N 000°</text>
-      <text x="100" y="5" font-size="11" text-anchor="start" fill="#6d6a5f">090°</text>
-      <text x="0" y="106" font-size="11" text-anchor="middle" fill="#6d6a5f">180°</text>
-      <text x="-100" y="5" font-size="11" text-anchor="end" fill="#6d6a5f">270°</text>
-      <path d="M0 -50 A50 50 0 0 1 43.3 -25" fill="none" stroke="#c9581f" stroke-width="3" />
-      <polygon points="43.3,-25 34,-24 41,-34" fill="#c9581f" />
-      <line x1="0" y1="0" x2="74" y2="-42.7" stroke="#26241f" stroke-width="2" />
-      <text x="80" y="-44" font-size="22" text-anchor="middle">🏰</text>
-      <text x="22" y="-58" font-size="15" font-weight="700" fill="#c9581f">060°</text>
-      <circle r="4" fill="#26241f" />
+  <svg viewBox="0 0 240 170" role="img" aria-label="Il bastone, i due segni dell'ombra e la riga da ovest a est">
+    <g font-family="system-ui,sans-serif">
+      <rect width="240" height="170" rx="10" fill="#d8c79c" />
+      <line x1="120" y1="120" x2="150" y2="52" stroke="#3d4a31" stroke-width="5" stroke-linecap="round" opacity=".4" />
+      <line x1="120" y1="120" x2="92" y2="58" stroke="#3d4a31" stroke-width="5" stroke-linecap="round" opacity=".25" />
+      <line x1="92" y1="58" x2="150" y2="52" stroke="#26241f" stroke-width="2" stroke-dasharray="5 4" />
+      <polygon points="150,52 140,47 141,57" fill="#26241f" />
+      <circle cx="92" cy="58" r="9" fill="#fffdf7" stroke="#26241f" stroke-width="1.5" />
+      <text x="92" y="62" font-size="11" font-weight="700" text-anchor="middle">1</text>
+      <circle cx="150" cy="52" r="9" fill="#fffdf7" stroke="#26241f" stroke-width="1.5" />
+      <text x="150" y="56" font-size="11" font-weight="700" text-anchor="middle">2</text>
+      <circle cx="120" cy="120" r="6" fill="#7a4e1d" stroke="#26241f" stroke-width="1.5" />
+      <text x="68" y="36" font-size="12" font-weight="700">O</text>
+      <text x="164" y="36" font-size="12" font-weight="700">E</text>
+      <text x="120" y="20" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">N ↑</text>
+      <text x="120" y="158" font-size="11" text-anchor="middle" fill="#5b4a2a">il bastone</text>
     </g>
   </svg>
-  <figcaption>Il castello ha un azimut di 060°: dal nord giri di 60 gradi in senso orario.</figcaption>
+  <figcaption>Dal segno 1 al segno 2: da ovest a est. Il nord è di lato, a sinistra guardando verso est.</figcaption>
 </figure>
 
-<table>
-  <thead><tr><th>Direzione</th><th>Lettere</th><th>Azimut</th></tr></thead>
-  <tbody>
-    <tr><td>nord</td><td>N</td><td>000°</td></tr>
-    <tr><td>nord-est</td><td>NE</td><td>045°</td></tr>
-    <tr><td>est</td><td>E</td><td>090°</td></tr>
-    <tr><td>sud-est</td><td>SE</td><td>135°</td></tr>
-    <tr><td>sud</td><td>S</td><td>180°</td></tr>
-    <tr><td>sud-ovest</td><td>SO</td><td>225°</td></tr>
-    <tr><td>ovest</td><td>O</td><td>270°</td></tr>
-    <tr><td>nord-ovest</td><td>NO</td><td>315°</td></tr>
-  </tbody>
-</table>
+<h3>Di notte: la stella polare</h3>
+<p>
+  Nel cielo del nord c'è una stella che non si muove: la <b>stella polare</b>. Sta quasi esattamente sopra il nord, e
+  durante la notte tutte le altre le girano intorno. Non è una stella molto luminosa: per trovarla si parte dal
+  <b>Grande Carro</b>, sette stelle che formano un carro con il timone.
+</p>
+<ol>
+  <li>Trova il Grande Carro.</li>
+  <li>Prendi le due stelle in fondo al carro, quelle dalla parte opposta al timone: sono le «puntatrici».</li>
+  <li>Prolunga la riga tra le due stelle di circa <b>cinque volte</b>: arrivi alla stella polare.</li>
+  <li>Sotto la stella polare, sull'orizzonte, c'è il <b>nord</b>.</li>
+</ol>
+<figure>
+  <svg viewBox="0 0 260 180" role="img" aria-label="Il Grande Carro e la stella polare">
+    <rect width="260" height="180" rx="10" fill="#141b33" />
+    <g stroke="#7f8fd8" stroke-width="1" opacity=".6">
+      <polyline points="20,150 52,142 78,139 104,141 109,165 141,168 144,139 104,141" fill="none" />
+    </g>
+    <line x1="141" y1="168" x2="160" y2="20" stroke="#ffd34d" stroke-width="1.3" stroke-dasharray="4 4" />
+    <g fill="#fff8d6">
+      <circle cx="20" cy="150" r="3" /><circle cx="52" cy="142" r="3" /><circle cx="78" cy="139" r="3" />
+      <circle cx="104" cy="141" r="3" /><circle cx="109" cy="165" r="3" /><circle cx="141" cy="168" r="3" />
+      <circle cx="144" cy="139" r="3" /><circle cx="160" cy="20" r="4" />
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="11" fill="#dfe5ff">
+      <text x="168" y="24">stella polare</text>
+      <text x="152" y="152">le puntatrici</text>
+      <text x="14" y="134">il timone</text>
+    </g>
+  </svg>
+  <figcaption>Dalle due puntatrici, circa cinque volte la loro distanza: la stella polare.</figcaption>
+</figure>
 
 <div class="ricorda">
-  <b>L'azimut si dice sempre con tre cifre:</b> 007°, 045°, 120°. Si dice «zero zero sette», non «sette»: così
-  nessuno lo confonde con 070° o con 700°, che non esiste nemmeno.
+  <b>Attenzione ai falsi amici.</b> Il muschio sugli alberi, le chiome più folte, le formiche: non sono affidabili per
+  trovare il nord. Il sole, l'ombra e la stella polare sì.
 </div>
-
-<h3>La ghiera con i gradi</h3>
-<p>
-  Sulla ghiera della bussola, oltre alle lettere, ci sono i gradi: un segno ogni 2 o 5 gradi e un numero ogni 20
-  o 30. Molte bussole hanno una piccola <b>lente</b> sopra l'indice, per leggere il numero esatto.
-</p>
-<div class="affiancate">
-  <figure>
-    <img src="assets/teoria/bussola-gradi.svg" alt="Bussola con la ghiera in gradi, girata su 62 gradi, con la punta rossa nella casa" />
-    <figcaption>La ghiera è girata e il rosso è nella casa.</figcaption>
-  </figure>
-  <figure>
-    <img src="assets/teoria/lente-062.svg" alt="La lente sull'indice mostra i gradi da vicino: si legge 062" />
-    <figcaption>Nella lente si legge il numero sotto l'indice: <b>062°</b>.</figcaption>
-  </figure>
-</div>
-
-<h3>Rilevare un azimut</h3>
-<p>«Rilevare» vuol dire misurare l'azimut di qualcosa che vedi. È il gesto della <a href="#/sezione/2">sezione 2</a>, solo che alla fine leggi un numero invece di una lettera:</p>
-<ol>
-  <li>tieni la bussola piatta e punta la <b>freccia di direzione</b> verso l'oggetto;</li>
-  <li>gira la ghiera finché la <b>punta rossa</b> dell'ago è dentro la <b>casa</b>;</li>
-  <li>leggi il numero sull'<b>indice</b> e dillo con tre cifre.</li>
-</ol>
-<p>
-  E al contrario, per <b>andare</b> verso un azimut (lo farai sul serio nella <a href="#/sezione/7">sezione 7</a>): metti il numero
-  sull'indice, poi girati con tutto il corpo finché il rosso è nella casa. La freccia di direzione ti indica la strada.
-</p>
-
-<h3>Gli errori più comuni</h3>
-<ul>
-  <li><b>Il bianco nella casa.</b> Se per sbaglio ci metti la parte bianca dell'ago, l'azimut è sbagliato di 180°: vai dalla parte opposta. (Nella <a href="#/sezione/7">sezione 7</a> vedrai che a volte lo si fa apposta, per tornare indietro.)</li>
-  <li><b>Leggere nel posto sbagliato.</b> Il numero si legge sull'indice, non vicino all'ago.</li>
-  <li><b>Cifre scambiate.</b> 045° e 054° sono due direzioni diverse: rileggilo prima di dirlo.</li>
-  <li><b>Bussola storta o vicino al ferro.</b> Valgono le regole della <a href="#/sezione/2">sezione 2</a>: piatta, ferma, lontana da auto e telefoni.</li>
-</ul>
-
-<p class="hint">
-  Perché serve la precisione? Un errore di 1° fa sbagliare di circa 17 metri ogni chilometro di cammino. Con 10° di
-  errore, dopo un chilometro sei a più di 170 metri dalla meta.
-</p>
 
 <h3>Nel gioco</h3>
 <p>
-  La bussola di questa sezione ha la ghiera con i gradi e la lente. Si gira con i pulsanti <b>1°</b> e <b>10°</b>.
-  Anche nel paesaggio ci sono i pulsanti da 1°, per mettere l'oggetto proprio sulla linea rossa. L'azimut si scrive
-  con il tastierino, che aggiunge da solo gli zeri davanti.
+  Negli allenamenti trovi il nord con il sole e con l'ombra a ore diverse, con il metodo del bastone e con la stella
+  polare. Nella missione «Il castello, con il sole» l'esploratore non ha né bussola né lettere nel paesaggio: sa solo
+  che ore sono e vede il sole, e da lì deve capire dove sono le direzioni che gli detta il navigatore.
 </p>
 
 <div class="ricorda">
-  <b>Per i capi: fuori, con la bussola vera.</b> Scegliete quattro o cinque punti ben visibili intorno alla sede
-  (un campanile, un albero, un palo) e misurate prima voi i loro azimut. Poi i ragazzi li rilevano, a coppie, e
-  confrontano: chi sbaglia di meno?
+  <b>Per i capi: fuori, davvero.</b> In una giornata di sole fate il metodo del bastone e poi controllate con la
+  bussola. Alla prossima uscita con il cielo sereno, cercate insieme il Grande Carro e la stella polare.
 </div>

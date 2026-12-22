@@ -1,11 +1,11 @@
 // Triangola! – navigazione del sito e pagine.
 // Indirizzi (hash): #/            percorso delle sezioni
-//                   #/sezione/4   pagina di una sezione
-//                   #/teoria/4    teoria di una sezione
+//                   #/sezione/6   pagina di una sezione
+//                   #/teoria/6    teoria di una sezione
 //                   #/info        progressi, contatti, licenze, privacy
 //                   #/test        test d'ingresso: da dove conviene partire?
 //                   #/novita      le novità della versione (si scrivono a mano in js/novita.js)
-//                   #/sezione/11/13.a5   la sezione con quel livello evidenziato
+//                   #/sezione/13/13.a5   la sezione con quel livello evidenziato
 
 import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
@@ -51,7 +51,7 @@ function paginaHome() {
   const gruppi = ['lupetti', 'reparto', 'clan'];
   let h = `<section class="intro">
       <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Ventiquattro sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
+      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Ventisei sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
       <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
     </section>
@@ -266,7 +266,7 @@ function paginaInfo() {
       <div class="row"><button class="btn pericolo" id="azBtn">Azzera i progressi</button></div>
       <div id="infoMsg"></div></section>
     <section class="scheda"><h3>Carte vere sul telefono</h3>
-      <p>Le carte della sezione 24 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
+      <p>Le carte della sezione 26 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
       <div id="carteSalvate"></div></section>
     <section class="scheda"><h3>Contatti</h3>
       <p>Per dubbi, errori o idee usa il modulo anonimo: <button class="btn" id="fbInfo">💬 Dicci la tua</button></p>

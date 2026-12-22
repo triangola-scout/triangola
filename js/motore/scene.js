@@ -1,4 +1,4 @@
-// Pezzi comuni per le scene delle sezioni 17–21: sentieri e torrenti che attraversano il campo,
+// Pezzi comuni per le scene delle sezioni 19–23: sentieri e torrenti che attraversano il campo,
 // punti lungo una linea, sentieri che salgono su una collina.
 
 import {CELLA, N, LATO, dist, puntiLinea, urtoIn} from "./campo.js";

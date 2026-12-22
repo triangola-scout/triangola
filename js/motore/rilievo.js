@@ -1,4 +1,4 @@
-// Il rilievo del campo (sezioni 17–21): colline fatte di «campane» sommate, più una leggera pendenza.
+// Il rilievo del campo (sezioni 19–23): colline fatte di «campane» sommate, più una leggera pendenza.
 // Coordinate in metri come nel campo (x verso destra, y verso l'alto), quote in metri sul mare.
 //
 //   creaRilievo(r, {colline, ripida})  → {colline, base, gx, gy}

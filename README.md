@@ -4,14 +4,14 @@ Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per g
 
 Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti di riferimento, un **esploratore** è sul terreno con la sola bussola. Comunicando azimut e distanze, devono trovare dove si trova l'esploratore, dov'è il traguardo e la strada per arrivarci.
 
-Il percorso è diviso in **22 sezioni a difficoltà crescente**, più due sezioni speciali che si sbloccano giocando: l'Approfondimento e il passaggio alle carte vere. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
+Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezioni speciali che si sbloccano giocando: l'Approfondimento e il passaggio alle carte vere. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
-| Fascia                                 | Sezioni                                                                                                                    |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Dai lupetti in su                      | 1 · Nord, sud, est, ovest — 2 · La bussola (fermata consigliata per i lupetti)                                                                                  |
-| Reparto                                | 3 · L'azimut — 4 · La carta — 5 · Il reticolo — 6 · Orientare la carta — 7 · Marciare all'azimut — 8 · Triangolazione — 9 · Intersezione in avanti — 10 · Missione completa — 11 · I tre nord: la declinazione magnetica — 12 · Tecniche con bussola e carta |
-| Reparto avanzato, noviziato e clan     | 13 · Altimetria — 14 · Pendenze e distanza reale — 15 · Sapere sempre dove sei — 16 · Tecniche da esperti — 17 · Preparare un'uscita — 18 · Ritrovare il sentiero |
-| Sezioni speciali (si sbloccano giocando) | 19 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, «Mi sono perso» — 20 · Dal disegno alla carta reale: le carte topografiche vere, a partire dalla Marsica |
+| Fascia                                   | Sezioni |
+| ---------------------------------------- | ------- |
+| Dai lupetti in su                        | 1 · Nord, sud, est, ovest — 2 · Conosci la bussola (fermata consigliata per i lupetti) |
+| Reparto                                  | 3 · Il nord senza bussola — 4 · Usare la bussola — 5 · L'azimut — 6 · La carta — 7 · Il reticolo — 8 · Orientare la carta — 9 · Marciare all'azimut — 10 · Dove sono? La triangolazione — 11 · Dov'è quella cosa? L'intersezione in avanti — 12 · Missione completa — 13 · Le conoscenze dell'escursionista saggio — 14 · L'altimetria: le basi — 15 · Bussola e carta: le basi |
+| Reparto avanzato, noviziato e clan       | 16 · I tre nord: declinazione e convergenza — 17 · Tecniche con bussola e carta — 18 · Le coordinate — 19 · Altimetria — 20 · Pendenze e distanza reale — 21 · Sapere sempre dove sei — 22 · Tecniche da esperti — 23 · Preparare un'uscita — 24 · Ritrovare il sentiero |
+| Sezioni speciali (si sbloccano giocando) | 25 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, errori, «Mi sono perso» — 26 · Dal disegno alla carta reale: le carte topografiche vere, a partire dalla Marsica |
 
 ## Principi
 
@@ -22,7 +22,7 @@ Il percorso è diviso in **22 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.19.4**.
+Versione **0.20.0**.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
@@ -47,6 +47,13 @@ Versione **0.19.4**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.20.0
+
+- **Le prime sezioni rivedute**: la 2 si divide in due. La **2 «Conosci la bussola»** (lupetti) resta sulle parti della bussola e su quando fidarsi, con tre missioni nuove in coppia («Indovina la parte», «Mi fido o no?», «Montiamo la bussola») e la prova «Il patentino della bussola». L'uso della bussola passa alla **4 «Usare la bussola»** (reparto): come funziona, come si tiene, il rosso nella casa, con gli allenamenti, le missioni e «La patente della bussola» che erano nella 2.
+- **Sezione 3 nuova, «Il nord senza bussola»** (inizio del reparto): il sole e l'ombra (l'allenamento che era nella 1), il metodo del bastone, la stella polare, la missione «Il castello, con il sole» e la prova «Orientarsi senza bussola».
+- **Sezione 1**: per i lupetti il primo allenamento è ora «Dove sorge il sole?», solo alba e tramonto.
+- Dalla 3 in poi le sezioni hanno due numeri in più (l'azimut è la 5, i tre nord la 16, l'Approfondimento la 25, le carte vere la 26); i progressi salvati si spostano da soli (dati versione 10). Test d'ingresso aggiornato, con il pulsante «Azzera le risposte».
 
 ### Novità della 0.19.4
 
@@ -158,7 +165,7 @@ guide/                  le guide scritte degli strumenti
 js/ricerca.js           la ricerca nella pagina iniziale
 js/carte.js             le carte vere della sezione 24: immagine, scala, nord, punti
 carte/                  le immagini delle carte vere (con la guida LEGGIMI.md)
-js/livelli/             un file per ogni livello giocabile (es. 1-nord.js)
+js/livelli/             un file per ogni livello giocabile (es. 1-sole.js)
 teoria/NN.html          testo della teoria di ogni sezione (19-N.html: le lezioni dell'Approfondimento)
 prototipo/index.html    il gioco del prototipo (v0.9)
 manifest.webmanifest    e sw.js: funzionamento come app e offline

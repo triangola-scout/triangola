@@ -1,28 +1,28 @@
-// Missioni sul campo, in coppia (sezioni 6, 7 e 8).
+// Missioni sul campo, in coppia (sezioni 8, 9 e 10).
 // Il navigatore ha la carta con la bandiera 🚩 e gli strumenti (goniometro, segna l'esploratore,
 // rette). L'esploratore è nel paesaggio, con la bussola: si gira, scrive quanto camminare e va.
 // Arrivato alla bandiera, il suo telefono mostra il codice risultato.
 //
 //   missioneCampo(el, api, opzioni)
 //     prefisso    per generare il campo dal codice partita
-//     ruotata     la griglia della carta è ruotata rispetto al nord (sezione 6 in poi)
+//     ruotata     la griglia della carta è ruotata rispetto al nord (sezione 8 in poi)
 //     densita     quanti ostacoli
-//     passi       true: l'esploratore cammina contando i doppi passi (sezione 7)
-//     nascosta    true: il navigatore NON sa da dove parte l'esploratore (sezione 8)
-//     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 7)
+//     passi       true: l'esploratore cammina contando i doppi passi (sezione 9)
+//     nascosta    true: il navigatore NON sa da dove parte l'esploratore (sezione 10)
+//     aggira      true: un ostacolo proprio sulla linea dritta tra partenza e bandiera (sezione 9)
 //     tratti      [min, max]: si tengono solo i campi in cui servono almeno min e al massimo max tratti dritti
 //     prova       {tratti, urti, minuti}: limiti per superare la prova finale
-//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 14)
+//     declinazione true: la bussola indica il nord magnetico, a D gradi dal nord della carta (sezione 16)
 //     schemino    true (con ruotata "convergenza"): l'angolo rete–magnetico non è scritto, va trovato nello schemino
 //     scala       true: la carta ha una scala scritta (1:5 000, 1:10 000 o 1:20 000) e il goniometro misura
-//                 in centimetri (sezione 10)
+//                 in centimetri (sezione 12)
 //     lontana     distanza minima tra partenza e bandiera, in quadretti (default 8)
-//     rilievo     true o {ripida}: colline e curve di livello (sezioni 17–21)
+//     rilievo     true o {ripida}: colline e curve di livello (sezioni 19–23)
 //     prepara     (campo, r) → true/false: ritocchi della scena (sentieri, torrenti, tappe…); false = rifai
 //     esploratore {altimetro, salita, nebbia, errore, raggio, bandieraVista, bandieraIcona}: opzioni della marcia
 //     arrivo      la frase finale, es. «Rifugio raggiunto» (default «Bandiera raggiunta»)
 //     utm         true: la carta ha il reticolato con le coordinate UTM; scena.utm = {e0, n0, fuso}. Se non si dice,
-//                 c'è dalla sezione 16 in poi (dal prefisso)
+//                 c'è dalla sezione 18 in poi (dal prefisso)
 //     gps         true (con utm): l'esploratore ha il pulsante 📡 GPS con le sue coordinate
 //     cartaNav    opzioni in più per la carta del navigatore (per esempio {bandiera: false, segnaBandiera: true})
 
@@ -113,7 +113,7 @@ export function utmPer(prefisso, codice){
   const ru = generatore(`${prefisso}-${codice}-utm`);
   return {e0: (355 + ru.intero(30)) * 1000 + ru.intero(10) * 100, n0: (4640 + ru.intero(25)) * 1000 + ru.intero(10) * 100, fuso: "33T"};
 }
-// Dalla sezione 16 («Le coordinate») in poi tutte le carte hanno il reticolato con le coordinate UTM
+// Dalla sezione 18 («Le coordinate») in poi tutte le carte hanno il reticolato con le coordinate UTM
 export const conCoordinate = prefisso => parseInt(prefisso, 10) >= 14;
 
 export function missioneCampo(el, api, opz){

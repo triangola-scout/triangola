@@ -1,4 +1,4 @@
-// La carta topografica della sezione 4 «La carta».
+// La carta topografica della sezione 6 «La carta».
 //
 // Il territorio è descritto in METRI (x verso est, y verso nord, da 0 a LATO), poi viene
 // disegnato in MILLIMETRI di carta a una certa scala: la stessa zona può comparire su carte

@@ -5,6 +5,7 @@
 //   oggetti: [{id, icona, gradi, distanza?}]   distanza in metri (facoltativa: cambia la grandezza)
 //            con da, a, vicino, colore, bordo: una fascia larga a terra (un ostacolo vicino), da «da» ad «a» gradi
 //            con sentiero: true un sentiero che parte dai tuoi piedi e va verso «gradi» (si può toccare)
+//            con cielo: true sta in cielo (il sole), più su di «alto» pixel; non si tocca
 //   nastro "nessuno": in alto non si vedono le direzioni (si usa la bussola)
 //   onGira(gradi): chiamata ogni volta che chi gioca si gira
 //   passi: i pulsanti per girarsi, in gradi (default [-45, -10, 10, 45])
@@ -61,6 +62,11 @@ export function creaPanorama(el, opz){
         const vx = Math.max(x1 + 12, Math.min(x2 - 12, x(rr)));
         if (x2 - x1 > 18) s += `<text x="${vx}" y="${(alto + basso) / 2 + 7}" font-size="${Math.min(22, 10 + (basso - alto) / 4)}" text-anchor="middle">${o.icona}</text>`;
         s += `</g>`;
+        continue;
+      }
+      if (o.cielo){
+        // in cielo (il sole, la luna): solo da guardare, non si tocca
+        s += `<text x="${x(rr)}" y="${H - 34 - (o.alto || 0)}" font-size="36" text-anchor="middle" pointer-events="none">${o.icona}</text>`;
         continue;
       }
       const size = o.distanza ? Math.max(18, Math.min(56, 1400 / o.distanza)) : 44;

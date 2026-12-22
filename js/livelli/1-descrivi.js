@@ -2,7 +2,7 @@
 // L'esploratore vede 6 oggetti intorno a sé e dice dove sono («la mucca è a sud-ovest»).
 // Il navigatore li mette sulla rosa dei venti. Con almeno 5 giusti su 6: distintivo.
 //
-// Lo stesso gioco serve anche alla sezione 2 («Descrivi il paesaggio, con la bussola»):
+// Lo stesso gioco serve anche alla sezione 4 («Descrivi il paesaggio, con la bussola»):
 // lì il panorama non ha il nastro con le lettere e l'esploratore usa la bussola.
 // Vedi descrivi(el, api, {prefisso, conBussola, etichetta}).
 

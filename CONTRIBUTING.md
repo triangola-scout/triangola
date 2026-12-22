@@ -89,7 +89,7 @@ In `js/motore/bussola.js`:
 - `segnaDritta(corpo, ok)`: alone sulla lente e «✓ dritta»;
 - `rigaLuce()` e `collegaLuce(corpo, ridisegna)`: la casella «💡 Illumina la bussola quando è dritta», salvata sul telefono.
 
-Esempi: `js/livelli/6-orienta.js` (senza lente), `15-perno.js`, `15-lungo.js`, `15-terreno.js`.
+Esempi: `js/livelli/8-orienta.js` (senza lente), `17-perno.js`, `17-lungo.js`, `17-terreno.js`.
 
 ## Immagini, suoni e altri materiali
 

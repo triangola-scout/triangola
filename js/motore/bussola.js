@@ -1,5 +1,5 @@
 // La bussola da orientamento, vista dall'alto, con la basetta che punta in avanti.
-// Usata nella sezione 2 (e riutilizzabile dopo).
+// Usata dalla sezione 2 in poi.
 //
 //   bussolaSvg({ago, ghiera, parti, colori})  → stringa SVG
 //     ago      dove punta la parte rossa dell'ago, in gradi sullo schermo (0 = in alto, verso la freccia di direzione)

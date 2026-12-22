@@ -1,4 +1,4 @@
-// Sentieri e bivi (sezione 15): la carta di un bivio e la carta di una rete di sentieri.
+// Sentieri e bivi (sezione 17): la carta di un bivio e la carta di una rete di sentieri.
 // Coordinate in metri, con il bivio in (0, 0), x verso destra e y verso l'alto (sulla carta).
 // Carte vere (motore/nord.js): nord in alto, il reticolo (le righe blu) girato di X = convergenza rispetto al nord
 // vero, e la bussola che segna il nord magnetico, a D gradi dal nord vero (D > 0 = est).
@@ -35,7 +35,7 @@ export const angoloGriglia = (a, b) => norm(Math.atan2(b.x - a.x, b.y - a.y) * 1
 export const tre = g => String(norm(Math.round(g))).padStart(3, "0");
 
 // base: true = sezione di base (13, prima dei tre nord): niente declinazione né convergenza; con modo la cartina è
-// disegnata con la freccia del nord ruotata di X (10°–350°, come nelle sezioni 6–10) e la griglia è grigia
+// disegnata con la freccia del nord ruotata di X (10°–350°, come nelle sezioni 8–12) e la griglia è grigia
 export function creaBivio(r, {n = 3 + r.intero(2), modo = 0, base = false} = {}){
   const X = modo ? (base ? xBase(r) : convergenza(r)) : 0, D = modo && !base ? declinazione(r) : 0;
   for (let t = 0; t < 500; t++){
@@ -62,7 +62,7 @@ export function puntiSentiero(b, s, lungo = 175){
   return pts;
 }
 
-// base: nelle basi (sezione 13) c'è un nord solo: la freccia si chiama N (non ★ nord vero)
+// base: nelle basi (sezione 15) c'è un nord solo: la freccia si chiama N (non ★ nord vero)
 function frecceNord(X, D, cx, cy, base = false){
   let s = `<g transform="translate(${cx} ${cy}) rotate(${X})"><line x1="0" y1="14" x2="0" y2="-10" stroke="#c62828" stroke-width="3.5"/><polygon points="0,-19 7,-7 -7,-7" fill="#c62828"/><text x="0" y="-23" font-size="11" font-weight="700" text-anchor="middle" fill="#c62828">${base ? "N" : "★"}</text></g>`;
   if (D) s += `<g transform="translate(${cx} ${cy}) rotate(${X + D})"><line x1="0" y1="14" x2="0" y2="-14" stroke="${VIOLA}" stroke-width="2" stroke-dasharray="4 3"/><polygon points="0,-19 5,-11 0,-13" fill="${VIOLA}"/></g>`;

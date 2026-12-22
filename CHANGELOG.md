@@ -3,6 +3,17 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.20.0 — in preparazione
+
+- **Sezione 2 divisa in due.**
+  - **2 «Conosci la bussola»** (lupetti, fermata consigliata): restano «Le parti della bussola» e «Ti fidi della bussola?». Missioni nuove in coppia: «Indovina la parte» (il navigatore descrive una parte senza dirne il nome, l'esploratore la tocca), «Mi fido o no?» (l'esploratore racconta la situazione, il navigatore decide con la lista di quello che inganna la bussola), «Montiamo la bussola» (al contrario: l'esploratore descrive i pezzi, il navigatore li riconosce dalle istruzioni; il risultato è sul telefono del navigatore). Prova nuova «Il patentino della bussola» (parti e fiducia, 7 su 9). Teoria ridotta a parti, a cosa servono e cosa inganna la bussola.
+  - **4 «Usare la bussola»** (reparto): «Girati verso…», «Che direzione è?», «Il messaggio segreto», «Descrivi il paesaggio, con la bussola» e «La patente della bussola», spostati dalla 2. Teoria: come funziona (la Terra calamita, l'ago), come si tiene, il rosso nella casa.
+- **Sezione 3 nuova «Il nord senza bussola»** (inizio del reparto, dopo la 1): «Dov'è il nord? Il sole e l'ombra» (spostato dalla 1, uguale), «L'ombra del bastone» (il metodo del bastone, disegni girati a caso e domande a parole), «Trova la stella polare» (il cielo con il Grande Carro girato e spostato a caso: si tocca la polare tra cinque stelle uguali), missione «Il castello, con il sole» (come quella della 1 ma senza lettere né bussola: l'esploratore ha solo l'ora e il sole in cielo), prova «Orientarsi senza bussola» (6 su 8). Teoria nuova. Il panorama ha gli oggetti `cielo` (il sole), che non si toccano.
+- **Sezione 1**: il primo allenamento diventa «Dove sorge il sole?» (`1-sole.js`): solo dove sorge e dove tramonta il sole, 5 domande (2 a parole, più tra il disegno dell'alba o del tramonto e il cerchio con il nord in alto dove toccare il punto). Teoria: solo alba a est e tramonto a ovest, il resto è nella 3.
+- **Numerazione**: dalla 3 alla 24 due numeri in più (5 «L'azimut» … 24 «Ritrovare il sentiero», 25 Approfondimento con le lezioni 25.k, 26 carte vere). Progressi: `VERSIONE_DATI = 10` (1.a1 → 3.a1, 2.a3/a4/m1/m2/p → 4.a1/a2/m1/m2/p, il resto +2; chi aveva letto la teoria della 2 ha letta anche la 4). Script `sposta3.py` (fuori dal repository) per file, id e link.
+- **Test d'ingresso**: domande nuove per le sezioni 2, 3 e 4 (64 domande); risultati `v: 6` (quelli della 0.19 si spostano: la 1 vale anche per la 3, la 2 anche per la 4). Reparto fino alla 15. Nella pagina di lancio, se ci sono risultati salvati, il pulsante **«🗑️ Azzera le risposte»** (due tocchi) cancella i test fatti e si riparte da capo; i progressi dei livelli restano.
+- In programma per la **0.20.1**: il panorama dell'esploratore che sborda a destra sui telefoni in verticale; la calcolatrice con tan e tan⁻¹; missioni, teoria e un allenamento sulla pendenza.
+
 ## 0.19.4 — 22 dicembre 2026
 
 - **Solo tema chiaro**: `<meta name="color-scheme" content="only light">` e `color-scheme: only light` in `:root`, così il «tema scuro per i siti» del browser non ricolora da solo l'app (Chrome lo rispetta; Samsung Internet non sempre: lì si può spegnere nelle impostazioni del browser). Un tema scuro vero, con le carte che restano chiare, è per più avanti.
