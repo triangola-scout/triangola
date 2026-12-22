@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.20.2 — in preparazione
+## 0.20.2 — 22 dicembre 2026
 
 - **8.a3 «I punti cardinali sulla carta girata»**, la rosa dei venti:
   - parte sempre **al centro** della carta e **con la N in alto** (prima, nelle prime tre domande, partiva già allineata alla freccia del nord e sopra 🅰️): ad allinearla ci pensa il giocatore;
