@@ -61,6 +61,7 @@ Se hai sbagliato base, niente paura: la sistemiamo noi.
 - [ ] Ogni **file nuovo** (teoria, livello, immagine, suono) è nell'elenco `FILE` di **`sw.js`**, altrimenti offline non funziona.
 - [ ] Una **teoria nuova** è collegata in **`js/dati.js`** (campo `teoria` della sezione).
 - [ ] Un **livello nuovo** è in `js/livelli/` ed è elencato nella sezione giusta di `js/dati.js`.
+- [ ] Se nel livello si **allineano le linee meridiane della bussola alle righe della carta** (meridiani, reticolo o griglia), c'è la **luce «dritta»** di `js/motore/bussola.js`: linee verdi e «✓ dritta» solo con l'allineamento esatto (nessuna tolleranza), niente aggancio, e la casella per spegnerla. Vedi la sezione qui sotto.
 - [ ] Non hai cambiato `versione.js` e `CHANGELOG.md`: li aggiorniamo noi quando esce la versione.
 
 ## Come scriviamo
@@ -70,6 +71,25 @@ Se hai sbagliato base, niente paura: la sistemiamo noi.
 - **Riusa quello che c'è**: le classi di `css/stile.css`, i colori in `:root`, i pezzi comuni in `js/motore/`.
 - **Teoria**: breve e concreta, termini standard, adatta alla fascia d'età della sezione. Il file contiene solo il testo (niente `<html>`, `<head>`, `<script>`): la cornice la mette il sito.
 - **Niente servizi esterni** (font, librerie da CDN, statistiche, pubblicità): il sito è usato da minori e deve funzionare offline. Se serve davvero qualcosa online (per esempio un video), parliamone prima.
+
+## La luce «dritta» sulla bussola appoggiata sulla carta
+
+In **ogni livello** in cui il giocatore deve mettere le linee meridiane della bussola parallele alle righe della carta
+(i meridiani, il reticolo o la griglia) c'è la luce «dritta». La bussola non si aggancia mai, come nella realtà:
+la luce dice solo, a vista, che l'allineamento è **esatto** (nessuna tolleranza, gli angoli sono in gradi interi) e
+con la N della ghiera dalla parte giusta. Non dice se l'azimut è giusto. Il punteggio può restare più tollerante.
+
+In `js/motore/bussola.js`:
+
+- `dritta(nordGhiera, nordCarta)`: vero se la N della ghiera punta esattamente dove va il nord (o l'alto) della carta,
+  e la luce non è stata spenta;
+- `VERDE_DRITTA`: il colore delle linee meridiane della capsula quando è dritta (`colori: { meridiane: … }`);
+- `lenteConScritta()`: la lente rotonda con sotto la scritta piccola; senza lente basta un
+  `<p class="scritta-dritta" aria-live="polite"></p>` sotto la carta;
+- `segnaDritta(corpo, ok)`: alone sulla lente e «✓ dritta»;
+- `rigaLuce()` e `collegaLuce(corpo, ridisegna)`: la casella «💡 Illumina la bussola quando è dritta», salvata sul telefono.
+
+Esempi: `js/livelli/6-orienta.js` (senza lente), `15-perno.js`, `15-lungo.js`, `15-terreno.js`.
 
 ## Immagini, suoni e altri materiali
 
