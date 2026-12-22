@@ -66,8 +66,12 @@ export function domandaNord(r, ombra){
 
 export function avvia(el, api){
   const r = casuale();
+  // le ore: in ognuna delle due metà (sole, ombra) mattina, mezzogiorno e sera ci sono tutte, più una a caso tra
+  // mattina e sera (a caso puro capitavano spesso tre mezzogiorni di fila)
+  const ore = () => r.mescola([...MOMENTI, r.scegli([MOMENTI[0], MOMENTI[2]])]);
+  const giro = [...ore(), ...ore()];
   const domande = [...Array(N_DOMANDE)].map((_, i) => {
-    const m = r.scegli(MOMENTI), schermo = r.scegli([0, 90, 180, 270]);
+    const m = giro[i], schermo = r.scegli([0, 90, 180, 270]);
     const ombra = i >= N_DOMANDE / 2;
     // dove sta il nord sullo schermo: angolo dell'oggetto disegnato meno la sua direzione vera
     const nord = norm(schermo - (ombra ? m.sole + 180 : m.sole));

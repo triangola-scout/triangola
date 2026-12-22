@@ -464,6 +464,75 @@ if ('serviceWorker' in navigator && inLocale) {
     window.addEventListener('hashchange', () => location.reload());
   });
 }
+// Schermo intero per tutta l'app, con un pulsante discreto nella testata. Utile anche sui telefoni che disegnano
+// l'app sotto la barra di stato senza dire quanto è alta (alcuni Samsung con Samsung Internet): a schermo intero la
+// barra di stato sparisce. Si esce toccando di nuovo il pulsante, o con il gesto «indietro». Dove il browser non lo
+// permette (iPhone) il pulsante non c'è.
+{
+  const b = document.getElementById('schermoBtn');
+  const el = document.documentElement;
+  const entra = el.requestFullscreen || el.webkitRequestFullscreen;
+  const attivo = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (b && entra && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    b.hidden = false;
+    const aggiorna = () => {
+      const si = !!attivo();
+      b.setAttribute('aria-pressed', si ? 'true' : 'false');
+      b.title = si ? 'Esci dallo schermo intero' : 'Schermo intero';
+      b.setAttribute('aria-label', b.title);
+    };
+    b.onclick = () => {
+      try {
+        if (attivo()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else {
+          const p = entra.call(el, { navigationUI: 'hide' });
+          if (p && p.catch) p.catch(() => {});
+        }
+      } catch (e) {}
+    };
+    document.addEventListener('fullscreenchange', aggiorna);
+    document.addEventListener('webkitfullscreenchange', aggiorna);
+    avvisoSchermo(b);
+  }
+}
+// Il fumetto sotto il pulsante ⛶: lassù, piccolo, non si capirebbe a cosa serve. Compare la prima volta (sui
+// telefoni e tablet), poi dopo un mese da quando lo si è chiuso; con «Sì» o «No» si richiude e resta solo l'icona.
+function avvisoSchermo(b) {
+  const CHIAVE = 'triangola.schermo.avviso',
+    MESE = 30 * 24 * 3600 * 1000;
+  let quando = 0;
+  try {
+    quando = Number(localStorage.getItem(CHIAVE)) || 0;
+  } catch (e) {}
+  if (Date.now() - quando < MESE) return;
+  if (!matchMedia('(pointer: coarse)').matches) return; // solo dove si tocca lo schermo
+  const f = document.createElement('div');
+  f.className = 'fumetto-schermo';
+  f.setAttribute('role', 'dialog');
+  f.setAttribute('aria-label', 'Schermo intero');
+  f.innerHTML = `<p>La pagina si vede tagliata in alto? Mettila a <b>schermo intero</b>.</p>
+    <div class="row"><button class="btn primario piccolo" data-si>⛶ Sì</button><button class="btn piccolo" data-no>No, grazie</button></div>
+    <p class="hint">Puoi farlo quando vuoi con ⛶ qui sopra.</p>`;
+  const chiudi = () => {
+    try {
+      localStorage.setItem(CHIAVE, String(Date.now()));
+    } catch (e) {}
+    f.remove();
+  };
+  f.querySelector('[data-si]').onclick = () => {
+    chiudi();
+    b.click();
+  };
+  f.querySelector('[data-no]').onclick = chiudi;
+  const posto = () => {
+    const r = b.getBoundingClientRect();
+    f.style.top = `${Math.round(r.bottom + 8)}px`;
+    f.style.setProperty('--freccia-x', `${Math.round(window.innerWidth - r.left - r.width / 2)}px`);
+  };
+  document.body.appendChild(f);
+  posto();
+  addEventListener('resize', posto);
+}
 // il numero della versione che gira davvero, piccolo nel piè di pagina
 {
   const piede = document.querySelector('.piede');
