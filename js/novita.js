@@ -17,7 +17,7 @@ export const NOVITA = [
   {
     versione: '0.19.1',
     data: '',
-    testo: '<b>La bussola dritta si illumina</b>: quando appoggi la bussola sulla carta e le linee della capsula sono parallele alle righe della carta, con la N in alto, diventano verdi e sotto la lente compare «✓ dritta». Non si aggancia niente: allinearla resta compito tuo. Se non la vuoi, spegnila con «💡 Illumina la bussola quando è dritta».',
+    testo: '<b>La bussola dritta si illumina</b>: quando appoggi la bussola sulla carta e le linee della capsula sono <b>esattamente</b> parallele alle righe della carta, con la N in alto, diventano verdi e sotto la lente compare «✓ dritta». Non si aggancia niente: allinearla resta compito tuo. Se non la vuoi, spegnila con «💡 Illumina la bussola quando è dritta».',
     rifatti: ['13.a2', '13.a3', '13.a4', '13.a5', '15.a2', '15.a7', '15.a8', '15.a9'],
   },
   {

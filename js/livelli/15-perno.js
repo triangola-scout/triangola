@@ -59,7 +59,7 @@ export function prepara(r) {
 // la scena: la carta, i meridiani, le lettere, il perno e la bussola girata di B intorno al perno
 export function scena(st, { finale = false } = {}) {
   const { terr, perno, mete, g, B, su } = st, P = { x: perno.x * K, y: 100 - perno.y * K };
-  // dritta: la N della ghiera (B − g) verso l'alto della carta (0°), entro 1°
+  // dritta: la N della ghiera (B − g) verso l'alto della carta (0°), esattamente
   const ok = !!su && !finale && dritta(B - g, 0);
   let carta = cartaSvg(terr, { scala: 25000 }).replace(/<\/svg>$/, '');
   // nelle basi (sezione 13) la cartina può essere disegnata con la freccia del nord ruotata di st.R

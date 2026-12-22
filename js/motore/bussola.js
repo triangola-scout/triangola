@@ -178,14 +178,14 @@ export function scenaConBussola(corpo, r, {oggetti, onTocca, onGira = () => {}, 
 }
 
 // La luce «dritta»: quando la bussola è appoggiata sulla carta e le linee meridiane della capsula sono parallele alle
-// righe della carta (entro 1°), con la N della ghiera verso l'alto della carta, le linee diventano verdi, la lente
+// righe della carta (esattamente: gli angoli sono tutti in gradi interi, nessuna tolleranza), con la N della ghiera verso l'alto della carta, le linee diventano verdi, la lente
 // rotonda si illumina e sotto compare «✓ dritta». Non aggancia niente: il gesto resta del giocatore, come con una
 // bussola vera. Non dice se l'azimut è giusto, solo che la bussola è dritta. Si può spegnere (resta salvato sul telefono).
 const LUCE = "triangola.luceDritta";
 export const luceSi = () => { try { return localStorage.getItem(LUCE) !== "0"; } catch (e) { return true; } };
 export const VERDE_DRITTA = "#2e9d4a";
 // nordGhiera: dove punta la N della ghiera; nordCarta: dove va l'alto della carta (gradi, nello stesso riferimento)
-export const dritta = (nordGhiera, nordCarta) => luceSi() && scarto(nordGhiera, nordCarta) <= 1;
+export const dritta = (nordGhiera, nordCarta) => luceSi() && scarto(nordGhiera, nordCarta) < 0.5;
 // la lente rotonda con la scritta piccola sotto
 export const lenteConScritta = () => `<div class="lente-col"><div class="lente-lungo" aria-hidden="true"></div><p class="scritta-dritta" aria-live="polite"></p></div>`;
 export const rigaLuce = () => `<p class="centro aggancio-riga"><label><input type="checkbox" class="luce-dritta"${luceSi() ? " checked" : ""}> 💡 Illumina la bussola quando è dritta</label></p>`;

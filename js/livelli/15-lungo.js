@@ -67,7 +67,7 @@ const LATO = 38;
 function scena(st, finale = null){
   const {b, R, nord, g, tacca} = st, s0 = b.sentieri[b.meta], su = b.sentieri.find(t => t.id === st.su);
   const B = su ? R + su.az + b.X : 0;
-  // dritta: la N della ghiera (B − g) verso l'alto della carta, che è girata di R; entro 1°
+  // dritta: la N della ghiera (B − g) verso l'alto della carta, che è girata di R; esattamente
   const ok = !!su && !finale && dritta(B - g, R);
   let s = `<svg viewBox="-200 -200 400 400" class="orienta-svg" role="img" aria-label="Il bivio visto dall'alto, con la carta e la bussola">`;
   s += `<rect x="-200" y="-200" width="400" height="400" fill="#8fb36a"/>`;
