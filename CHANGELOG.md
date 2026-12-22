@@ -5,6 +5,10 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.19.0 — in preparazione
 
+- **Pendenze (18): un po' di trigonometria.** Nella teoria il pendio visto di lato è un triangolo rettangolo: la pendenza è la **tangente** dell'angolo, l'angolo si ricava con l'**arcotangente** (tan⁻¹); 100% = 45°, a 60° si è già al 173%, e una parete verticale non ha una pendenza in percentuale (sarebbe infinita). Il riquadro sulla **pendenza costante** riprende la quota di un punto tra due curve della 17. Nell'allenamento «Percentuale o gradi?» ci sono domande nuove: dai gradi alla percentuale, la parete verticale, la tangente (7 domande, 5 giuste).
+- Nella 17 l'ipotesi tra due curve si chiama «il terreno sale in modo regolare», con il rimando alla 18 dove si scopre il nome preciso.
+- **Test d'ingresso**: domanda nuova nella 17 (si può sapere la quota di ogni punto, anche tra due curve?); la durata indicata ora è «una ventina di minuti» (59 domande).
+
 - **Altimetria (17) senza doppioni con le basi (12)**:
   - teoria: le basi diventano un ripasso con il link alla 12; in più c'è **la quota di un punto tra due curve** (si suppone la pendenza costante tra le due curve: proporzione, triangoli simili), con un disegno di esempio;
   - allenamento nuovo **«La quota di un punto tra due curve»** (17.a7): con il righello che si sposta si misurano la distanza tra le curve e quella dalla curva bassa a P, lungo la linea più ripida, e si scrive la quota (curve ogni 10 m e ogni 25 m, e una domanda con tre curve; tolleranza ±2 m o ±4 m); nella risposta la linea giusta è disegnata in verde;

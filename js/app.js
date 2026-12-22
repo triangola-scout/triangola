@@ -61,7 +61,7 @@ function paginaHome() {
   const ut = ultimoTest();
   if (proponiTest() && !SEZIONI.some((s) => PR.avanzamento(s.n).fatti))
     h += `<section class="scheda test-proposta"><h3>🧪 Prima volta qui? Da dove parto?</h3>
-        <p>Un piccolo test di circa 10 minuti ti dice da quale sezione conviene partire e cosa ripassare. Puoi rifarlo quando vuoi per vedere i progressi.</p>
+        <p>Un piccolo test di una ventina di minuti ti dice da quale sezione conviene partire e cosa ripassare. Puoi rifarlo quando vuoi per vedere i progressi.</p>
         <div class="row"><a class="btn primario" href="#/test">Fai il test</a><button class="btn" id="saltaTest">Salta</button></div></section>`;
   else
     h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > 18 ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;

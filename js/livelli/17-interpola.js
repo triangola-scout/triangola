@@ -1,5 +1,6 @@
 // Sezione 17 · Allenamento «La quota di un punto tra due curve» (da soli)
-// Il punto P sta tra due curve di livello. Si suppone che tra le due curve la pendenza sia costante: allora la quota
+// Il punto P sta tra due curve di livello. Si suppone che tra le due curve il terreno salga in modo regolare (la
+// pendenza costante, che ha questo nome nella sezione 18): allora la quota
 // di P si stima con la proporzione (i triangoli simili). Con il
 // righello (quello che si sposta, come negli altri livelli) si misura, lungo la linea di massima pendenza (dritti da una
 // curva all'altra, passando per P): la distanza tra le due curve e quella dalla curva più bassa a P. Allora
@@ -63,14 +64,14 @@ function svg(sc, { soluzione = false } = {}) {
 function domanda(r, opz) {
   const sc = scena(r, opz), tol = opz.equi === 10 ? 2 : 4;
   return {
-    testo: `${opz.tre ? 'Ci sono tre curve: prima guarda tra quali due sta P. ' : ''}Le curve sono ogni <b>${opz.equi} m</b>. Che <b>quota</b> ha il punto <b>P</b>? Con il 📏 righello misura, dritto da una curva all'altra passando per P, la distanza <b>tra le due curve</b> e quella <b>dalla curva più bassa a P</b>. Poi fai la proporzione: tra due curve la pendenza si considera <b>costante</b>.`,
+    testo: `${opz.tre ? 'Ci sono tre curve: prima guarda tra quali due sta P. ' : ''}Le curve sono ogni <b>${opz.equi} m</b>. Che <b>quota</b> ha il punto <b>P</b>? Con il 📏 righello misura, dritto da una curva all'altra passando per P, la distanza <b>tra le due curve</b> e quella <b>dalla curva più bassa a P</b>. Poi fai la proporzione: tra due curve il terreno si considera <b>regolare</b>, senza gradini né buche.`,
     disegna(corpo, rispondi) {
       corpo.innerHTML = `<div class="interpola-box">${svg(sc)}</div><p class="centro righello-letta"></p><p class="hint centro">Quota di P = quota della curva bassa + ${opz.equi} × (misura fino a P) ÷ (misura tra le curve)</p><div class="tastiera-box"></div>`;
       righelloConLettura(corpo.querySelector('.interpola-box svg'), corpo.querySelector('.righello-letta'), (c) => `📏 <b>${c.toFixed(1).replace('.', ',')} cm</b>`);
       tastierino(corpo.querySelector('.tastiera-box'), { cifre: 4, unita: 'm', onInvio: (n) => {
         const ok = Math.abs(n - sc.quota) <= tol, dT = Math.hypot(sc.piedeA.x - sc.piedeB.x, sc.piedeA.y - sc.piedeB.y), dP = dT * sc.t;
         corpo.querySelector('.interpola-box').innerHTML = svg(sc, { soluzione: true });
-        rispondi(ok, `Tra due curve la pendenza si considera costante. Tra le curve ${sc.bassa.z} e ${sc.alta.z} ci sono circa <b>${cm(dT)} cm</b>; da ${sc.bassa.z} a P circa <b>${cm(dP)} cm</b> (la linea verde). Triangoli simili: ${sc.bassa.z} + ${opz.equi} × ${cm(dP)} ÷ ${cm(dT)} ≈ <b>${Math.round(sc.quota)} m</b>.${ok ? '' : ` Tu hai scritto ${n} m.`}`);
+        rispondi(ok, `Tra due curve il terreno sale in modo regolare (nella sezione 18 scoprirai come si chiama). Tra le curve ${sc.bassa.z} e ${sc.alta.z} ci sono circa <b>${cm(dT)} cm</b>; da ${sc.bassa.z} a P circa <b>${cm(dP)} cm</b> (la linea verde). Triangoli simili: ${sc.bassa.z} + ${opz.equi} × ${cm(dP)} ÷ ${cm(dT)} ≈ <b>${Math.round(sc.quota)} m</b>.${ok ? '' : ` Tu hai scritto ${n} m.`}`);
       } });
     },
   };

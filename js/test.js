@@ -550,6 +550,7 @@ export function domande(r) {
     ],
   );
 
+  q(17, 'Sulla carta ci sono le curve di livello. Si può sapere la quota di <b>ogni</b> punto, o solo di quelli che stanno sopra una curva?', 'Di ogni punto: tra due curve la quota si stima, con una proporzione', ['Solo dei punti sopra una curva', 'Solo delle cime con la quota scritta', 'Di nessun punto: le curve dicono solo dove è ripido']);
   // 18 · Pendenze e distanza reale
   {
     const d = r.scegli([100, 200, 400]),
@@ -770,7 +771,7 @@ export function paginaTest(el) {
       <ul>
         <li>Se non sai una risposta, scegli <b>«${NON_SO}»</b>: tirare a indovinare falserebbe il consiglio.</li>
         <li>Non ti diciamo quali risposte sono giuste: così puoi rifarlo più avanti e vedere i progressi.</li>
-        <li>Puoi fermarti quando vuoi. Ci vogliono circa 10 minuti.</li>
+        <li>Puoi fermarti quando vuoi. Ci vogliono una ventina di minuti.</li>
       </ul>
       <div class="row centro-row"><button class="btn primario grande-btn" id="via">Inizia il test</button><button class="btn" id="salta">Salta il test</button></div>
       <p class="hint centro">Puoi farlo quando vuoi dal pulsante «🧪 Da dove parto?» nella pagina iniziale.</p>
