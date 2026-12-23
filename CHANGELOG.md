@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.24.0 — in preparazione
+## 0.24.0 — 23 dicembre 2026
 
 - **Animazioni** (solo CSS, 150–900 ms, tutte dentro `@media (prefers-reduced-motion: no-preference)`):
   - distintivo conquistato (`.fine-distintivo`, rimbalzo e lampo di luce);
