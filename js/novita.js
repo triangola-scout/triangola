@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.24.0',
+    data: '',
+    testo:
+      "Un po' di <b>movimento</b>: il distintivo che entra con un lampo, le stelle che si accendono una alla volta, un lampo verde quando rispondi giusto e uno scossone quando sbagli. La bussola resta ferma e veloce come prima.",
+  },
+  {
     versione: '0.23.3',
     data: '',
     testo:

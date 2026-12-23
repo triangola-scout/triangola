@@ -156,13 +156,14 @@ function paginaHome() {
       card = `<section class="continua">
           <a class="continua-sez" href="#/sezione/${s.n}">${giocato ? 'Continua' : 'Il test dice: parti da qui'} · sezione ${s.n} · ${s.titolo}</a>
           <div class="continua-cosa">${cosa}</div>
-          <div class="continua-barra" role="progressbar" aria-label="Livelli fatti nella sezione" aria-valuemin="0" aria-valuemax="${a.totale}" aria-valuenow="${a.fatti}"><span style="width:${Math.round((100 * a.fatti) / Math.max(1, a.totale))}%"></span></div>
+          <div class="continua-barra" role="progressbar" aria-label="Livelli fatti nella sezione" aria-valuemin="0" aria-valuemax="${a.totale}" aria-valuenow="${a.fatti}"><span style="width:${Math.round((100 * a.fatti) / Math.max(1, a.totale))}%;--w:${Math.round((100 * a.fatti) / Math.max(1, a.totale))}%"></span></div>
           ${r.manca ? `<a class="continua-manca" href="#/sezione/${r.manca.n}">💡 Ti manca ancora la sezione ${r.manca.n} · ${r.manca.titolo}</a>` : ''}
-          <div class="continua-piede"><a class="continua-distintivi" href="#/distintivi">🏅 ${d.length} ${d.length === 1 ? 'distintivo' : 'distintivi'}</a><a class="btn primario" href="${href}">${teoriaPrima ? 'Leggi' : 'Gioca'} →</a></div>
+          <div class="continua-piede"><a class="continua-distintivi" href="#/distintivi">🏅 <span class="conta" data-n="${d.length}">${d.length}</span> ${d.length === 1 ? 'distintivo' : 'distintivi'}</a><a class="btn primario" href="${href}">${teoriaPrima ? 'Leggi' : 'Gioca'} →</a></div>
         </section>`;
     } else card = `<section class="continua"><div class="continua-cosa">🏆 Hai finito tutto il percorso!</div><div class="continua-piede"><a class="continua-distintivi" href="#/distintivi">🏅 ${d.length} distintivi</a></div></section>`;
     h = card + pastiglie(true) + `<div id="ricerca"></div>` + elencoSezioni(r && r.s.n);
   }
+  contaSu = true;
   main().innerHTML = h + `<p class="offline-home">✓ Pronta anche senza rete: puoi giocare senza campo</p>`;
   montaRicerca($('#ricerca'));
   const apri = $('#apriStrumenti');
@@ -173,6 +174,25 @@ function paginaHome() {
     };
 }
 
+// i numeri dei distintivi contano da 0 al totale (una volta per pagina; fermi con «riduci movimento»)
+let contaSu = false;
+const movimentoRidotto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function contaNumeri() {
+  if (movimentoRidotto()) return;
+  for (const el of document.querySelectorAll('.conta[data-n]')) {
+    const fine = Number(el.dataset.n);
+    if (!fine) continue;
+    const t0 = performance.now(), dur = Math.min(900, 250 + fine * 60);
+    const passo = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = String(Math.round(fine * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(passo);
+  }
+}
+
 /* ---------- i miei distintivi ---------- */
 // Una prova finale superata = un distintivo. Grandi e chiari, da mostrare al capo (non c'è un registro dei risultati:
 // la verifica è questa pagina, sul telefono del ragazzo).
@@ -181,25 +201,26 @@ function paginaDistintivi() {
   const conProva = SEZIONI.filter((s) => s.livelli.some((l) => l.tipo === 'prova'));
   const presi = conProva.filter((s) => PR.sezioneCompletata(s.n));
   const data = (q) => (q ? q.split('-').reverse().join('/') : '');
-  const tessera = (s) => {
+  const tessera = (s, i) => {
     const p = s.livelli.find((l) => l.tipo === 'prova');
     const preso = PR.sezioneCompletata(s.n);
     const chiusa = s.bloccata && !PR.sezioneAperta(s.n);
     const st = preso ? PR.stelleLivello(p.id) : 0;
-    return `<a class="distintivo ${preso ? `preso eta-${s.eta}` : chiusa ? 'chiuso' : ''}" href="#/sezione/${s.n}" aria-label="Sezione ${s.n}, ${s.titolo}: ${preso ? 'distintivo preso' : 'da prendere'}">
+    return `<a class="distintivo ${preso ? `preso eta-${s.eta}` : chiusa ? 'chiuso' : ''}" style="--i:${i}" href="#/sezione/${s.n}" aria-label="Sezione ${s.n}, ${s.titolo}: ${preso ? 'distintivo preso' : 'da prendere'}">
       <span class="distintivo-tondo">${chiusa ? '🔒' : s.n}</span>
       <span class="distintivo-nome">${s.titolo}</span>
       <span class="distintivo-sotto">${preso ? `${st ? '★'.repeat(st) : '🏅'}${PR.quando(p.id) ? ` · ${data(PR.quando(p.id))}` : ''}` : chiusa ? 'si sblocca giocando' : 'da prendere'}</span></a>`;
   };
   let h = `<p><a href="#/" class="indietro">← Percorso</a></p>
     <h2>🏅 I miei distintivi</h2>
-    <p class="distintivi-conto"><b>${presi.length}</b> su ${conProva.length}${presi.length ? '' : ' · ogni prova finale superata ti dà il distintivo della sezione'}</p>`;
+    <p class="distintivi-conto"><b class="conta" data-n="${presi.length}">${presi.length}</b> su ${conProva.length}${presi.length ? '' : ' · ogni prova finale superata ti dà il distintivo della sezione'}</p>`;
   for (const g of ['lupetti', 'reparto', 'clan']) {
     const sz = conProva.filter((s) => s.eta === g && !s.bloccata);
     if (sz.length) h += `<h3 class="distintivi-gruppo">${ETA[g].nome} <span class="hint">${sz.filter((s) => PR.sezioneCompletata(s.n)).length}/${sz.length}</span></h3><div class="distintivi">${sz.map(tessera).join('')}</div>`;
   }
   const spec = conProva.filter((s) => s.bloccata);
   if (spec.length) h += `<h3 class="distintivi-gruppo">Sezioni speciali</h3><div class="distintivi">${spec.map(tessera).join('')}</div>`;
+  contaSu = true;
   h += `<p class="hint centro">Sono salvati solo su questo telefono: per farli vedere al capo apri questa pagina. Per spostarli su un altro telefono, in <a href="#/info">Info</a> c'è il codice dei progressi.</p>`;
   main().innerHTML = h;
 }
@@ -548,6 +569,12 @@ function vai() {
     paginaGioco(main(), parti[1], mio, () => giro, parti[2] || null);
   } else paginaHome();
   window.scrollTo(0, 0);
+  // passaggio tra le pagine: una dissolvenza brevissima (CSS; ferma con «riduci movimento»)
+  const m = main();
+  m.classList.remove('entra');
+  void m.offsetWidth;
+  m.classList.add('entra');
+  if (contaSu) { contaSu = false; contaNumeri(); }
 }
 window.addEventListener('hashchange', vai);
 $('#fbBtn').onclick = () => apriFeedback(dove);

@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.23.3**.
+Versione **0.24.0**.
 
 - **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
@@ -49,6 +49,17 @@ Versione **0.23.3**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: la pastiglia «✨ Novità» nella pagina iniziale (con un pallino finché non la apri) apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.24.0
+
+- **Un po' di movimento**:
+  - il distintivo conquistato entra con un rimbalzo e un lampo di luce;
+  - a fine livello le stelle si accendono una dopo l'altra;
+  - una risposta giusta fa un piccolo lampo verde, una sbagliata uno scossone;
+  - nella pagina iniziale i tre passi entrano uno dopo l'altro, la barra di «Continua» si riempie e il numero dei distintivi conta fino al totale;
+  - tra una pagina e l'altra c'è una dissolvenza brevissima.
+- **La bussola resta ferma come prima**, super reattiva, per imparare.
+- **Chi ha attivato «riduci movimento»** nelle impostazioni del telefono vede tutto fermo.
 
 ### Novità della 0.23.3
 
