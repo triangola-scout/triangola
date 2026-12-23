@@ -53,23 +53,22 @@ function statoSezione(s) {
 // Due facce: chi arriva la prima volta vede una presentazione breve (i tre passi del gioco, il test, la sezione 1);
 // chi ha già giocato vede «Continua» con il prossimo livello, una fila di scorciatoie e le sezioni per età, chiudibili.
 
-// dove riprendere: la sezione iniziata più di recente (non finita); se non c'è, la prima dopo l'ultima finita;
-// se non ha ancora giocato ma ha fatto il test, quella che dice il test
+// dove riprendere. Il percorso va in ordine: il primo «buco» è la prima sezione non finita (dopo quella da cui il test
+// dice di partire, se il test c'è). Se una sezione è già iniziata, «Continua» porta lì (la più recente) e, se prima c'è
+// un buco, lo ricorda sotto; se nessuna è iniziata, porta al primo buco. Saltare avanti con le prove finali non fa
+// dimenticare le sezioni lasciate indietro.
 function daDoveRiprendere() {
   const aperte = SEZIONI.filter((s) => !s.bloccata || PR.sezioneAperta(s.n));
-  const recente = (s) => s.livelli.map((l) => PR.livelloFatto(l.id) && (PR.quando(l.id) || '')).filter(Boolean).sort().at(-1) || '';
+  const ut = ultimoTest();
+  const dalTest = ut && !testAzzerato() ? ut.partenza : 1;
+  const buco = aperte.find((x) => x.n >= dalTest && !x.bloccata && !PR.sezioneCompletata(x.n)) || aperte.find((x) => !PR.sezioneCompletata(x.n));
+  const recente = (s) => s.livelli.map((l) => PR.quando(l.id)).filter(Boolean).sort().at(-1) || '';
   const iniziate = aperte.filter((s) => PR.avanzamento(s.n).fatti && !PR.sezioneCompletata(s.n));
-  let s = iniziate.sort((a, b) => (recente(b) > recente(a) ? 1 : recente(b) < recente(a) ? -1 : a.n - b.n))[0];
-  if (!s) {
-    const finite = aperte.filter((x) => PR.sezioneCompletata(x.n)).map((x) => x.n);
-    const ut = ultimoTest();
-    const da = finite.length ? Math.max(...finite) : ut ? ut.partenza - 1 : 0;
-    s = aperte.find((x) => x.n > da && !PR.sezioneCompletata(x.n)) || aperte.find((x) => !PR.sezioneCompletata(x.n));
-  }
+  const s = iniziate.sort((a, b) => (recente(b) > recente(a) ? 1 : recente(b) < recente(a) ? -1 : a.n - b.n))[0] || buco;
   if (!s) return null;
   const giocabili = s.livelli.filter((l) => l.gioco || l.link);
   const l = giocabili.find((x) => !PR.livelloFatto(x.id) && !PR.requisitiMancanti(x).length) || giocabili.find((x) => !PR.livelloFatto(x.id));
-  return { s, l };
+  return { s, l, manca: buco && buco.n < s.n ? buco : null };
 }
 
 function cardSezione(s) {
@@ -147,6 +146,7 @@ function paginaHome() {
           <a class="continua-sez" href="#/sezione/${s.n}">${a.fatti || giocato ? 'Continua' : 'Il test dice: parti da qui'} · sezione ${s.n} · ${s.titolo}</a>
           <div class="continua-cosa">${cosa}</div>
           <div class="continua-barra" role="progressbar" aria-label="Livelli fatti nella sezione" aria-valuemin="0" aria-valuemax="${a.totale}" aria-valuenow="${a.fatti}"><span style="width:${Math.round((100 * a.fatti) / Math.max(1, a.totale))}%"></span></div>
+          ${r.manca ? `<a class="continua-manca" href="#/sezione/${r.manca.n}">💡 Ti manca ancora la sezione ${r.manca.n} · ${r.manca.titolo}</a>` : ''}
           <div class="continua-piede"><a class="continua-distintivi" href="#/info">🏅 ${d.length} ${d.length === 1 ? 'distintivo' : 'distintivi'}</a><a class="btn primario" href="${href}">${teoriaPrima ? 'Leggi' : 'Gioca'} →</a></div>
         </section>`;
     } else card = `<section class="continua"><div class="continua-cosa">🏆 Hai finito tutto il percorso!</div><div class="continua-piede"><span class="continua-distintivi">🏅 ${d.length} distintivi</span></div></section>`;
