@@ -29,7 +29,26 @@ export function leggiRisultato(id, codice, valore){
 }
 
 const trovaLivello = id => { for (const s of SEZIONI){ const l = s.livelli.find(x => x.id === id); if (l) return {s, l}; } return null; };
-const stelle = n => "⭐".repeat(n) + `<span class="stella-spenta">${"⭐".repeat(3 - n)}</span>`;
+// ogni stella è un elemento a sé: si accendono una dopo l'altra (animazione in CSS, ferma con «riduci movimento»)
+const stelle = n => [0, 1, 2].map(i => `<span class="stella${i < n ? "" : " stella-spenta"}" style="--i:${i}">⭐</span>`).join("");
+
+// Risposta giusta o sbagliata: un piccolo lampo verde o uno scossone. I livelli scrivono l'esito come
+// <div class="msg bene">✅ …</div> o <div class="msg avviso">❌ …</div>: qui si guarda cosa compare nell'area del
+// gioco e si aggiunge la classe dell'animazione (solo agli esiti, non agli avvisi senza ❌). Niente durante l'azione:
+// l'animazione parte solo quando compare il messaggio, dopo la risposta.
+function reazioni(area){
+  new MutationObserver(ms => {
+    for (const m of ms) for (const n of m.addedNodes){
+      if (!(n instanceof HTMLElement)) continue;
+      const msg = n.matches(".msg") ? [n] : [...n.querySelectorAll(".msg")];
+      for (const x of msg){
+        const t = x.textContent.trim();
+        if (x.classList.contains("bene") || t.startsWith("✅")) x.classList.add("lampo");
+        else if (t.startsWith("❌")) x.classList.add("scuoti");
+      }
+    }
+  }).observe(area, {childList: true, subtree: true});
+}
 
 // codicePronto: il codice partita già scritto (dal QR code di una presentazione dei capi: #/gioca/<id>/<codice>)
 export async function paginaGioco(main, id, mio, attuale, codicePronto = null){
@@ -49,10 +68,13 @@ export async function paginaGioco(main, id, mio, attuale, codicePronto = null){
     catch(e){ if (mio === attuale()) main.querySelector("#area-gioco").innerHTML = `<div class="msg avviso">Non riesco a caricare il gioco.</div>`; return; }
     if (mio !== attuale()) return;
     const area = main.querySelector("#area-gioco");
+    reazioni(area);
 
     const mostraFine = (n, superato, messaggio, codiceFine, extra = "") => {
       if (superato) PR.segnaLivello(l.id, true, n);
-      area.innerHTML = `<div class="fine">
+      const distintivo = superato && l.tipo === "prova";
+      area.innerHTML = `<div class="fine${superato ? " superato" : ""}">
+          ${distintivo ? `<div class="fine-distintivo" aria-hidden="true"><span>${s.n}</span></div>` : ""}
           <div class="fine-stelle">${stelle(n)}</div>
           <h3>${superato ? (l.tipo === "prova" ? "🏅 Distintivo conquistato!" : "Livello superato!") : "Quasi! Riprova"}</h3>
           ${messaggio ? `<p>${messaggio}</p>` : ""}

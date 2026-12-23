@@ -3,6 +3,16 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.24.0 — 23 dicembre 2026
+
+- **Animazioni** (solo CSS, 150–900 ms, tutte dentro `@media (prefers-reduced-motion: no-preference)`):
+  - distintivo conquistato (`.fine-distintivo`, rimbalzo e lampo di luce);
+  - stelle di fine livello una alla volta (ogni stella è uno `<span class="stella">` con `--i`);
+  - lampo verde e scossone sulle risposte: in `gioco.js` un `MutationObserver` sull'area del gioco aggiunge `lampo` ai `.msg.bene` o ✅ e `scuoti` ai messaggi che cominciano con ❌; anche i pulsanti `.giusta` e `.sbagliata` dei quiz;
+  - pagina iniziale: tre passi in sequenza, barra di «Continua» che si riempie, numero dei distintivi che conta (anche nella pagina «I miei distintivi», dove i distintivi presi arrivano uno dopo l'altro);
+  - dissolvenza tra le pagine (`#pagina.entra`, solo opacità, per non toccare gli elementi a schermo intero).
+- **Nessuna animazione sulla bussola** né durante l'azione: resta super reattiva.
+
 ## 0.23.3 — 23 dicembre 2026
 
 - **Nome dei livelli per i ragazzi**: nella pagina della sezione l'etichetta sotto il titolo diventa «Allenamento 1», «Missione 2»… (contati per tipo, nell'ordine della sezione); la prova resta «Prova finale». Nuova `nomeOrdinale(id)` in `dati.js`.

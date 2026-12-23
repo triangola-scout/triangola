@@ -3330,3 +3330,121 @@ body.offline-pronta .offline-home {
   font-size: 0.88rem;
   line-height: 1.35;
 }
+
+/* ---------- animazioni (0.24) ----------
+   Brevi (150–700 ms), mai durante l'azione, mai sulla bussola (resta super reattiva per imparare).
+   Tutte dentro «no-preference»: chi ha chiesto «riduci movimento» al telefono le vede ferme. Solo opacità e
+   trasformazioni: leggere anche sui telefoni vecchi. */
+.fine-distintivo {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 5px solid var(--accento);
+  background: #fff;
+  color: var(--accento);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 800;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px #fbe3d2;
+}
+.fine-stelle .stella {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* tra una pagina e l'altra */
+  #pagina.entra {
+    animation: tr-entra 0.18s ease-out;
+  }
+  @keyframes tr-entra {
+    from { opacity: 0; }
+  }
+
+  /* fine livello: il riquadro arriva, le stelle si accendono una alla volta */
+  .fine.superato {
+    animation: tr-sale 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+  }
+  .fine-stelle .stella:not(.stella-spenta) {
+    animation: tr-stella 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-delay: calc(0.25s + var(--i) * 0.22s);
+  }
+  @keyframes tr-sale {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  }
+  @keyframes tr-stella {
+    0% { opacity: 0; transform: scale(0.2) rotate(-40deg); }
+    70% { opacity: 1; transform: scale(1.35) rotate(8deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  /* distintivo conquistato: entra con un rimbalzo, poi un lampo di luce lo attraversa */
+  .fine-distintivo {
+    animation: tr-distintivo 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+  .fine-distintivo::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.9) 50%, transparent 60%);
+    transform: translateX(-120%);
+    animation: tr-luce 0.9s ease-in-out 0.75s both;
+  }
+  @keyframes tr-distintivo {
+    0% { opacity: 0; transform: scale(0.3) rotate(-25deg); }
+    60% { opacity: 1; transform: scale(1.15) rotate(6deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  @keyframes tr-luce {
+    to { transform: translateX(120%); }
+  }
+
+  /* risposta giusta / sbagliata */
+  .msg.lampo,
+  .q-opz .giusta,
+  button.giusta {
+    animation: tr-lampo 0.5s ease-out;
+  }
+  .msg.scuoti,
+  button.sbagliata {
+    animation: tr-scuoti 0.4s ease-in-out;
+  }
+  @keyframes tr-lampo {
+    0% { box-shadow: 0 0 0 0 rgba(46, 125, 79, 0.55); transform: scale(0.98); }
+    40% { transform: scale(1.02); }
+    100% { box-shadow: 0 0 0 14px rgba(46, 125, 79, 0); transform: scale(1); }
+  }
+  @keyframes tr-scuoti {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(2px); }
+  }
+
+  /* pagina iniziale: i tre passi entrano uno dopo l'altro; la barra di «Continua» si riempie */
+  .tre-passi .passo {
+    animation: tr-passo 0.45s ease-out both;
+  }
+  .tre-passi .passo:nth-child(2) { animation-delay: 0.12s; }
+  .tre-passi .passo:nth-child(3) { animation-delay: 0.24s; }
+  @keyframes tr-passo {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+  .continua-barra span {
+    animation: tr-barra 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+  }
+  @keyframes tr-barra {
+    from { width: 0; }
+    to { width: var(--w); }
+  }
+
+  /* i miei distintivi: quelli presi arrivano uno dopo l'altro */
+  .distintivo.preso .distintivo-tondo {
+    animation: tr-distintivo 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    animation-delay: calc(var(--i) * 0.06s);
+  }
+}

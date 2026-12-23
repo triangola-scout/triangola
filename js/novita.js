@@ -15,9 +15,9 @@
 
 export const NOVITA = [
   {
-    versione: '0.23.3',
-    data: '',
+    versione: '0.24.0',
+    data: '23 dicembre 2026',
     testo:
-      'I livelli si chiamano <b>Allenamento 1, 2, 3…</b> e <b>Missione 1, 2…</b>. Nuova pagina <b>🏅 I miei distintivi</b> da mostrare al capo, e in fondo alla pagina la spunta <b>✓ pronta anche senza rete</b>.',
+      "Un po' di <b>movimento</b>: il distintivo che entra con un lampo, le stelle che si accendono una alla volta, un lampo verde quando rispondi giusto e uno scossone quando sbagli. La bussola resta ferma e veloce come prima.",
   },
 ];
