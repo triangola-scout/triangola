@@ -100,6 +100,21 @@ function viaggio() {
   return d;
 }
 
+// le tappe lungo il sentiero: un segno da carta e un nome; una è la meta, con la X
+const POSTI = [
+  ['rifugio', 'Rifugio Aquila'], ['rifugio', 'Baita dei Pini'], ['rifugio', 'Malga Alta'], ['rifugio', 'Capanna Scout'],
+  ['fonte', 'Fonte Fredda'], ['fonte', 'Sorgente'], ['fonte', 'Lago Verde'],
+  ['vetta', 'Monte Corvo'], ['vetta', 'Colle del Vento'], ['vetta', 'Passo del Lupo'],
+  ['bivio', 'Bivio'], ['bivio', 'Croce'], ['bivio', 'Pian dei Larici'], ['bivio', 'Ponte'],
+];
+const SEGNO = {
+  rifugio: 'M-7 6h14v-8l-7-6-7 6z',
+  fonte: 'M0 -7a7 7 0 1 0 0.01 0z',
+  vetta: 'M0 -9l8 14h-16z',
+  bivio: 'M0 -4a4 4 0 1 0 0.01 0z',
+  meta: 'M-7 -7l14 14M7 -7l-14 14',
+};
+
 function svgEl(tag, attr) {
   const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const k in attr) e.setAttribute(k, attr[k]);
@@ -114,7 +129,8 @@ function sentiero(gruppo, k, ritardo) {
   mask.append(rivela);
   const linea = svgEl('path', { class: 'sf-sentiero', mask: `url(#sf-m${k})` });
   const testa = svgEl('circle', { class: 'sf-testa', r: 4.5 });
-  g.append(mask, linea, testa);
+  const tappe = svgEl('g', { class: 'sf-tappe' });
+  g.append(mask, linea, tappe, testa);
   gruppo.append(g);
 
   const giro = () => {
@@ -122,9 +138,27 @@ function sentiero(gruppo, k, ritardo) {
     const d = viaggio();
     rivela.setAttribute('d', d);
     linea.setAttribute('d', d);
-    if (fermo) { testa.style.display = 'none'; return; } // tutto fermo e intero
     // lunghezze vere (non pathLength: su alcuni browser i tratteggi ne tengono conto male)
     const L = linea.getTotalLength();
+    // 2–3 tappe a caso lungo il sentiero (lontane dai bordi), nomi tutti diversi; una è la meta con la X
+    tappe.replaceChildren();
+    const posti = [...POSTI].sort(() => Math.random() - 0.5);
+    const quante = 2 + Math.floor(Math.random() * 2), meta = Math.floor(Math.random() * quante);
+    const dove = [];
+    for (let i = 0; i < quante; i++) {
+      const f = (i + 1) / (quante + 1) + caso(-0.06, 0.06), p = linea.getPointAtLength(L * f);
+      if (p.x < 45 || p.x > W - 45 || p.y < 70 || p.y > H - 40) continue; // ai bordi lo schermo taglia
+      const [tipo, nome] = i === meta ? ['meta', posti[i][1]] : posti[i];
+      const t = svgEl('g', { class: `sf-tappa sf-${tipo}`, transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})` });
+      t.append(svgEl('path', { d: SEGNO[tipo] }));
+      const aSinistra = p.x > W / 2; // il nome va verso il centro, così non esce dallo schermo
+      const scritta = svgEl('text', { x: aSinistra ? -12 : 12, y: -10, 'text-anchor': aSinistra ? 'end' : 'start' });
+      scritta.textContent = nome;
+      t.append(scritta);
+      tappe.append(t);
+      dove.push([f, t]);
+    }
+    if (fermo) { testa.style.display = 'none'; dove.forEach(([, t]) => t.classList.add('vista')); return; } // tutto fermo e intero
     rivela.style.strokeDasharray = `${L} ${L}`;
     const dur = caso(9000, 14000);
     g.getAnimations().forEach((a) => a.cancel());
@@ -133,7 +167,9 @@ function sentiero(gruppo, k, ritardo) {
     testa.style.display = '';
     const segui = () => {
       if (cammino.playState === 'finished' || !g.isConnected) return;
-      const p = linea.getPointAtLength((L * (cammino.currentTime || 0)) / dur);
+      const k = (cammino.currentTime || 0) / dur;
+      for (const [f, t] of dove) if (k >= f) t.classList.add('vista'); // la tappa compare quando la testa ci passa
+      const p = linea.getPointAtLength(L * k);
       testa.setAttribute('cx', p.x.toFixed(1));
       testa.setAttribute('cy', p.y.toFixed(1));
       requestAnimationFrame(segui);

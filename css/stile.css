@@ -3542,3 +3542,36 @@ body.con-sfondo .piede {
     100% { transform: rotate(-14deg); }
   }
 }
+
+/* le tappe lungo i sentieri dello sfondo: compaiono quando la testa ci passa */
+.sf-tappa {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.sf-tappa.vista {
+  opacity: 1;
+}
+.sf-tappa path {
+  fill: none;
+  stroke: #5a3d22;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+.sf-fonte path {
+  stroke: #2f6f9a;
+}
+.sf-meta path {
+  stroke: #c0392b;
+  stroke-width: 3.6;
+  opacity: 0.6;
+}
+.sf-tappa text {
+  fill: #5a3d22;
+  font: italic 600 15px Georgia, serif;
+  opacity: 0.5;
+}
+.sf-meta text {
+  fill: #a8321f;
+}

@@ -52,7 +52,7 @@ Versione **0.24.1**.
 
 ### Novità della 0.24.1
 
-- **Sullo sfondo**: una grande bussola di carta disegnata a mano, un po' storta, con il tratto marrone trasparente delle isoipse. L'ago rosso oscilla piano di continuo, e sotto due sentieri tratteggiati si disegnano da destra a sinistra, ogni volta con un percorso diverso. Per ora c'è su tutte le pagine, anche nei livelli, per provarlo. Con «riduci movimento» resta ferma.
+- **Sullo sfondo**: una grande bussola di carta disegnata a mano, un po' storta, con il tratto marrone trasparente delle isoipse. L'ago rosso oscilla piano di continuo, e sotto due sentieri tratteggiati si disegnano da destra a sinistra, ogni volta con un percorso diverso, con le tappe che compaiono lungo la strada (rifugi, fonti, vette, e una X per la meta). Per ora c'è su tutte le pagine, anche nei livelli, per provarlo. Con «riduci movimento» resta ferma.
 
 ### Novità della 0.24.0
 
