@@ -20,17 +20,10 @@ function trova(id) {
   return null;
 }
 
-// il riquadro nella pagina iniziale
-export function riquadroNovita() {
+// per la pagina iniziale: c'è una versione con le novità? e chi gioca l'ha già vista?
+export function statoNovita() {
   const n = attuale();
-  if (!n) return '';
-  const nuovo = leggi() !== n.versione;
-  const quanti = (n.livelli || []).length + (n.rifatti || []).length;
-  return `<a class="novita-riquadro ${nuovo ? 'nuovo' : ''}" href="#/novita">
-      <span class="ic">✨</span>
-      <span class="txt"><b>Versione ${n.versione}</b><span>${quanti ? `${quanti} livell${quanti === 1 ? 'o nuovo' : 'i nuovi'} o rifatt${quanti === 1 ? 'o' : 'i'}: guarda cosa c'è` : 'Guarda cosa c\'è di nuovo'}</span></span>
-      ${nuovo ? '<span class="badge">Nuovo!</span>' : '<span class="stato">→</span>'}
-    </a>`;
+  return n ? { versione: n.versione, nuovo: leggi() !== n.versione } : null;
 }
 
 const scheda = (id, rifatto) => {

@@ -5,6 +5,10 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.23.0 — 23 dicembre 2026
 
+- Cambiata la struttura e il layout della **Home page** rendendola più simile ad una landing page comoda, chiara e semplice.-
+
+## 0.22.0 — 23 dicembre 2026
+
 - Aggiunta la **sezione per i capi**, tre schede gia pronte e un editor per la presentazione dell'attività ai ragazzi.
 
 ## 0.21.1 — 23 dicembre 2026

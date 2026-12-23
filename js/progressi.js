@@ -179,6 +179,7 @@ export const teoriaLetta = n => !!P.teoria[n];
 export function segnaTeoria(n){ P.teoria[n] = true; scrivi(P); }
 
 export const livelloFatto = id => !!(P.livelli[id] && P.livelli[id].fatto);
+export const quando = id => (P.livelli[id] && P.livelli[id].quando) || "";
 export const stelleLivello = id => (P.livelli[id] && P.livelli[id].stelle) || 0;
 export function segnaLivello(id, fatto, stelle){
   if (fatto) P.livelli[id] = {fatto: true, quando: new Date().toISOString().slice(0, 10), stelle: Math.max(stelle || 0, stelleLivello(id))};
