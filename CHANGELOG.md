@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.24.1 — in preparazione
+## 0.24.1 — 23 dicembre 2026
 
 - **Sfondo con la bussola di carta** (`js/sfondo.js`, aggiunto a `sw.js`):
   - un SVG fisso sotto la pagina (`.sfondo-bussola`, senza clic e nascosto ai lettori di schermo), con bussola ruotata di −13°, tacche, rosa e lettere generate dal codice;
