@@ -43,19 +43,19 @@ const lettere = () =>
 // appunti: [x, y, rotazione, testo], nel disegno 400 × 800; niente frasi, solo numeri da carta
 const APPUNTI = [
   [22, 210, -8, '100 m'],
-  [300, 120, 6, 'Az 245°'],
+  [236, 150, 6, 'Az 245°'],
   [40, 236, 4, '1:25 000'],
   [318, 262, -5, '+120 m'],
   [18, 570, -4, '4 cm = 1 km'],
   [250, 600, 7, '90°'],
-  [60, 742, 5, '15′ + 15′ = 30′'],
-  [200, 792, -4, 'D 3° E'],
-  [180, 70, -3, '065° → 245°'],
+  [40, 640, 5, '15′ + 15′ = 30′'],
+  [200, 676, -4, 'D 3° E'],
+  [170, 96, -3, '065° → 245°'],
 ];
 
 function disegno() {
   return `
-  <svg class="sf-carta" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <svg class="sf-carta" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
     <defs>
       <filter id="sf-mano" x="-5%" y="-5%" width="110%" height="110%">
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
@@ -65,7 +65,7 @@ function disegno() {
     <!-- appunti a matita sparsi, come i conti che si fanno sulla carta -->
     <g class="sf-appunti">${APPUNTI.map(([x, y, r, t]) => `<text x="${x}" y="${y}" transform="rotate(${r} ${x} ${y})">${t}</text>`).join('')}</g>
     <!-- la freccia del nord, come sulle carte: oscilla piano -->
-    <g transform="translate(350 752)">
+    <g transform="translate(358 176)">
       <g class="sf-nord">
         <path class="sf-nord-freccia" d="M0 -46 L12 10 L0 2 L-12 10 Z"/>
         <path class="sf-nord-mezza" d="M0 -46 L0 2 L-12 10 Z"/>
@@ -99,19 +99,21 @@ function disegno() {
 // Ogni sentiero entra da destra e si disegna un passo alla volta (la testa avanza, con un puntino che cammina),
 // fa qualche curva ed esce a sinistra. Dietro non si cancella: quando la testa è uscita, il sentiero intero sfuma,
 // e ne parte uno nuovo, con un percorso diverso. Due sentieri, sfasati, con viaggi diversi ogni volta.
-const W = 400, H = 800;
+const W = 400, H = 800, ALTO = 110, BASSO = 660;
 const caso = (a, b) => a + Math.random() * (b - a);
 
 // un viaggio da destra a sinistra: punti a caso, sempre verso sinistra, poi una curva morbida che li unisce
 function viaggio() {
   const n = 4 + Math.floor(Math.random() * 3);
-  const pts = [[W + 30, caso(90, H - 90)]];
+  // restano nella fascia ALTO–BASSO: dentro lo schermo, mai sotto il fondo della pagina (le curve di Bézier possono
+  // uscire un po' dai punti: per questo la fascia è più stretta del disegno)
+  const tieni = (y) => Math.min(BASSO, Math.max(ALTO, y));
+  const pts = [[W + 30, caso(ALTO, BASSO)]];
   for (let i = 1; i < n; i++) {
     const x = W + 30 - ((W + 60) * i) / n + caso(-25, 25);
-    const y = Math.min(H - 60, Math.max(60, pts[i - 1][1] + caso(-230, 230)));
-    pts.push([x, y]);
+    pts.push([x, tieni(pts[i - 1][1] + caso(-200, 200))]);
   }
-  pts.push([-30, Math.min(H - 60, Math.max(60, pts[n - 1][1] + caso(-160, 160)))]);
+  pts.push([-30, tieni(pts[n - 1][1] + caso(-140, 140))]);
   // Catmull-Rom → curve di Bézier
   let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for (let i = 0; i < pts.length - 1; i++) {
@@ -170,7 +172,7 @@ function sentiero(gruppo, k, ritardo) {
     const dove = [];
     for (let i = 0; i < quante; i++) {
       const f = (i + 1) / (quante + 1) + caso(-0.06, 0.06), p = linea.getPointAtLength(L * f);
-      if (p.x < 45 || p.x > W - 45 || p.y < 70 || p.y > H - 40) continue; // ai bordi lo schermo taglia
+      if (p.x < 45 || p.x > W - 45 || p.y < ALTO - 20 || p.y > BASSO + 20) continue; // ai bordi lo schermo taglia
       const [tipo, nome] = i === meta ? ['meta', posti[i][1]] : posti[i];
       const t = svgEl('g', { class: `sf-tappa sf-${tipo}`, transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})` });
       t.append(svgEl('path', { d: SEGNO[tipo] }));
@@ -221,4 +223,18 @@ export function sfondo(acceso) {
     sentiero(gruppo, 2, 5500);
   }
   document.body.classList.toggle('con-sfondo', !!acceso);
+  if (acceso) requestAnimationFrame(misura);
 }
+
+// Lo sfondo sta tra la testata e il fondo della pagina: se la pagina è più corta dello schermo (per esempio la
+// prima schermata sul computer), sentieri, appunti e freccia non scendono sotto il piè di pagina. Il disegno si
+// adatta al riquadro intero («meet»), quindi resta tutto visibile.
+function misura() {
+  if (!el) return;
+  const testata = document.querySelector('.testata'), piede = document.querySelector('.piede');
+  const alto = testata ? Math.max(0, testata.getBoundingClientRect().bottom) : 0;
+  const fondo = piede ? piede.getBoundingClientRect().bottom + window.scrollY : innerHeight;
+  el.style.top = `${alto}px`;
+  el.style.bottom = `${Math.max(0, innerHeight - fondo)}px`;
+}
+addEventListener('resize', () => requestAnimationFrame(misura));
