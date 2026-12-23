@@ -16,13 +16,8 @@
 export const NOVITA = [
   {
     versione: '0.24.1',
-    data: '',
-    testo: "Sullo sfondo una <b>bussola di carta</b> disegnata a mano, con l'ago che oscilla, e un <b>sentiero tratteggiato</b> che cammina.",
-  },
-  {
-    versione: '0.24.0',
     data: '23 dicembre 2026',
     testo:
-      "Un po' di <b>movimento</b>: il distintivo che entra con un lampo, le stelle che si accendono una alla volta, un lampo verde quando rispondi giusto e uno scossone quando sbagli. La bussola resta ferma e veloce come prima.",
+      "Sullo sfondo una <b>bussola di carta</b> disegnata a mano, con l'ago che oscilla, e un <b>sentiero tratteggiato</b> che cammina.",
   },
 ];
