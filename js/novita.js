@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.24.1',
+    data: '',
+    testo: "Sullo sfondo una <b>bussola di carta</b> disegnata a mano, con l'ago che oscilla, e un <b>sentiero tratteggiato</b> che cammina.",
+  },
+  {
     versione: '0.24.0',
     data: '23 dicembre 2026',
     testo:

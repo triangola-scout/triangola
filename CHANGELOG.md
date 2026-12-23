@@ -3,6 +3,15 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.24.1 — in preparazione
+
+- **Sfondo con la bussola di carta** (`js/sfondo.js`, aggiunto a `sw.js`):
+  - un SVG fisso sotto la pagina (`.sfondo-bussola`, senza clic e nascosto ai lettori di schermo), con bussola ruotata di −13°, tacche, rosa e lettere generate dal codice;
+  - tratto marrone `#5a3d22` all'opacità delle isoipse, «a mano» con un filtro `feTurbulence` + `feDisplacementMap` solo sulla parte ferma;
+  - ago rosso che oscilla di continuo (7 s) e due sentieri tratteggiati che camminano (`stroke-dashoffset`);
+  - tutto fermo con «riduci movimento»; su schermi larghi resta della misura di un telefono, centrato.
+- **Per ora su tutte le pagine**, anche nei livelli, per provarlo: in `app.js` la lista `SENZA_SFONDO` dice dove toglierlo (per esempio `['gioca']`).
+
 ## 0.24.0 — 23 dicembre 2026
 
 - **Animazioni** (solo CSS, 150–900 ms, tutte dentro `@media (prefers-reduced-motion: no-preference)`):
