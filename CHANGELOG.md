@@ -3,6 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.23.1 — in preparazione
+
+- **«Continua» nella pagina iniziale riparte dall'ultimo livello aperto** (salvato nei progressi come `ultimo`, anche se il livello non è finito): se non è finito si riparte da quello; se è finito, dal prossimo da fare nella stessa sezione; se la sezione è finita (prova superata), dalla prima sezione non finita dopo. Senza un ultimo livello (prima volta o progressi vecchi) si parte dal primo «buco» del percorso, dopo la sezione indicata dal test d'ingresso.
+- **Sezioni lasciate indietro**: se prima della sezione di «Continua» ce n'è una non finita, sotto compare «💡 Ti manca ancora la sezione N», con il link. Prima, con i distintivi della 1 e della 4, la pagina proponeva la 3 o la 5 e dimenticava la 2.
+- Riprendendo un livello già aperto, «Continua» non chiede più di leggere prima la teoria.
+
 ## 0.23.0 — 23 dicembre 2026
 
 - Cambiata la struttura e il layout della **Home page** rendendola più simile ad una landing page comoda, chiara e semplice.-

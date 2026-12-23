@@ -179,6 +179,9 @@ export const teoriaLetta = n => !!P.teoria[n];
 export function segnaTeoria(n){ P.teoria[n] = true; scrivi(P); }
 
 export const livelloFatto = id => !!(P.livelli[id] && P.livelli[id].fatto);
+// l'ultimo livello aperto (anche non finito): la pagina iniziale riparte da lì
+export const ultimo = () => P.ultimo || null;
+export function segnaUltimo(id){ if (id && P.ultimo !== id){ P.ultimo = id; scrivi(P); } }
 export const quando = id => (P.livelli[id] && P.livelli[id].quando) || "";
 export const stelleLivello = id => (P.livelli[id] && P.livelli[id].stelle) || 0;
 export function segnaLivello(id, fatto, stelle){

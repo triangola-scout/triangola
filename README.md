@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.23.0**.
+Versione **0.23.1**.
 
 - **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
@@ -48,7 +48,12 @@ Versione **0.23.0**.
 - **Profilo ↔ simbolo** (sezione 17): montagne disegnate dal codice, viste di lato e dall'alto con le curve di livello; i **trattini di pendenza** compaiono da soli dove non è chiaro se si sale o si scende.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
-- **Novità della versione**: il riquadro «✨ Versione …» nella pagina iniziale apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+- **Novità della versione**: la pastiglia «✨ Novità» nella pagina iniziale (con un pallino finché non la apri) apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.23.1
+
+- **«Continua» riparte dall'ultimo livello che hai giocato**: se non l'hai finito si riparte da quello, se l'hai finito dal prossimo della stessa sezione, se hai superato la prova finale dalla prima sezione non finita dopo.
+- **Le sezioni lasciate indietro non si perdono**: se salti avanti (per esempio prendi i distintivi della 1 e della 4), sotto «Continua» compare «💡 Ti manca ancora la sezione 2», con il link.
 
 ### Novità della 0.21.1
 
