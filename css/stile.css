@@ -3448,3 +3448,100 @@ body.offline-pronta .offline-home {
     animation-delay: calc(var(--i) * 0.06s);
   }
 }
+
+/* ---------- sfondo della pagina iniziale: bussola di carta e sentiero (0.24.1) ---------- */
+.sfondo-bussola {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+body.con-sfondo .sfondo-bussola {
+  display: block;
+}
+body.con-sfondo #pagina,
+body.con-sfondo .piede {
+  position: relative;
+  z-index: 1;
+}
+.sf-carta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* su schermi larghi la bussola resta della misura di un telefono, centrata */
+@media (min-width: 700px) {
+  .sf-carta {
+    left: 50%;
+    width: 560px;
+    margin-left: -280px;
+  }
+}
+.sf-bussola {
+  fill: none;
+  stroke: #5a3d22;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.16;
+}
+.sf-lettere {
+  fill: #5a3d22;
+  stroke: none;
+  font: 700 26px Georgia, serif;
+}
+.sf-ago {
+  transform: rotate(-6deg);
+}
+.sf-ago-nord {
+  fill: #c0392b;
+  opacity: 0.32;
+}
+.sf-ago-sud {
+  fill: none;
+  stroke: #5a3d22;
+  stroke-width: 2;
+  opacity: 0.22;
+}
+.sf-ago circle {
+  fill: #5a3d22;
+  opacity: 0.3;
+}
+.sf-sentiero {
+  fill: none;
+  stroke: #7a5230;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 12;
+  opacity: 0.22;
+}
+.sf-sentiero-2 {
+  opacity: 0.14;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* l'ago non sta mai fermo: oscilla piano intorno al nord, come una bussola appena posata */
+  .sf-ago {
+    animation: sf-oscilla 7s ease-in-out infinite;
+  }
+  @keyframes sf-oscilla {
+    0% { transform: rotate(-14deg); }
+    22% { transform: rotate(9deg); }
+    40% { transform: rotate(-6deg); }
+    58% { transform: rotate(4deg); }
+    75% { transform: rotate(-2deg); }
+    100% { transform: rotate(-14deg); }
+  }
+  /* il sentiero «cammina» */
+  .sf-sentiero {
+    animation: sf-cammina 2.4s linear infinite;
+  }
+  .sf-sentiero-2 {
+    animation-duration: 3.6s;
+  }
+  @keyframes sf-cammina {
+    to { stroke-dashoffset: -28; }
+  }
+}

@@ -7,6 +7,7 @@
 //                   #/novita      le novità della versione (si scrivono a mano in js/novita.js)
 //                   #/sezione/13/13.a5   la sezione con quel livello evidenziato
 
+import { sfondo } from './sfondo.js';
 import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
 import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
@@ -518,6 +519,7 @@ function paginaCalibra(id) {
 }
 
 /* ---------- navigazione ---------- */
+const SENZA_SFONDO = []; // es. ['gioca', 'teoria']: pagine dove lo sfondo non c'è
 function vai() {
   const mio = ++giro;
   const parti = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -569,6 +571,9 @@ function vai() {
     paginaGioco(main(), parti[1], mio, () => giro, parti[2] || null);
   } else paginaHome();
   window.scrollTo(0, 0);
+  // lo sfondo con la bussola di carta e il sentiero: per ora su tutte le pagine, anche nei livelli, per provarlo.
+  // Per toglierlo da qualche pagina basta scriverla in SENZA_SFONDO (per esempio 'gioca' per i livelli).
+  sfondo(!SENZA_SFONDO.includes(parti[0] || ''));
   // passaggio tra le pagine: una dissolvenza brevissima (CSS; ferma con «riduci movimento»)
   const m = main();
   m.classList.remove('entra');
