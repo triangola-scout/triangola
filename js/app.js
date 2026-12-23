@@ -7,6 +7,7 @@
 //                   #/novita      le novità della versione (si scrivono a mano in js/novita.js)
 //                   #/sezione/13/13.a5   la sezione con quel livello evidenziato
 
+import { sfondo } from './sfondo.js';
 import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE } from './dati.js';
 import * as PR from './progressi.js';
 import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
@@ -164,7 +165,7 @@ function paginaHome() {
     h = card + pastiglie(true) + `<div id="ricerca"></div>` + elencoSezioni(r && r.s.n);
   }
   contaSu = true;
-  main().innerHTML = h + `<p class="offline-home">✓ Pronta anche senza rete: puoi giocare senza campo</p>`;
+  main().innerHTML = h;
   montaRicerca($('#ricerca'));
   const apri = $('#apriStrumenti');
   if (apri)
@@ -518,6 +519,7 @@ function paginaCalibra(id) {
 }
 
 /* ---------- navigazione ---------- */
+const SENZA_SFONDO = []; // es. ['gioca', 'teoria']: pagine dove lo sfondo non c'è
 function vai() {
   const mio = ++giro;
   const parti = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -569,6 +571,9 @@ function vai() {
     paginaGioco(main(), parti[1], mio, () => giro, parti[2] || null);
   } else paginaHome();
   window.scrollTo(0, 0);
+  // lo sfondo con la bussola di carta e il sentiero: per ora su tutte le pagine, anche nei livelli, per provarlo.
+  // Per toglierlo da qualche pagina basta scriverla in SENZA_SFONDO (per esempio 'gioca' per i livelli).
+  sfondo(!SENZA_SFONDO.includes(parti[0] || ''));
   // passaggio tra le pagine: una dissolvenza brevissima (CSS; ferma con «riduci movimento»)
   const m = main();
   m.classList.remove('entra');
@@ -714,7 +719,7 @@ function avvisoSchermo(b) {
   if (piede && self.TRIANGOLA_VERSIONE) piede.insertAdjacentHTML('afterbegin', `<span class="versione-piede">v${self.TRIANGOLA_VERSIONE}</span> · `);
 }
 // «✓ pronta anche senza rete»: il service worker ha salvato tutto il sito (lo installa tutto insieme, quindi se controlla
-// la pagina e la sua cache c'è, c'è tutto). Nel piè di pagina e, piccolo, nella pagina iniziale: il capo chiede
+// la pagina e la sua cache c'è, c'è tutto). Nel piè di pagina: il capo chiede
 // «avete la spunta?» e sa chi in sede potrà giocare senza campo.
 async function prontaOffline() {
   try {

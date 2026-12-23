@@ -3067,8 +3067,9 @@ pre.codice {
 .p-bussola { background: #e3f2ea; color: #1f5a36; }
 .p-voce { background: #e6eefa; color: #24497a; }
 .benvenuto-sotto {
-  color: var(--tenue);
-  font-size: 0.92rem;
+  color: #3d332b; /* più scuro del grigio: sopra lo sfondo con la bussola si deve leggere bene */
+  font-size: 0.95rem;
+  font-weight: 500;
   max-width: 460px;
   margin: 0 auto 16px;
 }
@@ -3128,7 +3129,8 @@ details.tutte {
 }
 details.tutte > summary {
   text-align: center;
-  color: var(--tenue);
+  color: #3d332b;
+  font-weight: 500;
   cursor: pointer;
   padding: 8px;
   list-style: none;
@@ -3310,16 +3312,6 @@ details.gruppo .sez .num {
   color: #2e7d4f;
   white-space: nowrap;
 }
-.offline-home {
-  display: none;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #2e7d4f;
-  margin: 18px 0 0;
-}
-body.offline-pronta .offline-home {
-  display: block;
-}
 .capi-privato {
   display: flex;
   gap: 8px;
@@ -3447,4 +3439,192 @@ body.offline-pronta .offline-home {
     animation: tr-distintivo 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
     animation-delay: calc(var(--i) * 0.06s);
   }
+}
+
+/* ---------- sfondo della pagina iniziale: bussola di carta e sentiero (0.24.1) ---------- */
+.sfondo-bussola {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+body.con-sfondo .sfondo-bussola {
+  display: block;
+}
+body.con-sfondo #pagina,
+body.con-sfondo .piede {
+  position: relative;
+  z-index: 1;
+}
+.sf-carta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* su schermi larghi la bussola resta della misura di un telefono, centrata */
+@media (min-width: 700px) {
+  .sf-carta {
+    left: 50%;
+    width: 560px;
+    margin-left: -280px;
+  }
+}
+.sf-bussola {
+  fill: none;
+  stroke: #5a3d22;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.16;
+}
+.sf-lettere {
+  fill: #5a3d22;
+  stroke: none;
+  font: 700 26px Georgia, serif;
+}
+.sf-ago {
+  transform: rotate(-6deg);
+}
+.sf-ago-nord {
+  fill: #c0392b;
+  opacity: 0.32;
+}
+.sf-ago-sud {
+  fill: none;
+  stroke: #5a3d22;
+  stroke-width: 2;
+  opacity: 0.22;
+}
+.sf-ago circle {
+  fill: #5a3d22;
+  opacity: 0.3;
+}
+.sf-sentiero {
+  fill: none;
+  stroke: #6b4528;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 10;
+  opacity: 0.38;
+}
+.sf-s2 .sf-sentiero {
+  stroke: #5a3d22;
+  opacity: 0.28;
+}
+.sf-testa {
+  fill: #c0392b;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* l'ago non sta mai fermo: oscilla piano intorno al nord, come una bussola appena posata */
+  .sf-ago {
+    animation: sf-oscilla 7s ease-in-out infinite;
+  }
+  @keyframes sf-oscilla {
+    0% { transform: rotate(-14deg); }
+    22% { transform: rotate(9deg); }
+    40% { transform: rotate(-6deg); }
+    58% { transform: rotate(4deg); }
+    75% { transform: rotate(-2deg); }
+    100% { transform: rotate(-14deg); }
+  }
+}
+
+/* le tappe lungo i sentieri dello sfondo: compaiono quando la testa ci passa */
+.sf-tappa {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.sf-tappa.vista {
+  opacity: 1;
+}
+.sf-tappa path {
+  fill: none;
+  stroke: #5a3d22;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+.sf-fonte path {
+  stroke: #2f6f9a;
+}
+.sf-meta path {
+  stroke: #c0392b;
+  stroke-width: 3.6;
+  opacity: 0.6;
+}
+.sf-tappa text {
+  fill: #5a3d22;
+  font: italic 600 15px Georgia, serif;
+  opacity: 0.5;
+}
+.sf-meta text {
+  fill: #a8321f;
+}
+
+/* appunti a matita e freccia del nord, nello sfondo */
+.sf-appunti text {
+  fill: #4a4038;
+  font: italic 500 15px 'Segoe Print', 'Comic Sans MS', 'Bradley Hand', cursive;
+  opacity: 0.3;
+}
+.sf-nord path {
+  stroke: #5a3d22;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  opacity: 0.38;
+}
+.sf-nord-freccia {
+  fill: none;
+}
+.sf-nord-mezza {
+  fill: #5a3d22;
+}
+.sf-nord text {
+  fill: #5a3d22;
+  font: 700 18px Georgia, serif;
+  opacity: 0.42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sf-nord {
+    animation: sf-nord 9s ease-in-out infinite;
+  }
+  @keyframes sf-nord {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+/* il testo della pagina iniziale sopra lo sfondo: un velo chiaro e discreto dietro */
+.benvenuto-sotto,
+details.tutte > summary {
+  background: rgba(241, 235, 220, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 0 14px 6px rgba(241, 235, 220, 0.9);
+}
+.benvenuto-sotto {
+  padding: 4px 10px;
+}
+details.tutte > summary {
+  display: table;
+  margin: 0 auto;
+  padding: 6px 14px;
+}
+
+.sf-appunti text {
+  transition: opacity 0.8s ease-in;
+}
+.sf-appunti text.via {
+  opacity: 0;
+}
+
+.sf-nord-box {
+  position: absolute;
+  top: 68%;
+  width: 34px;
+  height: 76px;
 }

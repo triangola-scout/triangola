@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.24.0**.
+Versione **0.24.1**.
 
 - **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
@@ -49,6 +49,10 @@ Versione **0.24.0**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: la pastiglia «✨ Novità» nella pagina iniziale (con un pallino finché non la apri) apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.24.1
+
+- **Sullo sfondo**: una grande bussola di carta disegnata a mano, un po' storta, con il tratto marrone trasparente delle isoipse. L'ago rosso oscilla piano di continuo, e sotto due sentieri tratteggiati si disegnano da destra a sinistra, ogni volta con un percorso diverso, con le tappe che compaiono lungo la strada (rifugi, fonti, vette, e una X per la meta), qualche appunto a matita con i conti da carta e una freccia del nord che oscilla piano. Per ora c'è su tutte le pagine, anche nei livelli, per provarlo. Con «riduci movimento» resta ferma.
 
 ### Novità della 0.24.0
 
