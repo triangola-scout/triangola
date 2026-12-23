@@ -3,11 +3,21 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.23.2 — in preparazione
+## 0.23.3 — 23 dicembre 2026
+
+- **Nome dei livelli per i ragazzi**: nella pagina della sezione l'etichetta sotto il titolo diventa «Allenamento 1», «Missione 2»… (contati per tipo, nell'ordine della sezione); la prova resta «Prova finale». Nuova `nomeOrdinale(id)` in `dati.js`.
+- **Presentazione dei capi**: l'avviso accanto al QR non chiede più di cercare «4.a1» (i ragazzi non conoscono i codici), ma dice «sezione 4 → Allenamento 1 «Girati verso…»», con il codice partita se c'è, e in fondo «oppure scrivi 4.a1 nella ricerca».
+- **Ricerca**: trova i livelli anche dal codice (4.a1, messo per primo se è esatto) e da «allenamento 3» / «missione 1».
+- **Per i capi, promemoria «Prima della riunione»**: non sparisce più. All'inizio è grande; con la ✕ diventa il bottoncino «📶 Prima della riunione» accanto a «Presenta», che lo riapre. La scelta resta sul telefono.
+- **🏅 I miei distintivi** (`#/distintivi`): una pagina con i distintivi presi (con stelle e data della prova) e quelli da prendere, per età. Ci si arriva dalla card «Continua» e dalla pastiglia «🏅 Distintivi» nella pagina iniziale. È la verifica per i capi: i ragazzi la mostrano dal loro telefono.
+- **«✓ pronta anche senza rete»**: quando il service worker ha salvato tutto il sito, compare nel piè di pagina e, piccolo, in fondo alla pagina iniziale. Il promemoria e le domande dei capi spiegano di controllarlo.
+- **Le attività dei capi sono private**: scritto chiaro in «Le mie attività», nell'editor, nelle domande dei capi e in Info → Privacy: restano solo sul telefono, nessuno le può leggere, si mandano solo con il link «Condividi» (che contiene l'attività).
+
+## 0.23.2 — 23 dicembre 2026
 
 - Pagina iniziale, i tre passi del gioco: il terzo diventa «Si parlano e trovano la strada» (prima «Si parlano e la trovano» non diceva cosa trovare).
 
-## 0.23.1 — in preparazione
+## 0.23.1 — 23 dicembre 2026
 
 - **«Continua» nella pagina iniziale riparte dall'ultimo livello aperto** (salvato nei progressi come `ultimo`, anche se il livello non è finito): se non è finito si riparte da quello; se è finito, dal prossimo da fare nella stessa sezione; se la sezione è finita (prova superata), dalla prima sezione non finita dopo. Senza un ultimo livello (prima volta o progressi vecchi) si parte dal primo «buco» del percorso, dopo la sezione indicata dal test d'ingresso.
 - **Sezioni lasciate indietro**: se prima della sezione di «Continua» ce n'è una non finita, sotto compare «💡 Ti manca ancora la sezione N», con il link. Prima, con i distintivi della 1 e della 4, la pagina proponeva la 3 o la 5 e dimenticava la 2.

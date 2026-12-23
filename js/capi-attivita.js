@@ -19,7 +19,7 @@
 // la presentazione lo salta. Vedi «ritrova».
 
 import { SEZIONI } from './dati.js';
-import { SCHEDE, avvisoRete, collegaAvvisoRete } from './capi.js';
+import { SCHEDE, avvisoRete, pulsanteRete, collegaAvvisoRete } from './capi.js';
 import { nuovoCodice, codiceValido } from './motore/caso.js';
 
 const CHIAVE = 'triangola.capi.attivita';
@@ -177,7 +177,7 @@ export async function paginaVedi(main, f) {
   if (!r) { main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p><div class="msg avviso">Attività non trovata.</div>`; return; }
   const { a } = r;
   document.body.classList.add('stampa-capi');
-  main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p>${avvisoRete()}<div class="capi-foglio">${foglioHtml(a, `<p class="row"><a class="btn primario" href="#/capi/presenta/${f}">▶️ Presenta</a>${r.mia ? `<a class="btn" href="#/capi/mia/${a.id}">✏️ Modifica</a>` : '<button class="btn" id="copia">📋 Copia tra le mie</button>'}<button class="btn" id="stampa">🖨️ Stampa</button></p>`)}</div>`;
+  main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p>${avvisoRete()}<div class="capi-foglio">${foglioHtml(a, `<p class="row"><a class="btn primario" href="#/capi/presenta/${f}">▶️ Presenta</a>${pulsanteRete()}${r.mia ? `<a class="btn" href="#/capi/mia/${a.id}">✏️ Modifica</a>` : '<button class="btn" id="copia">📋 Copia tra le mie</button>'}<button class="btn" id="stampa">🖨️ Stampa</button></p>`)}</div>`;
   main.querySelector('#stampa').onclick = () => window.print();
   collegaAvvisoRete(main);
   const cp = main.querySelector('#copia');
@@ -194,7 +194,8 @@ export async function paginaApri(main, dati) {
 export function riquadroMie() {
   const t = mie();
   return `<h3>Le mie attività</h3>
-    <p class="hint">Costruisci la tua attività con le fasi, i livelli e la teoria che vuoi: resta sul telefono, la presenti ai ragazzi e la puoi mandare ad altri capi con un link.</p>
+    <p class="hint">Costruisci la tua attività con le fasi, i livelli e la teoria che vuoi: la presenti ai ragazzi e la puoi mandare ad altri capi con un link.</p>
+    <p class="capi-privato">🔒 <span><b>Le tue attività restano solo su questo telefono</b>: nessuno le può leggere, nemmeno noi, e non vanno su nessun server. Si possono mandare ad altri capi solo con il link «🔗 Condividi», che contiene l'attività stessa: la vede solo chi riceve il link.</span></p>
     <div class="capi-schede">${t.map((a) => `<a class="sez" href="#/capi/vedi/mia:${a.id}"><span class="num">${a.fasi.reduce((s, x) => s + (Number(x.minuti) || 0), 0)}′</span><span class="txt"><b>${esc(a.titolo)}</b><span>${ETA[a.eta] || ''} · ${a.fasi.length} fasi</span></span></a>`).join('') || '<p class="hint">Ancora nessuna.</p>'}</div>
     <p><a class="btn primario" href="#/capi/mia/nuova">➕ Crea un'attività</a></p>`;
 }
@@ -242,6 +243,7 @@ export function paginaMia(main, id) {
     const tot = a.fasi.reduce((s, x) => s + (Number(x.minuti) || 0), 0);
     main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p><h2>✏️ ${esc(a.titolo)}</h2>
       <p class="row"><a class="btn primario" href="#/capi/presenta/mia:${a.id}">▶️ Presenta</a><a class="btn" href="#/capi/vedi/mia:${a.id}">👁️ Vedi e stampa</a><button class="btn" id="condividi">🔗 Condividi</button><button class="btn" id="elimina">🗑️ Elimina</button></p>
+      <p class="hint">🔒 Resta solo su questo telefono, nessuno la può leggere: la vede solo chi riceve il tuo link «Condividi».</p>
       <div id="link"></div>
       <section class="scheda"><div class="tm-campi regola-campi">
         <label>Titolo <input data-a="titolo" value="${esc(a.titolo)}"></label>

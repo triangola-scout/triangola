@@ -854,6 +854,20 @@ export const TIPO = {
   prova: { nome: 'Prova finale', icona: '🏅' },
 };
 
+// Il nome «da ragazzi» di un livello, al posto del codice (4.a1): «Allenamento 1», «Missione 2», «Prova finale», come
+// è scritto sotto il titolo nella pagina della sezione.
+// Conta i livelli dello stesso tipo nella sezione, nell'ordine in cui compaiono.
+export function nomeOrdinale(id) {
+  for (const s of SEZIONI) {
+    const l = s.livelli.find((x) => x.id === id);
+    if (!l) continue;
+    if (l.tipo === 'prova') return { s, l, nome: 'Prova finale' };
+    const k = s.livelli.filter((x) => x.tipo === l.tipo).indexOf(l) + 1;
+    return { s, l, k, nome: `${TIPO[l.tipo].nome} ${k}` };
+  }
+  return null;
+}
+
 // Le sezioni a lezioni (Approfondimento): i livelli delle lezioni entrano nell'elenco dei livelli della sezione,
 // con i requisiti della loro lezione e il campo «lezione».
 for (const s of SEZIONI)

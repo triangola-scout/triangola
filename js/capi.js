@@ -151,15 +151,24 @@ const livello = (id) => {
   for (const s of SEZIONI) { const l = s.livelli.find((x) => x.id === id); if (l) return { s, l }; }
   return null;
 };
-// promemoria per i capi: la rete serve la prima volta. Piccolo, si chiude e torna dopo un mese.
+// promemoria per i capi: la rete serve la prima volta. Grande all'inizio; con la ✕ diventa un bottoncino «📶» accanto
+// a «Presenta», che lo riapre. Non sparisce mai del tutto (la scelta resta sul telefono).
 const CHIAVE_RETE = 'triangola.capi.rete';
+const reteMini = () => { try { return !!localStorage.getItem(CHIAVE_RETE); } catch { return false; } };
 export function avvisoRete() {
-  try { const t = Number(localStorage.getItem(CHIAVE_RETE)); if (t && Date.now() - t < 30 * 864e5) return ''; } catch { /* niente */ }
-  return `<div class="capi-rete no-stampa" role="note">📶 <span><b>Prima della riunione</b>: fate aprire Triangola! ai ragazzi una volta con la rete, meglio se la installano come app. Così in sede funziona anche senza campo.</span><button class="capi-rete-x" aria-label="Chiudi il promemoria" title="Chiudi (torna tra un mese)">✕</button></div>`;
+  return `<div class="capi-rete no-stampa" role="note"${reteMini() ? ' hidden' : ''}>📶 <span><b>Prima della riunione</b>: fate aprire Triangola! ai ragazzi una volta con la rete, meglio se la installano come app. Così in sede funziona anche senza campo: in fondo alla pagina compare «✓ pronta anche senza rete».</span><button class="capi-rete-x" aria-label="Riduci il promemoria" title="Riduci (resta un bottoncino accanto a Presenta)">✕</button></div>`;
 }
+export const pulsanteRete = () => `<button class="btn capi-rete-mini" aria-label="Promemoria: prima della riunione" title="Prima della riunione: rete e app"${reteMini() ? '' : ' hidden'}>📶 Prima della riunione</button>`;
 export function collegaAvvisoRete(main) {
+  const grande = main.querySelector('.capi-rete'), mini = main.querySelector('.capi-rete-mini');
+  const metti = (piccolo) => {
+    try { if (piccolo) localStorage.setItem(CHIAVE_RETE, 'mini'); else localStorage.removeItem(CHIAVE_RETE); } catch { /* niente */ }
+    if (grande) grande.hidden = piccolo;
+    if (mini) mini.hidden = !piccolo;
+  };
   const x = main.querySelector('.capi-rete-x');
-  if (x) x.onclick = () => { try { localStorage.setItem(CHIAVE_RETE, String(Date.now())); } catch { /* niente */ } x.parentElement.remove(); };
+  if (x) x.onclick = () => metti(true);
+  if (mini) mini.onclick = () => { metti(false); grande?.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 }
 const AVVISO = `<div class="msg capi-avviso">🧭 <b>Questa è la parte per i capi</b>: idee e schede per fare orientamento con il branco, il reparto o il clan. Cercavi il gioco? <a href="#/">Vai al percorso</a></div>`;
 
@@ -172,9 +181,10 @@ export function paginaCapi(main) {
       <details><summary><b>Telefoni, rete, dati: le domande di tutti</b></summary>
         <ul>
           <li><b>Quanti telefoni?</b> Uno per coppia per gli allenamenti, due per coppia per le missioni. Si può fare a turni, e ogni scheda ha la variante senza telefoni.</li>
-          <li><b>Serve la rete?</b> Solo la prima volta, per aprire il sito. Poi funziona anche offline (si può installare come app).</li>
+          <li><b>Serve la rete?</b> Solo la prima volta, per aprire il sito. Poi funziona anche offline (si può installare come app): quando è pronta, in fondo alla pagina compare «✓ pronta anche senza rete».</li>
           <li><b>E i dati dei ragazzi?</b> Nessun account, nessun dato raccolto: tutto resta sul telefono. Le missioni in coppia funzionano senza internet: i due telefoni non si parlano, si parlano i ragazzi.</li>
-          <li><b>Come verifico?</b> Ogni prova finale dà un distintivo: i ragazzi te lo mostrano. Il resto lo vedi fuori, con la bussola vera.</li>
+          <li><b>E le mie attività?</b> Restano solo sul tuo telefono: nessuno le può leggere, nemmeno noi. Le mandi ad altri capi solo con il link «Condividi».</li>
+          <li><b>Come verifico?</b> Ogni prova finale dà un distintivo: i ragazzi te lo mostrano dalla pagina «🏅 I miei distintivi». Il resto lo vedi fuori, con la bussola vera.</li>
         </ul></details>
     </section>
     ${riquadroMie()}
@@ -196,7 +206,7 @@ export function paginaScheda(main, id) {
   const lv = (ids) => (ids || []).map((x) => { const t = livello(x); return t ? `<a class="capi-livello" href="#/gioca/${x}">${t.l.tipo === 'missione' ? '👥' : t.l.tipo === 'prova' ? '🏅' : '🎯'} ${x} · ${t.l.titolo}</a>` : ''; }).join(' ');
   let tempo = 0;
   main.innerHTML = testa + `
-    <p class="row"><a class="btn primario" href="#/capi/presenta/scheda:${s.id}">▶️ Presenta ai ragazzi</a><a class="btn" href="#/capi/vedi/scheda:${s.id}">📋 Copiala tra le mie e cambiala</a></p>
+    <p class="row"><a class="btn primario" href="#/capi/presenta/scheda:${s.id}">▶️ Presenta ai ragazzi</a>${pulsanteRete()}<a class="btn" href="#/capi/vedi/scheda:${s.id}">📋 Copiala tra le mie e cambiala</a></p>
     <section class="scheda"><h3>🎯 Obiettivo</h3><p>${s.obiettivo}</p></section>
     <section class="scheda"><h3>🎒 Materiali</h3><ul>${s.materiali.map((m) => `<li>${m}</li>`).join('')}</ul></section>
     <section class="scheda"><h3>🗒️ Scaletta</h3>
