@@ -3621,3 +3621,10 @@ details.tutte > summary {
 .sf-appunti text.via {
   opacity: 0;
 }
+
+.sf-nord-box {
+  position: absolute;
+  top: 68%;
+  width: 34px;
+  height: 76px;
+}

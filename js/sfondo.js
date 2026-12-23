@@ -63,14 +63,6 @@ function disegno() {
     </defs>
     <!-- appunti a matita sparsi, come i conti che si fanno sulla carta -->
     <g class="sf-appunti"></g>
-    <!-- la freccia del nord, come sulle carte: oscilla piano -->
-    <g transform="translate(358 176)">
-      <g class="sf-nord">
-        <path class="sf-nord-freccia" d="M0 -46 L12 10 L0 2 L-12 10 Z"/>
-        <path class="sf-nord-mezza" d="M0 -46 L0 2 L-12 10 Z"/>
-        <text x="0" y="-54" text-anchor="middle">N</text>
-      </g>
-    </g>
     <!-- i sentieri, sotto la bussola: li disegna e li rifà viaggiare sentieri() -->
     <g class="sf-sentieri"></g>
     <g transform="rotate(-13 ${CX} ${CY})">
@@ -90,6 +82,14 @@ function disegno() {
           <circle r="5"/>
         </g>
       </g>
+    </g>
+  </svg>
+  <!-- la freccia del nord, come sulle carte: sul bordo sinistro del contenitore della pagina (la mette misura()) -->
+  <svg class="sf-nord-box" viewBox="-20 -70 40 90" aria-hidden="true" focusable="false">
+    <g class="sf-nord">
+      <path class="sf-nord-freccia" d="M0 -46 L12 10 L0 2 L-12 10 Z"/>
+      <path class="sf-nord-mezza" d="M0 -46 L0 2 L-12 10 Z"/>
+      <text x="0" y="-54" text-anchor="middle">N</text>
     </g>
   </svg>`;
 }
@@ -262,5 +262,9 @@ function misura() {
   const fondo = piede ? piede.getBoundingClientRect().bottom + window.scrollY : innerHeight;
   el.style.top = `${alto}px`;
   el.style.bottom = `${Math.max(0, innerHeight - fondo)}px`;
+  // la freccia del nord sul bordo sinistro del contenitore (sul telefono è vicino al bordo dello schermo,
+  // sul computer accanto alla colonna della pagina)
+  const pagina = document.getElementById('pagina'), nord = el.querySelector('.sf-nord-box');
+  if (pagina && nord) nord.style.left = `${Math.max(2, pagina.getBoundingClientRect().left - 6)}px`;
 }
 addEventListener('resize', () => requestAnimationFrame(misura));
