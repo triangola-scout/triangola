@@ -268,3 +268,13 @@ function misura() {
   if (pagina && nord) nord.style.left = `${Math.max(2, pagina.getBoundingClientRect().left - 6)}px`;
 }
 addEventListener('resize', () => requestAnimationFrame(misura));
+// la pagina cambia altezza dopo che è stata disegnata (un livello che si carica, la teoria con le figure, un
+// riquadro che si apre): si rimisura, così lo sfondo non resta piccolo come la pagina vuota di un attimo prima
+{
+  const osserva = () => {
+    const p = document.getElementById('pagina');
+    if (p && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => requestAnimationFrame(misura)).observe(p);
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', osserva);
+  else osserva();
+}

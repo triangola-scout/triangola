@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.24.2 — 23 dicembre 2026
+
+- **Lo sfondo sta dentro la pagina**: il riquadro va dalla testata al fondo del piè di pagina (se la pagina è più corta dello schermo, come la prima schermata sul computer) e il disegno ci sta intero (`meet`). Sentieri, tappe e appunti restano in una fascia sopra il piè di pagina; la freccia del nord è sul bordo sinistro del contenitore della pagina (un piccolo SVG a parte, `.sf-nord-box`, messo a posto da `misura()`).
+
 ## 0.24.1 — 23 dicembre 2026
 
 - **Sfondo con la bussola di carta** (`js/sfondo.js`, aggiunto a `sw.js`):
@@ -13,9 +17,9 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Sentieri «snake»**: due sentieri tratteggiati entrano da destra e si disegnano un passo alla volta, con un puntino rosso sulla testa; fanno qualche curva ed escono a sinistra. Dietro non si cancellano: quando la testa è uscita, il sentiero intero sfuma e ne parte uno nuovo, con un percorso diverso, scelto a caso ogni volta (Catmull-Rom → Bézier). Rivelati con una `mask` e `stroke-dashoffset` (Web Animations), il puntino segue con `getPointAtLength`. Con «riduci movimento»: due sentieri interi, fermi.
 - **Tappe lungo i sentieri**: 2–3 per viaggio, con un segno da carta (rifugio, fonte, vetta, bivio) e un nome inventato (Rifugio Aquila, Fonte Fredda, Passo del Lupo…); una è la meta, con la X rossa. Compaiono quando la testa del sentiero ci passa e spariscono con lui.
 - **Appunti a matita** sparsi nello sfondo, solo numeri da carta (100 m, Az 245°, 1:25 000, +120 m, 90°, 15′ + 15′ = 30′, D 3° E…), e una **freccia del nord** come sulle carte, che oscilla piano (±4°, 9 s).
-- **Lo sfondo sta dentro la pagina**: il riquadro va dalla testata al fondo del piè di pagina (se la pagina è più corta dello schermo, come la prima schermata sul computer) e il disegno ci sta intero (`meet`). Sentieri, tappe e appunti restano in una fascia sopra il piè di pagina; la freccia del nord è sul bordo sinistro del contenitore della pagina (un piccolo SVG a parte, `.sf-nord-box`, messo a posto da `misura()`).
 - **Appunti che si scrivono**: compaiono una lettera alla volta in posti diversi (quattro alla volta), restano qualche secondo, sfumano e ne compare un altro altrove, scelto fra una ventina (Δh 75 m, 1 h 20′, Az 112°…). Con «riduci movimento»: sei appunti fermi.
 - **«✓ pronta anche senza rete»** solo nel piè di pagina (tolta la riga nella pagina iniziale).
+- Lo sfondo si rimisura quando la pagina cambia altezza (`ResizeObserver` su `#pagina`): prima, aprendo un livello o una teoria, restava piccolo come la pagina vuota durante il caricamento.
 - **Pagina iniziale**: la frase sotto i tre passi e «Vedi tutte le sezioni» più scure e con un velo chiaro discreto dietro, per leggerle bene sopra lo sfondo.
 - **Per ora su tutte le pagine**, anche nei livelli, per provarlo: in `app.js` la lista `SENZA_SFONDO` dice dove toglierlo (per esempio `['gioca']`).
 
