@@ -16,6 +16,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Lo sfondo sta dentro la pagina**: il riquadro va dalla testata al fondo del piè di pagina (se la pagina è più corta dello schermo, come la prima schermata sul computer) e il disegno ci sta intero (`meet`). Sentieri, tappe e appunti restano in una fascia sopra il piè di pagina; la freccia del nord è sul bordo sinistro del contenitore della pagina (un piccolo SVG a parte, `.sf-nord-box`, messo a posto da `misura()`).
 - **Appunti che si scrivono**: compaiono una lettera alla volta in posti diversi (quattro alla volta), restano qualche secondo, sfumano e ne compare un altro altrove, scelto fra una ventina (Δh 75 m, 1 h 20′, Az 112°…). Con «riduci movimento»: sei appunti fermi.
 - **«✓ pronta anche senza rete»** solo nel piè di pagina (tolta la riga nella pagina iniziale).
+- Lo sfondo si rimisura quando la pagina cambia altezza (`ResizeObserver` su `#pagina`): prima, aprendo un livello o una teoria, restava piccolo come la pagina vuota durante il caricamento.
 - **Pagina iniziale**: la frase sotto i tre passi e «Vedi tutte le sezioni» più scure e con un velo chiaro discreto dietro, per leggerle bene sopra lo sfondo.
 - **Per ora su tutte le pagine**, anche nei livelli, per provarlo: in `app.js` la lista `SENZA_SFONDO` dice dove toglierlo (per esempio `['gioca']`).
 
