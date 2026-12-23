@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.23.0 — 23 dicembre 2026
+
+- Aggiunta la **sezione per i capi**, tre schede gia pronte e un editor per la presentazione dell'attività ai ragazzi.
+
 ## 0.21.1 — 23 dicembre 2026
 
 - **La nostra regola dei tempi** (`js/regola.js`, pagina `#/strumenti/regola`, nel menu 🧰 «🚶 La nostra regola dei tempi»): tre numeri (minuti ogni km, ogni 100 m di salita, ogni 100 m di discesa) e un nome, salvati sul telefono (`triangola.regola`). Modelli da cui partire (escursionista medio come i cartelli 15 · 15 · 5, lupetti 20 · 20 · 8, reparto con lo zaino 18 · 20 · 6, clan allenato 12 · 12 · 4) e un esempio che si aggiorna mentre scrivi. **«Calcolala dalla vostra uscita»**: si scrivono i tratti fatti davvero (km, salita, discesa, minuti veri; anche presi dal **Diario dei tratti**, dagli orari di arrivo segnati) e l'app trova di quanto il gruppo è più lento o più veloce della regola del gioco (×1,20 → 18 · 18 · 6), poi «Usa questa regola». La usano ⏱️ Tempi, 📋 Tabella di marcia (anche sulla stampa) e 🧭 Diario dei tratti. **Nei livelli** (allenamenti, missioni, prove) resta sempre la regola del gioco, uguale per tutti. Teoria 23 e riquadro degli strumenti aggiornati.

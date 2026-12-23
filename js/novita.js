@@ -15,6 +15,12 @@
 
 export const NOVITA = [
   {
+    versione: '0.22.0',
+    data: '23 dicembre 2026',
+    testo:
+      "Aggiunta sezione dei capi, <b>attività pronte all'uso</b> e <b>strumenti</b> per la pianificazione delle attività con i ragazzi!",
+  },
+  {
     versione: '0.21.1',
     data: '23 dicembre 2026',
     testo:
