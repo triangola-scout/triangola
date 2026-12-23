@@ -3,6 +3,12 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.23.3 — in preparazione
+
+- **Nome dei livelli per i ragazzi**: nella pagina della sezione l'etichetta sotto il titolo diventa «Allenamento 1», «Missione 2»… (contati per tipo, nell'ordine della sezione); la prova resta «Prova finale». Nuova `nomeOrdinale(id)` in `dati.js`.
+- **Presentazione dei capi**: l'avviso accanto al QR non chiede più di cercare «4.a1» (i ragazzi non conoscono i codici), ma dice «sezione 4 → Allenamento 1 «Girati verso…»», con il codice partita se c'è, e in fondo «oppure scrivi 4.a1 nella ricerca».
+- **Ricerca**: trova i livelli anche dal codice (4.a1, messo per primo se è esatto) e da «allenamento 3» / «missione 1».
+
 ## 0.23.2 — in preparazione
 
 - Pagina iniziale, i tre passi del gioco: il terzo diventa «Si parlano e trovano la strada» (prima «Si parlano e la trovano» non diceva cosa trovare).

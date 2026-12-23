@@ -205,7 +205,8 @@ function paginaSezione(n, evidenzia) {
       manca = PR.requisitiMancanti(l),
       chiuso = manca.length > 0;
     const t = TIPO[l.tipo];
-    const info = `${t.nome} · ${l.coppia ? '👥 in coppia' : '👤 da soli'} · circa ${l.durata} min`;
+    const k = l.tipo === 'prova' ? '' : ` ${s.livelli.filter((x) => x.tipo === l.tipo).indexOf(l) + 1}`; // «Allenamento 3»: lo stesso nome della presentazione dei capi
+    const info = `${t.nome}${k} · ${l.coppia ? '👥 in coppia' : '👤 da soli'} · circa ${l.durata} min`;
     let azioni = '';
     if (chiuso) {
       const voci = manca.map((r) =>

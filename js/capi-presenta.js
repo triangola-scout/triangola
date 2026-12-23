@@ -4,6 +4,7 @@
 // code, teoria un paragrafo per diapositiva, fuori, testo) → chiusura (la prova con il QR, le domande).
 // Si scorre con ‹ ›, con le frecce della tastiera o trascinando. I QR si disegnano qui (js/vendor/qrcode.js, MIT).
 
+import { nomeOrdinale } from './dati.js';
 import { fonte, livello, sezione, partiTeoria, partiScelte, codiceDa, urlBase, ETA } from './capi-attivita.js';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -26,7 +27,12 @@ function qrSvg(testo) {
 }
 
 // accanto al QR: il QR apre il browser predefinito, che può non essere quello dove il ragazzo gioca di solito
-const aMano = (id, codice) => `<p class="pr-amano">📱 Se non si apre dove giochi di solito, entra a mano in Triangola! e cerca il livello <b>${esc(id)}</b>${codice ? ` (codice <b>${codice}</b>)` : ''}.</p>`;
+// (con il nome che i ragazzi vedono nel gioco: sezione, «Allenamento 1», titolo; il codice 4.a1 funziona nella ricerca)
+const aMano = (id, codice) => {
+  const o = nomeOrdinale(id);
+  const dove = o ? `<b>sezione ${o.s.n}</b> → <b>${o.nome}</b> «${esc(o.l.titolo)}»` : `il livello <b>${esc(id)}</b>`;
+  return `<p class="pr-amano">📱 Se non si apre dove giochi di solito, entra a mano in Triangola!: ${dove}${codice ? `, codice partita <b>${codice}</b>` : ''}. Oppure scrivi <b>${esc(id)}</b> nella ricerca.</p>`;
+};
 
 async function diapositive(a) {
   const tempi = [];

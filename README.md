@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.23.2**.
+Versione **0.23.3**.
 
 - **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
@@ -49,6 +49,12 @@ Versione **0.23.2**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: la pastiglia «✨ Novità» nella pagina iniziale (con un pallino finché non la apri) apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.23.3
+
+- **I livelli hanno un nome che si capisce**: nella pagina della sezione, sotto il titolo, c'è «Allenamento 1», «Allenamento 2», «Missione 1», «Prova finale».
+- **Presentazione dei capi**: accanto al QR, l'avviso per chi entra a mano dice «sezione 5 → Missione 1 «Cosa vedi a 120°?»», con il codice partita se c'è.
+- **Ricerca**: scrivendo il codice di un livello (per esempio 4.a1) lo trovi per primo; funziona anche «5 missione 1».
 
 ### Novità della 0.23.2
 

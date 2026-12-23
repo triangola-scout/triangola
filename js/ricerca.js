@@ -1,5 +1,6 @@
 // Ricerca nella pagina iniziale: si scrive una parola e compaiono le sezioni, i livelli e i pezzi di teoria giusti.
-// - Si cerca in: titolo e descrizione delle sezioni, titoli dei livelli (con la loro sezione e lezione),
+// - Si cerca in: titolo e descrizione delle sezioni, titoli dei livelli (con la loro sezione e lezione, il codice come
+//   «4.a1» e il nome come «allenamento 1»),
 //   titoli dei paragrafi e parole in grassetto della teoria.
 // - Senza accenti e senza maiuscole; le parole anche a metà («triang» trova «triangolazione»).
 //   Se si scrivono più parole, devono esserci tutte.
@@ -93,7 +94,8 @@ function indice() {
         titolo: `${chiuso ? '🔒' : TIPO[l.tipo].icona} ${l.titolo}`,
         sotto: `${TIPO[l.tipo].nome} · ${ctx}${lz ? ` · lezione ${lz.id}` : ''}`,
         href: l.gioco && !chiuso ? `#/gioca/${l.id}` : `#/sezione/${s.n}`,
-        testo: `${l.titolo} ${TIPO[l.tipo].nome} ${lz ? lz.titolo : ''}`,
+        testo: `${l.titolo} ${TIPO[l.tipo].nome} ${lz ? lz.titolo : ''} ${l.id} ${TIPO[l.tipo].nome} ${s.livelli.filter((x) => x.tipo === l.tipo).indexOf(l) + 1}`,
+        id: l.id,
         peso: 2,
       });
     }
@@ -121,6 +123,7 @@ function cerca(q) {
     if (!parole.every((p) => tutto.includes(p))) continue;
     // prima chi ha le parole nel titolo, e all'inizio di una parola
     let punti = v.peso;
+    if (v.id && pulisci(v.id) === pulisci(q)) punti += 100; // scritto il codice esatto (4.a1): prima di tutto
     for (const p of parole) {
       if (nelTitolo.includes(p)) punti += 3;
       if (new RegExp(`(^| )${p}`).test(tutto)) punti += 1;
