@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.23.0',
+    data: '23 dicembre 2026',
+    testo: 'Nuova <b>Home page!</b>',
+  },
+  {
     versione: '0.22.0',
     data: '23 dicembre 2026',
     testo:
