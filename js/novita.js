@@ -17,7 +17,7 @@ export const NOVITA = [
   {
     versione: '0.23.2',
     data: '',
-    testo: 'Pagina iniziale più chiara: <i>«Si parlano e arrivano alla meta»</i>.',
+    testo: 'Pagina iniziale più chiara: <i>«Si parlano e trovano la strada»</i>.',
   },
   {
     versione: '0.23.1',

@@ -52,7 +52,7 @@ Versione **0.23.2**.
 
 ### Novità della 0.23.2
 
-- Pagina iniziale: il terzo passo ora dice «Si parlano e arrivano alla meta» (prima «e la trovano» non diceva cosa).
+- Pagina iniziale: il terzo passo ora dice «Si parlano e trovano la strada» (prima «e la trovano» non diceva cosa).
 
 ### Novità della 0.23.1
 

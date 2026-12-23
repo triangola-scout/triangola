@@ -5,7 +5,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
 ## 0.23.2 — in preparazione
 
-- Pagina iniziale, i tre passi del gioco: il terzo diventa «Si parlano e arrivano alla meta» (prima «Si parlano e la trovano» non diceva cosa trovare).
+- Pagina iniziale, i tre passi del gioco: il terzo diventa «Si parlano e trovano la strada» (prima «Si parlano e la trovano» non diceva cosa trovare).
 
 ## 0.23.1 — in preparazione
 
