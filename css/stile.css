@@ -1787,6 +1787,7 @@ pre.codice {
 }
 .tm-campi input,
 .pr-punto input {
+  min-width: 0; /* senza, la regola generale (180 px) fa uscire i campi dalla loro colonna sul telefono */
   width: 100%;
   box-sizing: border-box;
   padding: 5px 7px;
@@ -2626,4 +2627,457 @@ pre.codice {
   font-family: ui-monospace, monospace;
   font-size: 1.15rem;
   text-align: center;
+}
+
+/* La nostra regola dei tempi: i campi stanno nella loro colonna */
+.regola-campi label {
+  min-width: 0;
+}
+.regola-campi input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Per i capi (#/capi) */
+.capi-porta {
+  margin: 10px 0;
+}
+.capi-avviso {
+  margin: 8px 0 12px;
+}
+.capi-dati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.capi-dati span {
+  padding: 3px 8px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: #fffdf7;
+  font-size: 0.9rem;
+}
+.capi-schede {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.capi-bozza {
+  opacity: 0.65;
+}
+.capi-fasi > li {
+  margin-bottom: 12px;
+}
+.capi-fase-testa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.capi-fasi p {
+  margin: 4px 0;
+}
+.capi-livello {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 3px 8px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: #fffdf7;
+  text-decoration: none;
+}
+
+/* Le mie attività (modifica) */
+.capi-campo {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.85em;
+}
+.capi-campo textarea,
+.capi-scegli textarea,
+.capi-campo select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  padding: 6px 8px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+.capi-check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.capi-check input {
+  min-width: 0;
+  flex: 0 0 auto;
+}
+.capi-contenuti {
+  margin: 8px 0;
+  padding-left: 1.1em;
+}
+.capi-contenuti li {
+  margin: 3px 0;
+}
+.capi-aggiungi {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.capi-scegli {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px dashed var(--linea);
+  border-radius: 8px;
+  background: #fffdf7;
+}
+.capi-scegli select {
+  max-width: 100%;
+}
+.capi-scegli-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+  max-height: 300px;
+  overflow: auto;
+}
+.capi-scegli-lista .btn {
+  text-align: left;
+}
+.capi-fase .capi-fase-testa .sp {
+  flex: 1;
+}
+.capi-link {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+/* Presenta: diapositive a schermo intero, pensate per il proiettore */
+.presenta {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #fbf7ea;
+  color: var(--inchiostro);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+.pr-diapo {
+  flex: 1;
+  overflow: auto;
+  padding: 4vh 9vw;
+  display: flex;
+  user-select: none;
+}
+.pr-diapo > * {
+  margin: auto; /* al centro se c'è posto; se è lunga si scorre dall'inizio */
+}
+.pr-diapo h1 {
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  margin: 0.2em 0;
+  line-height: 1.1;
+}
+.pr-grande {
+  font-size: clamp(1.1rem, 2.6vw, 2.1rem);
+  line-height: 1.35;
+}
+.pr-tenue {
+  color: var(--tenue);
+  font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+}
+.pr-copertina,
+.pr-fase {
+  text-align: center;
+  max-width: 1100px;
+}
+.pr-logo {
+  font-size: clamp(1.2rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--accento);
+}
+.pr-livello {
+  display: flex;
+  gap: 5vw;
+  align-items: center;
+  max-width: 1300px;
+}
+.pr-qr {
+  flex: 0 0 auto;
+  width: min(42vw, 62vh);
+  background: #fff;
+  border-radius: 12px;
+}
+.pr-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pr-codice {
+  font-size: 1.4em;
+  letter-spacing: 0.1em;
+  color: var(--accento);
+}
+.pr-url {
+  word-break: break-all;
+}
+.pr-teoria {
+  max-width: 1100px;
+  width: 100%;
+}
+.pr-teoria-corpo {
+  font-size: clamp(1rem, 2.1vw, 1.7rem);
+  line-height: 1.45;
+}
+/* le figure della teoria: accanto al testo, mai più alte dello schermo */
+.pr-teoria-corpo::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.pr-teoria-corpo figure {
+  float: right;
+  width: min(42%, 560px);
+  margin: 0 0 1em 2em;
+  text-align: center;
+}
+.pr-teoria-corpo figure svg,
+.pr-teoria-corpo figure img,
+.pr-teoria-corpo > svg,
+.pr-teoria-corpo > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  margin: 0 auto;
+}
+.pr-teoria-corpo figcaption {
+  font-size: 0.6em;
+  color: var(--tenue);
+}
+.pr-teoria-corpo .ricorda {
+  background: #fff6ee;
+  border-left: 6px solid var(--accento);
+  padding: 0.4em 0.8em;
+  margin: 0.6em 0;
+}
+@media (max-width: 700px) {
+  .pr-teoria-corpo figure {
+    float: none;
+    width: 100%;
+    margin: 0.5em 0;
+  }
+}
+.pr-freccia {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 90px;
+  border: 0;
+  border-radius: 12px;
+  background: #26241f22;
+  font-size: 3rem;
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+.pr-freccia:disabled {
+  opacity: 0.15;
+}
+.pr-sx {
+  left: 8px;
+}
+.pr-dx {
+  right: 8px;
+}
+.pr-barra {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px;
+  font-size: 1rem;
+  color: var(--tenue);
+}
+.pr-barra .sp {
+  flex: 1;
+}
+.pr-barra button {
+  font: inherit;
+  background: none;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.pr-timer {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+.pr-timer.finito {
+  color: var(--accento);
+  animation: lampeggia 1s steps(2) infinite;
+}
+@keyframes lampeggia {
+  50% {
+    opacity: 0.15;
+  }
+}
+@media (max-width: 700px) {
+  .pr-livello {
+    flex-direction: column;
+    text-align: center;
+  }
+  .pr-qr {
+    width: min(70vw, 45vh);
+  }
+}
+@media print {
+  .presenta {
+    display: none;
+  }
+}
+
+.capi-check-riga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  margin: 8px 0 0;
+}
+.capi-nascosto {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.capi-nascosto .capi-azioni {
+  text-decoration: none;
+}
+.capi-azioni {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* stampa delle attività dei capi: solo il foglio */
+@page {
+  margin: 14mm;
+}
+.capi-foglio-testa {
+  font-size: 0.85rem;
+  color: var(--tenue);
+  margin: 0 0 4px;
+}
+@media print {
+  body.stampa-capi > :not(#pagina),
+  body.stampa-capi #pagina > :not(.capi-foglio),
+  body.stampa-capi .capi-foglio .row,
+  body.stampa-capi .capi-foglio .capi-avviso {
+    display: none !important;
+  }
+  body.stampa-capi,
+  body.stampa-capi #pagina {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  body.stampa-capi .scheda {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  body.stampa-capi .capi-fasi > li {
+    break-inside: avoid;
+  }
+  body.stampa-capi .capi-foglio a {
+    color: inherit;
+    text-decoration: none;
+  }
+  body.stampa-capi .capi-foglio .hint {
+    display: inline !important;
+  }
+}
+.capi-codice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 6px;
+  font-size: 0.9rem;
+}
+.capi-codice select {
+  max-width: 100%;
+  min-width: 0;
+}
+.capi-codice input {
+  width: 4.5em;
+  min-width: 0;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.capi-codice input.sbagliato {
+  border-color: #c0392b;
+}
+
+/* promemoria per i capi: la rete serve la prima volta */
+.capi-rete {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #eef5fb;
+  border: 1px solid #cfe0ef;
+  border-radius: 10px;
+  padding: 7px 8px 7px 12px;
+  margin: 8px 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.capi-rete span {
+  flex: 1;
+}
+.capi-rete-x {
+  border: 0;
+  background: transparent;
+  color: var(--tenue);
+  font-size: 0.95rem;
+  padding: 2px 6px;
+  cursor: pointer;
+  min-width: 0;
+}
+@media print {
+  .capi-rete {
+    display: none !important;
+  }
+}
+.pr-amano {
+  font-size: clamp(0.95rem, 1.7vw, 1.35rem);
+  color: var(--tenue);
+  background: #fff6ee;
+  border-left: 5px solid var(--accento);
+  padding: 0.4em 0.7em;
+  margin: 0.8em 0 0.4em;
+}
+.pr-medio {
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  line-height: 1.3;
+}
+/* la chiusura ha più testo (prova, avviso, domande): tutto un po' più piccolo per stare in una schermata */
+.pr-chiusura .pr-qr {
+  width: min(36vw, 52vh);
+}
+.pr-chiusura h1 {
+  font-size: clamp(1.5rem, 3.6vw, 3rem);
+}
+.pr-chiusura .pr-grande {
+  font-size: clamp(1rem, 2.1vw, 1.7rem);
+}
+.pr-chiusura .pr-medio {
+  font-size: clamp(0.95rem, 1.8vw, 1.45rem);
+  margin: 0.4em 0;
 }

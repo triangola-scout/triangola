@@ -91,6 +91,18 @@ In `js/motore/bussola.js`:
 
 Esempi: `js/livelli/8-orienta.js` (senza lente), `17-perno.js`, `17-lungo.js`, `17-terreno.js`.
 
+## Spostare o rinumerare livelli e sezioni
+
+Le attività dei capi (salvate sul telefono o mandate con un link) ritrovano i livelli dal campo **`gioco`** in
+`js/dati.js`, la teoria dal **titolo della sezione** e i paragrafi dal **titolo del paragrafo** (`<h3>`). Così, se
+un livello cambia numero (`5.m1` → `7.m1`), le attività vecchie continuano a funzionare.
+
+- Il campo `gioco` di un livello **non si cambia mai**, anche se il livello cambia sezione o numero.
+- Un livello nuovo ha un `gioco` nuovo, mai quello di un livello tolto.
+- Se cambi il titolo di una sezione o di un paragrafo della teoria, le attività che lo usavano lo segnano
+  «⚠️ non c'è più nel gioco» e il capo lo rimette: meglio farlo solo quando serve davvero.
+- Le schede pronte di `js/capi.js` usano i numeri di oggi: se rinumeri, aggiornale.
+
 ## Immagini, suoni e altri materiali
 
 - Usa **solo materiale tuo** o con una **licenza compatibile** con CC BY-SA 4.0 (per esempio CC0, CC BY, CC BY-SA). Niente immagini trovate su internet senza licenza, né foto di archivio a pagamento.

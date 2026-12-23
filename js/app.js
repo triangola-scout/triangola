@@ -24,6 +24,10 @@ import { paginaNovita, riquadroNovita } from './pagina-novita.js';
 import { carta } from './carte.js';
 import { paginaDisegnoAutore } from './autore-disegno.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
+import { paginaRegola } from './regola.js';
+import { paginaCapi, paginaScheda } from './capi.js';
+import { paginaMia, paginaVedi, paginaApri } from './capi-attivita.js';
+import { paginaPresenta } from './capi-presenta.js';
 
 const $ = (s) => document.querySelector(s);
 const main = () => $('#pagina');
@@ -56,6 +60,7 @@ function paginaHome() {
       <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
     </section>
     ${riquadroNovita()}
+    <a class="sez capi-porta" href="#/capi"><span class="num">🧭</span><span class="txt"><b>Sei un capo?</b><span>Attività pronte per il branco, il reparto e il clan: tempi, materiali, telefoni, e la parte fuori con la bussola vera.</span></span><span class="stato">→</span></a>
     <div id="ricerca"></div>`;
   // test d'ingresso: proposto al primo avvio (si può saltare), poi sempre disponibile
   const ut = ultimoTest();
@@ -69,7 +74,7 @@ function paginaHome() {
   // gli strumenti: in alto c'è solo l'icona 🧰, qui si dice cosa c'è dentro e a cosa serve
   h += `<section class="scheda strumenti-scheda"><h3>🧰 Gli strumenti di Triangola!</h3>
       <p>La calcolatrice e i conti pronti (scala, tempi, il tuo passo, azimut, pendenza); la bussola da carta, la tabella
-      di marcia, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
+      di marcia con <b>la vostra regola dei tempi</b>, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
       magnetica. Servono per allenarti e anche <b>in uscita, quella vera</b>. Dentro i livelli c'è la calcolatrice.</p>
       <p><button class="btn" id="apriStrumenti">🧰 Apri gli strumenti</button></p></section>`;
   for (const g of gruppi) {
@@ -411,13 +416,22 @@ function vai() {
     paginaNovita(main());
   } else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
+  else if (parti[0] === 'capi') {
+    dove = 'per i capi';
+    if (parti[1] === 'scheda') paginaScheda(main(), parti[2]);
+    else if (parti[1] === 'mia') paginaMia(main(), parti[2]);
+    else if (parti[1] === 'vedi') paginaVedi(main(), parti.slice(2).join('/'));
+    else if (parti[1] === 'apri') paginaApri(main(), parti.slice(2).join('/'));
+    else if (parti[1] === 'presenta') paginaPresenta(main(), parti.slice(2).join('/'));
+    else paginaCapi(main());
+  }
   else if (parti[0] === 'calibra' && parti[2] === 'disegno' && carta(parti[1])) {
     dove = 'disegno carta';
     paginaDisegnoAutore(main(), carta(parti[1]));
   } else if (parti[0] === 'calibra') paginaCalibra(parti[1]);
   else if (
     parti[0] === 'strumenti' &&
-    ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro'].includes(parti[1])
+    ['tabella', 'profilo', 'gps', 'declinazione', 'diario', 'altimetro', 'regola'].includes(parti[1])
   ) {
     dove = `strumento ${parti[1]}`;
     ({
@@ -427,6 +441,7 @@ function vai() {
       declinazione: paginaDeclinazione,
       diario: paginaDiario,
       altimetro: paginaAltimetro,
+      regola: paginaRegola,
     })[parti[1]](main());
   } else if (parti[0] === 'strumenti' && parti[1] === 'bussola') {
     dove = 'bussola da carta';
@@ -438,7 +453,7 @@ function vai() {
     paginaTest($('#area-test'));
   } else if (parti[0] === 'gioca') {
     dove = `livello ${parti[1]}`;
-    paginaGioco(main(), parti[1], mio, () => giro);
+    paginaGioco(main(), parti[1], mio, () => giro, parti[2] || null);
   } else paginaHome();
   window.scrollTo(0, 0);
 }

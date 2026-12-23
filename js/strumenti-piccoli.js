@@ -7,6 +7,7 @@
 // Nei livelli (#/gioca/...) questi strumenti non ci sono: farebbero da soli i conti che gli allenamenti chiedono.
 
 import { norm } from './motore/direzioni.js';
+import { leggiRegola, testoRegola } from './regola.js';
 
 const CHIAVE = 'triangola.finestre'; // posizione e stato di ogni finestra
 const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch { return {}; } };
@@ -104,7 +105,7 @@ const scala = () => finestra({
 // ---------------------------------------------------------------- ⏱️ Tempi
 const tempi = () => finestra({
   id: 'tempi', icona: '⏱️', titolo: 'Tempi',
-  html: `<p class="hint">Regola del gioco: 15 min ogni km, + 15 min ogni 100 m di salita, + 5 min ogni 100 m di discesa.</p>
+  html: `<p class="hint">Regola: ${testoRegola()}. <a href="#/strumenti/regola">🚶 Cambiala</a></p>
     <label><input id="km" inputmode="decimal" placeholder="2,5"> km</label>
     <label><input id="su" inputmode="numeric" placeholder="300"> m di salita</label>
     <label><input id="giu" inputmode="numeric" placeholder="0"> m di discesa</label>
@@ -114,8 +115,8 @@ const tempi = () => finestra({
   avvia: (c) => vivo(c, () => {
     const km = num(c.querySelector('#km')), su = num(c.querySelector('#su')) || 0, giu = num(c.querySelector('#giu')) || 0;
     if (km != null) {
-      const t = 15 * km + (15 * su) / 100 + (5 * giu) / 100;
-      c.querySelector('#t').innerHTML = `${n1(15 * km)} + ${n1((15 * su) / 100)} + ${n1((5 * giu) / 100)} = <b>${ore(t)}</b> (soste a parte)`;
+      const R = leggiRegola(), t = R.km * km + (R.su * su) / 100 + (R.giu * giu) / 100;
+      c.querySelector('#t').innerHTML = `${n1(R.km * km)} + ${n1((R.su * su) / 100)} + ${n1((R.giu * giu) / 100)} = <b>${ore(t)}</b> (soste a parte)`;
     } else c.querySelector('#t').innerHTML = '';
     const v = num(c.querySelector('#v')), min = num(c.querySelector('#min'));
     c.querySelector('#d').innerHTML = v != null && min != null ? `${n0(v)} × ${n0(min)} = <b>${n0(v * min)} m</b> di strada` : '';
