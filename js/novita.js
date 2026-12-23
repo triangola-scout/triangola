@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.23.2',
+    data: '',
+    testo: 'Pagina iniziale più chiara: <i>«Si parlano e trovano la strada»</i>.',
+  },
+  {
     versione: '0.23.1',
     data: '',
     testo: "<b>«Continua» riparte dall'ultimo livello che hai giocato</b> e ti ricorda le sezioni che hai lasciato indietro.",
