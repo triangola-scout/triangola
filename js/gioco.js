@@ -31,7 +31,8 @@ export function leggiRisultato(id, codice, valore){
 const trovaLivello = id => { for (const s of SEZIONI){ const l = s.livelli.find(x => x.id === id); if (l) return {s, l}; } return null; };
 const stelle = n => "⭐".repeat(n) + `<span class="stella-spenta">${"⭐".repeat(3 - n)}</span>`;
 
-export async function paginaGioco(main, id, mio, attuale){
+// codicePronto: il codice partita già scritto (dal QR code di una presentazione dei capi: #/gioca/<id>/<codice>)
+export async function paginaGioco(main, id, mio, attuale, codicePronto = null){
   const t = trovaLivello(id);
   if (!t || !t.l.gioco){ location.hash = "#/"; return; }
   const {s, l} = t;
@@ -111,6 +112,10 @@ export async function paginaGioco(main, id, mio, attuale){
     let ruolo = null;
     main.querySelectorAll(".ruolo").forEach(b => b.onclick = () => { ruolo = b.dataset.r; main.querySelectorAll(".ruolo").forEach(x => x.classList.toggle("scelto", x === b)); });
     main.querySelector("#nuovo").onclick = () => { main.querySelector("#codice").value = nuovoCodice(); };
+    if (codicePronto && codiceValido(codicePronto)){
+      main.querySelector("#codice").value = codicePronto;
+      main.querySelector(".coppia .hint").innerHTML = `Il codice <b>${codicePronto}</b> te l'ha dato il capo: il tuo compagno usa lo stesso. Scegli solo chi sei.`;
+    }
     main.querySelector("#inizia").onclick = () => {
       const c = main.querySelector("#codice").value.trim();
       const err = !ruolo ? "Scegli se sei navigatore o esploratore." : !codiceValido(c) ? "Il codice è di 3 cifre, per esempio 427." : "";
