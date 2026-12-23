@@ -3067,8 +3067,9 @@ pre.codice {
 .p-bussola { background: #e3f2ea; color: #1f5a36; }
 .p-voce { background: #e6eefa; color: #24497a; }
 .benvenuto-sotto {
-  color: var(--tenue);
-  font-size: 0.92rem;
+  color: #3d332b; /* più scuro del grigio: sopra lo sfondo con la bussola si deve leggere bene */
+  font-size: 0.95rem;
+  font-weight: 500;
   max-width: 460px;
   margin: 0 auto 16px;
 }
@@ -3128,7 +3129,8 @@ details.tutte {
 }
 details.tutte > summary {
   text-align: center;
-  color: var(--tenue);
+  color: #3d332b;
+  font-weight: 500;
   cursor: pointer;
   padding: 8px;
   list-style: none;
@@ -3512,14 +3514,19 @@ body.con-sfondo .piede {
 }
 .sf-sentiero {
   fill: none;
-  stroke: #7a5230;
-  stroke-width: 3;
+  stroke: #6b4528;
+  stroke-width: 3.6;
   stroke-linecap: round;
-  stroke-dasharray: 2 12;
-  opacity: 0.22;
+  stroke-dasharray: 1 10;
+  opacity: 0.38;
 }
-.sf-sentiero-2 {
-  opacity: 0.14;
+.sf-s2 .sf-sentiero {
+  stroke: #5a3d22;
+  opacity: 0.28;
+}
+.sf-testa {
+  fill: #c0392b;
+  opacity: 0.6;
 }
 @media (prefers-reduced-motion: no-preference) {
   /* l'ago non sta mai fermo: oscilla piano intorno al nord, come una bussola appena posata */
@@ -3533,15 +3540,5 @@ body.con-sfondo .piede {
     58% { transform: rotate(4deg); }
     75% { transform: rotate(-2deg); }
     100% { transform: rotate(-14deg); }
-  }
-  /* il sentiero «cammina» */
-  .sf-sentiero {
-    animation: sf-cammina 2.4s linear infinite;
-  }
-  .sf-sentiero-2 {
-    animation-duration: 3.6s;
-  }
-  @keyframes sf-cammina {
-    to { stroke-dashoffset: -28; }
   }
 }

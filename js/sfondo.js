@@ -49,9 +49,8 @@ function disegno() {
         <feDisplacementMap in="SourceGraphic" scale="3.2"/>
       </filter>
     </defs>
-    <!-- il sentiero, sotto la bussola: tratteggiato, «cammina» -->
-    <path class="sf-sentiero" d="M-20 790 C 60 720, 150 760, 170 680 S 90 560, 150 520 S 330 470, 300 380 S 150 250, 230 170 S 360 90, 330 -20"/>
-    <path class="sf-sentiero sf-sentiero-2" d="M420 760 C 360 700, 300 740, 260 660 S 330 560, 260 500"/>
+    <!-- i sentieri, sotto la bussola: li disegna e li rifà viaggiare sentieri() -->
+    <g class="sf-sentieri"></g>
     <g transform="rotate(-13 ${CX} ${CY})">
       <g class="sf-bussola" filter="url(#sf-mano)">
         <circle cx="${CX}" cy="${CY}" r="${R + 10}"/>
@@ -73,6 +72,83 @@ function disegno() {
   </svg>`;
 }
 
+// ---------------------------------------------------------------- i sentieri «snake»
+// Ogni sentiero entra da destra e si disegna un passo alla volta (la testa avanza, con un puntino che cammina),
+// fa qualche curva ed esce a sinistra. Dietro non si cancella: quando la testa è uscita, il sentiero intero sfuma,
+// e ne parte uno nuovo, con un percorso diverso. Due sentieri, sfasati, con viaggi diversi ogni volta.
+const W = 400, H = 800;
+const caso = (a, b) => a + Math.random() * (b - a);
+
+// un viaggio da destra a sinistra: punti a caso, sempre verso sinistra, poi una curva morbida che li unisce
+function viaggio() {
+  const n = 4 + Math.floor(Math.random() * 3);
+  const pts = [[W + 30, caso(90, H - 90)]];
+  for (let i = 1; i < n; i++) {
+    const x = W + 30 - ((W + 60) * i) / n + caso(-25, 25);
+    const y = Math.min(H - 60, Math.max(60, pts[i - 1][1] + caso(-230, 230)));
+    pts.push([x, y]);
+  }
+  pts.push([-30, Math.min(H - 60, Math.max(60, pts[n - 1][1] + caso(-160, 160)))]);
+  // Catmull-Rom → curve di Bézier
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)},${c2[0].toFixed(1)} ${c2[1].toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function svgEl(tag, attr) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attr) e.setAttribute(k, attr[k]);
+  return e;
+}
+
+function sentiero(gruppo, k, ritardo) {
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const g = svgEl('g', { class: `sf-sentiero-g sf-s${k}` });
+  const mask = svgEl('mask', { id: `sf-m${k}`, maskUnits: 'userSpaceOnUse', x: -60, y: -60, width: W + 120, height: H + 120 });
+  const rivela = svgEl('path', { fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'round' });
+  mask.append(rivela);
+  const linea = svgEl('path', { class: 'sf-sentiero', mask: `url(#sf-m${k})` });
+  const testa = svgEl('circle', { class: 'sf-testa', r: 4.5 });
+  g.append(mask, linea, testa);
+  gruppo.append(g);
+
+  const giro = () => {
+    if (!g.isConnected) return;
+    const d = viaggio();
+    rivela.setAttribute('d', d);
+    linea.setAttribute('d', d);
+    if (fermo) { testa.style.display = 'none'; return; } // tutto fermo e intero
+    // lunghezze vere (non pathLength: su alcuni browser i tratteggi ne tengono conto male)
+    const L = linea.getTotalLength();
+    rivela.style.strokeDasharray = `${L} ${L}`;
+    const dur = caso(9000, 14000);
+    g.getAnimations().forEach((a) => a.cancel());
+    const cammino = rivela.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur, easing: 'linear', fill: 'forwards' });
+    // il puntino sulla testa segue lo stesso tempo dell'animazione (si ferma con lei quando la pagina non si vede)
+    testa.style.display = '';
+    const segui = () => {
+      if (cammino.playState === 'finished' || !g.isConnected) return;
+      const p = linea.getPointAtLength((L * (cammino.currentTime || 0)) / dur);
+      testa.setAttribute('cx', p.x.toFixed(1));
+      testa.setAttribute('cy', p.y.toFixed(1));
+      requestAnimationFrame(segui);
+    };
+    requestAnimationFrame(segui);
+    cammino.onfinish = () => {
+      // la testa è uscita a sinistra: il sentiero intero sfuma, poi ne parte un altro
+      testa.style.display = 'none';
+      const sfuma = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 500, easing: 'ease-in', fill: 'forwards' });
+      sfuma.onfinish = () => setTimeout(() => { sfuma.cancel(); giro(); }, caso(400, 1800));
+    };
+  };
+  setTimeout(giro, ritardo);
+}
+
 let el = null;
 export function sfondo(acceso) {
   if (acceso && !el) {
@@ -81,6 +157,9 @@ export function sfondo(acceso) {
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = disegno();
     document.body.prepend(el);
+    const gruppo = el.querySelector('.sf-sentieri');
+    sentiero(gruppo, 1, 0);
+    sentiero(gruppo, 2, 5500);
   }
   document.body.classList.toggle('con-sfondo', !!acceso);
 }
