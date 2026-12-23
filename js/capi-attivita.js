@@ -19,7 +19,7 @@
 // la presentazione lo salta. Vedi «ritrova».
 
 import { SEZIONI } from './dati.js';
-import { SCHEDE, avvisoRete, collegaAvvisoRete } from './capi.js';
+import { SCHEDE, avvisoRete, pulsanteRete, collegaAvvisoRete } from './capi.js';
 import { nuovoCodice, codiceValido } from './motore/caso.js';
 
 const CHIAVE = 'triangola.capi.attivita';
@@ -177,7 +177,7 @@ export async function paginaVedi(main, f) {
   if (!r) { main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p><div class="msg avviso">Attività non trovata.</div>`; return; }
   const { a } = r;
   document.body.classList.add('stampa-capi');
-  main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p>${avvisoRete()}<div class="capi-foglio">${foglioHtml(a, `<p class="row"><a class="btn primario" href="#/capi/presenta/${f}">▶️ Presenta</a>${r.mia ? `<a class="btn" href="#/capi/mia/${a.id}">✏️ Modifica</a>` : '<button class="btn" id="copia">📋 Copia tra le mie</button>'}<button class="btn" id="stampa">🖨️ Stampa</button></p>`)}</div>`;
+  main.innerHTML = `<p><a href="#/capi" class="indietro">← Per i capi</a></p>${avvisoRete()}<div class="capi-foglio">${foglioHtml(a, `<p class="row"><a class="btn primario" href="#/capi/presenta/${f}">▶️ Presenta</a>${pulsanteRete()}${r.mia ? `<a class="btn" href="#/capi/mia/${a.id}">✏️ Modifica</a>` : '<button class="btn" id="copia">📋 Copia tra le mie</button>'}<button class="btn" id="stampa">🖨️ Stampa</button></p>`)}</div>`;
   main.querySelector('#stampa').onclick = () => window.print();
   collegaAvvisoRete(main);
   const cp = main.querySelector('#copia');

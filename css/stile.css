@@ -3228,3 +3228,12 @@ details.gruppo .sez .num {
   font-size: clamp(1rem, 2.2vw, 1.85rem);
   margin: 0.35em 0;
 }
+.capi-rete[hidden],
+.capi-rete-mini[hidden] {
+  display: none !important;
+}
+.capi-rete-mini {
+  background: #eef5fb;
+  border-color: #cfe0ef;
+  font-size: 0.9rem;
+}

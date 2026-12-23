@@ -8,6 +8,7 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Nome dei livelli per i ragazzi**: nella pagina della sezione l'etichetta sotto il titolo diventa «Allenamento 1», «Missione 2»… (contati per tipo, nell'ordine della sezione); la prova resta «Prova finale». Nuova `nomeOrdinale(id)` in `dati.js`.
 - **Presentazione dei capi**: l'avviso accanto al QR non chiede più di cercare «4.a1» (i ragazzi non conoscono i codici), ma dice «sezione 4 → Allenamento 1 «Girati verso…»», con il codice partita se c'è, e in fondo «oppure scrivi 4.a1 nella ricerca».
 - **Ricerca**: trova i livelli anche dal codice (4.a1, messo per primo se è esatto) e da «allenamento 3» / «missione 1».
+- **Per i capi, promemoria «Prima della riunione»**: non sparisce più. All'inizio è grande; con la ✕ diventa il bottoncino «📶 Prima della riunione» accanto a «Presenta», che lo riapre. La scelta resta sul telefono.
 
 ## 0.23.2 — 23 dicembre 2026
 

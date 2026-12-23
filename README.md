@@ -55,6 +55,7 @@ Versione **0.23.3**.
 - **I livelli hanno un nome che si capisce**: nella pagina della sezione, sotto il titolo, c'è «Allenamento 1», «Allenamento 2», «Missione 1», «Prova finale».
 - **Presentazione dei capi**: accanto al QR, l'avviso per chi entra a mano dice «sezione 5 → Missione 1 «Cosa vedi a 120°?»», con il codice partita se c'è.
 - **Ricerca**: scrivendo il codice di un livello (per esempio 4.a1) lo trovi per primo; funziona anche «5 missione 1».
+- **Per i capi**: il promemoria «Prima della riunione» con la ✕ si riduce a un bottoncino accanto a «Presenta» e da lì si riapre.
 
 ### Novità della 0.23.2
 
