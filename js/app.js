@@ -165,7 +165,7 @@ function paginaHome() {
     h = card + pastiglie(true) + `<div id="ricerca"></div>` + elencoSezioni(r && r.s.n);
   }
   contaSu = true;
-  main().innerHTML = h + `<p class="offline-home">✓ Pronta anche senza rete: puoi giocare senza campo</p>`;
+  main().innerHTML = h;
   montaRicerca($('#ricerca'));
   const apri = $('#apriStrumenti');
   if (apri)
@@ -719,7 +719,7 @@ function avvisoSchermo(b) {
   if (piede && self.TRIANGOLA_VERSIONE) piede.insertAdjacentHTML('afterbegin', `<span class="versione-piede">v${self.TRIANGOLA_VERSIONE}</span> · `);
 }
 // «✓ pronta anche senza rete»: il service worker ha salvato tutto il sito (lo installa tutto insieme, quindi se controlla
-// la pagina e la sua cache c'è, c'è tutto). Nel piè di pagina e, piccolo, nella pagina iniziale: il capo chiede
+// la pagina e la sua cache c'è, c'è tutto). Nel piè di pagina: il capo chiede
 // «avete la spunta?» e sa chi in sede potrà giocare senza campo.
 async function prontaOffline() {
   try {

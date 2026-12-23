@@ -14,6 +14,8 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Tappe lungo i sentieri**: 2–3 per viaggio, con un segno da carta (rifugio, fonte, vetta, bivio) e un nome inventato (Rifugio Aquila, Fonte Fredda, Passo del Lupo…); una è la meta, con la X rossa. Compaiono quando la testa del sentiero ci passa e spariscono con lui.
 - **Appunti a matita** sparsi nello sfondo, solo numeri da carta (100 m, Az 245°, 1:25 000, +120 m, 90°, 15′ + 15′ = 30′, D 3° E…), e una **freccia del nord** come sulle carte, che oscilla piano (±4°, 9 s).
 - **Lo sfondo sta dentro la pagina**: il riquadro va dalla testata al fondo del piè di pagina (se la pagina è più corta dello schermo, come la prima schermata sul computer) e il disegno ci sta intero (`meet`). Sentieri, tappe e appunti restano in una fascia sopra il piè di pagina; la freccia del nord è in alto a destra.
+- **Appunti che si scrivono**: compaiono una lettera alla volta in posti diversi (quattro alla volta), restano qualche secondo, sfumano e ne compare un altro altrove, scelto fra una ventina (Δh 75 m, 1 h 20′, Az 112°…). Con «riduci movimento»: sei appunti fermi.
+- **«✓ pronta anche senza rete»** solo nel piè di pagina (tolta la riga nella pagina iniziale).
 - **Pagina iniziale**: la frase sotto i tre passi e «Vedi tutte le sezioni» più scure e con un velo chiaro discreto dietro, per leggerle bene sopra lo sfondo.
 - **Per ora su tutte le pagine**, anche nei livelli, per provarlo: in `app.js` la lista `SENZA_SFONDO` dice dove toglierlo (per esempio `['gioca']`).
 

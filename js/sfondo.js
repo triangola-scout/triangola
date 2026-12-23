@@ -40,17 +40,16 @@ const lettere = () =>
     })
     .join('');
 
-// appunti: [x, y, rotazione, testo], nel disegno 400 × 800; niente frasi, solo numeri da carta
+// appunti a matita: posti dove possono comparire [x, y, rotazione] nel disegno 400 × 800, e cosa ci si scrive
+// (niente frasi, solo numeri da carta). Si scrivono una lettera alla volta, restano un po', spariscono; poi ne
+// compare un altro, altrove.
+const POSTI_APPUNTI = [
+  [22, 210, -8], [236, 150, 6], [40, 250, 4], [300, 270, -5], [18, 570, -4],
+  [250, 600, 7], [40, 640, 5], [200, 676, -4], [170, 104, -3], [270, 470, 3], [30, 420, -6],
+];
 const APPUNTI = [
-  [22, 210, -8, '100 m'],
-  [236, 150, 6, 'Az 245°'],
-  [40, 236, 4, '1:25 000'],
-  [318, 262, -5, '+120 m'],
-  [18, 570, -4, '4 cm = 1 km'],
-  [250, 600, 7, '90°'],
-  [40, 640, 5, '15′ + 15′ = 30′'],
-  [200, 676, -4, 'D 3° E'],
-  [170, 96, -3, '065° → 245°'],
+  '100 m', 'Az 245°', '1:25 000', '+120 m', '4 cm = 1 km', '90°', '15′ + 15′ = 30′', 'D 3° E', '065° → 245°',
+  '350 m', 'Δh 75 m', '1 h 20′', '2,4 km', 'Az 112°', '180° + 65°', '−40 m', '6 cm', 'N.M.', '1:50 000', '12°',
 ];
 
 function disegno() {
@@ -63,7 +62,7 @@ function disegno() {
       </filter>
     </defs>
     <!-- appunti a matita sparsi, come i conti che si fanno sulla carta -->
-    <g class="sf-appunti">${APPUNTI.map(([x, y, r, t]) => `<text x="${x}" y="${y}" transform="rotate(${r} ${x} ${y})">${t}</text>`).join('')}</g>
+    <g class="sf-appunti"></g>
     <!-- la freccia del nord, come sulle carte: oscilla piano -->
     <g transform="translate(358 176)">
       <g class="sf-nord">
@@ -210,6 +209,32 @@ function sentiero(gruppo, k, ritardo) {
   setTimeout(giro, ritardo);
 }
 
+function appunti(gruppo) {
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const occupati = new Set();
+  const scrivi = (k) => {
+    if (!gruppo.isConnected) return;
+    const liberi = POSTI_APPUNTI.map((_, i) => i).filter((i) => !occupati.has(i));
+    const i = liberi[Math.floor(Math.random() * liberi.length)];
+    occupati.add(i);
+    const [x, y, r] = POSTI_APPUNTI[i], testo = APPUNTI[Math.floor(Math.random() * APPUNTI.length)];
+    const t = svgEl('text', { x, y, transform: `rotate(${r} ${x} ${y})` });
+    gruppo.append(t);
+    if (fermo) { t.textContent = testo; return; } // fermo: scritto tutto subito, e resta
+    let n = 0;
+    const lettera = () => {
+      t.textContent = testo.slice(0, ++n);
+      if (n < testo.length) return setTimeout(lettera, caso(70, 160)); // a mano: non tutte le lettere allo stesso ritmo
+      setTimeout(() => {
+        t.classList.add('via');
+        setTimeout(() => { t.remove(); occupati.delete(i); setTimeout(() => scrivi(k), caso(600, 2500)); }, 900);
+      }, caso(3500, 7000));
+    };
+    lettera();
+  };
+  for (let k = 0; k < (fermo ? 6 : 4); k++) setTimeout(() => scrivi(k), fermo ? 0 : k * 1700 + caso(0, 800));
+}
+
 let el = null;
 export function sfondo(acceso) {
   if (acceso && !el) {
@@ -218,6 +243,7 @@ export function sfondo(acceso) {
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = disegno();
     document.body.prepend(el);
+    appunti(el.querySelector('.sf-appunti'));
     const gruppo = el.querySelector('.sf-sentieri');
     sentiero(gruppo, 1, 0);
     sentiero(gruppo, 2, 5500);

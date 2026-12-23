@@ -3312,16 +3312,6 @@ details.gruppo .sez .num {
   color: #2e7d4f;
   white-space: nowrap;
 }
-.offline-home {
-  display: none;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #2e7d4f;
-  margin: 18px 0 0;
-}
-body.offline-pronta .offline-home {
-  display: block;
-}
 .capi-privato {
   display: flex;
   gap: 8px;
@@ -3623,4 +3613,11 @@ details.tutte > summary {
   display: table;
   margin: 0 auto;
   padding: 6px 14px;
+}
+
+.sf-appunti text {
+  transition: opacity 0.8s ease-in;
+}
+.sf-appunti text.via {
+  opacity: 0;
 }
