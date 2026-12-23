@@ -13,14 +13,14 @@ import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
 import { paginaGioco } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
-import { paginaTest, proponiTest, rimandaTest, ultimoTest, testAzzerato } from './test.js';
+import { paginaTest, ultimoTest, testAzzerato } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
 import { montaRicerca } from './ricerca.js';
 import { paginaBussola, paginaGuidaBussola } from './strumento-bussola.js';
 import { paginaTabella, paginaProfilo, paginaGps, paginaDeclinazione } from './strumenti-pagine.js';
 import { paginaDiario } from './strumento-diario.js';
 import { paginaAltimetro } from './strumento-altimetro.js';
-import { paginaNovita, riquadroNovita } from './pagina-novita.js';
+import { paginaNovita, statoNovita } from './pagina-novita.js';
 import { carta } from './carte.js';
 import { paginaDisegnoAutore } from './autore-disegno.js';
 import { vistaCarta, distanzaM, gestioneCarte } from './motore/cartareale.js';
@@ -49,56 +49,109 @@ function statoSezione(s) {
   return a.fatti ? { cls: 'incorso', txt: `${a.fatti}/${a.totale} livelli` } : { cls: '', txt: '' };
 }
 
-/* ---------- pagina iniziale: il percorso ---------- */
+/* ---------- pagina iniziale ---------- */
+// Due facce: chi arriva la prima volta vede una presentazione breve (i tre passi del gioco, il test, la sezione 1);
+// chi ha già giocato vede «Continua» con il prossimo livello, una fila di scorciatoie e le sezioni per età, chiudibili.
+
+// dove riprendere: la sezione iniziata più di recente (non finita); se non c'è, la prima dopo l'ultima finita;
+// se non ha ancora giocato ma ha fatto il test, quella che dice il test
+function daDoveRiprendere() {
+  const aperte = SEZIONI.filter((s) => !s.bloccata || PR.sezioneAperta(s.n));
+  const recente = (s) => s.livelli.map((l) => PR.livelloFatto(l.id) && (PR.quando(l.id) || '')).filter(Boolean).sort().at(-1) || '';
+  const iniziate = aperte.filter((s) => PR.avanzamento(s.n).fatti && !PR.sezioneCompletata(s.n));
+  let s = iniziate.sort((a, b) => (recente(b) > recente(a) ? 1 : recente(b) < recente(a) ? -1 : a.n - b.n))[0];
+  if (!s) {
+    const finite = aperte.filter((x) => PR.sezioneCompletata(x.n)).map((x) => x.n);
+    const ut = ultimoTest();
+    const da = finite.length ? Math.max(...finite) : ut ? ut.partenza - 1 : 0;
+    s = aperte.find((x) => x.n > da && !PR.sezioneCompletata(x.n)) || aperte.find((x) => !PR.sezioneCompletata(x.n));
+  }
+  if (!s) return null;
+  const giocabili = s.livelli.filter((l) => l.gioco || l.link);
+  const l = giocabili.find((x) => !PR.livelloFatto(x.id) && !PR.requisitiMancanti(x).length) || giocabili.find((x) => !PR.livelloFatto(x.id));
+  return { s, l };
+}
+
+function cardSezione(s) {
+  const st = statoSezione(s);
+  return `<a class="sez ${st.cls}" href="#/sezione/${s.n}" title="${s.breve.replace(/"/g, '&quot;')}"><span class="num">${s.n}</span><span class="txt"><b>${s.titolo}</b></span><span class="stato">${st.txt}</span></a>`;
+}
+function gruppo(nome, breve, sezioni, aperto, extra = '') {
+  const fatte = sezioni.filter((s) => PR.sezioneCompletata(s.n)).length;
+  let corpo = '';
+  for (const s of sezioni) {
+    corpo += cardSezione(s);
+    if (s.fermataLupetti) corpo += `<div class="fermata">Fermata consigliata per i lupetti</div>`;
+  }
+  return `<details class="gruppo"${aperto ? ' open' : ''}><summary><span class="gruppo-nome">${nome} <span class="hint">${breve}</span></span><span class="gruppo-conto">${fatte}/${sezioni.length}</span></summary>
+    <div class="percorso">${corpo}${extra}</div></details>`;
+}
+function elencoSezioni(apri) {
+  let h = '';
+  for (const g of ['lupetti', 'reparto', 'clan']) {
+    const sz = SEZIONI.filter((x) => x.eta === g && !x.bloccata);
+    h += gruppo(ETA[g].nome, ETA[g].breve, sz, apri && sz.some((x) => x.n === apri));
+  }
+  const spec = SEZIONI.filter((x) => x.bloccata);
+  h += gruppo('Sezioni speciali', 'si sbloccano giocando', spec, apri && spec.some((x) => x.n === apri)).replace('class="gruppo"', 'class="gruppo speciale"');
+  h += `<details class="gruppo gioco-libero"><summary><span class="gruppo-nome">Gioco libero <span class="hint">il primo prototipo</span></span><span class="gruppo-conto">🎲</span></summary><div class="percorso">
+      <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, fuori dal percorso.</span></span><span class="stato">↗</span></a>
+      <a class="sez"><span class="num">🐺</span><span class="txt"><b>Missione speciale</b><span>Sopravvivi! (Presto in arrivo)</span></span><span class="stato">🔒</span></a></div></details>`;
+  return h;
+}
+
 function paginaHome() {
   dove = 'pagina iniziale';
-  const gruppi = ['lupetti', 'reparto', 'clan'];
-  let h = `<section class="intro">
-      <h2>Impara a orientarti giocando in coppia</h2>
-      <p>Un navigatore con la carta, un esploratore sul terreno con la bussola. Ventisei sezioni, dalle basi fino al GPS e alle carte vere: ognuna si apre con un po' di teoria e continua con allenamenti e missioni.</p>
-      <p>La missione di Triangola! è semplice: <b>imparare giocando, sviluppare competenze e acquisire sicurezza per orientarsi in autonomia con carta e bussola.</b></p>
-      <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le due sezioni speciali in fondo si sbloccano giocando.</p>
-    </section>
-    ${riquadroNovita()}
-    <a class="sez capi-porta" href="#/capi"><span class="num">🧭</span><span class="txt"><b>Sei un capo?</b><span>Attività pronte per il branco, il reparto e il clan: tempi, materiali, telefoni, e la parte fuori con la bussola vera.</span></span><span class="stato">→</span></a>
-    <div id="ricerca"></div>`;
-  // test d'ingresso: proposto al primo avvio (si può saltare), poi sempre disponibile
   const ut = ultimoTest();
-  // la proposta del test: la prima volta (nessun livello fatto) o dopo «Azzera le risposte»
-  if (proponiTest() && (testAzzerato() || !SEZIONI.some((s) => PR.avanzamento(s.n).fatti)))
-    h += `<section class="scheda test-proposta"><h3>🧪 Prima volta qui? Da dove parto?</h3>
-        <p>Un piccolo test di una ventina di minuti ti dice da quale sezione conviene partire e cosa ripassare. Puoi rifarlo quando vuoi per vedere i progressi.</p>
-        <div class="row"><a class="btn primario" href="#/test">Fai il test</a><button class="btn" id="saltaTest">Salta</button></div></section>`;
-  else
-    h += `<p class="centro"><a class="btn" href="#/test">🧪 Da dove parto? ${ut ? `<span class="hint">(ultimo test: parti dalla ${ut.partenza > SEZIONI.filter((x) => !x.bloccata).at(-1).n ? 'fine' : ut.partenza})</span>` : 'Fai il test'}</a></p>`;
-  // gli strumenti: in alto c'è solo l'icona 🧰, qui si dice cosa c'è dentro e a cosa serve
-  h += `<section class="scheda strumenti-scheda"><h3>🧰 Gli strumenti di Triangola!</h3>
-      <p>La calcolatrice e i conti pronti (scala, tempi, il tuo passo, azimut, pendenza); la bussola da carta, la tabella
-      di marcia con <b>la vostra regola dei tempi</b>, il diario dei tratti, il profilo altimetrico, il GPS con le coordinate UTM, l'altimetro, la declinazione
-      magnetica. Servono per allenarti e anche <b>in uscita, quella vera</b>. Dentro i livelli c'è la calcolatrice.</p>
-      <p><button class="btn" id="apriStrumenti">🧰 Apri gli strumenti</button></p></section>`;
-  for (const g of gruppi) {
-    h += `<section class="fascia"><h3 class="fascia-titolo">${ETA[g].nome} <span class="hint">${ETA[g].breve}</span></h3><div class="percorso">`;
-    for (const s of SEZIONI.filter((x) => x.eta === g && !x.bloccata)) {
-      const st = statoSezione(s);
-      h += `<a class="sez ${st.cls}" href="#/sezione/${s.n}"><span class="num">${s.n}</span><span class="txt"><b>${s.titolo}</b><span>${s.breve}</span></span><span class="stato">${st.txt}</span></a>`;
-      if (s.fermataLupetti) h += `<div class="fermata">Fermata consigliata per i lupetti</div>`;
-    }
-    h += `</div></section>`;
+  const giocato = SEZIONI.some((s) => PR.avanzamento(s.n).fatti);
+  const prima = !giocato && (!ut || testAzzerato());
+  const nov = statoNovita(), novNuova = !!nov?.nuovo;
+  const pastiglie = (conTest) => `<nav class="pastiglie" aria-label="Scorciatoie">
+      ${nov ? `<a class="pastiglia${novNuova ? ' nuova' : ''}" href="#/novita"${novNuova ? ` aria-label="Novità della versione ${nov.versione}, non ancora viste"` : ''}>✨ Novità</a>` : ''}
+      <button class="pastiglia" id="apriStrumenti">🧰 Strumenti</button>
+      ${conTest ? `<a class="pastiglia" href="#/test">🧪 Da dove parto?</a>` : ''}
+      <a class="pastiglia" href="#/capi">🧭 Per i capi</a></nav>`;
+  let h;
+  if (prima) {
+    h = `<section class="benvenuto">
+        <h2>Impara a orientarti giocando in coppia</h2>
+        <div class="tre-passi">
+          <div class="passo p-carta"><span class="ic">🗺️</span><span>Il <b>navigatore</b> ha la carta</span></div>
+          <div class="passo p-bussola"><span class="ic">🧭</span><span>L'<b>esploratore</b> ha la bussola</span></div>
+          <div class="passo p-voce"><span class="ic">🗣️</span><span>Si <b>parlano</b> e la trovano</span></div>
+        </div>
+        <p class="benvenuto-sotto">Due telefoni che non si collegano: si gioca a voce. Ventisei sezioni, dalle basi alle carte vere.</p>
+        <div class="benvenuto-azioni">
+          <a class="btn primario grande" href="#/test">🧪 Fai il test: da dove parto?</a>
+          <a class="btn grande" href="#/sezione/1">Comincia dalla sezione 1</a>
+        </div>
+        <nav class="pastiglie centro" aria-label="Scorciatoie">
+          <a class="pastiglia" href="#/info">📲 Installala</a>
+          <a class="pastiglia" href="#/capi">🧭 Sei un capo?</a>
+          ${nov ? `<a class="pastiglia" href="#/novita">✨ Novità</a>` : ''}
+        </nav>
+      </section>
+      <details class="tutte"><summary>Vedi tutte le sezioni</summary>
+        <div id="ricerca"></div>
+        <p class="hint">Tutte le sezioni sono aperte: se salti avanti ti diremo cosa conviene fare prima. Solo le sezioni speciali in fondo si sbloccano giocando.</p>
+        ${elencoSezioni(null)}</details>`;
+  } else {
+    const r = daDoveRiprendere(), d = PR.distintivi();
+    let card = '';
+    if (r) {
+      const { s, l } = r, a = PR.avanzamento(s.n);
+      const teoriaPrima = !s.lezioni && s.teoria && !PR.teoriaLetta(s.n) && !a.fatti;
+      const href = teoriaPrima ? `#/teoria/${s.n}` : l && l.gioco ? `#/gioca/${l.id}` : `#/sezione/${s.n}`;
+      const cosa = teoriaPrima ? '📖 Prima la teoria' : l ? `${TIPO[l.tipo].icona} ${l.titolo}` : 'Scegli un livello';
+      card = `<section class="continua">
+          <a class="continua-sez" href="#/sezione/${s.n}">${a.fatti || giocato ? 'Continua' : 'Il test dice: parti da qui'} · sezione ${s.n} · ${s.titolo}</a>
+          <div class="continua-cosa">${cosa}</div>
+          <div class="continua-barra" role="progressbar" aria-label="Livelli fatti nella sezione" aria-valuemin="0" aria-valuemax="${a.totale}" aria-valuenow="${a.fatti}"><span style="width:${Math.round((100 * a.fatti) / Math.max(1, a.totale))}%"></span></div>
+          <div class="continua-piede"><a class="continua-distintivi" href="#/info">🏅 ${d.length} ${d.length === 1 ? 'distintivo' : 'distintivi'}</a><a class="btn primario" href="${href}">${teoriaPrima ? 'Leggi' : 'Gioca'} →</a></div>
+        </section>`;
+    } else card = `<section class="continua"><div class="continua-cosa">🏆 Hai finito tutto il percorso!</div><div class="continua-piede"><span class="continua-distintivi">🏅 ${d.length} distintivi</span></div></section>`;
+    h = card + pastiglie(true) + `<div id="ricerca"></div>` + elencoSezioni(r && r.s.n);
   }
-  // le sezioni speciali (Approfondimento, Dal disegno alla carta reale)
-  h += `<section class="fascia speciale"><h3 class="fascia-titolo">Sezioni speciali <span class="hint">si sbloccano giocando</span></h3><div class="percorso">`;
-  for (const sx of SEZIONI.filter((x) => x.bloccata)) {
-    const st = statoSezione(sx);
-    h += `<a class="sez ${st.cls}" href="#/sezione/${sx.n}"><span class="num">${sx.n}</span><span class="txt"><b>${sx.titolo}</b><span>${sx.breve}</span></span><span class="stato">${st.txt}</span></a>`;
-  }
-  h += `</div></section>`;
-  h += `<section class="fascia gioco-libero"><h3 class="fascia-titolo">Gioco libero <span class="hint">il primo prototipo di Triangola!</span></h3>
-      <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, con carta e bussola: per allenarsi quando si vuole, fuori dal percorso.</span></span><span class="stato">↗</span></a>
-      <a class="sez"><span class="num">🐺</span><span class="txt"><b>Missione speciale</b><span>Sopravvivi! Animali che si muovono e un traguardo che cambia: usa tutte le tecniche che conosci. (Presto in arrivo)</span></span><span class="stato">🔒</span></a></section>`;
-
-  const d = PR.distintivi();
-  h += `<p class="hint centro">${d.length ? `Distintivi conquistati: ${d.map((n) => `🏅${n}`).join(' ')}` : 'Nessun distintivo ancora: si conquistano con la prova finale di ogni sezione.'}</p>`;
   main().innerHTML = h;
   montaRicerca($('#ricerca'));
   const apri = $('#apriStrumenti');
@@ -106,12 +159,6 @@ function paginaHome() {
     apri.onclick = (e) => {
       e.stopPropagation(); // il menu si chiude con un clic fuori: questo clic non deve chiuderlo subito
       document.getElementById('strumentiBtn').click();
-    };
-  const salta = $('#saltaTest');
-  if (salta)
-    salta.onclick = () => {
-      rimandaTest();
-      paginaHome();
     };
 }
 

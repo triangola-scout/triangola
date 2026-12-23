@@ -1,7 +1,7 @@
-// Le novità di ogni versione, per la pagina «Novità» (#/novita) e per il riquadro nella pagina iniziale.
+// Le novità di ogni versione, per la pagina «Novità» (#/novita) e per la pastiglia «✨ Novità» nella pagina iniziale (con il pallino finché non la apri).
 // QUESTO FILE SI SCRIVE A MANO: quando pubblichi una versione, aggiungi in cima un blocco come quelli qui sotto.
 //
-//   versione   come in versione.js (es. '0.13.0'). Il riquadro nella pagina iniziale mostra il blocco della versione
+//   versione   come in versione.js (es. '0.13.0'). La pagina Novità mostra per primo il blocco della versione
 //              del sito; se non c'è, il primo blocco dell'elenco.
 //   data       facoltativa, come vuoi tu (es. '21 dicembre 2026'); vuota = non si vede
 //   testo      facoltativo: due righe su cosa c'è di nuovo. Si può usare un po' di HTML (<b>, <i>, <br>)
