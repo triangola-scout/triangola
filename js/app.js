@@ -127,7 +127,7 @@ function paginaHome() {
         <div class="tre-passi">
           <div class="passo p-carta"><span class="ic">🗺️</span><span>Il <b>navigatore</b> ha la carta</span></div>
           <div class="passo p-bussola"><span class="ic">🧭</span><span>L'<b>esploratore</b> ha la bussola</span></div>
-          <div class="passo p-voce"><span class="ic">🗣️</span><span>Si <b>parlano</b> e la trovano</span></div>
+          <div class="passo p-voce"><span class="ic">🗣️</span><span>Si <b>parlano</b> e arrivano alla meta</span></div>
         </div>
         <p class="benvenuto-sotto">Due telefoni che non si collegano: si gioca a voce. Ventisei sezioni, dalle basi alle carte vere.</p>
         <div class="benvenuto-azioni">
