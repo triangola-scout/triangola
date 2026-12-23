@@ -9,6 +9,9 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 - **Presentazione dei capi**: l'avviso accanto al QR non chiede più di cercare «4.a1» (i ragazzi non conoscono i codici), ma dice «sezione 4 → Allenamento 1 «Girati verso…»», con il codice partita se c'è, e in fondo «oppure scrivi 4.a1 nella ricerca».
 - **Ricerca**: trova i livelli anche dal codice (4.a1, messo per primo se è esatto) e da «allenamento 3» / «missione 1».
 - **Per i capi, promemoria «Prima della riunione»**: non sparisce più. All'inizio è grande; con la ✕ diventa il bottoncino «📶 Prima della riunione» accanto a «Presenta», che lo riapre. La scelta resta sul telefono.
+- **🏅 I miei distintivi** (`#/distintivi`): una pagina con i distintivi presi (con stelle e data della prova) e quelli da prendere, per età. Ci si arriva dalla card «Continua» e dalla pastiglia «🏅 Distintivi» nella pagina iniziale. È la verifica per i capi: i ragazzi la mostrano dal loro telefono.
+- **«✓ pronta anche senza rete»**: quando il service worker ha salvato tutto il sito, compare nel piè di pagina e, piccolo, in fondo alla pagina iniziale. Il promemoria e le domande dei capi spiegano di controllarlo.
+- **Le attività dei capi sono private**: scritto chiaro in «Le mie attività», nell'editor, nelle domande dei capi e in Info → Privacy: restano solo sul telefono, nessuno le può leggere, si mandano solo con il link «Condividi» (che contiene l'attività).
 
 ## 0.23.2 — 23 dicembre 2026
 

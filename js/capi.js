@@ -156,7 +156,7 @@ const livello = (id) => {
 const CHIAVE_RETE = 'triangola.capi.rete';
 const reteMini = () => { try { return !!localStorage.getItem(CHIAVE_RETE); } catch { return false; } };
 export function avvisoRete() {
-  return `<div class="capi-rete no-stampa" role="note"${reteMini() ? ' hidden' : ''}>📶 <span><b>Prima della riunione</b>: fate aprire Triangola! ai ragazzi una volta con la rete, meglio se la installano come app. Così in sede funziona anche senza campo.</span><button class="capi-rete-x" aria-label="Riduci il promemoria" title="Riduci (resta un bottoncino accanto a Presenta)">✕</button></div>`;
+  return `<div class="capi-rete no-stampa" role="note"${reteMini() ? ' hidden' : ''}>📶 <span><b>Prima della riunione</b>: fate aprire Triangola! ai ragazzi una volta con la rete, meglio se la installano come app. Così in sede funziona anche senza campo: in fondo alla pagina compare «✓ pronta anche senza rete».</span><button class="capi-rete-x" aria-label="Riduci il promemoria" title="Riduci (resta un bottoncino accanto a Presenta)">✕</button></div>`;
 }
 export const pulsanteRete = () => `<button class="btn capi-rete-mini" aria-label="Promemoria: prima della riunione" title="Prima della riunione: rete e app"${reteMini() ? '' : ' hidden'}>📶 Prima della riunione</button>`;
 export function collegaAvvisoRete(main) {
@@ -181,9 +181,10 @@ export function paginaCapi(main) {
       <details><summary><b>Telefoni, rete, dati: le domande di tutti</b></summary>
         <ul>
           <li><b>Quanti telefoni?</b> Uno per coppia per gli allenamenti, due per coppia per le missioni. Si può fare a turni, e ogni scheda ha la variante senza telefoni.</li>
-          <li><b>Serve la rete?</b> Solo la prima volta, per aprire il sito. Poi funziona anche offline (si può installare come app).</li>
+          <li><b>Serve la rete?</b> Solo la prima volta, per aprire il sito. Poi funziona anche offline (si può installare come app): quando è pronta, in fondo alla pagina compare «✓ pronta anche senza rete».</li>
           <li><b>E i dati dei ragazzi?</b> Nessun account, nessun dato raccolto: tutto resta sul telefono. Le missioni in coppia funzionano senza internet: i due telefoni non si parlano, si parlano i ragazzi.</li>
-          <li><b>Come verifico?</b> Ogni prova finale dà un distintivo: i ragazzi te lo mostrano. Il resto lo vedi fuori, con la bussola vera.</li>
+          <li><b>E le mie attività?</b> Restano solo sul tuo telefono: nessuno le può leggere, nemmeno noi. Le mandi ad altri capi solo con il link «Condividi».</li>
+          <li><b>Come verifico?</b> Ogni prova finale dà un distintivo: i ragazzi te lo mostrano dalla pagina «🏅 I miei distintivi». Il resto lo vedi fuori, con la bussola vera.</li>
         </ul></details>
     </section>
     ${riquadroMie()}

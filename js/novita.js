@@ -18,6 +18,6 @@ export const NOVITA = [
     versione: '0.23.3',
     data: '',
     testo:
-      'I livelli si chiamano <b>Allenamento 1, 2, 3…</b> e <b>Missione 1, 2…</b>, anche nella presentazione dei capi. Nella ricerca puoi scrivere anche il codice di un livello, come 4.a1.',
+      'I livelli si chiamano <b>Allenamento 1, 2, 3…</b> e <b>Missione 1, 2…</b>. Nuova pagina <b>🏅 I miei distintivi</b> da mostrare al capo, e in fondo alla pagina la spunta <b>✓ pronta anche senza rete</b>.',
   },
 ];

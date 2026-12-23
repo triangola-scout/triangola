@@ -56,6 +56,9 @@ Versione **0.23.3**.
 - **Presentazione dei capi**: accanto al QR, l'avviso per chi entra a mano dice «sezione 5 → Missione 1 «Cosa vedi a 120°?»», con il codice partita se c'è.
 - **Ricerca**: scrivendo il codice di un livello (per esempio 4.a1) lo trovi per primo; funziona anche «5 missione 1».
 - **Per i capi**: il promemoria «Prima della riunione» con la ✕ si riduce a un bottoncino accanto a «Presenta» e da lì si riapre.
+- **🏅 I miei distintivi**: una pagina con i distintivi presi e quelli da prendere, da mostrare al capo.
+- **«✓ pronta anche senza rete»** in fondo alla pagina quando Triangola! è salvata sul telefono.
+- **Per i capi**: scritto chiaro che le attività restano solo sul telefono e si condividono solo con il link.
 
 ### Novità della 0.23.2
 

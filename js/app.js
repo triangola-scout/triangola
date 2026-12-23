@@ -116,6 +116,7 @@ function paginaHome() {
   const prima = !giocato && (!ut || testAzzerato());
   const nov = statoNovita(), novNuova = !!nov?.nuovo;
   const pastiglie = (conTest) => `<nav class="pastiglie" aria-label="Scorciatoie">
+      <a class="pastiglia" href="#/distintivi">🏅 Distintivi</a>
       ${nov ? `<a class="pastiglia${novNuova ? ' nuova' : ''}" href="#/novita"${novNuova ? ` aria-label="Novità della versione ${nov.versione}, non ancora viste"` : ''}>✨ Novità</a>` : ''}
       <button class="pastiglia" id="apriStrumenti">🧰 Strumenti</button>
       ${conTest ? `<a class="pastiglia" href="#/test">🧪 Da dove parto?</a>` : ''}
@@ -157,12 +158,12 @@ function paginaHome() {
           <div class="continua-cosa">${cosa}</div>
           <div class="continua-barra" role="progressbar" aria-label="Livelli fatti nella sezione" aria-valuemin="0" aria-valuemax="${a.totale}" aria-valuenow="${a.fatti}"><span style="width:${Math.round((100 * a.fatti) / Math.max(1, a.totale))}%"></span></div>
           ${r.manca ? `<a class="continua-manca" href="#/sezione/${r.manca.n}">💡 Ti manca ancora la sezione ${r.manca.n} · ${r.manca.titolo}</a>` : ''}
-          <div class="continua-piede"><a class="continua-distintivi" href="#/info">🏅 ${d.length} ${d.length === 1 ? 'distintivo' : 'distintivi'}</a><a class="btn primario" href="${href}">${teoriaPrima ? 'Leggi' : 'Gioca'} →</a></div>
+          <div class="continua-piede"><a class="continua-distintivi" href="#/distintivi">🏅 ${d.length} ${d.length === 1 ? 'distintivo' : 'distintivi'}</a><a class="btn primario" href="${href}">${teoriaPrima ? 'Leggi' : 'Gioca'} →</a></div>
         </section>`;
-    } else card = `<section class="continua"><div class="continua-cosa">🏆 Hai finito tutto il percorso!</div><div class="continua-piede"><span class="continua-distintivi">🏅 ${d.length} distintivi</span></div></section>`;
+    } else card = `<section class="continua"><div class="continua-cosa">🏆 Hai finito tutto il percorso!</div><div class="continua-piede"><a class="continua-distintivi" href="#/distintivi">🏅 ${d.length} distintivi</a></div></section>`;
     h = card + pastiglie(true) + `<div id="ricerca"></div>` + elencoSezioni(r && r.s.n);
   }
-  main().innerHTML = h;
+  main().innerHTML = h + `<p class="offline-home">✓ Pronta anche senza rete: puoi giocare senza campo</p>`;
   montaRicerca($('#ricerca'));
   const apri = $('#apriStrumenti');
   if (apri)
@@ -170,6 +171,37 @@ function paginaHome() {
       e.stopPropagation(); // il menu si chiude con un clic fuori: questo clic non deve chiuderlo subito
       document.getElementById('strumentiBtn').click();
     };
+}
+
+/* ---------- i miei distintivi ---------- */
+// Una prova finale superata = un distintivo. Grandi e chiari, da mostrare al capo (non c'è un registro dei risultati:
+// la verifica è questa pagina, sul telefono del ragazzo).
+function paginaDistintivi() {
+  dove = 'distintivi';
+  const conProva = SEZIONI.filter((s) => s.livelli.some((l) => l.tipo === 'prova'));
+  const presi = conProva.filter((s) => PR.sezioneCompletata(s.n));
+  const data = (q) => (q ? q.split('-').reverse().join('/') : '');
+  const tessera = (s) => {
+    const p = s.livelli.find((l) => l.tipo === 'prova');
+    const preso = PR.sezioneCompletata(s.n);
+    const chiusa = s.bloccata && !PR.sezioneAperta(s.n);
+    const st = preso ? PR.stelleLivello(p.id) : 0;
+    return `<a class="distintivo ${preso ? `preso eta-${s.eta}` : chiusa ? 'chiuso' : ''}" href="#/sezione/${s.n}" aria-label="Sezione ${s.n}, ${s.titolo}: ${preso ? 'distintivo preso' : 'da prendere'}">
+      <span class="distintivo-tondo">${chiusa ? '🔒' : s.n}</span>
+      <span class="distintivo-nome">${s.titolo}</span>
+      <span class="distintivo-sotto">${preso ? `${st ? '★'.repeat(st) : '🏅'}${PR.quando(p.id) ? ` · ${data(PR.quando(p.id))}` : ''}` : chiusa ? 'si sblocca giocando' : 'da prendere'}</span></a>`;
+  };
+  let h = `<p><a href="#/" class="indietro">← Percorso</a></p>
+    <h2>🏅 I miei distintivi</h2>
+    <p class="distintivi-conto"><b>${presi.length}</b> su ${conProva.length}${presi.length ? '' : ' · ogni prova finale superata ti dà il distintivo della sezione'}</p>`;
+  for (const g of ['lupetti', 'reparto', 'clan']) {
+    const sz = conProva.filter((s) => s.eta === g && !s.bloccata);
+    if (sz.length) h += `<h3 class="distintivi-gruppo">${ETA[g].nome} <span class="hint">${sz.filter((s) => PR.sezioneCompletata(s.n)).length}/${sz.length}</span></h3><div class="distintivi">${sz.map(tessera).join('')}</div>`;
+  }
+  const spec = conProva.filter((s) => s.bloccata);
+  if (spec.length) h += `<h3 class="distintivi-gruppo">Sezioni speciali</h3><div class="distintivi">${spec.map(tessera).join('')}</div>`;
+  h += `<p class="hint centro">Sono salvati solo su questo telefono: per farli vedere al capo apri questa pagina. Per spostarli su un altro telefono, in <a href="#/info">Info</a> c'è il codice dei progressi.</p>`;
+  main().innerHTML = h;
 }
 
 /* ---------- pagina di una sezione ---------- */
@@ -349,7 +381,7 @@ function paginaInfo() {
       <p>Triangola! è un progetto aperto: il codice e i testi sono su GitHub, dove si può anche contribuire. <a class="btn" href="${REPOSITORY}" target="_blank" rel="noopener">🐙 Il progetto su GitHub</a></p>
       ${MAIL ? `<p class="hint">Mail del progetto: ${MAIL}. Se sei un lupetto o un esploratore, usa il modulo o chiedi al tuo capo.</p>` : ''}</section>
     <section class="scheda"><h3>Privacy</h3>
-      <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu. La posizione del GPS (negli strumenti) resta sul telefono. Solo la ricerca di un luogo per nome, nello strumento «Declinazione magnetica», manda il nome che scrivi al servizio di ricerca di OpenStreetMap (Nominatim).</p></section>
+      <p>Il sito non usa account, non raccoglie dati e non traccia nessuno. Il modulo di feedback è anonimo e si apre solo se lo scegli tu. La posizione del GPS (negli strumenti) resta sul telefono. Anche le attività che i capi preparano in «Per i capi» restano solo sul loro telefono: nessuno le può leggere, nemmeno noi; si possono mandare ad altri solo con il link «Condividi», che contiene l'attività stessa. Solo la ricerca di un luogo per nome, nello strumento «Declinazione magnetica», manda il nome che scrivi al servizio di ricerca di OpenStreetMap (Nominatim).</p></section>
     <section class="scheda"><h3>Licenze</h3>
       <p>Codice: licenza MIT. Teoria e testi: Creative Commons Attribuzione – Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Puoi riusarli e adattarli citando Triangola! e condividendo con la stessa licenza.</p>
       <p class="hint" id="versione">Versione del sito: ${VERSIONE}</p></section>
@@ -474,6 +506,7 @@ function vai() {
     paginaNovita(main());
   } else if (parti[0] === 'teoria') paginaTeoria(parti[1], parti[2], mio);
   else if (parti[0] === 'info') paginaInfo();
+  else if (parti[0] === 'distintivi') paginaDistintivi();
   else if (parti[0] === 'capi') {
     dove = 'per i capi';
     if (parti[1] === 'scheda') paginaScheda(main(), parti[2]);
@@ -653,6 +686,26 @@ function avvisoSchermo(b) {
   const piede = document.querySelector('.piede');
   if (piede && self.TRIANGOLA_VERSIONE) piede.insertAdjacentHTML('afterbegin', `<span class="versione-piede">v${self.TRIANGOLA_VERSIONE}</span> · `);
 }
+// «✓ pronta anche senza rete»: il service worker ha salvato tutto il sito (lo installa tutto insieme, quindi se controlla
+// la pagina e la sua cache c'è, c'è tutto). Nel piè di pagina e, piccolo, nella pagina iniziale: il capo chiede
+// «avete la spunta?» e sa chi in sede potrà giocare senza campo.
+async function prontaOffline() {
+  try {
+    if (!navigator.serviceWorker?.controller || !window.caches) return false;
+    return (await caches.keys()).some((k) => k.startsWith('triangola-') && k !== 'triangola-carte');
+  } catch {
+    return false;
+  }
+}
+function segnaOffline() {
+  prontaOffline().then((si) => {
+    document.body.classList.toggle('offline-pronta', si);
+    const piede = document.querySelector('.piede');
+    if (si && piede && !piede.querySelector('.offline-piede')) piede.querySelector('.versione-piede')?.insertAdjacentHTML('afterend', ` · <span class="offline-piede" title="Triangola! è salvata su questo telefono: funziona anche senza campo">✓ pronta anche senza rete</span>`);
+  });
+}
+segnaOffline();
+navigator.serviceWorker?.addEventListener('controllerchange', segnaOffline);
 function avvisoAggiornamento() {
   if (document.getElementById('aggiorna')) return;
   const d = document.createElement('div');
