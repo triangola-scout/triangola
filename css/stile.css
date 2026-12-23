@@ -3212,3 +3212,9 @@ details.gruppo .sez .num {
   height: 30px;
   font-size: 0.9rem;
 }
+.continua-manca {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: #7a3412;
+}

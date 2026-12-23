@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.23.1',
+    data: '',
+    testo: "<b>«Continua» riparte dall'ultimo livello che hai giocato</b> e ti ricorda le sezioni che hai lasciato indietro.",
+  },
+  {
     versione: '0.23.0',
     data: '23 dicembre 2026',
     testo: 'Nuova <b>Home page!</b>',
