@@ -3575,3 +3575,52 @@ body.con-sfondo .piede {
 .sf-meta text {
   fill: #a8321f;
 }
+
+/* appunti a matita e freccia del nord, nello sfondo */
+.sf-appunti text {
+  fill: #4a4038;
+  font: italic 500 15px 'Segoe Print', 'Comic Sans MS', 'Bradley Hand', cursive;
+  opacity: 0.3;
+}
+.sf-nord path {
+  stroke: #5a3d22;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  opacity: 0.38;
+}
+.sf-nord-freccia {
+  fill: none;
+}
+.sf-nord-mezza {
+  fill: #5a3d22;
+}
+.sf-nord text {
+  fill: #5a3d22;
+  font: 700 18px Georgia, serif;
+  opacity: 0.42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sf-nord {
+    animation: sf-nord 9s ease-in-out infinite;
+  }
+  @keyframes sf-nord {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+/* il testo della pagina iniziale sopra lo sfondo: un velo chiaro e discreto dietro */
+.benvenuto-sotto,
+details.tutte > summary {
+  background: rgba(241, 235, 220, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 0 14px 6px rgba(241, 235, 220, 0.9);
+}
+.benvenuto-sotto {
+  padding: 4px 10px;
+}
+details.tutte > summary {
+  display: table;
+  margin: 0 auto;
+  padding: 6px 14px;
+}

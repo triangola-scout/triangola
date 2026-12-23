@@ -12,7 +12,8 @@ Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
   - tutto fermo con «riduci movimento»; su schermi larghi resta della misura di un telefono, centrato.
 - **Sentieri «snake»**: due sentieri tratteggiati entrano da destra e si disegnano un passo alla volta, con un puntino rosso sulla testa; fanno qualche curva ed escono a sinistra. Dietro non si cancellano: quando la testa è uscita, il sentiero intero sfuma e ne parte uno nuovo, con un percorso diverso, scelto a caso ogni volta (Catmull-Rom → Bézier). Rivelati con una `mask` e `stroke-dashoffset` (Web Animations), il puntino segue con `getPointAtLength`. Con «riduci movimento»: due sentieri interi, fermi.
 - **Tappe lungo i sentieri**: 2–3 per viaggio, con un segno da carta (rifugio, fonte, vetta, bivio) e un nome inventato (Rifugio Aquila, Fonte Fredda, Passo del Lupo…); una è la meta, con la X rossa. Compaiono quando la testa del sentiero ci passa e spariscono con lui.
-- **Pagina iniziale**: la frase sotto i tre passi e «Vedi tutte le sezioni» più scure, per leggerle bene sopra lo sfondo.
+- **Appunti a matita** sparsi nello sfondo, solo numeri da carta (100 m, Az 245°, 1:25 000, +120 m, 90°, 15′ + 15′ = 30′, D 3° E…), e una **freccia del nord** come sulle carte, che oscilla piano (±4°, 9 s).
+- **Pagina iniziale**: la frase sotto i tre passi e «Vedi tutte le sezioni» più scure e con un velo chiaro discreto dietro, per leggerle bene sopra lo sfondo.
 - **Per ora su tutte le pagine**, anche nei livelli, per provarlo: in `app.js` la lista `SENZA_SFONDO` dice dove toglierlo (per esempio `['gioca']`).
 
 ## 0.24.0 — 23 dicembre 2026

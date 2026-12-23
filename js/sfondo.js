@@ -40,6 +40,19 @@ const lettere = () =>
     })
     .join('');
 
+// appunti: [x, y, rotazione, testo], nel disegno 400 × 800; niente frasi, solo numeri da carta
+const APPUNTI = [
+  [22, 210, -8, '100 m'],
+  [300, 120, 6, 'Az 245°'],
+  [40, 236, 4, '1:25 000'],
+  [318, 262, -5, '+120 m'],
+  [18, 570, -4, '4 cm = 1 km'],
+  [250, 600, 7, '90°'],
+  [60, 742, 5, '15′ + 15′ = 30′'],
+  [200, 792, -4, 'D 3° E'],
+  [180, 70, -3, '065° → 245°'],
+];
+
 function disegno() {
   return `
   <svg class="sf-carta" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -49,6 +62,16 @@ function disegno() {
         <feDisplacementMap in="SourceGraphic" scale="3.2"/>
       </filter>
     </defs>
+    <!-- appunti a matita sparsi, come i conti che si fanno sulla carta -->
+    <g class="sf-appunti">${APPUNTI.map(([x, y, r, t]) => `<text x="${x}" y="${y}" transform="rotate(${r} ${x} ${y})">${t}</text>`).join('')}</g>
+    <!-- la freccia del nord, come sulle carte: oscilla piano -->
+    <g transform="translate(350 752)">
+      <g class="sf-nord">
+        <path class="sf-nord-freccia" d="M0 -46 L12 10 L0 2 L-12 10 Z"/>
+        <path class="sf-nord-mezza" d="M0 -46 L0 2 L-12 10 Z"/>
+        <text x="0" y="-54" text-anchor="middle">N</text>
+      </g>
+    </g>
     <!-- i sentieri, sotto la bussola: li disegna e li rifà viaggiare sentieri() -->
     <g class="sf-sentieri"></g>
     <g transform="rotate(-13 ${CX} ${CY})">
