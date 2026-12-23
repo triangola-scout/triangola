@@ -6,12 +6,12 @@ Si gioca **in coppia**: un **navigatore** ha la carta con gli ostacoli e i punti
 
 Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezioni speciali che si sbloccano giocando: l'Approfondimento e il passaggio alle carte vere. Ognuna si apre con una pagina di teoria e continua con allenamenti da soli, missioni in coppia e una prova finale che assegna il distintivo.
 
-| Fascia                                   | Sezioni |
-| ---------------------------------------- | ------- |
-| Dai lupetti in su                        | 1 · Nord, sud, est, ovest — 2 · Conosci la bussola (fermata consigliata per i lupetti) |
+| Fascia                                   | Sezioni                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dai lupetti in su                        | 1 · Nord, sud, est, ovest — 2 · Conosci la bussola (fermata consigliata per i lupetti)                                                                                                                                                                                                                                                                                          |
 | Reparto                                  | 3 · Il nord senza bussola — 4 · Usare la bussola — 5 · L'azimut — 6 · La carta — 7 · Il reticolo — 8 · Orientare la carta — 9 · Marciare all'azimut — 10 · Dove sono? La triangolazione — 11 · Dov'è quella cosa? L'intersezione in avanti — 12 · Missione completa — 13 · Le conoscenze dell'escursionista saggio — 14 · L'altimetria: le basi — 15 · Bussola e carta: le basi |
-| Reparto avanzato, noviziato e clan       | 16 · I tre nord: declinazione e convergenza — 17 · Tecniche con bussola e carta — 18 · Le coordinate — 19 · Altimetria — 20 · Pendenze e distanza reale — 21 · Sapere sempre dove sei — 22 · Tecniche da esperti — 23 · Preparare un'uscita — 24 · Ritrovare il sentiero |
-| Sezioni speciali (si sbloccano giocando) | 25 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, errori, «Mi sono perso» — 26 · Dal disegno alla carta reale: le carte topografiche vere, a partire dalla Marsica |
+| Reparto avanzato, noviziato e clan       | 16 · I tre nord: declinazione e convergenza — 17 · Tecniche con bussola e carta — 18 · Le coordinate — 19 · Altimetria — 20 · Pendenze e distanza reale — 21 · Sapere sempre dove sei — 22 · Tecniche da esperti — 23 · Preparare un'uscita — 24 · Ritrovare il sentiero                                                                                                        |
+| Sezioni speciali (si sbloccano giocando) | 25 · Approfondimento: declinazione nel tempo, coordinate, UTM, datum, GPS, ostacoli avanzati, errori, «Mi sono perso» — 26 · Dal disegno alla carta reale: le carte topografiche vere, a partire dalla Marsica                                                                                                                                                                  |
 
 ## Principi
 
@@ -22,7 +22,9 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.21.1**.
+Versione **0.23.0**.
+
+- **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
 - **Sezione 1 giocabile**: teoria, due allenamenti da soli («Dov'è il nord?», «Da direzione a gradi»), una missione in coppia («Il castello è a est: trovalo») e la prova finale («Descrivi il paesaggio»). I risultati e le stelline si registrano da soli. Nei giochi in coppia il risultato si conferma con un **codice risultato** che uno dei due dice all'altro.
 - **Sezione 2 giocabile** («La bussola»): teoria, quattro allenamenti da soli, due missioni in coppia («Il messaggio segreto», «Descrivi il paesaggio, con la bussola») e la prova finale («La patente della bussola»). Nel panorama non c'è il nastro delle direzioni: si usa la bussola disegnata, con la ghiera che gira.
