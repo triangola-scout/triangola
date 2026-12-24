@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.24.3 — in preparazione
+## 0.24.3 — 24 dicembre 2026
 
 - **Logo nella testata** (`index.html`, `speciale/index.html`, `css/stile.css`): al posto di «🧭 Triangola!» il nome con la «i» fatta dall'ago della bussola, un piccolo SVG in linea (`.logo-ago`: nord `--accento`, sud `--inchiostro`, perno `--scheda`) e il «!» arancione (`.logo-esc`). Il link ha `aria-label="Triangola!"`, così i lettori di schermo leggono il nome intero. Solo nella testata: schede stampate, presentazione e piè di pagina restano col nome semplice.
 
