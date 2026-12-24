@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.24.1**.
+Versione **0.24.3**.
 
 - **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
@@ -49,6 +49,10 @@ Versione **0.24.1**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: la pastiglia «✨ Novità» nella pagina iniziale (con un pallino finché non la apri) apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.24.3
+
+- **Logo nella testata**: la «i» di Triangola è l'ago della bussola (nord rosso in alto) e il «!» è arancione. Solo nella testata; altrove il nome resta scritto semplice.
 
 ### Novità della 0.24.1
 
