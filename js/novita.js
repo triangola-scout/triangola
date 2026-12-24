@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.24.4',
+    data: '',
+    testo: 'Il <b>nuovo logo</b> nella testata: la bussola e il nome, con la «i» fatta dall\'ago.',
+  },
+  {
     versione: '0.24.3',
     data: '24 dicembre 2026',
     testo: "Il <b>logo</b> nella testata: la «i» di Triangola è l'ago della bussola.",
