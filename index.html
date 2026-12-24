@@ -1,31 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Triangola! – impara l'orientamento giocando in coppia</title>
-<meta name="description" content="Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per gli scout dai lupetti al clan.">
-<meta name="theme-color" content="#c9581f">
-<!-- solo tema chiaro (per ora): il browser non deve scurire da solo la pagina («tema scuro per i siti») -->
-<meta name="color-scheme" content="only light">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icona.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icona-192.png">
-<link rel="stylesheet" href="css/stile.css">
-</head>
-<body>
-<header class="testata">
-  <a href="#/" class="logo" aria-label="Triangola!">Tr<svg class="logo-ago" viewBox="0 0 20 74" aria-hidden="true" focusable="false"><path d="M10 0 L17 37 L3 37 Z" class="logo-ago-nord"/><path d="M3 37 L17 37 L10 74 Z" class="logo-ago-sud"/><circle cx="10" cy="37" r="2.6" class="logo-ago-perno"/></svg>angola<span class="logo-esc">!</span></a>
-  <span class="sp"></span>
-  <button id="installaBtn" class="btn piccolo primario" hidden>📲 Installa</button>
-  <button id="schermoBtn" class="btn piccolo discreto" aria-label="Schermo intero" title="Schermo intero" aria-pressed="false" hidden>⛶</button>
-  <button id="strumentiBtn" class="btn piccolo" aria-label="Strumenti" title="Strumenti">🧰<span class="etichetta"> Strumenti</span></button>
-  <a href="#/info" class="btn piccolo" aria-label="Info" title="Info">ℹ️<span class="etichetta"> Info</span></a>
-  <button id="fbBtn" class="btn piccolo" aria-label="Dicci la tua" title="Dicci la tua">💬<span class="etichetta"> Dicci la tua</span></button>
-</header>
-<main id="pagina" class="contenitore"></main>
-<footer class="piede">Triangola! · codice MIT, testi CC BY-SA 4.0 · <a href="#/info">informazioni e privacy</a></footer>
-<script src="versione.js"></script>
-<script type="module" src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Triangola! – impara l'orientamento giocando in coppia</title>
+    <meta
+      name="description"
+      content="Gioco cooperativo per imparare l'orientamento con carta e bussola, pensato per gli scout dai lupetti al clan."
+    />
+    <meta name="theme-color" content="#c9581f" />
+    <!-- solo tema chiaro (per ora): il browser non deve scurire da solo la pagina («tema scuro per i siti») -->
+    <meta name="color-scheme" content="only light" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icona.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icona-192.png" />
+    <link rel="stylesheet" href="css/stile.css" />
+  </head>
+  <body>
+    <header class="testata">
+      <a href="#/" class="logo" aria-label="Triangola!"
+        >🧭 Tr<svg class="logo-ago" viewBox="0 0 20 74" aria-hidden="true" focusable="false">
+          <path d="M10 0 L17 37 L3 37 Z" class="logo-ago-nord" />
+          <path d="M3 37 L17 37 L10 74 Z" class="logo-ago-sud" />
+          <circle cx="10" cy="37" r="2.6" class="logo-ago-perno" /></svg
+        >angola<span class="logo-esc">!</span></a
+      >
+      <span class="sp"></span>
+      <button id="installaBtn" class="btn piccolo primario" hidden>📲 Installa</button>
+      <button
+        id="schermoBtn"
+        class="btn piccolo discreto"
+        aria-label="Schermo intero"
+        title="Schermo intero"
+        aria-pressed="false"
+        hidden
+      >
+        ⛶
+      </button>
+      <button id="strumentiBtn" class="btn piccolo" aria-label="Strumenti" title="Strumenti">
+        🧰<span class="etichetta"> Strumenti</span>
+      </button>
+      <a href="#/info" class="btn piccolo" aria-label="Info" title="Info">ℹ️<span class="etichetta"> Info</span></a>
+      <button id="fbBtn" class="btn piccolo" aria-label="Dicci la tua" title="Dicci la tua">
+        💬<span class="etichetta"> Dicci la tua</span>
+      </button>
+    </header>
+    <main id="pagina" class="contenitore"></main>
+    <footer class="piede">
+      Triangola! · codice MIT, testi CC BY-SA 4.0 · <a href="#/info">informazioni e privacy</a>
+    </footer>
+    <script src="versione.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
 </html>
