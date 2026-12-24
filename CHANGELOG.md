@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.24.3 — 24 dicembre 2026
+
+- **Logo nella testata** (`index.html`, `speciale/index.html`, `css/stile.css`): al posto di «🧭 Triangola!» il nome con la «i» fatta dall'ago della bussola, un piccolo SVG in linea (`.logo-ago`: nord `--accento`, sud `--inchiostro`, perno `--scheda`) e il «!» arancione (`.logo-esc`). Il link ha `aria-label="Triangola!"`, così i lettori di schermo leggono il nome intero. Solo nella testata: schede stampate, presentazione e piè di pagina restano col nome semplice.
+
 ## 0.24.2 — 23 dicembre 2026
 
 - **Lo sfondo sta dentro la pagina**: il riquadro va dalla testata al fondo del piè di pagina (se la pagina è più corta dello schermo, come la prima schermata sul computer) e il disegno ci sta intero (`meet`). Sentieri, tappe e appunti restano in una fascia sopra il piè di pagina; la freccia del nord è sul bordo sinistro del contenitore della pagina (un piccolo SVG a parte, `.sf-nord-box`, messo a posto da `misura()`).
