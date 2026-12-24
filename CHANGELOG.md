@@ -3,6 +3,10 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.24.4 — 24 dicembre 2026
+
+- **Nuovo logo nella testata** (`index.html`, `speciale/index.html`, `css/stile.css`, `assets/logo.svg`, `sw.js`): al posto del nome scritto in Georgia con l'ago in linea, un'immagine SVG con la bussola inclinata e il nome in Bitter Bold con la «i» fatta dall'ago (nord `#c8531f`, sud `#2b211b`). Le lettere sono tracciati, quindi il logo è uguale su ogni dispositivo anche senza il font. L'immagine ha `alt="Triangola!"`, alta `1.9rem`; `assets/logo.svg` è nella lista `FILE` del service worker. Tolte le classi `.logo-ago*` e `.logo-esc`, non più usate.
+
 ## 0.24.3 — 24 dicembre 2026
 
 - **Logo nella testata** (`index.html`, `speciale/index.html`, `css/stile.css`): al posto di «🧭 Triangola!» il nome con la «i» fatta dall'ago della bussola, un piccolo SVG in linea (`.logo-ago`: nord `--accento`, sud `--inchiostro`, perno `--scheda`) e il «!» arancione (`.logo-esc`). Il link ha `aria-label="Triangola!"`, così i lettori di schermo leggono il nome intero. Solo nella testata: schede stampate, presentazione e piè di pagina restano col nome semplice.

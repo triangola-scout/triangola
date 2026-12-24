@@ -264,6 +264,7 @@ const FILE = [
   'teoria/09.html',
   'teoria/10.html',
   'assets/icona.svg',
+  'assets/logo.svg',
   'assets/icona-192.png',
   'assets/icona-512.png',
   'assets/teoria/terra-campo-magnetico.svg',
