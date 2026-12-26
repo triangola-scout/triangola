@@ -1,6 +1,7 @@
 // Sezione 20 · Allenamento «Quanto è ripido questo tratto?» (da soli)
 // Su una carta escursionistica (quella della sezione 23): un pezzo di sentiero da A a B, con A e B proprio su due
-// curve di livello. Si legge il dislivello contando le curve, si misura la lunghezza con il curvimetro, poi:
+// curve di livello. Si legge il dislivello contando le curve, si misura la lunghezza con il righello a pezzi (lo stesso
+// strumento che dalla sezione 23 si chiama curvimetro), poi:
 // pendenza = dislivello ÷ distanza × 100, e l'angolo con tan⁻¹ (c'è sulla calcolatrice 🧮).
 // Va bene la pendenza con il 15% di errore (almeno 4 punti) e l'angolo entro 2° (o giusto rispetto alla tua pendenza).
 
@@ -9,7 +10,7 @@ import {eseguiQuiz} from "../motore/quiz.js";
 import {tastierino} from "../motore/tasti.js";
 import {creaEscursione, vistaCarta, lunghezza, segnoTesto, segnoLinea, EQUI} from "../motore/escursione.js";
 import {quota} from "../motore/rilievo.js";
-import {curvimetro} from "../livelli/23-misura.js";
+import {curvimetro, comeSiUsa} from "../livelli/23-misura.js";
 
 const gradi = p => (Math.atan(p / 100) * 180) / Math.PI;
 const uno = v => v.toLocaleString("it-IT", {maximumFractionDigits: 1});
@@ -58,13 +59,13 @@ function domanda(r){
   const {es, s, A, B, dz, L, pts} = scegli(r);
   const vero = Math.abs(dz) / L * 100, ang = gradi(vero);
   return {
-    testo: `Quanto è ripido il <b>sentiero ${s.numero}</b> da A a B? A e B stanno proprio su due curve di livello: conta le curve per il dislivello, misura il tratto con il 📏 curvimetro (1 cm = 250 m) e calcola la <b>pendenza in %</b>. Poi l'<b>angolo in gradi</b> (🧮 calcolatrice: tan⁻¹).`,
+    testo: `Quanto è ripido il <b>sentiero ${s.numero}</b> da A a B? A e B stanno proprio su due curve di livello: conta le curve per il dislivello, misura il tratto con il 📏 righello, a pezzi lungo il sentiero (1 cm = 250 m) e calcola la <b>pendenza in %</b>. Poi l'<b>angolo in gradi</b> (🧮 calcolatrice: tan⁻¹).`,
     disegna(corpo, rispondi){
-      corpo.innerHTML = `<div class="esc-qui"></div><p class="domanda piccola" id="chiedi">Pendenza: quanti <b>%</b>?</p><div class="tastiera-box"></div>`;
+      corpo.innerHTML = `<div class="esc-qui"></div><p class="hint centro">${comeSiUsa("righello")}</p><p class="domanda piccola" id="chiedi">Pendenza: quanti <b>%</b>?</p><div class="tastiera-box"></div>`;
       const base = () => ({evidenzia: [{punti: pts, largo: 26}], segni: segnoTesto(es, A, "🅰️", {size: 70, dy: -36}) + segnoTesto(es, B, "🅱️", {size: 70, dy: -36}) + segnoLinea(es, [A], {colore: "#1565c0", largo: 9, punto: true}) + segnoLinea(es, [B], {colore: "#1565c0", largo: 9, punto: true})});
       let curvi = null;
       const vista = vistaCarta(corpo.querySelector(".esc-qui"), es, {...base(), inquadra: pts, onTocco: p => curvi && curvi.aggiungi(p)});
-      curvi = curvimetro(vista, es, base, {da: A});
+      curvi = curvimetro(vista, es, base, {da: A, nome: "righello"});
       const tb = corpo.querySelector(".tastiera-box");
       tastierino(tb, {cifre: 3, unita: " %", onInvio: p => {
         corpo.querySelector("#chiedi").innerHTML = `Pendenza: <b>${p}%</b>. E l'<b>angolo</b>, in gradi?`;

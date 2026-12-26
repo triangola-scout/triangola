@@ -81,7 +81,7 @@ export function avvia(el, api){
   function tabella(){
     fase = "tabella";
     el.querySelector("#percorso").querySelectorAll("button").forEach(b => (b.hidden = true));
-    el.querySelector("#passo").innerHTML = `2️⃣ <b>Compila la tabella di marcia.</b> Sulla carta ora c'è il 📏 curvimetro: tocca il sentiero punto per punto (1 cm = 250 m). Conta le curve per la salita e la discesa (una ogni ${EQUI} m). Minuti: 15 per km, 15 ogni 100 m di salita, 5 ogni 100 m di discesa.`;
+    el.querySelector("#passo").innerHTML = `2️⃣ <b>Compila la tabella di marcia.</b> Sulla carta ora c'è il 📏 curvimetro: tocca il sentiero punto per punto (1 cm = 250 m); i punti si trascinano per sistemarli, e trascinando la linea ne aggiungi uno in mezzo. Conta le curve per la salita e la discesa (una ogni ${EQUI} m). Minuti: 15 per km, 15 ogni 100 m di salita, 5 ogni 100 m di discesa.`;
     curvi = curvimetro(vista, es, base);
     const box = el.querySelector("#tabella");
     // la tabella di marcia: una scheda per tratta (sul telefono sta meglio di una tabella larga)

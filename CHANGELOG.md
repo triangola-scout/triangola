@@ -3,6 +3,13 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
+## 0.24.5 — in preparazione
+
+- **Curvimetro uguale al righello a pezzi** (`js/livelli/23-misura.js`, `js/motore/escursione.js`): `curvimetro()` ora fa quello che fa il righello della sezione 21: toccare la carta aggiunge un punto in fondo, trascinare un punto lo sposta, trascinare la linea a metà di un pezzo aggiunge un punto in mezzo; il primo punto (🅰️) resta fermo. Un dito che cade su un punto o sulla linea è del curvimetro (non sposta la carta e non conta come tocco): `vistaCarta` passa a `zoomPan` un `lasciaUnDito` che chiede a `vista.lascia(e)`. Fuori dalla linea si trascina la carta come prima. Mentre si trascina si ridisegna solo la linea (`<g class="curvi">`). Nuova `vista.pxPerMetro()`, per prese e dito della stessa misura a ogni zoom. Sotto la carta, in tutti i livelli che lo usano, una riga uguale su come si usa (`comeSiUsa()`).
+- **Righello nella sezione 20, curvimetro dalla 23** (`js/livelli/20-tratto.js`, `js/livelli/20-ripido.js`, `teoria/20.html`): nella sezione 20 lo strumento si chiama «righello» (opzione `nome: "righello"`), come nella 21; il nome «curvimetro» arriva con la sezione 23. `23-pianifica.js` spiega che i punti si trascinano.
+- **Teoria 23, il curvimetro**: com'è fatto (manico, rotellina, quadrante con le scale delle carte), come si usa, e perché nella realtà è più comodo del righello (una passata sola che segue le curve, invece di tanti pezzi da sommare); nel gioco è lo stesso righello a pezzi con il suo nome.
+- **«Segui con il pollice»** (`js/livelli/23-pollice.js`, `teoria/23.html`): la domanda dice di stimare a occhio, e sotto la carta si spiega che qui non c'è righello né curvimetro, che aiuta la barra della scala e che va bene entro 200 m. Nei passi a tempo la frase dice se il pezzo è in salita, in discesa, quasi in piano o su e giù, e sopra la carta c'è il riquadro con la regola dei tempi (anche al contrario: in piano 15 minuti ≈ 1 km). La teoria del pollice dice lo stesso. `.quiz .ricorda` ha lo stile dei riquadri della teoria.
+
 ## 0.24.4 — 24 dicembre 2026
 
 - **Nuovo logo nella testata** (`index.html`, `speciale/index.html`, `css/stile.css`, `assets/logo.svg`, `sw.js`): al posto del nome scritto in Georgia con l'ago in linea, un'immagine SVG con la bussola inclinata e il nome in Bitter Bold con la «i» fatta dall'ago (nord `#c8531f`, sud `#2b211b`). Le lettere sono tracciati, quindi il logo è uguale su ogni dispositivo anche senza il font. L'immagine ha `alt="Triangola!"`, alta `1.9rem`; `assets/logo.svg` è nella lista `FILE` del service worker. Tolte le classi `.logo-ago*` e `.logo-esc`, non più usate.

@@ -1,13 +1,13 @@
 // Sezione 20 · Missione «Quanto è ripido qui?» (in coppia)
 // Ognuno ha metà dei dati, come in un'uscita vera. Il navigatore ha la carta dei sentieri ma senza curve di livello:
-// misura con il curvimetro quanto è lungo il tratto da A a B. L'esploratore è sul sentiero con l'altimetro: legge la
+// misura con il righello a pezzi (il curvimetro della sezione 23) quanto è lungo il tratto da A a B. L'esploratore è sul sentiero con l'altimetro: legge la
 // quota in A e in B. Mettendo insieme i due numeri, l'esploratore calcola la pendenza (%) e la scrive.
 // Tre tratti; va bene il 15% di errore (almeno 4 punti). Alla fine il codice risultato è sull'esploratore.
 
 import {generatore} from "../motore/caso.js";
 import {creaEscursione, vistaCarta, segnoTesto, segnoLinea, SCALA} from "../motore/escursione.js";
 import {tastierino} from "../motore/tasti.js";
-import {curvimetro} from "./23-misura.js";
+import {curvimetro, comeSiUsa} from "./23-misura.js";
 import {tratti} from "./20-tratto.js";
 
 const N = 3;
@@ -40,14 +40,15 @@ export function avvia(el, api){
       const t = tt[n];
       el.innerHTML = `<div class="missione">
           <div class="quiz-testa"><span>Tratto ${n + 1} di ${N}</span><span>Codice ${api.codice}</span></div>
-          <p class="domanda">L'esploratore è sul <b>sentiero ${t.s.numero}</b>, da A a B. Tu hai la carta (senza curve di livello): misura con il 📏 <b>curvimetro</b> quanto è lungo il tratto, e digli i <b>metri</b> (1 cm = ${SCALA / 100} m). Lui ha l'altimetro.</p>
+          <p class="domanda">L'esploratore è sul <b>sentiero ${t.s.numero}</b>, da A a B. Tu hai la carta (senza curve di livello): misura con il 📏 <b>righello</b>, a pezzi lungo il sentiero, quanto è lungo il tratto, e digli i <b>metri</b> (1 cm = ${SCALA / 100} m). Lui ha l'altimetro.</p>
           <div class="esc-qui"></div>
+          <p class="hint centro">${comeSiUsa("righello")}</p>
           <p class="centro"><button class="btn primario grande-btn" id="fatto">${n + 1 < N ? "✅ Fatto: prossimo tratto" : "✅ Ultimo tratto fatto"}</button></p>
         </div>`;
       const base = () => ({curve: false, evidenzia: [{punti: t.pts, largo: 26}], segni: segnoTesto(es, t.A, "🅰️", {size: 70, dy: -36}) + segnoTesto(es, t.B, "🅱️", {size: 70, dy: -36}) + segnoLinea(es, [t.A], {colore: "#1565c0", largo: 9, punto: true}) + segnoLinea(es, [t.B], {colore: "#1565c0", largo: 9, punto: true})});
       let curvi = null;
       const vista = vistaCarta(el.querySelector(".esc-qui"), es, {...base(), inquadra: t.pts, onTocco: p => curvi && curvi.aggiungi(p)});
-      curvi = curvimetro(vista, es, base, {da: t.A});
+      curvi = curvimetro(vista, es, base, {da: t.A, nome: "righello"});
       el.querySelector("#fatto").onclick = () => {
         n++;
         if (n < N) disegna();

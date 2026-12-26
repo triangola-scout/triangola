@@ -356,7 +356,8 @@ a.riga:hover {
   font-size: 0.88rem;
   color: var(--tenue);
 }
-.teoria-testo .ricorda {
+.teoria-testo .ricorda,
+.quiz .ricorda {
   background: #fff6ee;
   border-left: 4px solid var(--accento);
   padding: 8px 12px;

@@ -15,6 +15,11 @@
 
 export const NOVITA = [
   {
+    versione: '0.24.5',
+    data: '',
+    testo: "Il <b>curvimetro</b> funziona come il righello: i punti si trascinano. Nella teoria della sezione 23, com'è fatto e perché è comodo. In «Segui con il pollice» si stima a occhio, con la regola dei tempi a portata di mano.",
+  },
+  {
     versione: '0.24.4',
     data: '24 dicembre 2026',
     testo: "Il <b>nuovo logo</b> nella testata: la bussola e il nome, con la «i» fatta dall'ago.",
