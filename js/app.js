@@ -396,7 +396,7 @@ function paginaInfo() {
       <div class="row"><button class="btn pericolo" id="azBtn">Azzera i progressi</button></div>
       <div id="infoMsg"></div></section>
     <section class="scheda"><h3>Carte vere sul telefono</h3>
-      <p>Le carte della sezione 26 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
+      <p>Le carte della sezione 26 si scaricano solo quando servono. Qui puoi <b>salvarle sul telefono</b>, per usarle anche senza rete, oppure <b>toglierle</b> per fare spazio. Non è mai una scelta definitiva: una carta tolta si può sempre riscaricare, da qui o dal livello che la usa (serve solo la connessione).</p>
       <div id="carteSalvate"></div></section>
     <section class="scheda"><h3>Contatti</h3>
       <p>Per dubbi, errori o idee usa il modulo anonimo: <button class="btn" id="fbInfo">💬 Dicci la tua</button></p>

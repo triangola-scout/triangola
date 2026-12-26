@@ -22,9 +22,16 @@ const leggiScelte = () => {
 };
 const salvaScelta = (id, v) => {
   try {
-    localStorage.setItem(SCELTE, JSON.stringify({ ...leggiScelte(), [id]: v }));
+    const tutte = { ...leggiScelte(), [id]: v };
+    if (v === null) delete tutte[id];
+    localStorage.setItem(SCELTE, JSON.stringify(tutte));
   } catch (e) {}
 };
+
+// Nessuna scelta è per sempre: una carta si salva sul telefono o si toglie quando si vuole (pagina Info), e si
+// riscarica quando serve. Questo avviso compare dove si sceglie.
+const NON_PER_SEMPRE =
+  '<div class="msg">🔁 <b>Puoi cambiare idea quando vuoi.</b> In ℹ️ Info, alla voce «Carte vere sul telefono», puoi salvare una carta sul telefono anche dopo, o toglierla: una carta tolta si può sempre riscaricare (serve solo la connessione).</div>';
 
 export const carteCon = (prova) => CARTE.filter(prova);
 export const nessunaCarta = (cosa = 'questo livello') =>
@@ -42,11 +49,12 @@ async function tieniOffline(c) {
   await cache.add(new Request(c.file, { cache: 'reload' }));
   salvaScelta(c.id, 'offline');
 }
+// Tolta dal telefono, la carta torna «da scegliere»: la prossima volta il livello richiede come usarla.
 async function togliOffline(c) {
   try {
     await (await caches.open(CACHE)).delete(c.file);
   } catch (e) {}
-  salvaScelta(c.id, 'online');
+  salvaScelta(c.id, null);
 }
 const carica = (src) =>
   new Promise((ok, no) => {
@@ -80,24 +88,48 @@ export function preparaCarta(el, c) {
         <p>Questo livello usa una carta vera. Non è dentro il sito: si scarica adesso.</p>
         <p class="hint">Fonte: ${c.fonte || 'non indicata'}</p>
         <div class="row"><button class="btn primario" id="online">Usala online</button><button class="btn" id="offline">💾 Tienila sul telefono</button></div>
-        <p class="hint">«Tienila sul telefono»: resta salvata e funziona anche senza rete. «Usala online»: si scarica ogni volta che serve.</p></div>`;
+        <p class="hint">«Tienila sul telefono»: resta salvata e funziona anche senza rete. «Usala online»: si scarica ogni volta che serve.</p>
+        ${NON_PER_SEMPRE}</div>`;
     el.querySelector('#online').onclick = () => scarica(false);
     el.querySelector('#offline').onclick = () => scarica(true);
   });
 }
 
-// Una riga per gestire le carte salvate (pagina Info)
-export async function gestioneCarte(el) {
+// Una riga per gestire le carte (pagina Info): salvarla sul telefono, o toglierla. Si può rifare quante volte si vuole.
+export async function gestioneCarte(el, msg = '') {
   if (!CARTE.length) return (el.innerHTML = '<p class="hint">Nessuna carta vera ancora disponibile.</p>');
   const righe = await Promise.all(
-    CARTE.map(async (c) => `<div class="row"><span>🗺️ ${c.nome}</span>${(await tenutaOffline(c)) ? `<button class="btn piccolo" data-togli="${c.id}">🗑️ Togli dal telefono</button>` : `<span class="hint">solo online</span>`}</div>`),
+    CARTE.map(
+      async (c) =>
+        `<div class="row"><span>🗺️ ${c.nome}</span>${
+          (await tenutaOffline(c))
+            ? `<span class="hint">sul telefono</span><button class="btn piccolo" data-togli="${c.id}">🗑️ Togli dal telefono</button>`
+            : `<span class="hint">online</span><button class="btn piccolo" data-tieni="${c.id}">💾 Salva sul telefono</button>`
+        }</div>`,
+    ),
   );
-  el.innerHTML = righe.join('');
+  el.innerHTML = msg + righe.join('');
+  const trova = (id) => CARTE.find((c) => c.id === id);
   el.querySelectorAll('[data-togli]').forEach(
     (b) =>
       (b.onclick = async () => {
-        await togliOffline(CARTE.find((c) => c.id === b.dataset.togli));
-        gestioneCarte(el);
+        const c = trova(b.dataset.togli);
+        await togliOffline(c);
+        gestioneCarte(el, `<div class="msg bene">🗑️ «${c.nome}» tolta dal telefono. La puoi riscaricare quando vuoi, da qui o dal livello che la usa.</div>`);
+      }),
+  );
+  el.querySelectorAll('[data-tieni]').forEach(
+    (b) =>
+      (b.onclick = async () => {
+        const c = trova(b.dataset.tieni);
+        b.disabled = true;
+        b.textContent = '⏳ Scarico…';
+        try {
+          await tieniOffline(c);
+          gestioneCarte(el, `<div class="msg bene">💾 «${c.nome}» salvata sul telefono: funziona anche senza rete.</div>`);
+        } catch (e) {
+          gestioneCarte(el, `<div class="msg avviso">Non riesco a scaricare «${c.nome}». Controlla la connessione e riprova.</div>`);
+        }
       }),
   );
 }

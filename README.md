@@ -54,6 +54,7 @@ Versione **0.24.5**.
 
 - **Curvimetro come il righello**: nei livelli che misurano i sentieri i punti si trascinano per correggerli e si aggiungono in mezzo trascinando la linea, come con il righello a pezzi. Nella sezione 20 lo strumento si chiama ancora «righello»; dalla 23 prende il nome di **curvimetro**, e la teoria spiega com'è fatto e perché, nella realtà, è più comodo del righello.
 - Anche **«Misura il sentiero vero»** (sezione 26) ha i punti trascinabili; il limite del curvimetro (sentieri che tornano vicino a sé stessi) è spiegato.
+- **Carte vere**: si possono salvare sul telefono o togliere quando si vuole, da ℹ️ Info; una carta tolta si riscarica sempre, e un avviso lo dice dove si sceglie.
 - **Missione e prova finale della sezione 23**: nella tabella di marcia **salita e discesa separate**, come dice la teoria, e una scheda per tappa che sul telefono sta tutta nello schermo.
 - **«Segui con il pollice»**: si dice chiaramente che il punto si stima a occhio; quando si cammina «per minuti» la frase dice se si sale o si scende e c'è il riquadro con la regola dei tempi.
 
