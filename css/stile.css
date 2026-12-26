@@ -2547,6 +2547,18 @@ pre.codice {
   border-radius: 10px;
   background: #fffdf7;
 }
+.riga-marcia.cinque {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.riga-marcia.cinque .casella-marcia {
+  padding: 2px;
+  justify-content: flex-end;
+}
+/* nelle schede vale la larghezza della casella, non quella delle tabelle a righe */
+.tabella-marcia .casella-marcia input {
+  width: 100% !important;
+}
 .tratta-marcia {
   grid-column: 1 / -1;
   font-weight: 700;

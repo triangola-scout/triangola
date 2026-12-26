@@ -79,6 +79,7 @@ const FILE = [
   'js/gioco.js',
   'js/installa.js',
   'js/sviluppo.js',
+  'js/motore/apezzi.js',
   'js/motore/caso.js',
   'js/motore/direzioni.js',
   'js/motore/panorama.js',

@@ -1,13 +1,16 @@
 // Sezione 26 · Allenamento «Misura il sentiero vero» (da soli)
 // Come «Misura il sentiero» della sezione 23, ma su una carta vera: un sentiero vero, segnato in giallo, da A a B.
 // Si tocca il sentiero punto per punto (il curvimetro segna i centimetri della carta stampata) e si scrivono i
-// metri. Va bene il 10%. Funziona con le carte che hanno i «sentieri» (si disegnano nella pagina #/calibra/<id>,
+// metri. I punti si trascinano e se ne aggiungono in mezzo trascinando la linea, come nella sezione 23
+// (motore/apezzi.js); il primo punto (A) resta fermo. Va bene il 10%. Funziona con le carte che hanno i «sentieri» (si disegnano nella pagina #/calibra/<id>,
 // pulsante «🥾 Traccia un sentiero»); finché non ce n'è una, dice che la carta è in attesa.
 import { casuale } from '../motore/caso.js';
 import { eseguiQuiz } from '../motore/quiz.js';
 import { tastierino } from '../motore/tasti.js';
 import { vistaCarta, distanzaM, centimetri } from '../motore/cartareale.js';
 import { cartaPronta, num } from './26-comune.js';
+import { aPezzi } from '../motore/apezzi.js';
+import { comeSiUsa } from './23-misura.js';
 
 const adatta = (c) => c.scala && c.metriPerPixel && (c.sentieri || []).some((s) => s.punti.length >= 3);
 const cm1 = (v) => v.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -21,7 +24,7 @@ function domanda(r, c) {
   return {
     testo: `Quanto è lungo il <b>sentiero ${s.numero || ''}</b>${s.nome ? ` («${s.nome}»)` : ''} da A a B? Toccalo sulla carta <b>punto per punto</b>: il curvimetro segna i centimetri. Poi scrivi i <b>metri</b> (scala 1:${num(c.scala)}).`,
     disegna(corpo, rispondi) {
-      corpo.innerHTML = `<div class="carta-box"></div><p class="misura-letta centro">📏 Curvimetro: 0,0 cm</p>
+      corpo.innerHTML = `<div class="carta-box"></div><p class="misura-letta centro">📏 Curvimetro: 0,0 cm</p><p class="hint centro">${comeSiUsa()}</p>
         <p class="centro"><button class="btn piccolo" id="togli">↩️ Togli l'ultimo</button><button class="btn piccolo" id="via">🔁 Ricomincia</button></p><div class="tastiera-box"></div>`;
       let fatti = [A];
       const base = [{ linea: punti, colore: '#ffd34d' }, { ...A, testo: 'A' }, { ...B, testo: 'B' }];
@@ -30,7 +33,10 @@ function domanda(r, c) {
         v.disegna([...base, ...(fatti.length > 1 ? [{ linea: fatti }] : []), ...fatti.slice(1).map((q) => ({ ...q, testo: '·' }))]);
         lettura.innerHTML = `📏 Curvimetro: <b>${cm1(centimetri(c, lungo(c, fatti)))} cm</b>`;
       };
-      const v = vistaCarta(corpo.querySelector('.carta-box'), c, { segni: base, onTocco: (p) => { fatti.push(p); ridisegna(); } });
+      const v = vistaCarta(corpo.querySelector('.carta-box'), c, { segni: base, onTocco: (p) => { if (pz.presa >= 0) return; fatti.push(p); ridisegna(); } });
+      const dentro = (p) => ({ x: Math.min(c.larghezza, Math.max(0, p.x)), y: Math.min(c.altezza, Math.max(0, p.y)) });
+      const pz = aPezzi({ box: v.box, punto: v.punto, unitaPerPixel: v.unitaPerPixel, punti: () => fatti, fissi: () => 1, dentro, onMuovi: ridisegna, onFine: ridisegna });
+      v.lascia = pz.lascia;
       corpo.querySelector('#togli').onclick = () => { if (fatti.length > 1) fatti.pop(); ridisegna(); };
       corpo.querySelector('#via').onclick = () => { fatti = [A]; ridisegna(); };
       tastierino(corpo.querySelector('.tastiera-box'), {

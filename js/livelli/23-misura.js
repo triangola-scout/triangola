@@ -7,6 +7,7 @@
 import {casuale} from "../motore/caso.js";
 import {eseguiQuiz} from "../motore/quiz.js";
 import {tastierino} from "../motore/tasti.js";
+import {aPezzi} from "../motore/apezzi.js";
 import {creaEscursione, vistaCarta, tratta, lunghezza, distanza, segnoLinea, segnoTesto, SCALA} from "../motore/escursione.js";
 
 const cmDi = m => m / (SCALA / 100);
@@ -26,14 +27,14 @@ export function curvimetro(vista, es, base, {da = null, onCambia = () => {}, nom
   const etichetta = nome === "righello" ? "Righello" : "Curvimetro";
   const ARANCIO = "#ef6c00";
   const fissi = () => (da ? 1 : 0);         // i punti che non si spostano (🅰️)
-  let punti = da ? [da] : [], presa = -1;
+  let punti = da ? [da] : [];
   const Y = y => (es.lato - y).toFixed(1);
   // la linea e le prese, in un gruppo suo: mentre si trascina si ridisegna solo lui
   const dentroLinea = () => {
     if (!punti.length) return "";
     const k = vista.pxPerMetro(), r = 9 / k, R = 16 / k;
     return segnoLinea(es, punti, {colore: ARANCIO, largo: Math.max(10, 4 / k)}) +
-      punti.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${Y(p.y)}" r="${(i === presa ? R : r).toFixed(1)}" fill="${ARANCIO}" fill-opacity="${i === presa ? .6 : 1}" stroke="#fff" stroke-width="${(2.5 / k).toFixed(1)}" pointer-events="none"/>`).join("");
+      punti.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${Y(p.y)}" r="${(i === pz.presa ? R : r).toFixed(1)}" fill="${ARANCIO}" fill-opacity="${i === pz.presa ? .6 : 1}" stroke="#fff" stroke-width="${(2.5 / k).toFixed(1)}" pointer-events="none"/>`).join("");
   };
   const metri = () => (punti.length > 1 ? lunghezza(punti) : 0);
   const leggi = () => { vista.info.innerHTML = `<span>📏 ${etichetta}: <b>${num(cmDi(metri()))} cm</b></span>`; };
@@ -50,38 +51,16 @@ export function curvimetro(vista, es, base, {da = null, onCambia = () => {}, nom
   };
 
   // Un dito che cade su un punto (o sulla linea) è del curvimetro: la carta non si sposta e non è un tocco.
-  vista.lascia = e => {
-    if (!punti.length) return false;
-    const p = vista.metri(e), dito = 24 / vista.pxPerMetro();
-    let i = -1, best = dito;
-    punti.forEach((q, k) => { const d = distanza(q, p); if (k >= fissi() && d < best){ best = d; i = k; } });
-    if (i < 0) for (let k = 1; k < punti.length; k++){
-      const a = punti[k - 1], b = punti[k], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1;
-      const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2));
-      if (t > .1 && t < .9 && Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y) < dito * .7){ punti.splice(k, 0, p); i = k; break; }
-    }
-    if (i < 0) return false;
-    presa = i;
-    try { vista.box.setPointerCapture(e.pointerId); } catch (err) { /* niente */ }
-    soloLinea();
-    return true;
-  };
-  vista.box.addEventListener("pointermove", e => {
-    if (presa < 0) return;
-    const p = vista.metri(e);
-    punti[presa] = {x: Math.min(es.lato, Math.max(0, p.x)), y: Math.min(es.lato, Math.max(0, p.y))};
-    soloLinea();
-  });
-  const lascia = () => { if (presa < 0) return; presa = -1; disegna(); };
-  vista.box.addEventListener("pointerup", lascia);
-  vista.box.addEventListener("pointercancel", lascia);
+  const pz = aPezzi({box: vista.box, punto: vista.metri, unitaPerPixel: () => 1 / vista.pxPerMetro(), punti: () => punti, fissi,
+    dentro: p => ({x: Math.min(es.lato, Math.max(0, p.x)), y: Math.min(es.lato, Math.max(0, p.y))}), onMuovi: soloLinea, onFine: disegna});
+  vista.lascia = pz.lascia;
 
   vista.comandi.innerHTML = `<button type="button" class="btn piccolo" data-c="togli">↩️ Togli l'ultimo</button><button type="button" class="btn piccolo" data-c="via">🔁 Ricomincia</button>`;
   vista.comandi.querySelector('[data-c="togli"]').onclick = () => { if (punti.length > fissi()) punti.pop(); disegna(); };
   vista.comandi.querySelector('[data-c="via"]').onclick = () => { punti = da ? [da] : []; disegna(); };
   disegna();
   return {
-    aggiungi(p){ if (presa >= 0) return; punti.push(p); disegna(); },
+    aggiungi(p){ if (pz.presa >= 0) return; punti.push(p); disegna(); },
     ricomincia(nuovo){ da = nuovo; punti = da ? [da] : []; disegna(); },
     metri,
     ridisegna: disegna,
@@ -89,7 +68,7 @@ export function curvimetro(vista, es, base, {da = null, onCambia = () => {}, nom
 }
 
 // come si usa: una riga sotto la carta, uguale in tutti i livelli che usano il curvimetro (o il righello)
-export const comeSiUsa = (nome = "curvimetro") => `📏 Tocca il sentiero per mettere i punti del ${nome}. Un punto già messo si <b>trascina</b> per spostarlo; trascinando la linea a metà ne aggiungi uno in mezzo. Fuori dalla linea, trascini la carta; con due dita (o + −) la ingrandisci; ⛶ la mette a schermo intero.`;
+export const comeSiUsa = (nome = "curvimetro") => `📏 Tocca il sentiero per mettere i punti del ${nome}. Un punto già messo si <b>trascina</b> per spostarlo; trascinando la linea a metà ne aggiungi uno in mezzo. Fuori dalla linea, trascini la carta; con due dita (o + −) la ingrandisci; ⛶ la mette a schermo intero.<br>⚠️ Se il sentiero torna vicino a un pezzo già misurato, un tocco sulla linea aggiunge un punto lì in mezzo, non in fondo: tocca <b>un po' di lato</b> rispetto alla linea, oppure togli l'ultimo punto o ricomincia.`;
 
 function domanda(r){
   const es = creaEscursione(String(r()));

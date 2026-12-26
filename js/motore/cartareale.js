@@ -127,20 +127,35 @@ export function vistaCarta(el, c, { segni = [], onTocco = null } = {}) {
       )
       .join('');
   };
-  zoomPan(el.querySelector('.carta-scorri'), el.querySelector('.carta-dentro'), {
+  // il punto sotto il dito, in pixel dell'immagine della carta
+  const punto = (e) => {
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return { x: p.x, y: p.y };
+  };
+  // v.lascia(e): chi usa la carta (per esempio il curvimetro) può tenersi un dito che cade su una sua presa
+  const v = { lascia: null };
+  const scorri = el.querySelector('.carta-scorri');
+  zoomPan(scorri, el.querySelector('.carta-dentro'), {
     onCambia: (s) => { if (Math.abs(s - zoom) > 0.01) { zoom = s; disegna(ultima); } },
+    lasciaUnDito: (e) => (v.lascia ? v.lascia(e) : false),
     onTocco: onTocco
       ? (e) => {
-          const pt = svg.createSVGPoint();
-          pt.x = e.clientX;
-          pt.y = e.clientY;
-          const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-          if (p.x >= 0 && p.y >= 0 && p.x <= c.larghezza && p.y <= c.altezza) onTocco({ x: p.x, y: p.y });
+          const p = punto(e);
+          if (p.x >= 0 && p.y >= 0 && p.x <= c.larghezza && p.y <= c.altezza) onTocco(p);
         }
       : null,
   });
   disegna(segni);
-  return { disegna };
+  return Object.assign(v, {
+    disegna,
+    punto,
+    box: scorri,
+    // quanti pixel dell'immagine stanno in un pixel dello schermo, con lo zoom di adesso
+    unitaPerPixel: () => c.larghezza / Math.max(1, svg.getBoundingClientRect().width),
+  });
 }
 
 // ---------------------------------------------------------------- i conti
