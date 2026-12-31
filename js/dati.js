@@ -8,6 +8,9 @@
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
 //   bloccata      true per le sezioni speciali (21 Approfondimento, 22 Dal disegno alla carta reale)
+//   laboratorio   true per la sezione dei livelli in lavorazione (la 90, vedi CONTRIBUTING.md, «Lavorare a livelli
+//                 nuovi: il laboratorio»): si vede solo in modalità sviluppatore, mai ai ragazzi. Su develop è vuota:
+//                 si riempie nei rami di lavoro.
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   chiusa        testo che si vede finché la sezione speciale è bloccata
 //   lezioni       (solo 19) lezioni: {id, titolo, teoria, richiede, livelli}; i loro livelli vengono aggiunti
@@ -35,7 +38,7 @@ export const ETA = {
   clan: { nome: 'Reparto avanzato, noviziato e clan', breve: '15+ anni' },
 };
 
-export const SEZIONI = [
+export const TUTTE_LE_SEZIONI = [
   {
     n: 1,
     titolo: 'Nord, sud, est, ovest',
@@ -846,7 +849,33 @@ export const SEZIONI = [
       { id: '26.p', tipo: 'prova', titolo: "Un'uscita vera: dal parcheggio al traguardo", durata: 30, coppia: true },
     ],
   },
+  // Laboratorio: livelli nuovi in lavorazione, che si vedono solo in modalità sviluppatore (CONTRIBUTING.md,
+  // «Lavorare a livelli nuovi: il laboratorio»). SU develop RESTA VUOTO: ognuno lo riempie nel ramo del proprio
+  // lavoro, e prima di unire la pull request i livelli si spostano al loro posto nel percorso (cambia l'id, non il
+  // gioco).
+  {
+    n: 90,
+    titolo: 'Laboratorio',
+    breve: 'Livelli in lavorazione',
+    descrizione: 'Livelli nuovi in prova: si vedono solo in modalità sviluppatore.',
+    eta: 'reparto',
+    prima: [],
+    laboratorio: true,
+    teoria: null,
+    livelli: [],
+  },
 ];
+
+// Le sezioni «laboratorio» (in lavorazione) ci sono solo in modalità sviluppatore: per tutti gli altri è come se
+// non esistessero (niente elenco, niente ricerca, niente link diretto ai loro livelli).
+const SVILUPPO = (() => {
+  try {
+    return sessionStorage.getItem('triangola.sviluppo') === '1';
+  } catch (e) {
+    return false;
+  }
+})();
+export const SEZIONI = TUTTE_LE_SEZIONI.filter((s) => !s.laboratorio || SVILUPPO);
 
 export const TIPO = {
   allenamento: { nome: 'Allenamento', icona: '🎯' },
@@ -870,7 +899,7 @@ export function nomeOrdinale(id) {
 
 // Le sezioni a lezioni (Approfondimento): i livelli delle lezioni entrano nell'elenco dei livelli della sezione,
 // con i requisiti della loro lezione e il campo «lezione».
-for (const s of SEZIONI)
+for (const s of TUTTE_LE_SEZIONI)
   if (s.lezioni)
     s.livelli = [
       ...s.lezioni.flatMap((lz) =>

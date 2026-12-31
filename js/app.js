@@ -12,7 +12,7 @@ import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE }
 import * as PR from './progressi.js';
 import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
-import { paginaGioco } from './gioco.js';
+import { paginaGioco, esitoPerFeedback } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
 import { paginaTest, ultimoTest, testAzzerato } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
@@ -99,10 +99,16 @@ function gruppo(nome, breve, sezioni, aperto, extra = '') {
 function elencoSezioni(apri) {
   let h = '';
   for (const g of ['lupetti', 'reparto', 'clan']) {
-    const sz = SEZIONI.filter((x) => x.eta === g && !x.bloccata);
+    const sz = SEZIONI.filter((x) => x.eta === g && !x.bloccata && !x.laboratorio);
     h += gruppo(ETA[g].nome, ETA[g].breve, sz, apri && sz.some((x) => x.n === apri));
   }
-  const spec = SEZIONI.filter((x) => x.bloccata);
+  const lab = SEZIONI.filter((x) => x.laboratorio);
+  if (lab.length)
+    h += gruppo('🧪 Laboratorio', 'in lavorazione: si vede solo in modalità sviluppatore', lab, apri && lab.some((x) => x.n === apri)).replace(
+      'class="gruppo"',
+      'class="gruppo speciale"',
+    );
+  const spec = SEZIONI.filter((x) => x.bloccata && !x.laboratorio);
   h += gruppo('Sezioni speciali', 'si sbloccano giocando', spec, apri && spec.some((x) => x.n === apri)).replace('class="gruppo"', 'class="gruppo speciale"');
   h += `<details class="gruppo gioco-libero"><summary><span class="gruppo-nome">Gioco libero <span class="hint">il primo prototipo</span></span><span class="gruppo-conto">🎲</span></summary><div class="percorso">
       <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, fuori dal percorso.</span></span><span class="stato">↗</span></a>
@@ -396,7 +402,7 @@ function paginaInfo() {
       <div class="row"><button class="btn pericolo" id="azBtn">Azzera i progressi</button></div>
       <div id="infoMsg"></div></section>
     <section class="scheda"><h3>Carte vere sul telefono</h3>
-      <p>Le carte della sezione 26 si scaricano solo quando servono. Qui puoi togliere quelle che hai tenuto sul telefono.</p>
+      <p>Le carte della sezione 26 non sono dentro il sito. Per ognuna scegli tu, quando vuoi: <b>🌐 Online</b> (si scarica solo quando la usi, e il livello te lo chiede ogni volta) oppure <b>💾 Sul telefono</b> (resta salvata e funziona anche senza rete). Puoi passare dall'una all'altra in qualsiasi momento: una carta tolta dal telefono si può sempre riscaricare.</p>
       <div id="carteSalvate"></div></section>
     <section class="scheda"><h3>Contatti</h3>
       <p>Per dubbi, errori o idee usa il modulo anonimo: <button class="btn" id="fbInfo">💬 Dicci la tua</button></p>
@@ -451,7 +457,7 @@ function paginaInfo() {
     $('#azBtn').textContent = 'Azzera i progressi';
     pronto = false;
   };
-  $('#fbInfo').onclick = () => apriFeedback(dove);
+  $('#fbInfo').onclick = () => apriFeedback(dove, dove.startsWith('livello ') ? esitoPerFeedback(dove.slice(8)) : '');
 }
 
 /* ---------- prendere i punti di una carta vera (per chi aggiunge le carte: #/calibra/<id>) ---------- */
@@ -582,7 +588,7 @@ function vai() {
   if (contaSu) { contaSu = false; contaNumeri(); }
 }
 window.addEventListener('hashchange', vai);
-$('#fbBtn').onclick = () => apriFeedback(dove);
+$('#fbBtn').onclick = () => apriFeedback(dove, dove.startsWith('livello ') ? esitoPerFeedback(dove.slice(8)) : '');
 avviaStrumenti($('#strumentiBtn'));
 vai();
 
@@ -713,6 +719,46 @@ function avvisoSchermo(b) {
   posto();
   addEventListener('resize', posto);
 }
+// In fondo alla pagina, la frase sulla collaborazione con il Settore Competenze AGESCI: la divido in parole e la faccio
+// comparire parola per parola la prima volta che arriva sullo schermo (lo stile è in css/stile.css, «.collaborazione»).
+{
+  const p = document.querySelector('.collaborazione-testo');
+  if (p) {
+    let i = 0;
+    const dividi = (nodo) => {
+      for (const n of [...nodo.childNodes]) {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const pezzi = n.textContent.split(/(\s+)/);
+          const fr = document.createDocumentFragment();
+          for (const t of pezzi) {
+            if (!t) continue;
+            if (/^\s+$/.test(t)) fr.append(t);
+            else {
+              const sp = document.createElement('span');
+              sp.className = 'coll-parola';
+              sp.style.setProperty('--i', i++);
+              sp.textContent = t;
+              fr.append(sp);
+            }
+          }
+          n.replaceWith(fr);
+        } else dividi(n);
+      }
+    };
+    dividi(p);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((voci) => {
+        if (voci.some((v) => v.isIntersecting)) {
+          p.classList.add('vista');
+          io.disconnect();
+        }
+      }, { threshold: 0.6 });
+      // aspetto che la pagina sia disegnata: all'avvio «main» è ancora vuoto e la frase sembrerebbe già sullo schermo
+      setTimeout(() => io.observe(p), 700);
+    } else p.classList.add('vista');
+  }
+}
+
 // il numero della versione che gira davvero, piccolo nel piè di pagina
 {
   const piede = document.querySelector('.piede');

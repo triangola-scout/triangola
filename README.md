@@ -22,7 +22,7 @@ Il percorso è diviso in **24 sezioni a difficoltà crescente**, più due sezion
 
 ## Stato
 
-Versione **0.24.4**.
+Versione **0.24.5**.
 
 - **Sezione capi**: Una sezione dedicata interamente ai capi, a programmare e verificare i percorsi di apprendimento dei ragazzi.
 
@@ -49,6 +49,15 @@ Versione **0.24.4**.
 - Il primo **prototipo** del gioco (cartella `prototipo/`) è nella home come «Gioco libero».
 - La **missione speciale «Sopravvivi!»** (cartella `speciale/`, con i lupi) è in lavorazione: nella home c'è ma per ora è chiusa.
 - **Novità della versione**: la pastiglia «✨ Novità» nella pagina iniziale (con un pallino finché non la apri) apre la pagina con i livelli nuovi o rifatti (toccandoli si va alla sezione) e le altre novità.
+
+### Novità della 0.24.5
+
+- **In collaborazione con il Settore Competenze AGESCI**: in fondo a ogni pagina, la frase e il logo del Settore.
+- **Curvimetro come il righello**: nei livelli che misurano i sentieri i punti si trascinano per correggerli e si aggiungono in mezzo trascinando la linea, come con il righello a pezzi. Nella sezione 20 lo strumento si chiama ancora «righello»; dalla 23 prende il nome di **curvimetro**, e la teoria spiega com'è fatto e perché, nella realtà, è più comodo del righello.
+- Anche **«Misura il sentiero vero»** (sezione 26) ha i punti trascinabili; il limite del curvimetro (sentieri che tornano vicino a sé stessi) è spiegato.
+- **Carte vere**: due sole scelte, mai fisse: **online** o **sul telefono**. Il livello lo chiede ogni volta che la carta non è sul telefono, e in ℹ️ Info si passa dall'una all'altra quando si vuole; una carta tolta si riscarica sempre.
+- **Missione e prova finale della sezione 23**: nella tabella di marcia **salita e discesa separate**, come dice la teoria, e una scheda per tappa che sul telefono sta tutta nello schermo.
+- **«Segui con il pollice»**: si dice chiaramente che il punto si stima a occhio; quando si cammina «per minuti» la frase dice se si sale o si scende e c'è il riquadro con la regola dei tempi.
 
 ### Novità della 0.24.4
 

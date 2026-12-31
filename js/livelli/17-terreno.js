@@ -41,7 +41,7 @@ function domanda(r, i, base = false) {
       corpo.innerHTML = `${base ? notaFreccia(nb.X, 'bussola') : modo ? notaNord(modo, C, Dd) : ''}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
         <div class="lungo-sotto">${lenteConScritta()}
         <div class="orienta-comandi">
-          <div><b>Ghiera</b> ${[-10, -1, 1, 10].map((p) => `<button class="btn piccolo" data-g="${p}" aria-label="Ghiera ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
+          <div><b>Ghiera</b> ${[-10, -1, 1, 10].map((p) => `<button class="btn piccolo" data-g="${p}" aria-label="Ghiera ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟳ ${-p}°` : `${p}° ⟲`}</button>`).join('')}</div>
           <div><b>Bussola sul perno</b> ${[-45, -10, -1, 1, 10, 45].map((p) => `<button class="btn piccolo" data-b="${p}" aria-label="Bussola ${p > 0 ? 'più' : 'meno'} ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join('')}</div>
           <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
         </div></div>

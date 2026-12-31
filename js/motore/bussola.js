@@ -40,9 +40,10 @@ const R_GHIERA = 59, R_CAPSULA = 39;
 // vite (gradi, est positivo; null = bussola senza vite): la vite della declinazione gira la casa rispetto alle linee
 // meridiane, e dentro la capsula c'è la sua scala (ogni 5°, E da una parte e O dall'altra). Con la vite regolata
 // sulla declinazione, «rosso nella casa» mette le linee meridiane e la N della ghiera sul nord vero.
-export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true, vite = null} = {}){
+// pulsa: l'id di una parte che pulsa piano (la parte da indovinare, colorata di giallo nei livelli della sezione 2)
+export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true, vite = null, pulsa = null} = {}){
   const c = (id, normale) => colori[id] || normale;
-  const tocca = id => parti ? ` data-parte="${id}" class="parte"` : ` data-pz="${id}"`;
+  const tocca = id => parti ? ` data-parte="${id}" class="parte${id === pulsa ? " pulsa" : ""}"` : ` data-pz="${id}"${id === pulsa ? ' class="pulsa"' : ""}`;
   const spesso = id => colori[id] ? 3 : 0;
   let s = `<svg viewBox="-72 -114 144 222" class="bussola-svg" role="img" aria-label="Bussola da orientamento">`;
   // basetta
@@ -126,12 +127,14 @@ export const scarto = (a, b) => { const d = Math.abs(norm(a) - norm(b)) % 360; r
 export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, declinazione = 0, vite = null, onCambia = () => {}} = {}){
   let dir = 0, g = ghiera;
   const passi = gradi ? [-10, -1, 1, 10] : [-45, 45];
-  const nome = p => gradi ? (p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`) : (p < 0 ? "⟲ ghiera" : "ghiera ⟳");
+  // la ghiera è disegnata girata di −g: quando la lettura sale (p > 0) gira in senso antiorario (⟲), quando scende in
+  // senso orario (⟳), come una bussola vera. Le frecce dicono come gira la ghiera che si vede.
+  const nome = p => gradi ? (p < 0 ? `⟳ ${-p}°` : `${p}° ⟲`) : (p < 0 ? "⟳ ghiera" : "ghiera ⟲");
   el.innerHTML = `<div class="bussola-box">
       <div class="bussola-disegno"></div>
       ${gradi ? `<div class="lente-box" aria-hidden="true"></div>` : ""}
       ${ghieraMobile ? `<div class="bussola-giro">
-        ${passi.map(p => `<button class="btn" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a sinistra" : "a destra"}${gradi ? ` di ${Math.abs(p)} gradi` : ""}">${nome(p)}</button>`).join("")}
+        ${passi.map(p => `<button class="btn" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a destra" : "a sinistra"}${gradi ? ` di ${Math.abs(p)} gradi` : ""}">${nome(p)}</button>`).join("")}
       </div>` : ""}
     </div>`;
   const disegno = el.querySelector(".bussola-disegno"), lente = el.querySelector(".lente-box");

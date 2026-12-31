@@ -375,7 +375,10 @@ export function vistaCarta(el, es, {onTocco = null, inquadra = null, ...opz} = {
     const q = pt.matrixTransform(svg.getScreenCTM().inverse());
     return {x: q.x, y: es.lato - q.y};
   };
-  const zp = zoomPan(box, dentro, {onTocco: onTocco ? e => onTocco(metri(e)) : null});
+  // v.lascia(e): chi usa la carta (per esempio il curvimetro) può tenersi un dito che cade su una sua presa: allora
+  // quel dito non sposta la carta e non conta come tocco.
+  const v = {lascia: null};
+  const zp = zoomPan(box, dentro, {onTocco: onTocco ? e => onTocco(metri(e)) : null, lasciaUnDito: e => (v.lascia ? v.lascia(e) : false)});
   // all'inizio: ingrandita sui punti che contano (il contenuto è quadrato, largo quanto il riquadro)
   const vai = () => {
     if (!inquadra || !inquadra.length) return zp.adatta();
@@ -397,10 +400,12 @@ export function vistaCarta(el, es, {onTocco = null, inquadra = null, ...opz} = {
   const cambia = () => { sch.textContent = attivo() ? "✕" : "⛶"; sch.setAttribute("aria-label", attivo() ? "Esci dallo schermo intero" : "Carta a schermo intero"); setTimeout(() => zp.applica(), 50); };
   document.addEventListener("fullscreenchange", cambia);
   document.addEventListener("webkitfullscreenchange", cambia);
-  return {
+  return Object.assign(v, {
     zp, metri, box,
     info: box.querySelector(".esc-info"),
     comandi: box.querySelector(".esc-comandi"),
     disegna(nuove){ dentro.innerHTML = cartaSvg(es, nuove); },
-  };
+    // quanti pixel dello schermo fa un metro della carta, con lo zoom di adesso
+    pxPerMetro(){ const svg = dentro.querySelector("svg"); return svg ? svg.getBoundingClientRect().width / es.lato : 1; },
+  });
 }

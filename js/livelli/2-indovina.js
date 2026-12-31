@@ -24,10 +24,10 @@ export function avvia(el, api){
       const id = sequenza[n], p = parte(id);
       el.innerHTML = `<div class="missione">
           <div class="quiz-testa"><span>Parte ${n + 1} di ${N}</span><span>Codice ${api.codice}</span></div>
-          <p class="domanda">Descrivi al compagno la parte <b>colorata</b>, ma <b>senza dire il suo nome</b>! Lui la deve toccare sulla sua bussola.</p>
-          <div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {[id]: GIALLO}})}</div>
+          <p class="domanda">Descrivi al compagno la parte <b>colorata di giallo</b> (quella evidenziata), ma <b>senza dire il suo nome</b>! Lui la deve toccare sulla sua bussola.</p>
+          <div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {[id]: GIALLO}, pulsa: id})}</div>
           <div class="msg">🤫 Solo per te: è <b>${p.nome.toLowerCase()}</b> e ${p.serve}.</div>
-          <p class="hint">Puoi dire a cosa serve, di che colore è, dove si trova («in alto», «al centro», «sul bordo»…).</p>
+          <p class="hint">Puoi dire a cosa serve, di che colore è sulla bussola vera, dove si trova («in alto», «al centro», «sul bordo»…).</p>
           <p class="centro"><button class="btn primario grande-btn" id="fatto">✅ L'ha trovata: prossima</button></p>
         </div>`;
       el.querySelector("#fatto").onclick = () => {

@@ -94,7 +94,7 @@ function modoFoto(el, { decl, scala }) {
     <section class="bc-ghiera">
       <h4>Bussola <button class="btn piccolo" id="mostra">🙈 Nascondi</button> <button class="btn piccolo" id="qui">📍 Porta qui</button> <button class="btn piccolo" id="reset">↺ Rimetti a posto</button></h4>
       <div class="bc-ghiera-comandi"><div class="lente-box"></div>
-        <div class="bussola-giro"><button class="btn" data-g="-10">⟲ 10°</button><button class="btn" data-g="-1">⟲ 1°</button><button class="btn" data-g="1">1° ⟳</button><button class="btn" data-g="10">10° ⟳</button></div>
+        <div class="bussola-giro"><button class="btn" data-g="-10">⟳ 10°</button><button class="btn" data-g="-1">⟳ 1°</button><button class="btn" data-g="1">1° ⟲</button><button class="btn" data-g="10">10° ⟲</button></div>
         <div class="row centro"><button class="btn piccolo" data-s="-1">più piccola</button><button class="btn piccolo" data-s="1">più grande</button></div>
       </div>
     </section>

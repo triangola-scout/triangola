@@ -11,7 +11,8 @@
 const PIN_HASH = "5d7984a9205332c66a82d6ba82781d83037c8f901d5beaaf80ff356a7319966c";
 const CHIAVE = "triangola.sviluppo";
 
-import {SEZIONI} from "./dati.js";
+import {SEZIONI, TUTTE_LE_SEZIONI} from "./dati.js";
+const LABORATORIO = TUTTE_LE_SEZIONI.filter(s => s.laboratorio);
 import * as PR from "./progressi.js";
 import {CARTE} from "./carte.js";
 
@@ -30,6 +31,8 @@ export function pannelloSviluppo(el, ridisegna){
       if (!window.crypto || !crypto.subtle){ el.querySelector("#pinMsg").innerHTML = `<div class="msg avviso">Serve una connessione sicura (https).</div>`; return; }
       if (await hash("triangola-sviluppo:" + el.querySelector("#pin").value.trim()) === PIN_HASH){
         try { sessionStorage.setItem(CHIAVE, "1"); } catch(e){}
+        // le sezioni «laboratorio» si caricano all'avvio (js/dati.js): ricarico la pagina per farle comparire
+        if (LABORATORIO.length) return location.reload();
         pannelloSviluppo(el, ridisegna);
       } else el.querySelector("#pinMsg").innerHTML = `<div class="msg avviso">PIN sbagliato.</div>`;
     };
@@ -47,6 +50,8 @@ export function pannelloSviluppo(el, ridisegna){
         <button class="btn" data-az="esci">Esci</button>
       </div>
       <div id="svMsg"></div>
+      <h4>🧪 Laboratorio</h4>
+      <p class="hint">${LABORATORIO.length ? `Sezioni in lavorazione, visibili solo in questa modalità: ${LABORATORIO.map(s => `<a href="#/sezione/${s.n}">${s.n} · ${s.titolo}</a>`).join(", ")}. Le trovi anche nella pagina iniziale, nel gruppo «🧪 Laboratorio».` : "Nessuna sezione in lavorazione (campo <code>laboratorio: true</code> in js/dati.js)."}</p>
       <h4>🗺️ Carte: punti e disegni</h4>
       <p class="hint">Le pagine per preparare le carte di js/carte.js: 📍 Punti (metriPerPixel e punti) e ✏️ Disegno (la soluzione di «Dalla carta al disegno»).</p>
       ${CARTE.length ? CARTE.map(c => `<div class="row"><span>${c.nome}</span>
@@ -63,7 +68,7 @@ export function pannelloSviluppo(el, ridisegna){
       for (const s of SEZIONI) for (const l of s.livelli) PR.segnaLivello(l.id, true, 3);
       msg("Tutti i livelli sono segnati come fatti, con 3 stelline.");
     } else if (az === "azzera"){ PR.azzera(); msg("Progressi azzerati."); }
-    else if (az === "esci"){ try { sessionStorage.removeItem(CHIAVE); } catch(e){} el.innerHTML = ""; return; }
+    else if (az === "esci"){ try { sessionStorage.removeItem(CHIAVE); } catch(e){} if (LABORATORIO.length) return location.reload(); el.innerHTML = ""; return; }
     if (ridisegna) ridisegna();
   });
 }

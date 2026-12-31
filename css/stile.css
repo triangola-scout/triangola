@@ -356,7 +356,8 @@ a.riga:hover {
   font-size: 0.88rem;
   color: var(--tenue);
 }
-.teoria-testo .ricorda {
+.teoria-testo .ricorda,
+.quiz .ricorda {
   background: #fff6ee;
   border-left: 4px solid var(--accento);
   padding: 8px 12px;
@@ -1610,6 +1611,19 @@ button.link {
   display: flex;
   gap: 4px;
 }
+/* Info, carte vere: il nome e le due scelte (online / sul telefono) */
+.carta-modo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.carta-modo .row {
+  margin: 0;
+}
 .carta-fonte {
   margin: 4px 0 0;
   font-size: 0.8em;
@@ -2545,6 +2559,18 @@ pre.codice {
   border: 1px solid #d8cfb8;
   border-radius: 10px;
   background: #fffdf7;
+}
+.riga-marcia.cinque {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.riga-marcia.cinque .casella-marcia {
+  padding: 2px;
+  justify-content: flex-end;
+}
+/* nelle schede vale la larghezza della casella, non quella delle tabelle a righe */
+.tabella-marcia .casella-marcia input {
+  width: 100% !important;
 }
 .tratta-marcia {
   grid-column: 1 / -1;
@@ -3639,4 +3665,72 @@ details.tutte > summary {
   top: 68%;
   width: 34px;
   height: 76px;
+}
+
+/* Sezione 2: la parte della bussola da indovinare (colorata di giallo) ha sempre un contorno scuro, che si vede anche
+   senza distinguere i colori (daltonismo), e pulsa piano, perché il movimento si vede a tutti. Chi ha chiesto meno
+   movimento (prefers-reduced-motion) tiene il contorno senza pulsazione. Solo luce e trasparenza, niente transform:
+   alcune parti (l'ago) sono già girate con l'attributo transform dell'SVG. */
+.bussola-svg .pulsa {
+  filter: drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 0.8px #26241f);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bussola-svg .pulsa {
+    animation: pulsa-parte 1.4s ease-in-out infinite;
+  }
+}
+@keyframes pulsa-parte {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 0.8px #26241f);
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 4px rgba(255, 179, 0, 0.95));
+  }
+}
+
+/* In fondo a ogni pagina: la collaborazione con il Settore Competenze AGESCI. La frase compare parola per parola la
+   prima volta che arriva sullo schermo (js/app.js le dà la classe «vista»); chi ha chiesto meno movimento la vede
+   subito, ferma. Il logo resta fermo. */
+.collaborazione {
+  max-width: 34rem;
+  margin: 28px auto 4px;
+  padding: 0 16px;
+  text-align: center;
+}
+.collaborazione-testo {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #5c5246;
+}
+.collaborazione-testo b {
+  color: #452d82;
+}
+.logo-comp {
+  display: block;
+  margin: 0 auto;
+  width: 70px;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collaborazione-testo .coll-parola {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  .collaborazione-testo.vista .coll-parola {
+    animation: collaborazione-parola 0.5s ease-out forwards;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+}
+@keyframes collaborazione-parola {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
