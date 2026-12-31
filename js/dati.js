@@ -8,9 +8,9 @@
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
 //   bloccata      true per le sezioni speciali (21 Approfondimento, 22 Dal disegno alla carta reale)
-//   laboratorio   true per una sezione in lavorazione (vedi CONTRIBUTING.md, «Lavorare a livelli nuovi: il
-//                 laboratorio»): si vede solo in modalità sviluppatore, mai ai ragazzi. Quando è pronta si toglie
-//                 il campo e la si mette al suo posto nel percorso.
+//   laboratorio   true per la sezione dei livelli in lavorazione (la 90, vedi CONTRIBUTING.md, «Lavorare a livelli
+//                 nuovi: il laboratorio»): si vede solo in modalità sviluppatore, mai ai ragazzi. Su develop è vuota:
+//                 si riempie nei rami di lavoro.
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   chiusa        testo che si vede finché la sezione speciale è bloccata
 //   lezioni       (solo 19) lezioni: {id, titolo, teoria, richiede, livelli}; i loro livelli vengono aggiunti
@@ -850,8 +850,9 @@ export const TUTTE_LE_SEZIONI = [
     ],
   },
   // Laboratorio: livelli nuovi in lavorazione, che si vedono solo in modalità sviluppatore (CONTRIBUTING.md,
-  // «Lavorare a livelli nuovi: il laboratorio»). I livelli si aggiungono in «livelli»; quando uno è pronto va al
-  // suo posto nel percorso (cambia l'id, non il gioco).
+  // «Lavorare a livelli nuovi: il laboratorio»). SU develop RESTA VUOTO: ognuno lo riempie nel ramo del proprio
+  // lavoro, e prima di unire la pull request i livelli si spostano al loro posto nel percorso (cambia l'id, non il
+  // gioco).
   {
     n: 90,
     titolo: 'Laboratorio',

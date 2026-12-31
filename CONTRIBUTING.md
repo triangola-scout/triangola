@@ -60,7 +60,7 @@ Se hai sbagliato base, niente paura: la sistemiamo noi.
 - [ ] Il sito funziona con Live Server e la console del browser (F12) non mostra errori.
 - [ ] Ogni **file nuovo** (teoria, livello, immagine, suono) è nell'elenco `FILE` di **`sw.js`**, altrimenti offline non funziona.
 - [ ] Una **teoria nuova** è collegata in **`js/dati.js`** (campo `teoria` della sezione).
-- [ ] Un **livello nuovo** è in `js/livelli/` ed è elencato nella sezione giusta di `js/dati.js` (se è in lavorazione: nella tua sezione laboratorio, vedi sotto).
+- [ ] Un **livello nuovo** è in `js/livelli/` ed è elencato nella sezione giusta di `js/dati.js` (se è in lavorazione: nella sezione 90 «Laboratorio» del tuo ramo, vedi sotto).
 - [ ] Se nel livello si **allineano le linee meridiane della bussola alle righe della carta** (meridiani, reticolo o griglia), c'è la **luce «dritta»** di `js/motore/bussola.js`: linee verdi e «✓ dritta» solo con l'allineamento esatto (nessuna tolleranza), niente aggancio, e la casella per spegnerla. Vedi la sezione qui sotto.
 - [ ] Non hai cambiato `versione.js` e `CHANGELOG.md`: li aggiorniamo noi quando esce la versione.
 
@@ -93,67 +93,67 @@ Esempi: `js/livelli/8-orienta.js` (senza lente), `17-perno.js`, `17-lungo.js`, `
 
 ## Lavorare a livelli nuovi: il laboratorio
 
-Per lavorare a livelli nuovi senza che i ragazzi li vedano a metà, c'è la **sezione laboratorio**: una sezione di
-`js/dati.js` con il campo `laboratorio: true`. Si vede **solo in modalità sviluppatore**; per tutti gli altri non
-esiste (niente elenco, niente ricerca, niente link diretto ai suoi livelli). Così il lavoro può entrare in `develop`
-un pezzo alla volta, con pull request piccole, e uscire anche in una versione pubblicata senza disturbare nessuno.
+Per lavorare a livelli nuovi c'è la **sezione 90 «Laboratorio»** in `js/dati.js`. Ha il campo `laboratorio: true`,
+quindi si vede **solo in modalità sviluppatore**: per tutti gli altri non esiste (niente elenco, niente ricerca, niente
+link diretto ai suoi livelli).
 
-### Chi cura il progetto prepara la sezione
+**Su `develop` il laboratorio è sempre vuoto.** Ognuno lo riempie **nel ramo del proprio lavoro**: un ramo per ogni
+livello o gruppo di livelli, nel proprio fork. Così ogni ramo ha il suo laboratorio, nessuno vede quello degli altri e
+non c'è niente da scegliere: si usa sempre la sezione 90.
 
-La aggiunge in fondo a `SEZIONI` in `js/dati.js`, con un numero alto che non si confonda con il percorso
-(per esempio `90`) e il nome di chi ci lavora nel titolo:
+### Come si lavora
 
-```js
-{
-  n: 90,
-  titolo: 'Laboratorio di Marco',
-  breve: 'Livelli in lavorazione',
-  descrizione: 'Livelli nuovi in prova: si vedono solo in modalità sviluppatore.',
-  eta: 'reparto',
-  prima: [],
-  laboratorio: true,
-  teoria: null,
-  livelli: [],
-},
-```
+1. **Un ramo per ogni lavoro**, partendo da `develop` e con un nome che dica cosa fai (vedi «Fork e ramo» qui sopra):
 
-`prima` deve esserci, anche vuoto. Una sezione laboratorio per ogni persona (o per ogni idea) evita di pestarsi i piedi.
-
-### Chi ci lavora aggiunge i livelli
-
-1. **Il file del livello** va in `js/livelli/`, con un nome che dica cosa fa: per esempio `js/livelli/sole-ombra.js`.
-   Il nome del file è il **`gioco`** del livello e **non cambierà mai più** (le attività dei capi lo usano per
-   ritrovare il livello, vedi sotto): sceglilo bene fin dall'inizio, senza «prova», «lab» o numeri di sezione.
-2. **Il livello nella sezione**: in `js/dati.js`, nell'elenco `livelli` della tua sezione laboratorio:
-
-   ```js
-   { id: '90.a1', tipo: 'allenamento', titolo: "L'ombra a mezzogiorno", durata: 10, gioco: 'sole-ombra' },
+   ```
+   git switch develop
+   git pull
+   git switch -c livello-ombra-mezzogiorno
    ```
 
-   `id` è numero della sezione, punto, `a` (allenamento), `m` (missione) o `p` (prova) e un numero. `coppia: true`
-   per un livello che si gioca in due. L'`id` cambierà quando il livello andrà al suo posto nel percorso: il `gioco` no.
-3. **Il file nuovo in `sw.js`**, nell'elenco `FILE` (altrimenti offline non funziona).
-4. **Come è fatto un livello**: il modulo esporta `avvia(el, api)`. `el` è il contenitore in cui disegnare; con
+2. **Il file del livello** va in `js/livelli/`, con un nome che dica cosa fa: per esempio `js/livelli/sole-ombra.js`.
+   Il nome del file è il **`gioco`** del livello e **non cambierà mai più** (le attività dei capi lo usano per
+   ritrovare il livello, vedi sotto): sceglilo bene fin dall'inizio, senza «prova», «lab» o numeri di sezione.
+3. **Il livello nel laboratorio**: in `js/dati.js`, nell'elenco `livelli` della sezione 90 (che sul tuo ramo è tutto
+   tuo), numerando da 1:
+
+   ```js
+   livelli: [
+     { id: '90.a1', tipo: 'allenamento', titolo: "L'ombra a mezzogiorno", durata: 10, gioco: 'sole-ombra' },
+   ],
+   ```
+
+   `id` è `90.`, poi `a` (allenamento), `m` (missione) o `p` (prova) e un numero. `coppia: true` per un livello che si
+   gioca in due. L'`id` cambierà quando il livello andrà al suo posto nel percorso: il `gioco` no.
+4. **Il file nuovo in `sw.js`**, nell'elenco `FILE` (altrimenti offline non funziona).
+5. **Come è fatto un livello**: il modulo esporta `avvia(el, api)`. `el` è il contenitore in cui disegnare; con
    `api.fine({stelle, superato, messaggio})` il livello finisce e registra il risultato (vedi il commento in cima a
    `js/gioco.js`, anche per i livelli in coppia). Per un livello a domande c'è `eseguiQuiz` di `js/motore/quiz.js`.
    Esempi da copiare: `js/livelli/1-gradi.js` (semplice, disegna da sé), `js/livelli/23-pollice.js` (a domande, su una
    carta), `js/livelli/12-missione.js` (missione in coppia). Riusa quello che c'è in `js/motore/` (bussola, carte,
    tastierino, zoom…) prima di scriverne uno nuovo.
-5. **Provarlo**: con il server locale, apri la console del browser (F12) e scrivi
+6. **Provarlo**: con il server locale, apri la console del browser (F12) e scrivi
 
    ```js
    sessionStorage.setItem('triangola.sviluppo', '1'); location.reload();
    ```
 
-   Nella pagina iniziale compare il gruppo **🧪 Laboratorio**. Vale finché non chiudi la scheda. (Sul sito
-   pubblicato la modalità sviluppatore si apre da Info con un PIN, che ha chi cura il progetto.)
-6. **La pull request** verso `develop`, come sempre, anche con un livello solo o a metà: dentro il laboratorio non
-   disturba. Meglio tante pull request piccole che una enorme.
+   Nella pagina iniziale compare il gruppo **🧪 Laboratorio** con i tuoi livelli. Vale finché non chiudi la scheda.
+   (Sul sito pubblicato la modalità sviluppatore si apre da Info con un PIN, che ha chi cura il progetto.)
+7. **La pull request** verso `develop`, come sempre, con **«Allow edits by maintainers»** spuntato: serve per il passo
+   qui sotto. Puoi aprirla anche presto, come bozza (*draft*), per farti dare un parere mentre lavori.
 
-### Quando un livello è pronto
+### Quando la pull request è pronta (per chi cura il progetto)
 
-Chi cura il progetto lo sposta nella sezione giusta del percorso: cambia l'`id` (per esempio da `90.a1` a `3.a3`),
-**non** il `gioco`, e aggiunge la teoria se serve. Quando nel laboratorio non resta niente, la sezione si toglie.
+Prima di unirla, **nel ramo della pull request** (o in locale, con `gh pr checkout <numero>`):
+
+1. sposta ogni livello dalla sezione 90 alla sezione giusta del percorso, nel punto giusto dell'elenco;
+2. cambia l'`id` (per esempio da `90.a1` a `3.a3`, il primo numero libero di quel tipo), **non** il `gioco`;
+3. controlla i requisiti (`richiede`) e, se serve, aggiungi la teoria;
+4. lascia la sezione 90 con `livelli: []`.
+
+Così su `develop` arriva il livello già al suo posto, e il laboratorio resta vuoto. Due pull request aperte insieme non
+si scontrano: alla fine nessuna delle due cambia la sezione 90.
 
 ## Spostare o rinumerare livelli e sezioni
 
