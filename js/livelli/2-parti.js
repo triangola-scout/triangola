@@ -39,7 +39,7 @@ function tocca(id){
 function nome(r, id){
   const giusta = parte(id);
   return {
-    testo: `Come si chiama la parte <b>colorata di giallo</b>?`,
+    testo: `Come si chiama la parte <b>colorata di giallo</b> (quella evidenziata)?`,
     disegna(corpo, rispondi){
       const ops = opzioni(r, giusta);
       corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {[id]: GIALLO}, pulsa: id})}</div>

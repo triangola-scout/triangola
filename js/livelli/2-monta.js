@@ -25,7 +25,7 @@ export function avvia(el, api){
       const id = sequenza[n], montati = Object.fromEntries(sequenza.slice(0, n).map(x => [x, VERDE]));
       el.innerHTML = `<div class="missione">
           <div class="quiz-testa"><span>Pezzo ${n + 1} di ${N}</span><span>Codice ${api.codice}</span></div>
-          <p class="domanda">Hai tu i pezzi! <b>Descrivi</b> al navigatore il pezzo <b>colorato di giallo</b>: com'è fatto, di che colore è, dove sta. Lui ha le istruzioni e ti dice come si chiama.</p>
+          <p class="domanda">Hai tu i pezzi! <b>Descrivi</b> al navigatore il pezzo <b>colorato di giallo</b> (quello evidenziato): com'è fatto, di che colore è sulla bussola vera, dove sta. Lui ha le istruzioni e ti dice come si chiama.</p>
           <div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {...montati, [id]: GIALLO}, pulsa: id})}</div>
           <p class="hint">In verde i pezzi già montati.</p>
           <p class="centro"><button class="btn primario grande-btn" id="fatto">✅ Montato: prossimo pezzo</button></p>
