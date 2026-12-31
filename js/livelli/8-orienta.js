@@ -76,7 +76,7 @@ const domanda = (r, i) => {
     disegna(corpo, rispondi){
       corpo.innerHTML = `<div class="orienta-box"></div><p class="scritta-dritta" aria-live="polite"></p>
         <div class="orienta-comandi">
-          <div><span>1 · Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a sinistra" : "a destra"} di ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
+          <div><span>1 · Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a destra" : "a sinistra"} di ${Math.abs(p)} gradi">${p < 0 ? `⟳ ${-p}°` : `${p}° ⟲`}</button>`).join("")}</div>
           <div><span>2 · Carta</span>${[-45, -10, -1, 1, 10, 45].map(p => `<button class="btn piccolo" data-carta="${p}" aria-label="Gira la carta ${p < 0 ? "a sinistra" : "a destra"} di ${Math.abs(p)} gradi">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
         </div>
         <p class="centro"><button class="btn primario" id="orientata">✓ La carta è orientata</button></p>

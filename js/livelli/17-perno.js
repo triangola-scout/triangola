@@ -99,7 +99,7 @@ export function giocaCarta(corpo, st, { D = 0, mag = st.meta.az, rispondi, ghier
     corpo.innerHTML = `${nota}<div class="orienta-box perno-box"></div>${legendaNord({ vero: false, magnetico: !base, righe: base ? 'base' : 'rete' })}
       <div class="lungo-sotto">${lenteConScritta()}
       <div class="orienta-comandi">
-        <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟳</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟳</button></div>
+        <div><b>Ghiera</b> <button class="btn piccolo" data-g="-10" aria-label="Ghiera meno 10 gradi">⟳ 10°</button><button class="btn piccolo" data-g="-1" aria-label="Ghiera meno 1 grado">⟳ 1°</button><button class="btn piccolo" data-g="1" aria-label="Ghiera più 1 grado">1° ⟲</button><button class="btn piccolo" data-g="10" aria-label="Ghiera più 10 gradi">10° ⟲</button></div>
         <div><b>Bussola sul perno</b> <button class="btn piccolo" data-b="-45" aria-label="Bussola meno 45 gradi">⟲ 45°</button><button class="btn piccolo" data-b="-10" aria-label="Bussola meno 10 gradi">⟲ 10°</button><button class="btn piccolo" data-b="-1" aria-label="Bussola meno 1 grado">⟲ 1°</button><button class="btn piccolo" data-b="1" aria-label="Bussola più 1 grado">1° ⟳</button><button class="btn piccolo" data-b="10" aria-label="Bussola più 10 gradi">10° ⟳</button><button class="btn piccolo" data-b="45" aria-label="Bussola più 45 gradi">45° ⟳</button></div>
         <div><button class="btn piccolo primario" id="appoggia">📌 Appoggia la bussola</button></div>
       </div></div>

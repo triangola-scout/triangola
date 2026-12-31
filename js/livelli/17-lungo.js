@@ -138,7 +138,7 @@ function domanda(r, modo, i, base = false){
       corpo.innerHTML = `${base ? notaMagnetica(b.X) : notaNord(modo, b.X, b.D)}<div class="orienta-box"></div>${base ? LEGENDA_BASE : legendaNord({vero: true, magnetico: !!modo})}
         <div class="lungo-sotto">${lenteConScritta()}
         <div class="orienta-comandi">
-          <div><span>Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
+          <div><span>Ghiera</span>${[-10, -1, 1, 10].map(p => `<button class="btn piccolo" data-ghiera="${p}">${p < 0 ? `⟳ ${-p}°` : `${p}° ⟲`}</button>`).join("")}</div>
           <div><span>Carta</span>${[-45, -10, -1, 1, 10, 45].map(p => `<button class="btn piccolo" data-carta="${p}">${p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`}</button>`).join("")}</div>
           <div><button class="btn piccolo" id="togli" hidden>↩︎ Togli la bussola</button></div>
         </div>

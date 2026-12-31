@@ -849,6 +849,20 @@ export const TUTTE_LE_SEZIONI = [
       { id: '26.p', tipo: 'prova', titolo: "Un'uscita vera: dal parcheggio al traguardo", durata: 30, coppia: true },
     ],
   },
+  // Laboratorio: livelli nuovi in lavorazione, che si vedono solo in modalità sviluppatore (CONTRIBUTING.md,
+  // «Lavorare a livelli nuovi: il laboratorio»). I livelli si aggiungono in «livelli»; quando uno è pronto va al
+  // suo posto nel percorso (cambia l'id, non il gioco).
+  {
+    n: 90,
+    titolo: 'Laboratorio',
+    breve: 'Livelli in lavorazione',
+    descrizione: 'Livelli nuovi in prova: si vedono solo in modalità sviluppatore.',
+    eta: 'reparto',
+    prima: [],
+    laboratorio: true,
+    teoria: null,
+    livelli: [],
+  },
 ];
 
 // Le sezioni «laboratorio» (in lavorazione) ci sono solo in modalità sviluppatore: per tutti gli altri è come se

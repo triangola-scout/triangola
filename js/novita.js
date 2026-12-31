@@ -17,7 +17,7 @@ export const NOVITA = [
   {
     versione: '0.24.5',
     data: '',
-    testo: "Il <b>curvimetro</b> funziona come il righello: i punti si trascinano. Nella teoria della sezione 23, com'è fatto e perché è comodo. In «Segui con il pollice» si stima a occhio, con la regola dei tempi a portata di mano. Nella tabella di marcia della missione e della prova della sezione 23, <b>salita e discesa</b> si scrivono separate. Le <b>carte vere</b>: online o sul telefono, e puoi cambiare quando vuoi, dal livello o da Info.",
+    testo: "Il <b>curvimetro</b> funziona come il righello: i punti si trascinano. Nella teoria della sezione 23, com'è fatto e perché è comodo. In «Segui con il pollice» si stima a occhio, con la regola dei tempi a portata di mano. Nella tabella di marcia della missione e della prova della sezione 23, <b>salita e discesa</b> si scrivono separate. Le <b>carte vere</b>: online o sul telefono, e puoi cambiare quando vuoi, dal livello o da Info. Le frecce dei pulsanti della <b>ghiera</b> ora girano come la ghiera che vedi.",
   },
   {
     versione: '0.24.4',

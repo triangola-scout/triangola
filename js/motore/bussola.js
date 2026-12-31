@@ -126,12 +126,14 @@ export const scarto = (a, b) => { const d = Math.abs(norm(a) - norm(b)) % 360; r
 export function creaBussola(el, {ghiera = 0, ghieraMobile = true, gradi = false, declinazione = 0, vite = null, onCambia = () => {}} = {}){
   let dir = 0, g = ghiera;
   const passi = gradi ? [-10, -1, 1, 10] : [-45, 45];
-  const nome = p => gradi ? (p < 0 ? `⟲ ${-p}°` : `${p}° ⟳`) : (p < 0 ? "⟲ ghiera" : "ghiera ⟳");
+  // la ghiera è disegnata girata di −g: quando la lettura sale (p > 0) gira in senso antiorario (⟲), quando scende in
+  // senso orario (⟳), come una bussola vera. Le frecce dicono come gira la ghiera che si vede.
+  const nome = p => gradi ? (p < 0 ? `⟳ ${-p}°` : `${p}° ⟲`) : (p < 0 ? "⟳ ghiera" : "ghiera ⟲");
   el.innerHTML = `<div class="bussola-box">
       <div class="bussola-disegno"></div>
       ${gradi ? `<div class="lente-box" aria-hidden="true"></div>` : ""}
       ${ghieraMobile ? `<div class="bussola-giro">
-        ${passi.map(p => `<button class="btn" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a sinistra" : "a destra"}${gradi ? ` di ${Math.abs(p)} gradi` : ""}">${nome(p)}</button>`).join("")}
+        ${passi.map(p => `<button class="btn" data-ghiera="${p}" aria-label="Gira la ghiera ${p < 0 ? "a destra" : "a sinistra"}${gradi ? ` di ${Math.abs(p)} gradi` : ""}">${nome(p)}</button>`).join("")}
       </div>` : ""}
     </div>`;
   const disegno = el.querySelector(".bussola-disegno"), lente = el.querySelector(".lente-box");
