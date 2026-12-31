@@ -3,7 +3,7 @@
 Qui c'è cosa cambia in ogni versione, dalla più recente.
 Formato delle versioni: **MAGGIORE.MINORE.CORREZIONE** (vedi il README).
 
-## 0.24.5 — in preparazione
+## 0.24.5 — 31 dicembre 2026
 
 - **Curvimetro uguale al righello a pezzi** (`js/livelli/23-misura.js`, `js/motore/escursione.js`): `curvimetro()` ora fa quello che fa il righello della sezione 21: toccare la carta aggiunge un punto in fondo, trascinare un punto lo sposta, trascinare la linea a metà di un pezzo aggiunge un punto in mezzo; il primo punto (🅰️) resta fermo. Un dito che cade su un punto o sulla linea è del curvimetro (non sposta la carta e non conta come tocco): `vistaCarta` passa a `zoomPan` un `lasciaUnDito` che chiede a `vista.lascia(e)`. Fuori dalla linea si trascina la carta come prima. Mentre si trascina si ridisegna solo la linea (`<g class="curvi">`). Nuova `vista.pxPerMetro()`, per prese e dito della stessa misura a ogni zoom. Sotto la carta, in tutti i livelli che lo usano, una riga uguale su come si usa (`comeSiUsa()`).
 - **Il trascinamento, in un posto solo** (`js/motore/apezzi.js`, nuovo, in `sw.js`): `aPezzi()` decide cosa fa un dito sulle carte con lo zoom (prende un punto, lo inserisce sulla linea, oppure lascia il dito alla carta). La usano il curvimetro della sezione 23 e quello di **«Misura il sentiero vero» (sezione 26)**, che ora ha anche lui i punti trascinabili (`js/motore/cartareale.js`: `vistaCarta` passa `lasciaUnDito` e dà `punto(e)`, `box`, `unitaPerPixel()`; il punto A resta fermo).
