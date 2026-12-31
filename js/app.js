@@ -719,6 +719,46 @@ function avvisoSchermo(b) {
   posto();
   addEventListener('resize', posto);
 }
+// In fondo alla pagina, la frase sulla collaborazione con il Settore Competenze AGESCI: la divido in parole e la faccio
+// comparire parola per parola la prima volta che arriva sullo schermo (lo stile è in css/stile.css, «.collaborazione»).
+{
+  const p = document.querySelector('.collaborazione-testo');
+  if (p) {
+    let i = 0;
+    const dividi = (nodo) => {
+      for (const n of [...nodo.childNodes]) {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const pezzi = n.textContent.split(/(\s+)/);
+          const fr = document.createDocumentFragment();
+          for (const t of pezzi) {
+            if (!t) continue;
+            if (/^\s+$/.test(t)) fr.append(t);
+            else {
+              const sp = document.createElement('span');
+              sp.className = 'coll-parola';
+              sp.style.setProperty('--i', i++);
+              sp.textContent = t;
+              fr.append(sp);
+            }
+          }
+          n.replaceWith(fr);
+        } else dividi(n);
+      }
+    };
+    dividi(p);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((voci) => {
+        if (voci.some((v) => v.isIntersecting)) {
+          p.classList.add('vista');
+          io.disconnect();
+        }
+      }, { threshold: 0.6 });
+      // aspetto che la pagina sia disegnata: all'avvio «main» è ancora vuoto e la frase sembrerebbe già sullo schermo
+      setTimeout(() => io.observe(p), 700);
+    } else p.classList.add('vista');
+  }
+}
+
 // il numero della versione che gira davvero, piccolo nel piè di pagina
 {
   const piede = document.querySelector('.piede');

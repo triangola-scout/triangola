@@ -52,6 +52,7 @@ Versione **0.24.5**.
 
 ### Novità della 0.24.5
 
+- **In collaborazione con il Settore Competenze AGESCI**: in fondo a ogni pagina, la frase e il logo del Settore.
 - **Curvimetro come il righello**: nei livelli che misurano i sentieri i punti si trascinano per correggerli e si aggiungono in mezzo trascinando la linea, come con il righello a pezzi. Nella sezione 20 lo strumento si chiama ancora «righello»; dalla 23 prende il nome di **curvimetro**, e la teoria spiega com'è fatto e perché, nella realtà, è più comodo del righello.
 - Anche **«Misura il sentiero vero»** (sezione 26) ha i punti trascinabili; il limite del curvimetro (sentieri che tornano vicino a sé stessi) è spiegato.
 - **Carte vere**: due sole scelte, mai fisse: **online** o **sul telefono**. Il livello lo chiede ogni volta che la carta non è sul telefono, e in ℹ️ Info si passa dall'una all'altra quando si vuole; una carta tolta si riscarica sempre.

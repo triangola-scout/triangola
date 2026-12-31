@@ -1,0 +1,6 @@
+{
+  // Triangola! non usa un formattatore automatico: il codice è scritto a mano, con il suo stile.
+  // Senza questa riga l'editor riformatta file interi al salvataggio e le pull request diventano illeggibili.
+  "editor.formatOnSave": false,
+  "editor.formatOnPaste": false
+}

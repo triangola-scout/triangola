@@ -3690,3 +3690,47 @@ details.tutte > summary {
     filter: drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 0.8px #26241f) drop-shadow(0 0 4px rgba(255, 179, 0, 0.95));
   }
 }
+
+/* In fondo a ogni pagina: la collaborazione con il Settore Competenze AGESCI. La frase compare parola per parola la
+   prima volta che arriva sullo schermo (js/app.js le dà la classe «vista»); chi ha chiesto meno movimento la vede
+   subito, ferma. Il logo resta fermo. */
+.collaborazione {
+  max-width: 34rem;
+  margin: 28px auto 4px;
+  padding: 0 16px;
+  text-align: center;
+}
+.collaborazione-testo {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #5c5246;
+}
+.collaborazione-testo b {
+  color: #452d82;
+}
+.logo-comp {
+  display: block;
+  margin: 0 auto;
+  width: 70px;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collaborazione-testo .coll-parola {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  .collaborazione-testo.vista .coll-parola {
+    animation: collaborazione-parola 0.5s ease-out forwards;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+}
+@keyframes collaborazione-parola {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
