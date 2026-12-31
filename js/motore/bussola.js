@@ -40,9 +40,10 @@ const R_GHIERA = 59, R_CAPSULA = 39;
 // vite (gradi, est positivo; null = bussola senza vite): la vite della declinazione gira la casa rispetto alle linee
 // meridiane, e dentro la capsula c'è la sua scala (ogni 5°, E da una parte e O dall'altra). Con la vite regolata
 // sulla declinazione, «rosso nella casa» mette le linee meridiane e la N della ghiera sul nord vero.
-export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true, vite = null} = {}){
+// pulsa: l'id di una parte che pulsa piano (la parte da indovinare, colorata di giallo nei livelli della sezione 2)
+export function bussolaSvg({ago = 0, ghiera = 0, parti = false, colori = {}, gradi = false, trasparente = true, vite = null, pulsa = null} = {}){
   const c = (id, normale) => colori[id] || normale;
-  const tocca = id => parti ? ` data-parte="${id}" class="parte"` : ` data-pz="${id}"`;
+  const tocca = id => parti ? ` data-parte="${id}" class="parte${id === pulsa ? " pulsa" : ""}"` : ` data-pz="${id}"${id === pulsa ? ' class="pulsa"' : ""}`;
   const spesso = id => colori[id] ? 3 : 0;
   let s = `<svg viewBox="-72 -114 144 222" class="bussola-svg" role="img" aria-label="Bussola da orientamento">`;
   // basetta

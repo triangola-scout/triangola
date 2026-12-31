@@ -1,7 +1,7 @@
 // Sezione 2 · Allenamento «Le parti della bussola» (da soli)
 // Tre tipi di domanda:
 //   tocca     «Tocca la ghiera girevole» sul disegno
-//   nome      «Come si chiama la parte colorata?»
+//   nome      «Come si chiama la parte colorata di giallo?» (la parte pulsa piano)
 //   serve     «A cosa serve l'indice?»
 
 import {casuale} from "../motore/caso.js";
@@ -39,10 +39,10 @@ function tocca(id){
 function nome(r, id){
   const giusta = parte(id);
   return {
-    testo: `Come si chiama la parte <b>colorata</b>?`,
+    testo: `Come si chiama la parte <b>colorata di giallo</b>?`,
     disegna(corpo, rispondi){
       const ops = opzioni(r, giusta);
-      corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {[id]: GIALLO}})}</div>
+      corpo.innerHTML = `<div class="bussola-grande">${bussolaSvg({ago: AGO, colori: {[id]: GIALLO}, pulsa: id})}</div>
         <div class="scelte">${ops.map(o => `<button class="btn scelta" data-id="${o.id}">${o.nome}</button>`).join("")}</div>`;
       corpo.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
         corpo.querySelectorAll("[data-id]").forEach(x => x.classList.toggle("giusta", x.dataset.id === id));

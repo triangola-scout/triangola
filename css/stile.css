@@ -3666,3 +3666,22 @@ details.tutte > summary {
   width: 34px;
   height: 76px;
 }
+
+/* Sezione 2: la parte della bussola da indovinare (colorata di giallo) pulsa piano. Solo luce e trasparenza, niente
+   transform: alcune parti (l'ago) sono già girate con l'attributo transform dell'SVG. */
+@media (prefers-reduced-motion: no-preference) {
+  .bussola-svg .pulsa {
+    animation: pulsa-parte 1.4s ease-in-out infinite;
+  }
+}
+@keyframes pulsa-parte {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0 rgba(255, 179, 0, 0));
+  }
+  50% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 3px rgba(255, 179, 0, 0.95));
+  }
+}
