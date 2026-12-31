@@ -12,7 +12,7 @@ import { SEZIONI, ETA, TIPO, sezione, lezione, PROTOTIPO, REPOSITORY, SPECIALE }
 import * as PR from './progressi.js';
 import { apriFeedback, VERSIONE, MAIL } from './feedback.js';
 import { avviaInstallazione } from './installa.js';
-import { paginaGioco } from './gioco.js';
+import { paginaGioco, esitoPerFeedback } from './gioco.js';
 import { pannelloSviluppo } from './sviluppo.js';
 import { paginaTest, ultimoTest, testAzzerato } from './test.js';
 import { avviaStrumenti } from './strumenti.js';
@@ -457,7 +457,7 @@ function paginaInfo() {
     $('#azBtn').textContent = 'Azzera i progressi';
     pronto = false;
   };
-  $('#fbInfo').onclick = () => apriFeedback(dove);
+  $('#fbInfo').onclick = () => apriFeedback(dove, dove.startsWith('livello ') ? esitoPerFeedback(dove.slice(8)) : '');
 }
 
 /* ---------- prendere i punti di una carta vera (per chi aggiunge le carte: #/calibra/<id>) ---------- */
@@ -588,7 +588,7 @@ function vai() {
   if (contaSu) { contaSu = false; contaNumeri(); }
 }
 window.addEventListener('hashchange', vai);
-$('#fbBtn').onclick = () => apriFeedback(dove);
+$('#fbBtn').onclick = () => apriFeedback(dove, dove.startsWith('livello ') ? esitoPerFeedback(dove.slice(8)) : '');
 avviaStrumenti($('#strumentiBtn'));
 vai();
 

@@ -1,4 +1,5 @@
-// Modulo di feedback anonimo (Google Moduli). Il pulsante compila da solo il campo "Sezione e livello".
+// Modulo di feedback anonimo (Google Moduli). Il pulsante compila da solo il campo "Sezione e livello" e, se lo apri
+// dalla pagina di un livello appena finito, anche "Risultato della partita" (stelle, esito, ruolo: js/gioco.js).
 // Il numero di versione si cambia solo in versione.js (caricato da index.html)
 export const VERSIONE = globalThis.TRIANGOLA_VERSIONE || "?";
 // Mail del progetto in forma anti-spam, es. "triangola.scout [chiocciola] gmail [punto] com". Vuota = non mostrata.

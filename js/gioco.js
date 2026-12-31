@@ -51,6 +51,11 @@ function reazioni(area){
 }
 
 // codicePronto: il codice partita già scritto (dal QR code di una presentazione dei capi: #/gioca/<id>/<codice>)
+// L'ultimo esito di un livello, per il modulo «Dicci la tua»: se lo apri dalla pagina del livello che hai appena
+// finito, il campo «Risultato della partita» si compila da solo.
+let ultimoEsito = null;
+export const esitoPerFeedback = (id) => (ultimoEsito && ultimoEsito.id === id ? ultimoEsito.testo : "");
+
 export async function paginaGioco(main, id, mio, attuale, codicePronto = null){
   const t = trovaLivello(id);
   if (!t || !t.l.gioco){ location.hash = "#/"; return; }
@@ -72,6 +77,7 @@ export async function paginaGioco(main, id, mio, attuale, codicePronto = null){
 
     const mostraFine = (n, superato, messaggio, codiceFine, extra = "") => {
       if (superato) PR.segnaLivello(l.id, true, n);
+      ultimoEsito = {id: l.id, testo: `${l.id} · ${n} ${n === 1 ? "stella" : "stelle"} su 3 · ${superato ? "superato" : "non superato"}${ruolo ? ` · ${ruolo}` : ""}`};
       const distintivo = superato && l.tipo === "prova";
       area.innerHTML = `<div class="fine${superato ? " superato" : ""}">
           ${distintivo ? `<div class="fine-distintivo" aria-hidden="true"><span>${s.n}</span></div>` : ""}
