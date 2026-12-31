@@ -99,10 +99,16 @@ function gruppo(nome, breve, sezioni, aperto, extra = '') {
 function elencoSezioni(apri) {
   let h = '';
   for (const g of ['lupetti', 'reparto', 'clan']) {
-    const sz = SEZIONI.filter((x) => x.eta === g && !x.bloccata);
+    const sz = SEZIONI.filter((x) => x.eta === g && !x.bloccata && !x.laboratorio);
     h += gruppo(ETA[g].nome, ETA[g].breve, sz, apri && sz.some((x) => x.n === apri));
   }
-  const spec = SEZIONI.filter((x) => x.bloccata);
+  const lab = SEZIONI.filter((x) => x.laboratorio);
+  if (lab.length)
+    h += gruppo('🧪 Laboratorio', 'in lavorazione: si vede solo in modalità sviluppatore', lab, apri && lab.some((x) => x.n === apri)).replace(
+      'class="gruppo"',
+      'class="gruppo speciale"',
+    );
+  const spec = SEZIONI.filter((x) => x.bloccata && !x.laboratorio);
   h += gruppo('Sezioni speciali', 'si sbloccano giocando', spec, apri && spec.some((x) => x.n === apri)).replace('class="gruppo"', 'class="gruppo speciale"');
   h += `<details class="gruppo gioco-libero"><summary><span class="gruppo-nome">Gioco libero <span class="hint">il primo prototipo</span></span><span class="gruppo-conto">🎲</span></summary><div class="percorso">
       <a class="sez" href="${PROTOTIPO}"><span class="num">🎲</span><span class="txt"><b>Missione libera</b><span>Il gioco completo, da superfacile a difficile, fuori dal percorso.</span></span><span class="stato">↗</span></a>

@@ -8,6 +8,9 @@
 //   fermataLupetti  true sulla sezione dove si consiglia ai lupetti di fermarsi
 //   prima         sezioni da completare prima (solo consiglio: non blocca)
 //   bloccata      true per le sezioni speciali (21 Approfondimento, 22 Dal disegno alla carta reale)
+//   laboratorio   true per una sezione in lavorazione (vedi CONTRIBUTING.md, «Lavorare a livelli nuovi: il
+//                 laboratorio»): si vede solo in modalità sviluppatore, mai ai ragazzi. Quando è pronta si toglie
+//                 il campo e la si mette al suo posto nel percorso.
 //   apreCon       sezioni che sbloccano la sezione (solo se bloccata)
 //   chiusa        testo che si vede finché la sezione speciale è bloccata
 //   lezioni       (solo 19) lezioni: {id, titolo, teoria, richiede, livelli}; i loro livelli vengono aggiunti
@@ -35,7 +38,7 @@ export const ETA = {
   clan: { nome: 'Reparto avanzato, noviziato e clan', breve: '15+ anni' },
 };
 
-export const SEZIONI = [
+export const TUTTE_LE_SEZIONI = [
   {
     n: 1,
     titolo: 'Nord, sud, est, ovest',
@@ -848,6 +851,17 @@ export const SEZIONI = [
   },
 ];
 
+// Le sezioni «laboratorio» (in lavorazione) ci sono solo in modalità sviluppatore: per tutti gli altri è come se
+// non esistessero (niente elenco, niente ricerca, niente link diretto ai loro livelli).
+const SVILUPPO = (() => {
+  try {
+    return sessionStorage.getItem('triangola.sviluppo') === '1';
+  } catch (e) {
+    return false;
+  }
+})();
+export const SEZIONI = TUTTE_LE_SEZIONI.filter((s) => !s.laboratorio || SVILUPPO);
+
 export const TIPO = {
   allenamento: { nome: 'Allenamento', icona: '🎯' },
   missione: { nome: 'Missione', icona: '🧭' },
@@ -870,7 +884,7 @@ export function nomeOrdinale(id) {
 
 // Le sezioni a lezioni (Approfondimento): i livelli delle lezioni entrano nell'elenco dei livelli della sezione,
 // con i requisiti della loro lezione e il campo «lezione».
-for (const s of SEZIONI)
+for (const s of TUTTE_LE_SEZIONI)
   if (s.lezioni)
     s.livelli = [
       ...s.lezioni.flatMap((lz) =>
